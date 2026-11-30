@@ -175,7 +175,7 @@ export default function AttendanceRecord() {
         [e.name, e.code, e.dept, e.present, e.absent, e.late, e.leave, `${pct(e)}%`].join(",")
       )
       .join("\n");
-    const blob = new Blob([header + body], { type: "text/csv;charset=utf-8" });
+    const blob = new Blob(["\uFEFF", header + body], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;

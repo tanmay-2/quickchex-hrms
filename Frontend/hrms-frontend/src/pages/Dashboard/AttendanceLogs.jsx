@@ -243,25 +243,30 @@ export default function AttendanceLogs() {
       return;
     }
 
+    const cleanVal = (val, fallback = "-") => {
+      if (!val || val === "—") return fallback;
+      return String(val).replace(/—/g, "-");
+    };
+
     const header = "Employee Name,Employee Code,Date,Punch In,Punch Out,Created At,Capture Type,Location,Status,Remarks\n";
     const body = filtered
       .map((r) => {
         return [
-          `"${r.name}"`,
-          `"${r.code}"`,
-          `"${r.date}"`,
-          `"${r.punchIn || "—"}"`,
-          `"${r.punchOut || "—"}"`,
-          `"${r.createdAt || ""}"`,
-          `"${r.captureType || ""}"`,
+          `"${(r.name || "").replace(/"/g, '""')}"`,
+          `"${(r.code || "").replace(/"/g, '""')}"`,
+          `"${(r.date || "").replace(/"/g, '""')}"`,
+          `"${cleanVal(r.punchIn)}"`,
+          `"${cleanVal(r.punchOut)}"`,
+          `"${(r.createdAt || "").replace(/"/g, '""')}"`,
+          `"${(r.captureType || "").replace(/"/g, '""')}"`,
           `"${(r.location || "").replace(/"/g, '""')}"`,
-          `"${r.status || "Present"}"`,
-          `"${(r.remark || "").replace(/"/g, '""')}"`,
+          `"${(r.status || "Present").replace(/"/g, '""')}"`,
+          `"${cleanVal(r.remark, "").replace(/"/g, '""')}"`,
         ].join(",");
       })
       .join("\n");
 
-    const blob = new Blob([header + body], { type: "text/csv;charset=utf-8" });
+    const blob = new Blob(["\uFEFF", header + body], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;

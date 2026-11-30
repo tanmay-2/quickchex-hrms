@@ -562,30 +562,37 @@ export const AttendanceLogs = () => {
       "Remark"
     ];
 
+    const cleanVal = (val, fallback = "-") => {
+      if (!val || val === "—") return fallback;
+      return String(val).replace(/—/g, "-");
+    };
+
     const rows = logs.map((r) => [
       `"${(r.employee_name || r.name || "").replace(/"/g, '""')}"`,
       `"${(r.emp_code || "").replace(/"/g, '""')}"`,
       `"${(r.department || "").replace(/"/g, '""')}"`,
       `"${(r.work_mode || "OFFICE").replace(/"/g, '""')}"`,
-      `"${(r.client_site_name || r.client_site || "—").replace(/"/g, '""')}"`,
+      `"${cleanVal(r.client_site_name || r.client_site).replace(/"/g, '""')}"`,
       `"${(r.date || "").replace(/"/g, '""')}"`,
-      `"${(r.check_in || "—").replace(/"/g, '""')}"`,
-      `"${(r.check_out || "—").replace(/"/g, '""')}"`,
+      `"${cleanVal(r.check_in).replace(/"/g, '""')}"`,
+      `"${cleanVal(r.check_out).replace(/"/g, '""')}"`,
       `"${(r.working_hours || "0h 00m").replace(/"/g, '""')}"`,
       `"${(r.status || "Absent").replace(/"/g, '""')}"`,
-      `"${(r.is_late ? (r.late_by || "Late Punch") : (r.status === "Present" ? "On Time" : "—")).replace(/"/g, '""')}"`,
-      `"${(r.remark || "—").replace(/"/g, '""')}"`
+      `"${cleanVal(r.is_late ? (r.late_by || "Late Punch") : (r.status === "Present" ? "On Time" : "-")).replace(/"/g, '""')}"`,
+      `"${cleanVal(r.remark, "").replace(/"/g, '""')}"`
     ]);
 
-    const csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows.map((e) => e.join(","))].join("\n");
-    const encodedUri = encodeURI(csvContent);
+    const csvContent = [headers.join(","), ...rows.map((e) => e.join(","))].join("\n");
+    const blob = new Blob(["\uFEFF", csvContent], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     const filename = `Attendance_Logs_${dateMode === "single" ? selectedDate : `${startDate}_to_${endDate}`}.csv`;
-    link.setAttribute("href", encodedUri);
+    link.href = url;
     link.setAttribute("download", filename);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+    URL.revokeObjectURL(url);
     managerToast.success(`Exported ${logs.length} attendance records to CSV.`);
   };
 

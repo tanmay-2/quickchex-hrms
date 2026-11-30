@@ -327,7 +327,7 @@ export default function AttendanceAudit() {
       ),
     ];
 
-    const blob = new Blob([csvLines.join("\n")], {
+    const blob = new Blob(["\uFEFF", csvLines.join("\n")], {
       type: "text/csv;charset=utf-8;",
     });
     const url = URL.createObjectURL(blob);

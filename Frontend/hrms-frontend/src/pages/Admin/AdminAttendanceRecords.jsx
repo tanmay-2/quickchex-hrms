@@ -212,6 +212,11 @@ export default function AdminAttendanceRecords() {
       showToast("No records available to export", "error");
       return;
     }
+    const cleanVal = (val, fallback = "-") => {
+      if (!val || val === "—") return fallback;
+      return String(val).replace(/—/g, "-");
+    };
+
     const headers = ["Date", "Employee", "Code", "Manager", "Dept", "Work Mode", "Client Site", "Punch In", "Punch Out", "Hours", "Location", "Status", "Leave"];
     const csvRows = [headers.join(",")];
     records.forEach((r) => {
@@ -222,16 +227,16 @@ export default function AdminAttendanceRecords() {
         `"${r.manager}"`,
         `"${r.department}"`,
         `"${r.work_mode || r.workMode || "OFFICE"}"`,
-        `"${r.client_site || r.clientSite || "—"}"`,
-        `"${r.checkIn}"`,
-        `"${r.checkOut}"`,
-        `"${r.workingHours}"`,
-        `"${r.location || r.punch_in_location || "—"}"`,
+        `"${cleanVal(r.client_site || r.clientSite)}"`,
+        `"${cleanVal(r.checkIn)}"`,
+        `"${cleanVal(r.checkOut)}"`,
+        `"${cleanVal(r.workingHours, "0h 00m")}"`,
+        `"${cleanVal(r.location || r.punch_in_location)}"`,
         `"${r.status}"`,
-        `"${r.leave_status}"`,
+        `"${cleanVal(r.leave_status, "-")}"`,
       ].join(","));
     });
-    const blob = new Blob([csvRows.join("\n")], { type: "text/csv;charset=utf-8;" });
+    const blob = new Blob(["\uFEFF", csvRows.join("\n")], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;

@@ -1037,10 +1037,10 @@ def export_payroll_api(
             writer.writerow(format_row(idx, r))
         # Return computed result or response payload to caller
         return Response(
-            # Set content variable to store content value
-            content=stream.getvalue(),
+            # Set content variable to store content value with UTF-8 BOM for Excel compatibility
+            content="\ufeff" + stream.getvalue(),
             # Set media_type variable to store media type value
-            media_type="text/csv",
+            media_type="text/csv; charset=utf-8",
             # Set headers variable to store headers value
             headers={"Content-Disposition": f"attachment; filename=Payroll_{month or 'All'}_{year or '2026'}.csv"}
         # Execute statement to process data and maintain state
