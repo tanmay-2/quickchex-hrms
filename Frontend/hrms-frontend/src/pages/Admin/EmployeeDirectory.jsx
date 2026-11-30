@@ -441,7 +441,7 @@ function RepositoryModal({ employee, onClose, darkMode }) {
         setDocuments({});
         return;
       }
-      const res = await fetch(`${API_BASE}/documents/${encodeURIComponent(empCode)}`, {
+      const res = await fetch(getApiUrl(`/api/v1/documents/${encodeURIComponent(empCode)}`), {
         headers: token ? { Authorization: `Bearer ${token}` } : {},
       });
       if (!res.ok) {
@@ -530,7 +530,7 @@ function RepositoryModal({ employee, onClose, darkMode }) {
         if (targetReplaceId) {
           form.append('replace_doc_id', String(targetReplaceId));
         }
-        const res = await fetch(`${API_BASE}/documents/upload`, {
+        const res = await fetch(getApiUrl('/api/v1/documents/upload'), {
           method: 'POST',
           headers: token ? { Authorization: `Bearer ${token}` } : {},
           body: form,
@@ -558,7 +558,7 @@ function RepositoryModal({ employee, onClose, darkMode }) {
     if (deleteId !== docId) return;
     try {
       setError('');
-      const res = await fetch(`${API_BASE}/documents/${docId}`, {
+      const res = await fetch(getApiUrl(`/api/v1/documents/${docId}`), {
         method: 'DELETE',
         headers: token ? { Authorization: `Bearer ${token}` } : {},
       });
@@ -1280,7 +1280,9 @@ function EmployeeDirectoryContent() {
     } else {
       try {
         const token = localStorage.getItem('token') || localStorage.getItem('authToken');
-        const res = await fetch(`${API_BASE}/profile/${editingId}`, {
+        const targetCode = cleanCode || editingId;
+        const updateUrl = getApiUrl(`/api/v1/profile/${encodeURIComponent(targetCode)}`);
+        const res = await fetch(updateUrl, {
           method: 'PUT',
           headers: {
             'Content-Type': 'application/json',
