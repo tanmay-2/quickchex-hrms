@@ -18,10 +18,8 @@
 
 import React, { useState, useEffect } from "react";
 import SidebarTL from "../../components/sidebar/sidebar_tl";
-import { getApiBaseUrl } from "../../services/apiClient";
+import { getApiUrl } from "../../services/apiClient";
 import "./TeamLeaveApplication.css";
-
-const API_BASE_URL = getApiBaseUrl();
 
 const TeamLeaveApplication = () => {
   const [expanded, setExpanded] = useState(false);
@@ -80,7 +78,7 @@ const TeamLeaveApplication = () => {
       if (!tlEmpCode || !token) return;
 
       try {
-        const res = await fetch(`${API_BASE_URL}/api/v1/leaves/team/${tlEmpCode}`, {
+        const res = await fetch(getApiUrl(`/api/v1/leaves/team/${tlEmpCode}`), {
           method: "GET",
           headers: { Authorization: `Bearer ${token}` }
         });
@@ -114,32 +112,48 @@ const TeamLeaveApplication = () => {
   }, [token]);
 
   const handleApprove = async (id) => {
+    const prevRequests = allRequests;
     setAllRequests(prev => prev.map(req => req.id === id ? { ...req, status: "Approved" } : req));
     try {
-      await fetch(`${API_BASE_URL}/api/v1/leaves/${id}/approve`, {
+      const res = await fetch(getApiUrl(`/api/v1/leaves/${id}/approve`), {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${token}`
         }
       });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        setAllRequests(prevRequests);
+        alert(err.detail || "Unable to approve leave request.");
+      }
     } catch (err) {
+      setAllRequests(prevRequests);
       console.error("Failed to approve leave on backend:", err);
+      alert("Unable to approve leave request. Please try again.");
     }
   };
 
   const handleReject = async (id) => {
+    const prevRequests = allRequests;
     setAllRequests(prev => prev.map(req => req.id === id ? { ...req, status: "Rejected" } : req));
     try {
-      await fetch(`${API_BASE_URL}/api/v1/leaves/${id}/reject`, {
+      const res = await fetch(getApiUrl(`/api/v1/leaves/${id}/reject`), {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${token}`
         }
       });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        setAllRequests(prevRequests);
+        alert(err.detail || "Unable to reject leave request.");
+      }
     } catch (err) {
+      setAllRequests(prevRequests);
       console.error("Failed to reject leave on backend:", err);
+      alert("Unable to reject leave request. Please try again.");
     }
   };
 
@@ -169,7 +183,7 @@ const TeamLeaveApplication = () => {
       r.startDate, r.endDate, r.totalDays, r.reason, r.status
     ].map(escape).join(","));
     const csv = [headers.join(","), ...rows].join("\n");
-    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const blob = new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;

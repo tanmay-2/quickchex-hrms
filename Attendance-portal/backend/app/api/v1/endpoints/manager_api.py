@@ -2022,25 +2022,25 @@ def get_manager_team_applications(
         # Execute statement to process data and maintain state
         apps.append({
             # Execute statement to process data and maintain state
-            "id": f"leave-{l['id']}",
+            "id": f"leave-{l.get('id')}",
             # Execute statement to process data and maintain state
-            "raw_id": l["id"],
+            "raw_id": l.get("id"),
             # Execute statement to process data and maintain state
             "type": "Leave",
             # Execute statement to process data and maintain state
-            "emp_code": l["emp_code"],
+            "emp_code": l.get("emp_code", ""),
             # Execute statement to process data and maintain state
-            "employee": l["employee"],
+            "employee": l.get("employee") or l.get("name") or l.get("employee_name") or l.get("emp_code", ""),
             # Execute statement to process data and maintain state
-            "location": l["location"],
+            "location": l.get("location") or "",
             # Execute statement to process data and maintain state
-            "details": f"{l['leave_type']} ({l['days']} days)",
+            "details": f"{l.get('leave_type') or l.get('category') or 'Leave'} ({l.get('days') or l.get('total_days') or 0} days)",
             # Execute statement to process data and maintain state
-            "reason": l["reason"],
+            "reason": l.get("reason") or "",
             # Execute statement to process data and maintain state
-            "status": l["status"],
+            "status": l.get("status") or "",
             # Execute statement to process data and maintain state
-            "date": l["applied_date"]
+            "date": l.get("applied_date") or l.get("submitted_at") or ""
         # Execute statement to process data and maintain state
         })
     # Iterate through items in sequence loop
@@ -2048,25 +2048,25 @@ def get_manager_team_applications(
         # Execute statement to process data and maintain state
         apps.append({
             # Execute statement to process data and maintain state
-            "id": f"reg-{r['id']}",
+            "id": f"reg-{r.get('id')}",
             # Execute statement to process data and maintain state
-            "raw_id": r["id"],
+            "raw_id": r.get("id"),
             # Execute statement to process data and maintain state
             "type": "Regularization",
             # Execute statement to process data and maintain state
-            "emp_code": r["emp_code"],
+            "emp_code": r.get("emp_code", ""),
             # Execute statement to process data and maintain state
-            "employee": r["employee"],
+            "employee": r.get("employee") or r.get("employeeName") or r.get("name") or r.get("emp_code", ""),
             # Execute statement to process data and maintain state
-            "location": r["location"],
+            "location": r.get("location") or "",
             # Execute statement to process data and maintain state
-            "details": f"Target Date: {r['date']}",
+            "details": f"Target Date: {r.get('date') or r.get('target_date') or ''}",
             # Execute statement to process data and maintain state
-            "reason": r["reason"],
+            "reason": r.get("reason") or r.get("comment") or "",
             # Execute statement to process data and maintain state
-            "status": r["status"],
+            "status": r.get("status") or "",
             # Execute statement to process data and maintain state
-            "date": r["submitted_date"]
+            "date": r.get("submitted_date") or r.get("appliedDate") or r.get("submittedOn") or r.get("submitted_at") or ""
         # Execute statement to process data and maintain state
         })
     # Return computed result or response payload to caller

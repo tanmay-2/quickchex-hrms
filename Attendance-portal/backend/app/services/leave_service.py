@@ -801,6 +801,7 @@ def manager_action_leave(db: Session, leave_id: int, action: str, manager_name: 
 
         # Synchronize attendance for leave dates
         try:
+            from app.db.table_manager import create_monthly_tables
             # Set s_d variable to store s d value
             s_d = _parse_date(start_date, date.today())
             # Set e_d variable to store e d value
@@ -811,6 +812,7 @@ def manager_action_leave(db: Session, leave_id: int, action: str, manager_name: 
             cat = leave.get("category") or "Leave"
             # Execute loop while boolean condition remains true
             while cur <= e_d:
+                create_monthly_tables(target_date=cur)
                 # Set att_table variable to store att table value
                 att_table = f"attendance_{cur.year}_{cur.month:02d}"
                 # Begin guarded execution block to trap exceptions

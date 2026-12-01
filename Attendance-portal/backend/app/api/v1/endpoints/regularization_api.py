@@ -147,6 +147,10 @@ async def apply_regularization(
         # Execute statement to process data and maintain state
         }
     # Catch and handle specific exception if raised
+    except HTTPException:
+        raise
+    except ValueError as ve:
+        raise HTTPException(status_code=400, detail=str(ve))
     except Exception as e:
         # Raise HTTP exception with status code and error details
         raise HTTPException(status_code=500, detail=str(e))
@@ -336,10 +340,11 @@ async def approve_regularization_endpoint(
         # Execute statement to process data and maintain state
         }
     # Catch and handle specific exception if raised
+    except HTTPException:
+        raise
     except ValueError as ve:
         # Raise HTTP exception with status code and error details
         raise HTTPException(status_code=400, detail=str(ve))
-    # Catch and handle specific exception if raised
     except Exception as e:
         # Raise HTTP exception with status code and error details
         raise HTTPException(status_code=500, detail=str(e))
@@ -409,10 +414,11 @@ async def reject_regularization_endpoint(
         # Execute statement to process data and maintain state
         }
     # Catch and handle specific exception if raised
+    except HTTPException:
+        raise
     except ValueError as ve:
         # Raise HTTP exception with status code and error details
         raise HTTPException(status_code=400, detail=str(ve))
-    # Catch and handle specific exception if raised
     except Exception as e:
         # Raise HTTP exception with status code and error details
         raise HTTPException(status_code=500, detail=str(e))

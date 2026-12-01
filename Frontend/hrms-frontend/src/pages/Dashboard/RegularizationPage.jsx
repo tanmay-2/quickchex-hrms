@@ -150,7 +150,10 @@ export default function RegularizationPage() {
 
   const fetchRegularizations = async () => {
     try {
-      const res = await fetch(getApiUrl("/api/v1/regularization/admin/all"));
+      const token = localStorage.getItem("token") || localStorage.getItem("authToken") || localStorage.getItem("accessToken") || "";
+      const res = await fetch(getApiUrl("/api/v1/regularization/admin/all"), {
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
+      });
       if (res.ok) {
         const data = await res.json();
         if (Array.isArray(data)) {
@@ -398,11 +401,27 @@ export default function RegularizationPage() {
     setActionsOpen(false);
     showToast(`Approved ${idsToApprove.length} regularization requests`);
 
+    const token = localStorage.getItem("token") || localStorage.getItem("authToken") || localStorage.getItem("accessToken") || "";
+    const headers = {
+      "Content-Type": "application/json",
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    };
+    let failedCount = 0;
     for (const id of idsToApprove) {
       const rawId = getRawId(id);
       try {
-        await fetch(getApiUrl(`/api/v1/regularization/${rawId}/approve`), { method: "PUT" });
-      } catch { }
+        const res = await fetch(getApiUrl(`/api/v1/regularization/${rawId}/approve`), {
+          method: "PUT",
+          headers,
+          body: JSON.stringify({ admin_name: "Admin Approver", approver_role: "admin", comment: "Bulk Approved by Admin" }),
+        });
+        if (!res.ok) failedCount++;
+      } catch {
+        failedCount++;
+      }
+    }
+    if (failedCount > 0) {
+      showToast(`${failedCount} regularization request(s) could not be approved.`);
     }
     fetchRegularizations();
     window.dispatchEvent(new Event("regularization-updated"));
@@ -429,11 +448,27 @@ export default function RegularizationPage() {
     setActionsOpen(false);
     showToast(`Rejected ${idsToReject.length} requests`);
 
+    const token = localStorage.getItem("token") || localStorage.getItem("authToken") || localStorage.getItem("accessToken") || "";
+    const headers = {
+      "Content-Type": "application/json",
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    };
+    let failedCount = 0;
     for (const id of idsToReject) {
       const rawId = getRawId(id);
       try {
-        await fetch(getApiUrl(`/api/v1/regularization/${rawId}/reject`), { method: "PUT" });
-      } catch { }
+        const res = await fetch(getApiUrl(`/api/v1/regularization/${rawId}/reject`), {
+          method: "PUT",
+          headers,
+          body: JSON.stringify({ admin_name: "Admin Approver", approver_role: "admin", comment: "Bulk Rejected by Admin", rejection_reason: "Bulk Rejected by Admin" }),
+        });
+        if (!res.ok) failedCount++;
+      } catch {
+        failedCount++;
+      }
+    }
+    if (failedCount > 0) {
+      showToast(`${failedCount} regularization request(s) could not be rejected.`);
     }
     fetchRegularizations();
     window.dispatchEvent(new Event("regularization-updated"));
@@ -444,24 +479,29 @@ export default function RegularizationPage() {
   };
 
   const handleExportCSV = () => {
+    const cleanVal = (val, fallback = "-") => {
+      if (!val || val === "—") return fallback;
+      return String(val).replace(/—/g, "-").replace(/"/g, '""');
+    };
     const csvContent =
-      "data:text/csv;charset=utf-8," +
       ["ID,Employee Name,Date,Requested Timings,Actual Timings,Comment,Status,Approver"]
         .concat(
           requests.map(
             (r) =>
-              `${r.id},"${r.employeeName}",${r.date},"${r.requestedTimings}","${r.actualTimings}","${r.comment}",${r.status},"${r.approver || ""}"`
+              `${r.id},"${cleanVal(r.employeeName, "")}",${r.date},"${cleanVal(r.requestedTimings)}","${cleanVal(r.actualTimings)}","${cleanVal(r.comment, "")}",${r.status},"${cleanVal(r.approver, "")}"`
           )
         )
         .join("\n");
 
-    const encodedUri = encodeURI(csvContent);
+    const blob = new Blob(["\uFEFF", csvContent], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
-    link.setAttribute("href", encodedUri);
+    link.href = url;
     link.setAttribute("download", "regularization_requests.csv");
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+    URL.revokeObjectURL(url);
     setActionsOpen(false);
     showToast("Exported regularization requests to CSV");
   };

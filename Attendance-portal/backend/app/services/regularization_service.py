@@ -616,6 +616,8 @@ def manager_action_request(db: Session, req_id: int, action: str, comment: str =
 
         # Evaluate condition to control execution branch
         if emp_code and target_d:
+            from app.db.table_manager import create_monthly_tables
+            create_monthly_tables(target_date=target_d)
             # Set att_table variable to store att table value
             att_table = f"attendance_{target_d.year}_{target_d.month:02d}"
 
@@ -923,6 +925,8 @@ def admin_action_request(db: Session, req_id: int, action: str, comment: str = "
 
         # Evaluate condition to control execution branch
         if emp_code and target_d:
+            from app.db.table_manager import create_monthly_tables
+            create_monthly_tables(target_date=target_d)
             # Set att_table variable to store att table value
             att_table = f"attendance_{target_d.year}_{target_d.month:02d}"
 

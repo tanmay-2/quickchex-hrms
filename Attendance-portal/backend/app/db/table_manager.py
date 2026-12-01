@@ -42,34 +42,39 @@ _GLOBAL_SETUP_DONE = False
 _CALENDAR_CHECKED = False
 
 # Define create_monthly_tables function to handle create monthly tables
-def create_monthly_tables(for_next_month=True):
+def create_monthly_tables(for_next_month=True, target_date=None):
     """
     Creates monthly tables for Attendance, Regularization, Daily Tasks, and Leaves.
     Uses in-memory caching to prevent redundant DDL locks during concurrent user requests.
+    When target_date is provided, creates tables for that exact date's month instead.
     """
-    ist_tz = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
-    today = datetime.datetime.now(ist_tz).date()
-    
-    # Evaluate condition to control execution branch
-    if for_next_month:
+    if target_date is not None:
+        target_month = target_date.month
+        target_year = target_date.year
+    else:
+        ist_tz = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
+        today = datetime.datetime.now(ist_tz).date()
+
         # Evaluate condition to control execution branch
-        if today.month == 12:
-            # Set target_month variable to store target month value
-            target_month = 1
-            # Set target_year variable to store target year value
-            target_year = today.year + 1
+        if for_next_month:
+            # Evaluate condition to control execution branch
+            if today.month == 12:
+                # Set target_month variable to store target month value
+                target_month = 1
+                # Set target_year variable to store target year value
+                target_year = today.year + 1
+            # Execute fallback branch when conditions are not met
+            else:
+                # Set target_month variable to store target month value
+                target_month = today.month + 1
+                # Set target_year variable to store target year value
+                target_year = today.year
         # Execute fallback branch when conditions are not met
         else:
             # Set target_month variable to store target month value
-            target_month = today.month + 1
+            target_month = today.month
             # Set target_year variable to store target year value
             target_year = today.year
-    # Execute fallback branch when conditions are not met
-    else:
-        # Set target_month variable to store target month value
-        target_month = today.month
-        # Set target_year variable to store target year value
-        target_year = today.year
 
     # Set cache_key variable to store cache key value
     cache_key = (target_year, target_month)
