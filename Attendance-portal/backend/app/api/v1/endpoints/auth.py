@@ -10,6 +10,7 @@
 
 # Import APIRouter, Depends, HTTPException, status from fastapi for module operations
 from fastapi import APIRouter, Depends, HTTPException, status, Request
+import hmac
 import os
 # Import Session from sqlalchemy.orm for module operations
 from sqlalchemy.orm import Session
@@ -262,25 +263,52 @@ def sso_send_otp_route(data: SSORequest, db: Session = Depends(get_db)):
 def sso_direct_route(data: SSORequest, request: Request, db: Session = Depends(get_db)):
     """
     Direct SSO & Token Exchange entrypoint:
-    1. Machine-to-Machine Bot Authentication: When X-Bot-Api-Secret is supplied,
-       verifies the employee's corporate email and returns an employee-scoped HRMS JWT
-       immediately without sending an OTP email or requiring user credentials.
-    2. Interactive Browser User: Dispatches a 6-digit OTP challenge to the employee email.
+    1. Machine-to-Machine Bot Authentication: When X-Bot-Api-Secret (or body bot_secret)
+       is supplied, or /token-exchange is called, validates the secret and returns an
+       employee-scoped HRMS JWT immediately without sending an OTP email. Invalid or
+       missing bot secrets fail closed with 401 Unauthorized.
+    2. Interactive Browser User (/sso/direct without bot secret): Dispatches a 6-digit OTP challenge.
     """
-    bot_secret = request.headers.get("x-bot-api-secret") or data.bot_secret
-    valid_secrets = [
-        s for s in [
-            os.getenv("BOT_API_SECRET"),
-            os.getenv("BOT_APP_PASSWORD"),
-            os.getenv("SECRET_KEY")
-        ] if s
-    ]
-    if bot_secret and any(bot_secret.strip() == vs.strip() for vs in valid_secrets):
+    header_secret = request.headers.get("x-bot-api-secret")
+    body_secret = data.bot_secret
+    is_token_exchange = request.url.path.rstrip("/").endswith("/token-exchange")
+    bot_secret_attempted = (header_secret is not None) or (body_secret is not None) or is_token_exchange
+
+    if bot_secret_attempted:
+        raw_secret = header_secret if (header_secret is not None and header_secret.strip()) else body_secret
+        candidate = (raw_secret or "").strip()
+        valid_secrets = [
+            s.strip()
+            for s in (
+                os.getenv("BOT_API_SECRET"),
+                os.getenv("BOT_APP_PASSWORD"),
+            )
+            if s and s.strip()
+        ]
+        is_valid = bool(candidate) and any(
+            hmac.compare_digest(candidate, vs) for vs in valid_secrets
+        )
+        if not is_valid:
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Invalid or missing bot API secret.",
+            )
+
         from app.core.security import create_access_token
         clean_email = data.email.strip()
-        user = db.query(Profile).filter(Profile.email.ilike(clean_email)).first()
+        user = (
+            db.query(Profile)
+            .filter(Profile.email.ilike(clean_email))
+            .order_by(Profile.id.asc())
+            .first()
+        )
         if not user and "@" not in clean_email:
-            user = db.query(Profile).filter(Profile.emp_code.ilike(clean_email)).first()
+            user = (
+                db.query(Profile)
+                .filter(Profile.emp_code.ilike(clean_email))
+                .order_by(Profile.id.asc())
+                .first()
+            )
         if not user:
             raise HTTPException(
                 status_code=404,
@@ -288,6 +316,9 @@ def sso_direct_route(data: SSORequest, request: Request, db: Session = Depends(g
             )
 
         role_clean = (user.role or "employee").strip().lower()
+        display_name = (
+            f"{user.first_name or ''} {user.last_name or ''}".strip() or user.email
+        )
         token = create_access_token({
             "sub": user.email,
             "role": role_clean,
@@ -299,7 +330,7 @@ def sso_direct_route(data: SSORequest, request: Request, db: Session = Depends(g
             "emp_code": user.emp_code,
             "email": user.email,
             "role": role_clean,
-            "user_name": user.full_name or user.name or user.email,
+            "user_name": display_name,
             "expires_in": 86400
         }
 
