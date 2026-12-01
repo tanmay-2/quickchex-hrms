@@ -25,8 +25,9 @@ except Exception:
     # Placeholder statement performing no operation
     pass
 
-# Import module datetime for system functionality
+# Import module datetime and re for system functionality
 import datetime
+import re
 # Import text from sqlalchemy for module operations
 from sqlalchemy import text
 # Import BackgroundScheduler from apscheduler.schedulers.background for module operations
@@ -46,7 +47,8 @@ def create_monthly_tables(for_next_month=True):
     Creates monthly tables for Attendance, Regularization, Daily Tasks, and Leaves.
     Uses in-memory caching to prevent redundant DDL locks during concurrent user requests.
     """
-    today = datetime.date.today()
+    ist_tz = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
+    today = datetime.datetime.now(ist_tz).date()
     
     # Evaluate condition to control execution branch
     if for_next_month:
@@ -111,7 +113,10 @@ def create_monthly_tables(for_next_month=True):
             status VARCHAR(20),
             remark TEXT,
             first_punch_out_time TIMESTAMP,
-            correction_status VARCHAR(50) DEFAULT 'NONE'
+            correction_status VARCHAR(50) DEFAULT 'NONE',
+            work_mode VARCHAR(50) DEFAULT 'OFFICE',
+            client_site_id INTEGER,
+            client_site_name VARCHAR(150)
         """,
         # Define regularization_table schema field with type """
         regularization_table: """
@@ -295,7 +300,7 @@ def _ensure_org_calendar_table():
 
 # Define _migrate_attendance_columns function to handle  migrate attendance columns
 def _migrate_attendance_columns(conn, is_sqlite: bool):
-    """Safely adds missing coordinate columns to all attendance_YYYY_MM tables."""
+    """Safely adds missing coordinate, correction, and work mode columns to all attendance_YYYY_MM tables."""
     new_cols = [
         # Execute statement to process data and maintain state
         ("punch_in_latitude", "FLOAT"),
@@ -313,8 +318,14 @@ def _migrate_attendance_columns(conn, is_sqlite: bool):
         ("first_punch_out_time", "TIMESTAMP"),
         # Execute statement to process data and maintain state
         ("correction_status", "VARCHAR(50) DEFAULT 'NONE'"),
+        # Work Mode & Client Site fields
+        ("work_mode", "VARCHAR(50) DEFAULT 'OFFICE'"),
+        ("client_site_id", "INTEGER"),
+        ("client_site_name", "VARCHAR(150)"),
     # Execute statement to process data and maintain state
     ]
+
+    monthly_pattern = re.compile(r"^attendance_\d{4}_\d{2}$")
 
     # Begin guarded execution block to trap exceptions
     try:
@@ -323,7 +334,7 @@ def _migrate_attendance_columns(conn, is_sqlite: bool):
             # Set tables_res variable to store tables res value
             tables_res = conn.execute(text("SELECT name FROM sqlite_master WHERE type='table' AND name LIKE 'attendance_%'")).fetchall()
             # Set existing_tables variable to store existing tables value
-            existing_tables = [r[0] for r in tables_res]
+            existing_tables = [r[0] for r in tables_res if monthly_pattern.match(r[0])]
             # Iterate through items in sequence loop
             for tbl in existing_tables:
                 # Set col_res variable to store col res value
@@ -343,7 +354,7 @@ def _migrate_attendance_columns(conn, is_sqlite: bool):
             # Set tables_res variable to store tables res value
             tables_res = conn.execute(text("SELECT table_name FROM information_schema.tables WHERE table_schema='public' AND table_name LIKE 'attendance_%'")).fetchall()
             # Set existing_tables variable to store existing tables value
-            existing_tables = [r[0] for r in tables_res]
+            existing_tables = [r[0] for r in tables_res if monthly_pattern.match(r[0])]
             # Iterate through items in sequence loop
             for tbl in existing_tables:
                 # Iterate through items in sequence loop
