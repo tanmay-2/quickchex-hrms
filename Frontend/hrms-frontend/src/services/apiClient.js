@@ -232,11 +232,33 @@ export async function apiRequest(endpoint, options = {}) {
   }
 
   if (!response.ok) {
-    const errorMsg =
+    if (
+      response.status === 401 &&
+      typeof window !== "undefined" &&
+      getToken() &&
+      !url.includes("/api/v1/auth/")
+    ) {
+      const path = (window.location?.pathname || "").toLowerCase();
+      const onAuthPage =
+        path.includes("/login") || path.includes("/otp") || path.includes("/reset-password");
+      if (!onAuthPage) {
+        clearAuthSession();
+        window.location.replace("/login");
+      }
+    }
+
+    let errorMsg =
       data?.detail ||
       data?.message ||
       data?.error ||
       `Request failed with status ${response.status}`;
+
+    if (Array.isArray(errorMsg)) {
+      errorMsg = errorMsg
+        .map((e) => (typeof e === "object" && e !== null ? e.msg || JSON.stringify(e) : String(e)))
+        .join("; ");
+    }
+
     const error = new Error(typeof errorMsg === "string" ? errorMsg : JSON.stringify(errorMsg));
     error.status = response.status;
     error.data = data;

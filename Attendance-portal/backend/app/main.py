@@ -477,6 +477,10 @@ app = FastAPI(
 # Execute statement to process data and maintain state
 )
 
+# Register centralized exception handlers & rotating error file logger
+from app.core.exceptions import register_exception_handlers
+register_exception_handlers(app)
+
 
 
 # 📂 STABLE PERSISTENT UPLOADS DIRECTORY

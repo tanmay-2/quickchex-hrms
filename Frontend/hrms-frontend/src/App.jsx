@@ -108,6 +108,31 @@ const ManagerRoutes = React.lazy(() => import("./manager-portal/routes/ManagerRo
 
 
 
+function isChunkLoadError(err) {
+  const msg = String(err?.message || err || "");
+  return (
+    err?.name === "ChunkLoadError" ||
+    msg.includes("Failed to fetch dynamically imported module") ||
+    msg.includes("Importing a module script failed") ||
+    msg.includes("Loading chunk")
+  );
+}
+
+function tryRecoverChunkError(err) {
+  if (!isChunkLoadError(err) || typeof window === "undefined") return false;
+  try {
+    const last = Number(sessionStorage.getItem("hrms_chunk_reload_at") || 0);
+    if (!last || Date.now() - last > 30000) {
+      sessionStorage.setItem("hrms_chunk_reload_at", String(Date.now()));
+      window.location.reload();
+      return true;
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return false;
+}
+
 class ErrorBoundary extends React.Component {
   constructor(props) {
     super(props);
@@ -117,19 +142,23 @@ class ErrorBoundary extends React.Component {
     return { hasError: true, error };
   }
   componentDidCatch(error, errorInfo) {
+    if (tryRecoverChunkError(error)) return;
     this.setState({ errorInfo });
     console.error('ErrorBoundary caught:', error, errorInfo);
   }
   render() {
     if (this.state.hasError) {
+      const showTechDetails = import.meta.env.DEV;
       return (
         <div style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', background: '#f8fafc', padding: '20px', fontFamily: 'sans-serif' }}>
           <div style={{ background: '#fff', padding: '32px', borderRadius: '12px', boxShadow: '0 4px 20px rgba(0,0,0,0.08)', maxWidth: '560px', width: '100%', textAlign: 'center' }}>
             <h2 style={{ color: '#dc2626', margin: '0 0 12px' }}>Something went wrong</h2>
             <p style={{ color: '#64748b', fontSize: '14px', margin: '0 0 16px' }}>
-              {this.state.error?.message || 'An unexpected error occurred while loading this page.'}
+              {showTechDetails
+                ? (this.state.error?.message || 'An unexpected error occurred while loading this page.')
+                : 'An unexpected error occurred while loading this page. Please reload and try again.'}
             </p>
-            {this.state.error?.stack && (
+            {showTechDetails && this.state.error?.stack && (
               <details style={{ textAlign: 'left', margin: '0 0 16px', padding: '10px', background: '#f1f5f9', borderRadius: '8px', fontSize: '11px', color: '#334155', overflowX: 'auto', maxHeight: '180px' }}>
                 <summary style={{ cursor: 'pointer', fontWeight: '600', marginBottom: '6px' }}>View Technical Details</summary>
                 <pre style={{ whiteSpace: 'pre-wrap', wordBreak: 'break-all' }}>{this.state.error.stack}</pre>
@@ -251,6 +280,18 @@ function App() {
 
   // ⏱️ Auto-signout after 2 minutes of inactivity/idleness
   useIdleTimeout();
+
+  useEffect(() => {
+    const handleUnhandledRejection = (event) => {
+      if (tryRecoverChunkError(event?.reason)) {
+        event.preventDefault();
+        return;
+      }
+      console.error("Unhandled promise rejection:", event?.reason);
+    };
+    window.addEventListener("unhandledrejection", handleUnhandledRejection);
+    return () => window.removeEventListener("unhandledrejection", handleUnhandledRejection);
+  }, []);
 
   useEffect(() => {
     const checkPasswordStatus = () => {
