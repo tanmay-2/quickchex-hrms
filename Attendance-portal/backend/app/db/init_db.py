@@ -9,6 +9,7 @@
 # app/db/init_db.py
 
 # Import engine from app.db.session for module operations
+from sqlalchemy import text
 from app.db.session import engine
 # Import Base from app.db.base for module operations
 from app.db.base import Base
@@ -45,12 +46,44 @@ from app.models.work_location import ClientSite, AttendanceSettings, EmployeeWor
 # Import Notification from app.models.notification_model for module operations
 from app.models.notification_model import Notification
 
+PAYROLL_UNIQUE_INDEXES = [
+    ("payroll_records", "uq_payroll_records_emp_month_year", ("emp_code", "month", "year")),
+    ("payslips", "uq_payslips_emp_month_year", ("emp_code", "month", "year")),
+    ("payroll_profiles", "uq_payroll_profiles_emp_code", ("emp_code",)),
+    ("payroll_runs", "uq_payroll_runs_month_year", ("month", "year")),
+]
+
+
+def ensure_payroll_unique_indexes():
+    """Deduplicates payroll tables (keeping latest id) and ensures unique indexes exist for ON CONFLICT upserts."""
+    for table_name, index_name, cols in PAYROLL_UNIQUE_INDEXES:
+        cols_csv = ", ".join(cols)
+        try:
+            with engine.begin() as conn:
+                conn.execute(text(f"""
+                    DELETE FROM {table_name}
+                    WHERE id IS NOT NULL
+                      AND id NOT IN (
+                          SELECT MAX(id)
+                          FROM {table_name}
+                          WHERE id IS NOT NULL
+                          GROUP BY {cols_csv}
+                      );
+                """))
+                conn.execute(text(
+                    f"CREATE UNIQUE INDEX IF NOT EXISTS {index_name} ON {table_name} ({cols_csv});"
+                ))
+        except Exception as exc:
+            print(f"⚠️ Could not verify unique index {index_name} on {table_name}: {exc}")
+
+
 # Define init_db function to handle init db
 def init_db():
     """
     Creates all tables in the database based on the imported models.
     """
     Base.metadata.create_all(bind=engine)
+    ensure_payroll_unique_indexes()
     # Import migrate_policy_metadata from app.db.migrate_policy_metadata for module operations
     from app.db.migrate_policy_metadata import migrate_policy_metadata
     # Invoke migrate_policy_metadata to perform operational action
