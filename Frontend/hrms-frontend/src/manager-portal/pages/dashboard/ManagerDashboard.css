@@ -1149,3 +1149,486 @@
     border-radius: 14px !important;
   }
 }
+
+
+/* ── Manager Personal Monthly Attendance Details ─────────────────────────── */
+.mp-att-details-card {
+  padding: 20px 24px;
+}
+
+.mp-att-details-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.mp-att-details-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mp-att-icon-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #F3E8FF;
+  color: #7C3AED;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mp-att-details-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.mp-att-details-subtitle {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: #64748B;
+}
+
+.mp-att-details-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mp-att-month-select-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.mp-att-month-icon {
+  position: absolute;
+  left: 10px;
+  color: #7C3AED;
+  pointer-events: none;
+}
+
+.mp-att-month-select {
+  height: 34px;
+  padding: 0 12px 0 32px;
+  border-radius: 8px;
+  border: 1px solid #E2E8F0;
+  background: #FFFFFF;
+  color: #1E293B;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mp-att-table-desktop {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+}
+
+.mp-att-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: left;
+}
+
+.mp-att-table th {
+  padding: 11px 14px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #64748B;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: #F8FAFC;
+  border-bottom: 1px solid #E2E8F0;
+  white-space: nowrap;
+}
+
+.mp-att-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #F1F5F9;
+  color: #1E293B;
+  vertical-align: middle;
+}
+
+.mp-att-table tbody tr {
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.mp-att-table tbody tr:hover {
+  background: #F8FAFC;
+}
+
+.mp-att-table tbody tr.is-holiday {
+  background: rgba(234, 88, 12, 0.04);
+}
+
+.mp-att-table tbody tr.is-weekly-off {
+  background: rgba(245, 158, 11, 0.04);
+}
+
+.mp-att-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.mp-att-date-col {
+  font-weight: 600;
+  color: #0F172A;
+  white-space: nowrap;
+}
+
+.mp-att-time-col {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: #334155;
+}
+
+.mp-att-hrs-col {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.mp-att-loc-col {
+  color: #64748B;
+  font-size: 12px;
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mp-att-empty-cell {
+  text-align: center;
+  padding: 32px 16px;
+  color: #64748B;
+  font-size: 13px;
+}
+
+.mp-att-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.mp-att-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.mp-att-status-pill.present {
+  color: #059669;
+  background: #ECFDF5;
+}
+
+.mp-att-status-pill.absent {
+  color: #DC2626;
+  background: #FEF2F2;
+}
+
+.mp-att-status-pill.invalid {
+  color: #DC2626;
+  background: rgba(220, 38, 38, 0.08);
+}
+
+.mp-att-status-pill.half-day,
+.mp-att-status-pill.weekly-off {
+  color: #D97706;
+  background: #FFFBEB;
+}
+
+.mp-att-status-pill.holiday {
+  color: #EA580C;
+  background: #FFF7ED;
+}
+
+.mp-att-status-pill.leave,
+.mp-att-status-pill.in-progress {
+  color: #6D44F5;
+  background: #F5F3FF;
+}
+
+.mp-att-status-pill.neutral {
+  color: #475569;
+  background: #F1F5F9;
+}
+
+.mp-att-mobile-wrap {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mp-att-record-card {
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: #FFFFFF;
+  cursor: pointer;
+}
+
+.mp-att-record-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.mp-att-record-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 12px;
+}
+
+.mp-att-mob-label {
+  display: block;
+  font-size: 11px;
+  color: #64748B;
+}
+
+.mp-att-mob-val {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #0F172A;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mp-att-pagination-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.mp-att-pagination-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mp-att-pagination-info {
+  font-size: 12.5px;
+  color: #64748B;
+}
+
+.mp-att-pagesize-select {
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid #E2E8F0;
+  background: #FFFFFF;
+  color: #334155;
+  cursor: pointer;
+}
+
+.mp-att-pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mp-att-page-nav-btn,
+.mp-att-page-num-btn {
+  min-width: 30px;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 8px;
+  border: 1px solid #E2E8F0;
+  background: #FFFFFF;
+  color: #334155;
+  font-size: 12.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.mp-att-page-num-btn.active {
+  background: #7C3AED;
+  border-color: #7C3AED;
+  color: #FFFFFF;
+}
+
+.mp-att-page-nav-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Daily Logs Modal */
+.mp-att-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+  padding: 16px;
+}
+
+.mp-att-modal-card {
+  width: 100%;
+  max-width: 430px;
+  background: #FFFFFF;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(31, 24, 69, 0.2);
+  border: 1px solid #E2E8F0;
+}
+
+.mp-att-modal-header {
+  padding: 16px 20px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #F1F5F9;
+}
+
+.mp-att-modal-tag {
+  display: inline-block;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #6D44F5;
+  background: #F0EBFF;
+  padding: 2.5px 7.5px;
+  border-radius: 6px;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+.mp-att-modal-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.mp-att-modal-close {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  cursor: pointer;
+  color: #64748B;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+}
+
+.mp-att-modal-sub {
+  padding: 12px 20px;
+  background: #F8FAFC;
+  border-bottom: 1px solid #F1F5F9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mp-att-modal-date {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1E293B;
+}
+
+.mp-att-modal-shift {
+  font-size: 12px;
+  font-weight: 500;
+  color: #64748B;
+  margin-top: 2px;
+}
+
+.mp-att-modal-cols {
+  display: grid;
+  grid-template-columns: 75px 1fr 50px;
+  padding: 10px 20px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748B;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid #F1F5F9;
+}
+
+.mp-att-modal-body {
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.mp-att-modal-row {
+  display: grid;
+  grid-template-columns: 75px 1fr 50px;
+  align-items: center;
+  padding: 13px 20px;
+  border-bottom: 1px solid #F1F5F9;
+  gap: 8px;
+}
+
+.mp-att-modal-time {
+  font-size: 13px;
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.mp-att-modal-loc {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #334155;
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.mp-att-modal-type {
+  display: flex;
+  justify-content: center;
+  color: #6D44F5;
+}
+
+.mp-att-modal-footer {
+  padding: 12px 20px;
+  border-top: 1px solid #F1F5F9;
+  background: #F8FAFC;
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media (max-width: 768px) {
+  .mp-att-details-card {
+    padding: 16px;
+  }
+  .mp-att-table-desktop {
+    display: none;
+  }
+  .mp-att-mobile-wrap {
+    display: flex;
+  }
+}

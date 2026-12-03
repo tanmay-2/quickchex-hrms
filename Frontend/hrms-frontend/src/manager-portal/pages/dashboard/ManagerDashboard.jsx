@@ -48,6 +48,7 @@ import { ManagerStatCard } from "../../components/ManagerStatCard";
 import { ManagerBadge } from "../../components/ManagerBadge";
 import { ManagerModal } from "../../components/ManagerModal";
 import AttendancePunch from "../../../pages/EmployeePortal/components/AttendancePunch";
+import { ManagerAttendanceDetailsCard } from "../../components/ManagerAttendanceDetailsCard";
 import { useManagerAuth } from "../../auth/ManagerAuthContext";
 import { managerToast } from "../../components/ManagerToast";
 
@@ -100,6 +101,7 @@ export const ManagerDashboard = () => {
 
   const [loading, setLoading] = useState(true);
   const [fetchError, setFetchError] = useState(null);
+  const [myAttendanceRefreshKey, setMyAttendanceRefreshKey] = useState(0);
 
   // Review Modal State
   const [selectedActionItem, setSelectedActionItem] = useState(null);
@@ -583,7 +585,10 @@ export const ManagerDashboard = () => {
           <AttendancePunch
             compact
             currentUser={manager}
-            onPunchSuccess={() => fetchData(true)}
+            onPunchSuccess={() => {
+              fetchData(true);
+              setMyAttendanceRefreshKey((k) => k + 1);
+            }}
           />
         </div>
       </section>
@@ -633,6 +638,9 @@ export const ManagerDashboard = () => {
           onClick={() => navigate("/manager/approvals/leave")}
         />
       </div>
+
+      {/* ── 2.1 MANAGER PERSONAL MONTHLY ATTENDANCE DETAILS ────────────────────── */}
+      <ManagerAttendanceDetailsCard refreshKey={myAttendanceRefreshKey} />
 
       {/* ── 3. PENDING ACTIONS SECTION (Option B) ─────────────────────────────── */}
       <div className="mp-card mp-pending-actions-card" id="manager-pending-actions-section">

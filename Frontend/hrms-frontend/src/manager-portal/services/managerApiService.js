@@ -41,6 +41,15 @@ export const getDashboardStats = () => apiFetch("/api/v1/manager/dashboard");
 /*  ATTENDANCE                                                                 */
 /* -------------------------------------------------------------------------- */
 
+/** GET /api/v1/attendance/monthly-summary — manager's own monthly attendance records */
+export const getMyMonthlyAttendance = (year, month) => {
+  const params = new URLSearchParams();
+  if (year) params.set("year", year);
+  if (month) params.set("month", month);
+  const qs = params.toString();
+  return apiFetch(`/api/v1/attendance/monthly-summary${qs ? `?${qs}` : ""}`);
+};
+
 /** GET /api/v1/manager/attendance — today's or date-specific team attendance */
 export const getTodayAttendance = (dateStr) =>
   apiFetch(`/api/v1/manager/attendance${dateStr ? `?date_str=${dateStr}` : ''}`)
