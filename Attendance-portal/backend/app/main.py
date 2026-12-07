@@ -852,6 +852,9 @@ def get_departments_direct(db: Session = Depends(get_db)):
 @app.get("/leave/applications")
 
 # Apply decorator to wrap function behavior
+@app.get("/api/leave/applications")
+
+# Apply decorator to wrap function behavior
 @app.get("/api/v1/leave/applications")
 
 # Define get_employee_leave_applications function to handle get employee leave applications
@@ -1090,8 +1093,10 @@ def _compute_category_leave_balances(db: Session, emp_code: str, allowed: float,
 
 # Apply decorator to wrap function behavior
 @app.get("/leave/balance")
+@app.get("/api/leave/balance")
 @app.get("/api/v1/leave/balance")
 @app.get("/leave/stats")
+@app.get("/api/leave/stats")
 @app.get("/api/v1/leave/stats")
 # Define get_employee_leave_balance function to handle get employee leave balance
 def get_employee_leave_balance(request: Request, db: Session = Depends(get_db)):
@@ -1144,6 +1149,9 @@ def get_employee_leave_balance(request: Request, db: Session = Depends(get_db)):
 
 # Apply decorator to wrap function behavior
 @app.post("/leave/apply")
+
+# Apply decorator to wrap function behavior
+@app.post("/api/leave/apply")
 
 # Apply decorator to wrap function behavior
 @app.post("/api/v1/leave/apply")
@@ -1228,6 +1236,9 @@ async def apply_for_leave_unified(request: Request, db: Session = Depends(get_db
 @app.put("/leave/{leave_id}/approve")
 
 # Apply decorator to wrap function behavior
+@app.put("/api/leave/{leave_id}/approve")
+
+# Apply decorator to wrap function behavior
 @app.put("/api/v1/leave/{leave_id}/approve")
 
 # Apply decorator to wrap function behavior
@@ -1238,6 +1249,9 @@ async def apply_for_leave_unified(request: Request, db: Session = Depends(get_db
 
 # Apply decorator to wrap function behavior
 @app.post("/leave/{leave_id}/approve")
+
+# Apply decorator to wrap function behavior
+@app.post("/api/leave/{leave_id}/approve")
 
 # Apply decorator to wrap function behavior
 @app.post("/api/v1/leave/{leave_id}/approve")
@@ -1301,6 +1315,9 @@ async def approve_leave_unified(leave_id: int, request: Request, db: Session = D
 @app.put("/leave/{leave_id}/reject")
 
 # Apply decorator to wrap function behavior
+@app.put("/api/leave/{leave_id}/reject")
+
+# Apply decorator to wrap function behavior
 @app.put("/api/v1/leave/{leave_id}/reject")
 
 # Apply decorator to wrap function behavior
@@ -1311,6 +1328,9 @@ async def approve_leave_unified(leave_id: int, request: Request, db: Session = D
 
 # Apply decorator to wrap function behavior
 @app.post("/leave/{leave_id}/reject")
+
+# Apply decorator to wrap function behavior
+@app.post("/api/leave/{leave_id}/reject")
 
 # Apply decorator to wrap function behavior
 @app.post("/api/v1/leave/{leave_id}/reject")
@@ -1542,6 +1562,8 @@ def get_employee_comp_off(db: Session = Depends(get_db)):
 # Apply decorator to wrap function behavior
 @app.get("/leave/all", tags=["Leaves"])
 # Apply decorator to wrap function behavior
+@app.get("/api/leave/all", tags=["Leaves"])
+# Apply decorator to wrap function behavior
 @app.get("/api/v1/leave/all", tags=["Leaves"])
 # Define get_all_leaves_alias function to handle get all leaves alias
 def get_all_leaves_alias(db: Session = Depends(get_db)):
@@ -1559,6 +1581,9 @@ def get_all_leaves_alias(db: Session = Depends(get_db)):
 
 # Apply decorator to wrap function behavior
 @app.get("/leave/holidays", tags=["Holidays"])
+
+# Apply decorator to wrap function behavior
+@app.get("/api/leave/holidays", tags=["Holidays"])
 
 # Apply decorator to wrap function behavior
 @app.get("/api/v1/leave/holidays", tags=["Holidays"])
@@ -1773,6 +1798,9 @@ def get_company_holidays(db: Session = Depends(get_db)):
 @app.get("/payslips")
 
 # Apply decorator to wrap function behavior
+@app.get("/api/payslips")
+
+# Apply decorator to wrap function behavior
 @app.get("/api/v1/payslips")
 
 # Define get_employee_payslips function to handle get employee payslips
@@ -1848,6 +1876,9 @@ def get_employee_payslips(
 
 # Apply decorator to wrap function behavior
 @app.post("/payslips/generate-auto")
+
+# Apply decorator to wrap function behavior
+@app.post("/api/payslips/generate-auto")
 
 # Apply decorator to wrap function behavior
 @app.post("/api/v1/payslips/generate-auto")

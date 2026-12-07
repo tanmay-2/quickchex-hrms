@@ -13,40 +13,40 @@ export async function fetchApi(endpoint, options = {}) {
 // API Methods
 export const api = {
   // Auth
-  login: (data) => fetchApi('/auth/login', { method: 'POST', body: JSON.stringify(data) }),
-  verifyOtp: (data) => fetchApi('/auth/verify-otp', { method: 'POST', body: JSON.stringify(data) }),
-  resendOtp: (data) => fetchApi('/auth/resend-otp', { method: 'POST', body: JSON.stringify(data) }),
+  login: (data) => fetchApi('/api/v1/auth/login', { method: 'POST', body: JSON.stringify(data) }),
+  verifyOtp: (data) => fetchApi('/api/v1/auth/verify-otp', { method: 'POST', body: JSON.stringify(data) }),
+  resendOtp: (data) => fetchApi('/api/v1/auth/resend-otp', { method: 'POST', body: JSON.stringify(data) }),
 
   // Dashboard
-  getDashboardSummary: () => fetchApi('/dashboard/summary'),
+  getDashboardSummary: () => fetchApi('/api/v1/dashboard/summary'),
 
   // Profile & Employees
-  getMyProfile: () => fetchApi('/profile/me'),
-  updateProfile: (empCode, data) => fetchApi(`/profile/${encodeURIComponent(empCode)}`, { method: 'PUT', body: JSON.stringify(data) }),
-  getEmployees: () => fetchApi('/profile/employees/'),
-  getEmployeeStats: () => fetchApi('/profile/employees/stats'),
-  getEmployeeAttendanceSummary: (empCode) => fetchApi(`/attendance/summary/${encodeURIComponent(empCode)}`),
-  getEmployeeAttendance: (empCode) => fetchApi(`/attendance/employee/${encodeURIComponent(empCode)}`),
+  getMyProfile: () => fetchApi('/api/v1/profile/me'),
+  updateProfile: (empCode, data) => fetchApi(`/api/v1/profile/${encodeURIComponent(empCode)}`, { method: 'PUT', body: JSON.stringify(data) }),
+  getEmployees: () => fetchApi('/api/v1/profile/employees/'),
+  getEmployeeStats: () => fetchApi('/api/v1/profile/employees/stats'),
+  getEmployeeAttendanceSummary: (empCode) => fetchApi(`/api/v1/attendance/summary/${encodeURIComponent(empCode)}`),
+  getEmployeeAttendance: (empCode) => fetchApi(`/api/v1/attendance/employee/${encodeURIComponent(empCode)}`),
 
   // Attendance
-  getAttendanceRecords: () => fetchApi('/attendance/records'),
+  getAttendanceRecords: () => fetchApi('/api/v1/attendance/records'),
   getMonthlyAttendanceSummary: (year, month, range = 4) => {
     const q = [];
     if (year) q.push(`year=${year}`);
     if (month) q.push(`month=${month}`);
     if (range) q.push(`range_months=${range}`);
     const qs = q.length > 0 ? `?${q.join('&')}` : '';
-    return fetchApi(`/attendance/monthly-summary${qs}`);
+    return fetchApi(`/api/v1/attendance/monthly-summary${qs}`);
   },
-  getAdminTodayAttendance: () => fetchApi('/attendance/admin/today'),
-  getTodayAttendance: () => fetchApi('/attendance/today'),
-  punchAttendance: (data) => fetchApi('/attendance/punch', { method: 'POST', body: JSON.stringify(data), timeoutMs: 45000 }),
-  resetTodayAttendance: () => fetchApi('/attendance/reset-today', { method: 'POST' }),
-  getRegularizations: () => fetchApi('/regularization/me'),
-  submitRegularization: (data) => fetchApi('/regularization/', { method: 'POST', body: JSON.stringify(data) }),
+  getAdminTodayAttendance: () => fetchApi('/api/v1/attendance/admin/today'),
+  getTodayAttendance: () => fetchApi('/api/v1/attendance/today'),
+  punchAttendance: (data) => fetchApi('/api/v1/attendance/punch', { method: 'POST', body: JSON.stringify(data), timeoutMs: 45000 }),
+  resetTodayAttendance: () => fetchApi('/api/v1/attendance/reset-today', { method: 'POST' }),
+  getRegularizations: () => fetchApi('/api/v1/regularization/me'),
+  submitRegularization: (data) => fetchApi('/api/v1/regularization/', { method: 'POST', body: JSON.stringify(data) }),
 
   // Leave
-  getLeaveApplications: () => fetchApi('/leave/applications'),
+  getLeaveApplications: () => fetchApi('/api/v1/leave/applications'),
   applyLeave: (data) => {
     let empCode = localStorage.getItem('emp_code') || '';
     try {
@@ -68,27 +68,27 @@ export const api = {
       has_half_days: Boolean(data.has_half_days || data.halfDay === 'Yes'),
       half_day_details: data.half_day_details || null,
     };
-    return fetchApi('/leave/apply', { method: 'POST', body: JSON.stringify(payload) });
+    return fetchApi('/api/v1/leave/apply', { method: 'POST', body: JSON.stringify(payload) });
   },
-  getLeaveBalance: () => fetchApi('/leave/balance'),
-  getCompOffs: () => fetchApi('/leave/comp-off'),
-  getHolidays: () => fetchApi('/leave/holidays'),
+  getLeaveBalance: () => fetchApi('/api/v1/leave/balance'),
+  getCompOffs: () => fetchApi('/api/v1/leave/comp-off'),
+  getHolidays: () => fetchApi('/api/v1/leave/holidays'),
 
   // Payslips
-  getPayslips: () => fetchApi('/payslips'),
+  getPayslips: () => fetchApi('/api/v1/payslips'),
 
   // Announcements
-  getAnnouncements: () => fetchApi('/announcements'),
+  getAnnouncements: () => fetchApi('/api/v1/announcements'),
 
   // Work Location & Permissions
-  getMyWorkLocationPermissions: () => fetchApi('/work-locations/my-permissions'),
-  getActiveClientSites: () => fetchApi('/work-locations/client-sites'),
+  getMyWorkLocationPermissions: () => fetchApi('/api/v1/work-locations/my-permissions'),
+  getActiveClientSites: () => fetchApi('/api/v1/work-locations/client-sites'),
 
   // Notifications / Alerts
-  getNotifications: () => fetchApi('/notifications/me').catch(() => []),
-  getUnreadCount: () => fetchApi('/notifications/unread-count').catch(() => ({ unread_count: 0 })),
-  markNotificationRead: (id) => fetchApi(`/notifications/${id}/read`, { method: 'PATCH' }).catch(() => {}),
-  markAllNotificationsRead: () => fetchApi('/notifications/read-all', { method: 'PATCH' }).catch(() => {}),
+  getNotifications: () => fetchApi('/api/v1/notifications/me').catch(() => []),
+  getUnreadCount: () => fetchApi('/api/v1/notifications/unread-count').catch(() => ({ unread_count: 0 })),
+  markNotificationRead: (id) => fetchApi(`/api/v1/notifications/${id}/read`, { method: 'PATCH' }).catch(() => {}),
+  markAllNotificationsRead: () => fetchApi('/api/v1/notifications/read-all', { method: 'PATCH' }).catch(() => {}),
 };
 
 export default api;

@@ -12,10 +12,9 @@
    SHARED UNIFIED EMPLOYEE STORE & PERSISTENCE HELPER
    ============================================================ */
 
-import { getApiBaseUrl, getApiUrl } from "../services/apiClient";
+import { authHeaders, getApiUrl } from "../services/apiClient";
 
 const STORAGE_KEY = "hrms_employee_store";
-const API_BASE = getApiBaseUrl();
 
 export function getStoredEmployees() {
   try {
@@ -191,13 +190,11 @@ export async function loadUnifiedEmployees() {
 }
 
 export async function createEmployeeApi(payload) {
-  const token = localStorage.getItem("token") || localStorage.getItem("authToken");
-  const res = await fetch(`${API_BASE}/add-emp/`, {
+  const res = await fetch(getApiUrl("/api/v1/add-emp/"), {
     method: "POST",
-    headers: {
+    headers: authHeaders({
       "Content-Type": "application/json",
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-    },
+    }),
     body: JSON.stringify(payload),
   });
 
