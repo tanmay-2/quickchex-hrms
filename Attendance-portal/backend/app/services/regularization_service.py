@@ -445,6 +445,96 @@ def find_regularization_globally(db: Session, req_id: int):
     return None, None
 
 
+def _sync_regularized_attendance(
+    db: Session,
+    emp_code: str,
+    target_d,
+    in_time,
+    out_time,
+    via_label: str = "",
+):
+    """Syncs approved regularization punches to monthly attendance table, preserving existing opposite punch."""
+    if not (emp_code and target_d):
+        return
+
+    if isinstance(target_d, str):
+        try:
+            target_d = date.fromisoformat(target_d[:10])
+        except Exception:
+            target_d = date.today()
+
+    from app.db.table_manager import create_monthly_tables
+    from app.services.attendance_service import calculate_attendance_status, safe_parse_datetime
+
+    create_monthly_tables(target_date=target_d)
+    att_table = f"attendance_{target_d.year}_{target_d.month:02d}"
+
+    in_dt_obj = safe_parse_datetime(in_time)
+    out_dt_obj = safe_parse_datetime(out_time)
+    in_time_db = in_dt_obj.replace(tzinfo=None) if in_dt_obj else None
+    out_time_db = out_dt_obj.replace(tzinfo=None) if out_dt_obj else None
+
+    try:
+        att_row = db.execute(
+            text(f"SELECT id, punch_in_time, punch_out_time FROM {att_table} WHERE emp_code = :c AND date = :d"),
+            {"c": emp_code, "d": target_d},
+        ).mappings().first()
+
+        effective_in = in_time_db if in_time_db is not None else (att_row.get("punch_in_time") if att_row else None)
+        effective_out = out_time_db if out_time_db is not None else (att_row.get("punch_out_time") if att_row else None)
+
+        calc = calculate_attendance_status(
+            punch_in_time=effective_in,
+            punch_out_time=effective_out,
+            target_date=target_d,
+        )
+        att_status = calc["status"]
+        hours = calc["hours"]
+
+        if att_row:
+            db.execute(
+                text(f"""
+                    UPDATE {att_table}
+                    SET punch_in_time = COALESCE(:in_time, punch_in_time),
+                        punch_out_time = COALESCE(:out_time, punch_out_time),
+                        hours_completed = :hours,
+                        status = :st,
+                        remark = 'Regularized'
+                    WHERE emp_code = :c AND date = :d
+                """),
+                {
+                    "in_time": in_time_db,
+                    "out_time": out_time_db,
+                    "hours": hours,
+                    "st": att_status,
+                    "c": emp_code,
+                    "d": target_d,
+                },
+            )
+        else:
+            db.execute(
+                text(f"""
+                    INSERT INTO {att_table}
+                    (emp_code, date, punch_in_time, punch_out_time, hours_completed, status, remark)
+                    VALUES (:c, :d, :in_time, :out_time, :hours, :st, 'Regularized')
+                """),
+                {
+                    "c": emp_code,
+                    "d": target_d,
+                    "in_time": in_time_db,
+                    "out_time": out_time_db,
+                    "hours": hours,
+                    "st": att_status,
+                },
+            )
+        db.commit()
+        suffix = f" {via_label}" if via_label else ""
+        logger.info(f"Attendance synchronized for {emp_code} on {target_d} to {att_status} ({hours}h){suffix}")
+    except Exception as err:
+        db.rollback()
+        logger.warning(f"Failed updating attendance table {att_table}{(' ' + via_label) if via_label else ''}: {err}")
+
+
 # Define manager_action_request function to handle manager action request
 def manager_action_request(db: Session, req_id: int, action: str, comment: str = "", manager_name: str = "Manager") -> Optional[dict]:
     """
@@ -603,119 +693,7 @@ def manager_action_request(db: Session, req_id: int, action: str, comment: str =
         # Set out_time variable to store out time value
         out_time = req.get("issued_for_out_time")
 
-        # Evaluate condition to control execution branch
-        if isinstance(target_d, str):
-            # Begin guarded execution block to trap exceptions
-            try:
-                # Set target_d variable to store target d value
-                target_d = date.fromisoformat(target_d[:10])
-            # Catch and handle specific exception if raised
-            except Exception:
-                # Set target_d variable to store target d value
-                target_d = date.today()
-
-        # Evaluate condition to control execution branch
-        if emp_code and target_d:
-            from app.db.table_manager import create_monthly_tables
-            create_monthly_tables(target_date=target_d)
-            # Set att_table variable to store att table value
-            att_table = f"attendance_{target_d.year}_{target_d.month:02d}"
-
-            # Import calculate_attendance_status from app.services.attendance_service for module operations
-            from app.services.attendance_service import calculate_attendance_status
-            # Set calc variable to store calc value
-            calc = calculate_attendance_status(
-                # Set punch_in_time variable to store punch in time value
-                punch_in_time=in_time,
-                # Set punch_out_time variable to store punch out time value
-                punch_out_time=out_time,
-                # Set target_date variable to store target date value
-                target_date=target_d
-            # Execute statement to process data and maintain state
-            )
-            # Set att_status variable to store att status value
-            att_status = calc["status"]
-            # Set hours variable to store hours value
-            hours = calc["hours"]
-
-            # Set in_dt_obj variable to store in dt obj value
-            in_dt_obj = safe_parse_datetime(in_time)
-            # Set out_dt_obj variable to store out dt obj value
-            out_dt_obj = safe_parse_datetime(out_time)
-            # Set in_time_db variable to store in time db value
-            in_time_db = in_dt_obj.replace(tzinfo=None) if in_dt_obj else None
-            # Set out_time_db variable to store out time db value
-            out_time_db = out_dt_obj.replace(tzinfo=None) if out_dt_obj else None
-
-            # Begin guarded execution block to trap exceptions
-            try:
-                # Set att_row variable to store att row value
-                att_row = db.execute(
-                    # Invoke text to perform operational action
-                    text(f"SELECT id FROM {att_table} WHERE emp_code = :c AND date = :d"),
-                    # Execute statement to process data and maintain state
-                    {"c": emp_code, "d": target_d}
-                # Execute statement to process data and maintain state
-                ).first()
-
-                # Evaluate condition to control execution branch
-                if att_row:
-                    # Execute statement to process data and maintain state
-                    db.execute(text(f"""
-                        UPDATE {att_table}
-                        SET punch_in_time = COALESCE(:in_time, punch_in_time),
-                            punch_out_time = COALESCE(:out_time, punch_out_time),
-                            hours_completed = :hours,
-                            status = :st,
-                            remark = 'Regularized'
-                        WHERE emp_code = :c AND date = :d
-                    """), {
-                        # Execute statement to process data and maintain state
-                        "in_time": in_time_db,
-                        # Execute statement to process data and maintain state
-                        "out_time": out_time_db,
-                        # Execute statement to process data and maintain state
-                        "hours": hours,
-                        # Execute statement to process data and maintain state
-                        "st": att_status,
-                        # Execute statement to process data and maintain state
-                        "c": emp_code,
-                        # Execute statement to process data and maintain state
-                        "d": target_d
-                    # Execute statement to process data and maintain state
-                    })
-                # Execute fallback branch when conditions are not met
-                else:
-                    # Execute statement to process data and maintain state
-                    db.execute(text(f"""
-                        INSERT INTO {att_table}
-                        (emp_code, date, punch_in_time, punch_out_time, hours_completed, status, remark)
-                        VALUES (:c, :d, :in_time, :out_time, :hours, :st, 'Regularized')
-                    """), {
-                        # Execute statement to process data and maintain state
-                        "c": emp_code,
-                        # Execute statement to process data and maintain state
-                        "d": target_d,
-                        # Execute statement to process data and maintain state
-                        "in_time": in_time_db,
-                        # Execute statement to process data and maintain state
-                        "out_time": out_time_db,
-                        # Execute statement to process data and maintain state
-                        "hours": hours,
-                        # Execute statement to process data and maintain state
-                        "st": att_status
-                    # Execute statement to process data and maintain state
-                    })
-                # Commit transaction to persist changes in database
-                db.commit()
-                # Log informational message for system observability
-                logger.info(f"Attendance synchronized for {emp_code} on {target_d} to {att_status} ({hours}h) via Manager approval")
-            # Catch and handle specific exception if raised
-            except Exception as err:
-                # Roll back transaction to revert changes on failure
-                db.rollback()
-                # Log warning message for non-fatal unexpected condition
-                logger.warning(f"Failed updating attendance table {att_table} on manager approve: {err}")
+        _sync_regularized_attendance(db, emp_code, target_d, in_time, out_time, via_label="via Manager approval")
 
     # Execute statement to process data and maintain state
     req["status"] = ui_st
@@ -912,119 +890,7 @@ def admin_action_request(db: Session, req_id: int, action: str, comment: str = "
         # Set out_time variable to store out time value
         out_time = req.get("issued_for_out_time")
 
-        # Evaluate condition to control execution branch
-        if isinstance(target_d, str):
-            # Begin guarded execution block to trap exceptions
-            try:
-                # Set target_d variable to store target d value
-                target_d = date.fromisoformat(target_d[:10])
-            # Catch and handle specific exception if raised
-            except Exception:
-                # Set target_d variable to store target d value
-                target_d = date.today()
-
-        # Evaluate condition to control execution branch
-        if emp_code and target_d:
-            from app.db.table_manager import create_monthly_tables
-            create_monthly_tables(target_date=target_d)
-            # Set att_table variable to store att table value
-            att_table = f"attendance_{target_d.year}_{target_d.month:02d}"
-
-            # Calculate completed hours and authoritative status (>=9h: Present, >=5h: Half Day, <5h: Absent)
-            from app.services.attendance_service import calculate_attendance_status
-            # Set calc variable to store calc value
-            calc = calculate_attendance_status(
-                # Set punch_in_time variable to store punch in time value
-                punch_in_time=in_time,
-                # Set punch_out_time variable to store punch out time value
-                punch_out_time=out_time,
-                # Set target_date variable to store target date value
-                target_date=target_d
-            # Execute statement to process data and maintain state
-            )
-            # Set att_status variable to store att status value
-            att_status = calc["status"]
-            # Set hours variable to store hours value
-            hours = calc["hours"]
-
-            # Set in_dt_obj variable to store in dt obj value
-            in_dt_obj = safe_parse_datetime(in_time)
-            # Set out_dt_obj variable to store out dt obj value
-            out_dt_obj = safe_parse_datetime(out_time)
-            # Set in_time_db variable to store in time db value
-            in_time_db = in_dt_obj.replace(tzinfo=None) if in_dt_obj else None
-            # Set out_time_db variable to store out time db value
-            out_time_db = out_dt_obj.replace(tzinfo=None) if out_dt_obj else None
-
-            # Begin guarded execution block to trap exceptions
-            try:
-                # Set att_row variable to store att row value
-                att_row = db.execute(
-                    # Invoke text to perform operational action
-                    text(f"SELECT id FROM {att_table} WHERE emp_code = :c AND date = :d"),
-                    # Execute statement to process data and maintain state
-                    {"c": emp_code, "d": target_d}
-                # Execute statement to process data and maintain state
-                ).first()
-
-                # Evaluate condition to control execution branch
-                if att_row:
-                    # Execute statement to process data and maintain state
-                    db.execute(text(f"""
-                        UPDATE {att_table}
-                        SET punch_in_time = COALESCE(:in_time, punch_in_time),
-                            punch_out_time = COALESCE(:out_time, punch_out_time),
-                            hours_completed = :hours,
-                            status = :st,
-                            remark = 'Regularized'
-                        WHERE emp_code = :c AND date = :d
-                    """), {
-                        # Execute statement to process data and maintain state
-                        "in_time": in_time_db,
-                        # Execute statement to process data and maintain state
-                        "out_time": out_time_db,
-                        # Execute statement to process data and maintain state
-                        "hours": hours,
-                        # Execute statement to process data and maintain state
-                        "st": att_status,
-                        # Execute statement to process data and maintain state
-                        "c": emp_code,
-                        # Execute statement to process data and maintain state
-                        "d": target_d
-                    # Execute statement to process data and maintain state
-                    })
-                # Execute fallback branch when conditions are not met
-                else:
-                    # Execute statement to process data and maintain state
-                    db.execute(text(f"""
-                        INSERT INTO {att_table}
-                        (emp_code, date, punch_in_time, punch_out_time, hours_completed, status, remark)
-                        VALUES (:c, :d, :in_time, :out_time, :hours, :st, 'Regularized')
-                    """), {
-                        # Execute statement to process data and maintain state
-                        "c": emp_code,
-                        # Execute statement to process data and maintain state
-                        "d": target_d,
-                        # Execute statement to process data and maintain state
-                        "in_time": in_time_db,
-                        # Execute statement to process data and maintain state
-                        "out_time": out_time_db,
-                        # Execute statement to process data and maintain state
-                        "hours": hours,
-                        # Execute statement to process data and maintain state
-                        "st": att_status
-                    # Execute statement to process data and maintain state
-                    })
-                # Commit transaction to persist changes in database
-                db.commit()
-                # Log informational message for system observability
-                logger.info(f"Attendance synchronized for {emp_code} on {target_d} to {att_status} ({hours}h)")
-            # Catch and handle specific exception if raised
-            except Exception as err:
-                # Roll back transaction to revert changes on failure
-                db.rollback()
-                # Log warning message for non-fatal unexpected condition
-                logger.warning(f"Failed updating attendance table {att_table}: {err}")
+        _sync_regularized_attendance(db, emp_code, target_d, in_time, out_time)
 
     # Execute statement to process data and maintain state
     req["status"] = ui_st

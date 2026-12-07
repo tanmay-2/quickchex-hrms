@@ -958,6 +958,22 @@ input[type="time"].reg-dialog-input::-webkit-calendar-picker-indicator:hover,
   cursor: pointer;
   font-family: inherit;
 }
+.reg-dialog-label.is-disabled {
+  color: #94a3b8;
+}
+.reg-picker-button:disabled,
+.reg-custom-picker-wrap.is-disabled .reg-dialog-shell {
+  background: #f1f5f9 !important;
+  border-color: #e2e8f0 !important;
+  box-shadow: none !important;
+  opacity: 0.7;
+  cursor: not-allowed !important;
+}
+.reg-custom-picker-wrap.is-disabled .reg-picker-display-val,
+.reg-custom-picker-wrap.is-disabled .reg-dialog-icon,
+.reg-custom-picker-wrap.is-disabled .reg-dialog-trail {
+  color: #94a3b8 !important;
+}
 .reg-picker-display-val {
   flex: 1;
   min-width: 0;

@@ -55,7 +55,7 @@ import {
 } from "lucide-react";
 import { DashboardShell, DashboardShellContext } from "../../components/header/DashboardHeader";
 import "./AllTickets.css";
-import { getApiUrl } from "../../services/apiClient";
+import { authHeaders, getApiUrl } from "../../services/apiClient";
 
 /* ---------------------------------------------------------------- */
 /* INITIAL SAMPLE DATA                                              */
@@ -320,6 +320,10 @@ function TicketReportContent({ isAdmin = true, userRole = "admin" }) {
   // UI Interactive state
   const [activeMenuId, setActiveMenuId] = useState(null);
   const [modalTicket, setModalTicket] = useState(null);
+  const [statusReason, setStatusReason] = useState("");
+  const [statusError, setStatusError] = useState("");
+  const [isUpdatingStatus, setIsUpdatingStatus] = useState(false);
+  const [attachmentPreview, setAttachmentPreview] = useState({ url: "", loading: false, error: "" });
   const [timeRange, setTimeRange] = useState("This Year");
 
   // Raise Ticket modal
@@ -338,6 +342,71 @@ function TicketReportContent({ isAdmin = true, userRole = "admin" }) {
 
   const rowMenuRef = useRef(null);
 
+  const mapTicketFromApi = (t) => ({
+    id: t.id ? (String(t.id).startsWith("TCK-") ? String(t.id) : `TCK-${t.id}`) : `TCK-${Math.floor(Math.random() * 1000)}`,
+    rawId: t.id,
+    empCode: t.created_by || t.emp_code || t.empCode || "EMP",
+    employeeName: t.employee_name || t.emp_name || t.employeeName || "",
+    title: t.title || "Ticket",
+    agent: t.agent || "Support Admin",
+    tenant: t.created_by || "Employee",
+    status: t.status || "Open",
+    priority: t.priority || "Medium",
+    date: t.created_at ? t.created_at.slice(0, 10) : (t.date || "Today"),
+    description: t.description || "",
+    category: t.category || "General Query",
+    attachmentName: t.attachment_name || "",
+    attachmentUrl: t.attachment_url || "",
+    closeReason: t.close_reason || "",
+    closedBy: t.closed_by || "",
+    closedAt: t.closed_at || "",
+  });
+
+  const openTicketDrawer = (ticket, initialError = "") => {
+    setModalTicket(ticket);
+    setStatusReason(ticket?.closeReason || "");
+    setStatusError(initialError);
+    setActiveMenuId(null);
+  };
+
+  useEffect(() => {
+    let active = true;
+    let objectUrl = "";
+
+    const loadAttachment = async () => {
+      if (!modalTicket?.attachmentUrl) {
+        setAttachmentPreview({ url: "", loading: false, error: "" });
+        return;
+      }
+      setAttachmentPreview({ url: "", loading: true, error: "" });
+      try {
+        const res = await fetch(getApiUrl(modalTicket.attachmentUrl), {
+          headers: authHeaders(),
+        });
+        if (!res.ok) {
+          throw new Error(`Unable to load attachment (${res.status}).`);
+        }
+        const blob = await res.blob();
+        objectUrl = URL.createObjectURL(blob);
+        if (active) {
+          setAttachmentPreview({ url: objectUrl, loading: false, error: "" });
+        } else {
+          URL.revokeObjectURL(objectUrl);
+        }
+      } catch (err) {
+        if (active) {
+          setAttachmentPreview({ url: "", loading: false, error: err.message || "Could not load attachment." });
+        }
+      }
+    };
+
+    loadAttachment();
+    return () => {
+      active = false;
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    };
+  }, [modalTicket?.id, modalTicket?.attachmentUrl]);
+
   const fetchTickets = async () => {
     try {
       const token = localStorage.getItem("token") || localStorage.getItem("authToken");
@@ -350,20 +419,7 @@ function TicketReportContent({ isAdmin = true, userRole = "admin" }) {
       if (res.ok) {
         const data = await res.json();
         if (Array.isArray(data)) {
-          const mapped = data.map((t) => ({
-            id: t.id ? (String(t.id).startsWith("TCK-") ? String(t.id) : `TCK-${t.id}`) : `TCK-${Math.floor(Math.random() * 1000)}`,
-            rawId: t.id,
-            empCode: t.created_by || t.emp_code || t.empCode || "EMP",
-            employeeName: t.employee_name || t.emp_name || t.employeeName || "",
-            title: t.title || "Ticket",
-            agent: t.agent || "Support Admin",
-            tenant: t.created_by || "Employee",
-            status: t.status || "Open",
-            priority: t.priority || "Medium",
-            date: t.created_at ? t.created_at.slice(0, 10) : (t.date || "Today"),
-            description: t.description || "",
-            category: t.category || "General Query",
-          }));
+          const mapped = data.map(mapTicketFromApi);
 
           // Strict filter: employees only see their own tickets
           const visible = isAdmin
@@ -446,6 +502,7 @@ function TicketReportContent({ isAdmin = true, userRole = "admin" }) {
       const payload = {
         title,
         description,
+        category: raiseTicket.category,
         impact: raiseTicket.priority === "Critical" || raiseTicket.priority === "High" ? "High" : "Low",
         urgency: raiseTicket.priority === "Critical" ? "High" : "Low",
       };
@@ -460,21 +517,33 @@ function TicketReportContent({ isAdmin = true, userRole = "admin" }) {
       });
 
       if (res.ok) {
-        const saved = await res.json();
+        let saved = await res.json();
+
+        if (raiseTicket.attachment && saved?.id) {
+          const formData = new FormData();
+          formData.append("file", raiseTicket.attachment);
+          const upRes = await fetch(getApiUrl(`/api/v1/tickets/${saved.id}/attachment`), {
+            method: "POST",
+            headers: {
+              ...(token ? { Authorization: `Bearer ${token}` } : {}),
+            },
+            body: formData,
+          });
+          if (upRes.ok) {
+            saved = await upRes.json();
+          } else {
+            const upErr = await upRes.json().catch(() => null);
+            console.warn("Attachment upload failed:", upErr?.detail || upRes.statusText);
+          }
+        }
+
         const newTicket = {
-          id: saved.id ? (String(saved.id).startsWith("TCK-") ? String(saved.id) : `TCK-${saved.id}`) : `TCK-${Date.now().toString().slice(-4)}`,
-          rawId: saved.id,
+          ...mapTicketFromApi(saved),
           empCode: saved.created_by || empCode,
           employeeName: saved.employee_name || loggedInName || empCode,
-          title: saved.title || title,
-          agent: "Support Admin",
-          tenant: saved.created_by || empCode,
-          status: saved.status || "Open",
           priority: saved.priority || raiseTicket.priority,
-          date: saved.created_at ? saved.created_at.slice(0, 10) : new Date().toISOString().slice(0, 10),
-          description: saved.description || description,
-          category: raiseTicket.category,
-          attachmentName: raiseTicket.attachment?.name || "",
+          category: saved.category || raiseTicket.category,
+          attachmentName: saved.attachment_name || raiseTicket.attachment?.name || "",
         };
 
         setTickets((prev) => [newTicket, ...prev]);
@@ -583,28 +652,77 @@ function TicketReportContent({ isAdmin = true, userRole = "admin" }) {
   const toggleRow = (id) => setSelected((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
 
   /* ---------------- Action Handlers ---------------- */
-  const handleUpdateStatus = async (id, newStatus) => {
+  const handleUpdateStatus = async (id, newStatus, reasonOverride = null) => {
     const target = tickets.find((t) => t.id === id);
-    setTickets((prev) =>
-      prev.map((t) => (t.id === id ? { ...t, status: newStatus } : t))
-    );
+    const trimmedReason = String(reasonOverride !== null ? reasonOverride : statusReason || "").trim();
+
+    if (newStatus === "Closed" && !trimmedReason) {
+      if (!modalTicket || modalTicket.id !== id) {
+        if (target) openTicketDrawer(target, "Please enter a reason before closing this ticket.");
+      } else {
+        setStatusError("Please enter a reason explaining why this ticket is being closed.");
+      }
+      setActiveMenuId(null);
+      return false;
+    }
+
+    setStatusError("");
     setActiveMenuId(null);
 
     if (target && target.rawId) {
+      setIsUpdatingStatus(true);
       try {
         const token = localStorage.getItem("token") || localStorage.getItem("authToken");
-        await fetch(getApiUrl(`/api/v1/tickets/${target.rawId}/status`), {
+        const res = await fetch(getApiUrl(`/api/v1/tickets/${target.rawId}/status`), {
           method: "PUT",
           headers: {
             "Content-Type": "application/json",
             ...(token ? { Authorization: `Bearer ${token}` } : {})
           },
-          body: JSON.stringify({ status: newStatus })
+          body: JSON.stringify({
+            status: newStatus,
+            ...(trimmedReason ? { reason: trimmedReason } : {}),
+          })
         });
+        const data = await res.json().catch(() => null);
+        if (!res.ok) {
+          const msg = data?.detail || "Failed to update ticket status.";
+          setStatusError(msg);
+          return false;
+        }
+        const updatedTicket = mapTicketFromApi(data);
+        setTickets((prev) =>
+          prev.map((t) => (t.id === id ? updatedTicket : t))
+        );
+        if (modalTicket && modalTicket.id === id) {
+          setModalTicket(updatedTicket);
+          setStatusReason(updatedTicket.closeReason || trimmedReason);
+        }
+        setToastMsg(`Ticket ${id} updated to ${newStatus}.`);
+        setTimeout(() => setToastMsg(""), 3000);
+        return true;
       } catch (err) {
         console.warn("Status update sync warning:", err);
+        setStatusError("Network error while updating ticket status.");
+        return false;
+      } finally {
+        setIsUpdatingStatus(false);
       }
     }
+
+    setTickets((prev) =>
+      prev.map((t) =>
+        t.id === id ? { ...t, status: newStatus, ...(trimmedReason ? { closeReason: trimmedReason } : {}) } : t
+      )
+    );
+    if (modalTicket && modalTicket.id === id) {
+      setModalTicket((prev) => ({
+        ...prev,
+        status: newStatus,
+        ...(trimmedReason ? { closeReason: trimmedReason } : {}),
+      }));
+    }
+    return true;
   };
 
   const handleDeleteTicket = (id) => {
@@ -955,7 +1073,7 @@ function TicketReportContent({ isAdmin = true, userRole = "admin" }) {
                       <td>
                         <span
                           className="tck-id-link"
-                          onClick={() => setModalTicket(t)}
+                          onClick={() => openTicketDrawer(t)}
                         >
                           {t.id}
                         </span>
@@ -1023,7 +1141,7 @@ function TicketReportContent({ isAdmin = true, userRole = "admin" }) {
                             type="button"
                             className="tck-action-btn"
                             title="View details"
-                            onClick={() => setModalTicket(t)}
+                            onClick={() => openTicketDrawer(t)}
                           >
                             <Eye size={15} />
                           </button>
@@ -1077,7 +1195,7 @@ function TicketReportContent({ isAdmin = true, userRole = "admin" }) {
                             <button
                               type="button"
                               className="tck-select-option"
-                              onClick={() => handleUpdateStatus(t.id, "Closed")}
+                              onClick={() => openTicketDrawer(t, "Please enter a closure reason before closing this ticket.")}
                             >
                               Mark as Closed
                             </button>
@@ -1120,7 +1238,7 @@ function TicketReportContent({ isAdmin = true, userRole = "admin" }) {
                 <div
                   key={t.id}
                   className="tck-ticket-card"
-                  onClick={() => setModalTicket(t)}
+                  onClick={() => openTicketDrawer(t)}
                 >
                   {/* Top row: ID + status & priority badges */}
                   <div className="tck-tc-top">
@@ -1164,7 +1282,7 @@ function TicketReportContent({ isAdmin = true, userRole = "admin" }) {
                         type="button"
                         className="tck-tc-action-btn"
                         title="View details"
-                        onClick={(e) => { e.stopPropagation(); setModalTicket(t); }}
+                        onClick={(e) => { e.stopPropagation(); openTicketDrawer(t); }}
                       >
                         <Eye size={14} />
                       </button>
@@ -1251,6 +1369,50 @@ function TicketReportContent({ isAdmin = true, userRole = "admin" }) {
                   {modalTicket.description || "No description provided."}
                 </p>
               </div>
+
+              {(modalTicket.attachmentName || modalTicket.attachmentUrl) && (
+                <div className="tck-drawer-attachment">
+                  <div className="tck-drawer-section-head">
+                    <span className="tck-drawer-label">Attachment</span>
+                    {attachmentPreview.url && (
+                      <a
+                        href={attachmentPreview.url}
+                        download={modalTicket.attachmentName || "attachment"}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="tck-attachment-download-link"
+                      >
+                        <Download size={13} />
+                        <span>Open / Download</span>
+                      </a>
+                    )}
+                  </div>
+                  <div className="tck-drawer-attachment-meta">
+                    <Paperclip size={14} />
+                    <span>{modalTicket.attachmentName || "Uploaded attachment"}</span>
+                  </div>
+                  {attachmentPreview.loading && (
+                    <div className="tck-drawer-attachment-state">Loading attachment...</div>
+                  )}
+                  {attachmentPreview.error && (
+                    <div className="tck-drawer-attachment-error">{attachmentPreview.error}</div>
+                  )}
+                  {attachmentPreview.url && /\.(png|jpe?g|webp|gif)$/i.test(modalTicket.attachmentName || "") && (
+                    <a
+                      href={attachmentPreview.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="Click to view full size"
+                    >
+                      <img
+                        src={attachmentPreview.url}
+                        alt={modalTicket.attachmentName || "Ticket attachment"}
+                        className="tck-drawer-attachment-img"
+                      />
+                    </a>
+                  )}
+                </div>
+              )}
 
               <div
                 style={{
@@ -1378,39 +1540,81 @@ function TicketReportContent({ isAdmin = true, userRole = "admin" }) {
                 </div>
               </div>
 
-              <div>
-                <span
-                  style={{
-                    fontSize: "12px",
-                    fontWeight: 600,
-                    color: "var(--tck-text-muted)",
-                  }}
-                >
-                  Change Status
-                </span>
-                <div
-                  style={{
-                    display: "flex",
-                    gap: 8,
-                    marginTop: 8,
-                  }}
-                >
-                  {["Open", "In Progress", "Closed"].map((st) => (
-                    <button
-                      key={st}
-                      type="button"
-                      className={`tck-select-btn ${modalTicket.status === st ? "is-active" : ""
-                        }`}
-                      onClick={() => {
-                        handleUpdateStatus(modalTicket.id, st);
-                        setModalTicket((prev) => ({ ...prev, status: st }));
+              {modalTicket.closeReason && (
+                <div className="tck-drawer-reason-box">
+                  <div className="tck-drawer-section-head">
+                    <span className="tck-drawer-label">
+                      {modalTicket.status === "Closed" ? "Closure Reason" : "Admin Remarks"}
+                    </span>
+                    {modalTicket.closedBy && (
+                      <span className="tck-drawer-reason-meta">
+                        By {modalTicket.closedBy}
+                      </span>
+                    )}
+                  </div>
+                  <p className="tck-drawer-reason-text">{modalTicket.closeReason}</p>
+                </div>
+              )}
+
+              {isAdmin && (
+                <div className="tck-drawer-status-panel">
+                  <label className="tck-drawer-label" htmlFor="tck-admin-reason-input">
+                    Reason / Remarks{" "}
+                    <span style={{ color: "var(--tck-text-muted)", fontWeight: 500 }}>
+                      (Required before closing ticket)
+                    </span>
+                  </label>
+                  <textarea
+                    id="tck-admin-reason-input"
+                    className="tck-drawer-textarea"
+                    rows={3}
+                    placeholder="Enter resolution details or reason for closing/updating this ticket..."
+                    value={statusReason}
+                    onChange={(e) => {
+                      setStatusReason(e.target.value);
+                      if (statusError) setStatusError("");
+                    }}
+                  />
+                  {statusError && (
+                    <div className="tck-drawer-error">
+                      <AlertTriangle size={14} />
+                      <span>{statusError}</span>
+                    </div>
+                  )}
+
+                  <div>
+                    <span
+                      style={{
+                        fontSize: "12px",
+                        fontWeight: 600,
+                        color: "var(--tck-text-muted)",
                       }}
                     >
-                      {st}
-                    </button>
-                  ))}
+                      Change Status
+                    </span>
+                    <div
+                      style={{
+                        display: "flex",
+                        gap: 8,
+                        marginTop: 8,
+                      }}
+                    >
+                      {["Open", "In Progress", "Closed"].map((st) => (
+                        <button
+                          key={st}
+                          type="button"
+                          disabled={isUpdatingStatus}
+                          className={`tck-select-btn ${modalTicket.status === st ? "is-active" : ""
+                            }`}
+                          onClick={() => handleUpdateStatus(modalTicket.id, st, statusReason)}
+                        >
+                          {st}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
           </div>
         </div>

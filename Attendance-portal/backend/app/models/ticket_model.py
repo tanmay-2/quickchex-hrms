@@ -41,6 +41,12 @@ class Ticket(Base):
     urgency = Column(String, nullable=True)    # ✅ Added
     # Define database column schema mapping for priority
     priority = Column(String, nullable=True)
+    category = Column(String, nullable=True, default="General Query")
+    attachment_name = Column(String, nullable=True)
+    attachment_path = Column(String, nullable=True)
+    close_reason = Column(Text, nullable=True)
+    closed_by = Column(String, nullable=True)
+    closed_at = Column(DateTime(timezone=True), nullable=True)
     
     # 🔥 FIX: Add 'default=func.now()' so Python handles it immediately
     created_at = Column(DateTime(timezone=True), default=func.now(), server_default=func.now())
@@ -55,6 +61,7 @@ class TicketCreate(BaseModel):
     title: str
     # Define description schema field with type str
     description: str | None = ""
+    category: str | None = "General Query"
     impact: str | None = "Low"
     urgency: str | None = "Low"
 
@@ -62,6 +69,8 @@ class TicketCreate(BaseModel):
 class TicketUpdateStatus(BaseModel):
     # Define status schema field with type str
     status: str
+    reason: str | None = None
+    close_reason: str | None = None
 
 # Look for your TicketResponse class and add the 3 new fields:
 class TicketResponse(BaseModel):
@@ -71,6 +80,7 @@ class TicketResponse(BaseModel):
     title: str
     # Define description schema field with type str
     description: str
+    category: str | None = "General Query"
     # Define status schema field with type str
     status: str
     # Define created_by schema field with type str
@@ -85,6 +95,11 @@ class TicketResponse(BaseModel):
     # Define urgency schema field with type str | None and default value
     urgency: str | None = None
     priority: str | None = None  # <-- This is the one React needs!
+    attachment_name: str | None = None
+    attachment_url: str | None = None
+    close_reason: str | None = None
+    closed_by: str | None = None
+    closed_at: datetime | None = None
 
     # Define class Config to encapsulate data and behavior
     class Config:

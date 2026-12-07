@@ -152,6 +152,19 @@ const ISSUE_OPTIONS = [
   'Other',
 ];
 
+const TIME_FIELD_RULES = {
+  'Missing check-out': { enableCheckIn: false, enableCheckOut: true },
+  'Incorrect check-out': { enableCheckIn: false, enableCheckOut: true },
+  'Missing check-in': { enableCheckIn: true, enableCheckOut: false },
+  'Incorrect check-in': { enableCheckIn: true, enableCheckOut: false },
+  'Attendance not marked': { enableCheckIn: true, enableCheckOut: true },
+  'Other': { enableCheckIn: true, enableCheckOut: true },
+};
+
+function getTimeFieldRules(requestType) {
+  return TIME_FIELD_RULES[requestType] || { enableCheckIn: true, enableCheckOut: true };
+}
+
 function Dropdown({ value, onChange, options, placeholder = 'Select', icon: Icon }) {
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
@@ -377,8 +390,9 @@ function ModalSelect({ value, onChange, options, icon: Icon, placeholder = 'Sele
   );
 }
 
-function ModalTimePicker({ value, onChange, label }) {
+function ModalTimePicker({ value, onChange, label, disabled = false }) {
   const [open, setOpen] = useState(false);
+  const isOpen = open && !disabled;
   const ref = useRef(null);
   const hourScrollRef = useRef(null);
   const minScrollRef = useRef(null);
@@ -391,7 +405,7 @@ function ModalTimePicker({ value, onChange, label }) {
 
   // Auto-scroll to selected item when popover opens
   useEffect(() => {
-    if (!open) return;
+    if (!isOpen) return;
     setTimeout(() => {
       if (hourScrollRef.current) {
         const sel = hourScrollRef.current.querySelector('.is-selected');
@@ -402,10 +416,10 @@ function ModalTimePicker({ value, onChange, label }) {
         if (sel) sel.scrollIntoView({ block: 'center', behavior: 'instant' });
       }
     }, 30);
-  }, [open]);
+  }, [isOpen]);
 
   useEffect(() => {
-    if (!open) return;
+    if (!isOpen) return;
     const handleDown = (e) => {
       if (ref.current && !ref.current.contains(e.target)) setOpen(false);
     };
@@ -418,7 +432,7 @@ function ModalTimePicker({ value, onChange, label }) {
       document.removeEventListener('touchstart', handleDown);
       document.removeEventListener('keydown', handleKey);
     };
-  }, [open]);
+  }, [isOpen]);
 
   const setHour = (h) => onChange(`${String(h).padStart(2,'0')}:${String(mm).padStart(2,'0')}`);
   const setMinute = (m) => onChange(`${String(hh).padStart(2,'0')}:${String(m).padStart(2,'0')}`);
@@ -429,20 +443,22 @@ function ModalTimePicker({ value, onChange, label }) {
   const displayVal = `${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')}`;
 
   return (
-    <div ref={ref} className={`reg-custom-picker-wrap${open ? ' is-open' : ''}`}>
+    <div ref={ref} className={`reg-custom-picker-wrap${isOpen ? ' is-open' : ''}${disabled ? ' is-disabled' : ''}`}>
       <button
         type="button"
         className="reg-dialog-shell reg-picker-button"
-        onClick={() => setOpen(v => !v)}
+        onClick={() => { if (!disabled) setOpen(v => !v); }}
+        disabled={disabled}
+        aria-disabled={disabled}
         aria-haspopup="listbox"
         aria-label={label || 'Select time'}
       >
         <Clock size={15} className="reg-dialog-icon" />
-        <span className="reg-picker-display-val">{displayVal}</span>
-        <ChevronDown size={14} className={`reg-dialog-trail reg-chevron${open ? ' is-rotated' : ''}`} />
+        <span className="reg-picker-display-val">{disabled ? '—' : displayVal}</span>
+        <ChevronDown size={14} className={`reg-dialog-trail reg-chevron${isOpen ? ' is-rotated' : ''}`} />
       </button>
 
-      {open && (
+      {isOpen && (
         <div className="reg-time-popover" role="dialog">
           <div className="reg-time-popover-inner">
             {/* Hours column */}
@@ -566,6 +582,7 @@ function NewRequestModal({ onClose, onSuccess }) {
   }, [onClose]);
 
   const set = (k, v) => setForm(f => ({ ...f, [k]: v }));
+  const { enableCheckIn, enableCheckOut } = getTimeFieldRules(form.requestType);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -576,8 +593,8 @@ function NewRequestModal({ onClose, onSuccess }) {
       await api.submitRegularization({
         date: form.attendanceDate,
         issue: form.requestType,
-        checkIn: form.checkIn || '09:30 AM',
-        checkOut: form.checkOut || '06:30 PM',
+        checkIn: enableCheckIn ? (form.checkIn || '09:30 AM') : null,
+        checkOut: enableCheckOut ? (form.checkOut || '06:30 PM') : null,
         reason: form.reason.trim(),
       });
       window.dispatchEvent(new Event('regularization-updated'));
@@ -627,19 +644,21 @@ function NewRequestModal({ onClose, onSuccess }) {
             </div>
 
             <div className="reg-dialog-field">
-              <label className="reg-dialog-label">Correct Check-In Time</label>
+              <label className={`reg-dialog-label${!enableCheckIn ? ' is-disabled' : ''}`}>Correct Check-In Time</label>
               <ModalTimePicker
                 value={form.checkIn}
                 label="Correct Check-In Time"
+                disabled={!enableCheckIn}
                 onChange={val => set('checkIn', val)}
               />
             </div>
 
             <div className="reg-dialog-field">
-              <label className="reg-dialog-label">Correct Check-Out Time</label>
+              <label className={`reg-dialog-label${!enableCheckOut ? ' is-disabled' : ''}`}>Correct Check-Out Time</label>
               <ModalTimePicker
                 value={form.checkOut}
                 label="Correct Check-Out Time"
+                disabled={!enableCheckOut}
                 onChange={val => set('checkOut', val)}
               />
             </div>

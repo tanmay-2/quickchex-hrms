@@ -77,6 +77,24 @@ def ensure_payroll_unique_indexes():
             print(f"⚠️ Could not verify unique index {index_name} on {table_name}: {exc}")
 
 
+def ensure_ticket_columns():
+    """Adds ticket attachment, category, and closure reason columns safely if missing."""
+    alters = [
+        "ALTER TABLE tickets ADD COLUMN IF NOT EXISTS category VARCHAR;",
+        "ALTER TABLE tickets ADD COLUMN IF NOT EXISTS attachment_name VARCHAR;",
+        "ALTER TABLE tickets ADD COLUMN IF NOT EXISTS attachment_path VARCHAR;",
+        "ALTER TABLE tickets ADD COLUMN IF NOT EXISTS close_reason TEXT;",
+        "ALTER TABLE tickets ADD COLUMN IF NOT EXISTS closed_by VARCHAR;",
+        "ALTER TABLE tickets ADD COLUMN IF NOT EXISTS closed_at TIMESTAMPTZ;",
+    ]
+    try:
+        with engine.begin() as conn:
+            for ddl in alters:
+                conn.execute(text(ddl))
+    except Exception as exc:
+        print(f"⚠️ Could not verify ticket table columns: {exc}")
+
+
 # Define init_db function to handle init db
 def init_db():
     """
@@ -84,6 +102,7 @@ def init_db():
     """
     Base.metadata.create_all(bind=engine)
     ensure_payroll_unique_indexes()
+    ensure_ticket_columns()
     # Import migrate_policy_metadata from app.db.migrate_policy_metadata for module operations
     from app.db.migrate_policy_metadata import migrate_policy_metadata
     # Invoke migrate_policy_metadata to perform operational action
