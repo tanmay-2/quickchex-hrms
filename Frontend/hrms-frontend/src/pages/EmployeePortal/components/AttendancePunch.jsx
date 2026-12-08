@@ -242,10 +242,10 @@ function formatDuration(minutes) {
   return `${Math.floor(safe / 60)}h ${safe % 60}m`;
 }
 
-function getLocation() {
-  return new Promise((resolve) => {
+function getPositionOnce(options) {
+  return new Promise((resolve, reject) => {
     if (!navigator.geolocation) {
-      resolve(null);
+      reject({ code: 0, message: 'Location services not supported' });
       return;
     }
     navigator.geolocation.getCurrentPosition(
@@ -254,14 +254,43 @@ function getLocation() {
         longitude: Number(position.coords.longitude.toFixed(6)),
         accuracy: Math.round(position.coords.accuracy || 0),
         capturedAt: new Date().toISOString(),
+        capturedAtMs: Date.now(),
       }),
-      (err) => {
-        console.warn('Geolocation warning (permission or timeout):', err?.message || err);
-        resolve(null);
-      },
-      { enableHighAccuracy: true, timeout: 8000, maximumAge: 0 }
+      (err) => reject({ code: err?.code ?? 0, message: err?.message || 'Unable to access location' }),
+      options
     );
   });
+}
+
+async function getLocationWithStatus() {
+  if (!navigator?.geolocation) {
+    return { location: null, errorCode: 0, errorMessage: 'Location services not supported by browser' };
+  }
+  try {
+    const loc = await getPositionOnce({ enableHighAccuracy: true, timeout: 8000, maximumAge: 0 });
+    return { location: loc, errorCode: null, errorMessage: '' };
+  } catch (firstErr) {
+    // Permission denied: do not retry
+    if (firstErr?.code === 1) {
+      return {
+        location: null,
+        errorCode: 1,
+        errorMessage: 'Location permission is blocked or turned off. Please allow Location access in your browser/device settings.',
+      };
+    }
+    // Indoors timeout or position unavailable: retry once with network/Wi-Fi accuracy
+    try {
+      const fallbackLoc = await getPositionOnce({ enableHighAccuracy: false, timeout: 6000, maximumAge: 30000 });
+      return { location: fallbackLoc, errorCode: null, errorMessage: '' };
+    } catch (secondErr) {
+      console.warn('Geolocation warning (permission or timeout):', secondErr?.message || secondErr);
+      return {
+        location: null,
+        errorCode: secondErr?.code ?? firstErr?.code ?? 2,
+        errorMessage: secondErr?.message || firstErr?.message || 'Unable to access location',
+      };
+    }
+  }
 }
 
 function isTodayRecord(recDate) {
@@ -334,10 +363,12 @@ export default function AttendancePunch({
 
   const [capturedPhoto, setCapturedPhoto] = React.useState('');
   const [capturedLocation, setCapturedLocation] = React.useState(null);
+  const [capturedGeoError, setCapturedGeoError] = React.useState(null);
   const [cameraError, setCameraError] = React.useState('');
   const [locationError, setLocationError] = React.useState('');
   const [modalNow, setModalNow] = React.useState(() => new Date());
   const [cardLightboxPhoto, setCardLightboxPhoto] = React.useState(null);
+  const locationPromiseRef = React.useRef(null);
 
   React.useEffect(() => {
     if (!cardLightboxPhoto) return;
@@ -365,7 +396,7 @@ export default function AttendancePunch({
     detail: 'Detecting GPS coordinates',
   });
 
-  const detectLiveLocation = React.useCallback(() => {
+  const detectLiveLocation = React.useCallback(async () => {
     if (!navigator.geolocation) {
       setLiveGps({
         status: 'error',
@@ -379,45 +410,52 @@ export default function AttendancePunch({
       label: 'Getting your location...',
       detail: 'Detecting GPS coordinates',
     });
-    navigator.geolocation.getCurrentPosition(
-      async (pos) => {
-        const lat = pos.coords.latitude;
-        const lon = pos.coords.longitude;
-        try {
-          const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`);
-          if (res.ok) {
-            const data = await res.json();
-            const suburb = data.address?.suburb || data.address?.neighbourhood || data.address?.city_district || '';
-            const city = data.address?.city || data.address?.town || data.address?.state_district || '';
-            const locationStr = [suburb, city].filter(Boolean).join(', ') || data.display_name?.split(',').slice(0, 2).join(', ');
-            setLiveGps({
-              status: 'detected',
-              label: locationStr || 'Office HQ',
-              detail: locationStr || `${lat.toFixed(4)}°, ${lon.toFixed(4)}°`,
-              lat,
-              lon,
-            });
-            return;
-          }
-        } catch { }
-        setLiveGps({
-          status: 'detected',
-          label: 'Office HQ',
-          detail: `${lat.toFixed(4)}° N, ${lon.toFixed(4)}° E`,
-          lat,
-          lon,
-        });
-      },
-      (err) => {
-        const msg = err.code === 1 ? 'Location permission denied' : 'Unable to access location';
-        setLiveGps({
-          status: 'error',
-          label: 'Unable to access location',
-          detail: msg,
-        });
-      },
-      { timeout: 10000, enableHighAccuracy: true }
-    );
+
+    const { location, errorCode, errorMessage } = await getLocationWithStatus();
+    if (!location) {
+      const msg = errorCode === 1 ? 'Location permission denied' : (errorMessage || 'Unable to access location');
+      setLiveGps({
+        status: 'error',
+        label: 'Unable to access location',
+        detail: msg,
+      });
+      return;
+    }
+
+    const { latitude: lat, longitude: lon, accuracy, capturedAtMs } = location;
+    let resolvedLabel = '';
+    try {
+      const geoRes = await api.reverseGeocode(lat, lon);
+      const backendLoc = String(geoRes?.location || '').trim();
+      if (backendLoc && !backendLoc.startsWith('GPS (')) {
+        resolvedLabel = backendLoc;
+      }
+    } catch { /* fallback to browser Nominatim */ }
+
+    if (!resolvedLabel) {
+      try {
+        const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`);
+        if (res.ok) {
+          const data = await res.json();
+          const road = data.address?.road || '';
+          const suburb = data.address?.suburb || data.address?.neighbourhood || data.address?.city_district || '';
+          const city = data.address?.city || data.address?.town || data.address?.state_district || '';
+          resolvedLabel = [road, suburb, city].filter(Boolean).join(', ') || data.display_name?.split(',').slice(0, 2).join(', ') || '';
+        }
+      } catch { /* fallback to raw GPS coordinates */ }
+    }
+
+    const coordText = `${lat.toFixed(4)}° N, ${lon.toFixed(4)}° E`;
+    const approxSuffix = accuracy > 500 ? ` (±${(accuracy / 1000).toFixed(1)} km approx.)` : '';
+    setLiveGps({
+      status: 'detected',
+      label: resolvedLabel || coordText,
+      detail: `${resolvedLabel || coordText}${approxSuffix}`,
+      lat,
+      lon,
+      accuracy,
+      capturedAtMs,
+    });
   }, []);
 
   React.useEffect(() => {
@@ -837,14 +875,23 @@ export default function AttendancePunch({
     setLocationError('');
     setCapturedPhoto('');
     setCapturedLocation(null);
+    setCapturedGeoError(null);
     setSuccessDetails(null);
     setFlowStep('camera');
     setVerifyChecks({ photo: 'pending', location: 'pending', time: 'pending' });
     setCameraMode(mode);
 
-    getLocation()
-      .then((location) => setCapturedLocation(location))
-      .catch((err) => setLocationError(err?.message || 'Unable to capture location.'));
+    const locPromise = getLocationWithStatus();
+    locationPromiseRef.current = locPromise;
+    locPromise
+      .then((res) => {
+        setCapturedLocation(res.location || null);
+        setCapturedGeoError(res.location ? null : { code: res.errorCode, message: res.errorMessage });
+      })
+      .catch((err) => {
+        setCapturedLocation(null);
+        setCapturedGeoError({ code: 0, message: err?.message || 'Unable to capture location.' });
+      });
 
     await startCameraStream(facingMode);
   }
@@ -863,6 +910,8 @@ export default function AttendancePunch({
     setFlowStep('camera');
     setCapturedPhoto('');
     setCapturedLocation(null);
+    setCapturedGeoError(null);
+    locationPromiseRef.current = null;
     setCameraError('');
     setLocationError('');
     setError('');
@@ -956,18 +1005,44 @@ export default function AttendancePunch({
     }
     setVerifyChecks({ photo: 'verified', location: 'checking', time: 'pending' });
 
-    // Step 2.2: Location Check (Faithful capture, never blocks punch)
-    await new Promise((r) => setTimeout(r, 450));
+    // Step 2.2: Fresh GPS Capture (with 2-minute liveGps fallback only if fresh read failed without permission denial)
+    await new Promise((r) => setTimeout(r, 350));
     let loc = capturedLocation;
+    let geoErr = capturedGeoError;
+
     if (!loc) {
-      if (liveGps.lat && liveGps.lon) {
-        loc = { latitude: liveGps.lat, longitude: liveGps.lon, accuracy: 15 };
-      } else {
-        loc = await getLocation();
+      const res = locationPromiseRef.current
+        ? await locationPromiseRef.current
+        : await getLocationWithStatus();
+      loc = res?.location || null;
+      geoErr = loc ? null : { code: res?.errorCode, message: res?.errorMessage };
+
+      if (!loc && geoErr?.code !== 1) {
+        // Retry once cleanly if the initial camera-open attempt returned null due to transient issue
+        const retryRes = await getLocationWithStatus();
+        if (retryRes?.location) {
+          loc = retryRes.location;
+          geoErr = null;
+        } else {
+          geoErr = { code: retryRes?.errorCode, message: retryRes?.errorMessage };
+        }
       }
+
+      if (!loc && geoErr?.code !== 1 && liveGps.lat && liveGps.lon && liveGps.capturedAtMs && (Date.now() - liveGps.capturedAtMs) < 120000) {
+        loc = { latitude: liveGps.lat, longitude: liveGps.lon, accuracy: liveGps.accuracy ?? null };
+        geoErr = null;
+      }
+
       if (loc) {
         setCapturedLocation(loc);
+        setCapturedGeoError(null);
       }
+    }
+
+    if (!loc && geoErr?.code === 1) {
+      setVerifyChecks({ photo: 'verified', location: 'error', time: 'pending' });
+      setLocationError(geoErr.message || 'Location permission is blocked or turned off. Please allow Location access and try again.');
+      return;
     }
 
     // Resolve Location Text
@@ -1838,6 +1913,9 @@ export default function AttendancePunch({
                   if (locVal && String(locVal).toLowerCase() !== 'location detected' && String(locVal).toLowerCase() !== 'none') {
                     return locVal;
                   }
+                  if (liveGps.status === 'error') {
+                    return liveGps.detail || 'Location permission off';
+                  }
                   if (liveGps.label && liveGps.label.toLowerCase() !== 'location detected') {
                     return liveGps.label;
                   }
@@ -1846,7 +1924,7 @@ export default function AttendancePunch({
                   }
                   if (String(selectedWorkMode).toUpperCase() === 'WFH') return 'Work from Home';
                   if (String(selectedWorkMode).toUpperCase() === 'CLIENT_SITE') return selectedClientSiteName || 'Client Site';
-                  return 'Office HQ';
+                  return 'Detecting location...';
                 })()}
               </strong>
               <span className="punch-status-subtext punch-gps-subtext">
@@ -1855,9 +1933,12 @@ export default function AttendancePunch({
                   if (locVal && String(locVal).toLowerCase() !== 'location detected' && String(locVal).toLowerCase() !== 'none') {
                     return typeof locVal === 'string' ? locVal : 'GPS location verified';
                   }
-                  if (String(selectedWorkMode).toUpperCase() === 'WFH') return 'Remote / Home location';
-                  if (String(selectedWorkMode).toUpperCase() === 'CLIENT_SITE') return selectedClientSiteName ? `Assigned: ${selectedClientSiteName}` : 'Client office';
-                  return liveGps.detail || 'LA ESFERA Head Office';
+                  if (liveGps.status === 'error') {
+                    return 'Enable Location in browser & device settings';
+                  }
+                  if (String(selectedWorkMode).toUpperCase() === 'WFH') return liveGps.detail || 'Remote / Home location';
+                  if (String(selectedWorkMode).toUpperCase() === 'CLIENT_SITE') return selectedClientSiteName ? `Assigned: ${selectedClientSiteName}` : (liveGps.detail || 'Client office');
+                  return liveGps.detail || 'Waiting for browser location';
                 })()}
               </span>
             </div>
@@ -2054,6 +2135,15 @@ export default function AttendancePunch({
                           setError('');
                           setLocationError('');
                           setCameraError('');
+                          setCapturedLocation(null);
+                          setCapturedGeoError(null);
+                          const locPromise = getLocationWithStatus();
+                          locationPromiseRef.current = locPromise;
+                          locPromise.then((res) => {
+                            setCapturedLocation(res.location || null);
+                            setCapturedGeoError(res.location ? null : { code: res.errorCode, message: res.errorMessage });
+                          });
+                          detectLiveLocation();
                           setFlowStep('camera');
                           startCameraStream(facingMode);
                         }}

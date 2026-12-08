@@ -40,6 +40,7 @@ export const api = {
   },
   getAdminTodayAttendance: () => fetchApi('/api/v1/attendance/admin/today'),
   getTodayAttendance: () => fetchApi('/api/v1/attendance/today'),
+  reverseGeocode: (lat, lon) => fetchApi(`/api/v1/attendance/reverse-geocode?lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}`),
   punchAttendance: (data) => fetchApi('/api/v1/attendance/punch', { method: 'POST', body: JSON.stringify(data), timeoutMs: 45000 }),
   resetTodayAttendance: () => fetchApi('/api/v1/attendance/reset-today', { method: 'POST' }),
   getRegularizations: () => fetchApi('/api/v1/regularization/me'),

@@ -64,6 +64,8 @@ logger = logging.getLogger(__name__)
 # Cache resolved coordinates (rounded to 3 decimal places ~110m) to avoid redundant network calls
 _GEO_CACHE = {}
 _MAPPLS_TOKEN_CACHE = {"token": None, "expires_at": 0}
+# Disabled for now so punches always resolve to actual street address instead of snapping to "LA ESFERA Head Office"
+OFFICE_GEOFENCE_SNAP_ENABLED = False
 
 
 # Define calculate_haversine_distance function to handle calculate haversine distance
@@ -153,7 +155,7 @@ def _get_mappls_token() -> Optional[str]:
             data=data,
             headers={"Content-Type": "application/x-www-form-urlencoded"}
         )
-        with urllib.request.urlopen(req, timeout=3.0) as res:
+        with urllib.request.urlopen(req, timeout=4.0) as res:
             res_data = json.loads(res.read().decode("utf-8"))
             token = res_data.get("access_token")
             expires_in = int(res_data.get("expires_in", 86400))
@@ -179,7 +181,7 @@ def _reverse_geocode_mappls(lat: float, lon: float) -> Optional[str]:
             req = urllib.request.Request(url, headers={
                 "User-Agent": "Quickchex-HRMS-Attendance/2.0"
             })
-            with urllib.request.urlopen(req, timeout=2.5) as res:
+            with urllib.request.urlopen(req, timeout=4.0) as res:
                 data = json.loads(res.read().decode("utf-8"))
                 results = data.get("results", [])
                 if results and isinstance(results, list):
@@ -208,7 +210,7 @@ def _reverse_geocode_mappls(lat: float, lon: float) -> Optional[str]:
             req = urllib.request.Request(url, headers={
                 "User-Agent": "Quickchex-HRMS-Attendance/2.0"
             })
-            with urllib.request.urlopen(req, timeout=2.5) as res:
+            with urllib.request.urlopen(req, timeout=4.0) as res:
                 data = json.loads(res.read().decode("utf-8"))
                 results = data.get("results", [])
                 if results and isinstance(results, list):
@@ -276,7 +278,7 @@ def reverse_geocode(lat: float, lon: float) -> str:
         # Execute statement to process data and maintain state
         )
         # Acquire context manager resource for enclosed block
-        with urllib.request.urlopen(req, timeout=1.2) as response:
+        with urllib.request.urlopen(req, timeout=3.5) as response:
             # Set data variable to store data value
             data = json.loads(response.read().decode("utf-8"))
             # Set addr_data variable to store addr data value
@@ -353,9 +355,7 @@ def reverse_geocode(lat: float, lon: float) -> str:
 
     # Set fallback variable to store fallback value
     fallback = f"GPS ({lat:.4f}, {lon:.4f})"
-    # Execute statement to process data and maintain state
-    _GEO_CACHE[cache_key] = fallback
-    # Return computed result or response payload to caller
+    # Do not cache failed lookups so subsequent punches can retry reverse geocoding
     return fallback
 
 
@@ -392,13 +392,10 @@ def resolve_location_name(
 
     # If GPS coordinates are available
     if lat is not None and lon is not None and abs(lat) > 0.0001 and abs(lon) > 0.0001:
-        # Check office geofence distance (1000m threshold)
-        if office_lat is not None and office_lon is not None:
-            # Set dist variable to store dist value
+        # Office geofence snap temporarily inactive (OFFICE_GEOFENCE_SNAP_ENABLED = False)
+        if OFFICE_GEOFENCE_SNAP_ENABLED and office_lat is not None and office_lon is not None:
             dist = calculate_haversine_distance(lat, lon, office_lat, office_lon)
-            # Evaluate condition to control execution branch
             if dist <= (office_radius or 1000.0):
-                # Return computed result or response payload to caller
                 return office_name or "LA ESFERA Head Office"
 
         # Reverse geocode to real address (e.g. "Andheri East, Mumbai")
@@ -414,31 +411,30 @@ def resolve_location_name(
         # Evaluate alternate branch condition
         elif real_addr:
             # Evaluate condition to control execution branch
-            if w_mode == "OFFICE":
+            if OFFICE_GEOFENCE_SNAP_ENABLED and w_mode == "OFFICE":
                 # Return computed result or response payload to caller
                 return office_name or default_name or real_addr
             # Evaluate condition to control execution branch
             if w_mode == "CLIENT_SITE" and client_site_name:
                 # Return computed result or response payload to caller
-                return client_site_name
+                return client_site_name if OFFICE_GEOFENCE_SNAP_ENABLED else f"{client_site_name} ({real_addr})"
             # Return computed result or response payload to caller
             return real_addr
 
     # If GPS coordinates unavailable
     if w_mode == "OFFICE":
-        # Return computed result or response payload to caller
-        return office_name or default_name or "Office HQ"
+        return (office_name or default_name or "Office HQ") if OFFICE_GEOFENCE_SNAP_ENABLED else "Office (GPS Unavailable)"
     # Evaluate alternate branch condition
     elif w_mode == "CLIENT_SITE":
-        # Return computed result or response payload to caller
-        return client_site_name or "Client Site"
+        return (client_site_name or "Client Site") if OFFICE_GEOFENCE_SNAP_ENABLED else (
+            f"{client_site_name} (GPS Unavailable)" if client_site_name else "Client Site (GPS Unavailable)"
+        )
     # Evaluate alternate branch condition
     elif w_mode in ("WFH", "WORK_FROM_HOME"):
-        # Return computed result or response payload to caller
-        return default_name or "Remote / Home"
+        return (default_name or "Remote / Home") if OFFICE_GEOFENCE_SNAP_ENABLED else "Remote / Home (GPS Unavailable)"
 
     # Return computed result or response payload to caller
-    return default_name or office_name or "Office HQ"
+    return (default_name or office_name or "Office HQ") if OFFICE_GEOFENCE_SNAP_ENABLED else "GPS Unavailable"
 
 
 # Define format_punch_location function to handle format punch location

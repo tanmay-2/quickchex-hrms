@@ -900,6 +900,19 @@ def _process_punch(
 # PUNCH ROUTES (Accepts JSON & Form Data Seamlessly)
 # ==============================================================================
 
+@router.get("/reverse-geocode")
+def reverse_geocode_coords(
+    lat: float,
+    lon: float,
+    current_user=Depends(get_current_user),
+):
+    """Resolves (lat, lon) to a human-readable street address using backend geo_service."""
+    from app.services.geo_service import reverse_geocode
+
+    addr = reverse_geocode(lat, lon)
+    return {"location": addr, "lat": lat, "lon": lon}
+
+
 @router.post("/punch")
 @router.post("/punch-in")
 @router.post("/check-in")
