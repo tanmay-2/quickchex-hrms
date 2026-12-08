@@ -25,6 +25,7 @@ import {
   PanelLeft,
   ChevronDown,
   Ticket,
+  ExternalLink,
 } from 'lucide-react';
 import logoAsset from '../assets/img/la-esfera-logo.png';
 import fullLogoAsset from '../assets/img/laesfera_full_logo.png';
@@ -34,17 +35,8 @@ const sections = [
     title: 'MAIN',
     items: [
       { to: '/dashboard_emp', label: 'Dashboard', icon: LayoutDashboard },
-    ],
-  },
-  {
-    title: 'ORGANISATION',
-    items: [
+      { to: 'https://tracker.laesfera.co:8443/', label: 'Tracker', icon: ExternalLink, external: true },
       { to: '/dashboard_emp/employee-directory', label: 'Employee Directory', icon: UsersRound },
-    ],
-  },
-  {
-    title: 'ATTENDANCE',
-    items: [
       {
         to: '/dashboard_emp/attendance/records',
         label: 'Attendance',
@@ -54,11 +46,6 @@ const sections = [
           { to: '/dashboard_emp/attendance/regularization', label: 'Regularization', icon: ClipboardPenLine },
         ],
       },
-    ],
-  },
-  {
-    title: 'LEAVE',
-    items: [
       {
         to: '/dashboard_emp/leave',
         label: 'Leave',
@@ -70,17 +57,7 @@ const sections = [
           { to: '/dashboard_emp/leave/holidays', label: 'Holiday List', icon: CalendarDays },
         ],
       },
-    ],
-  },
-  {
-    title: 'PAYROLL',
-    items: [
       { to: '/dashboard_emp/payslips', label: 'Payslips', icon: ReceiptIndianRupee },
-    ],
-  },
-  {
-    title: 'SUPPORT',
-    items: [
       { to: '/dashboard_emp/tickets', label: 'Tickets', icon: Ticket },
     ],
   },
@@ -106,6 +83,22 @@ function MenuItem({ item, onClose, collapsed }) {
     : (location.pathname === item.to || location.pathname.startsWith(`${item.to}/`) || item.children?.some((child) => location.pathname === child.to));
 
   if (!hasChildren) {
+    if (item.external || /^https?:\/\//i.test(item.to)) {
+      return (
+        <a
+          href={item.to}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={onClose}
+          className="nav-link"
+          title={item.label}
+        >
+          <Icon size={18} strokeWidth={1.9} />
+          <span>{item.label}</span>
+        </a>
+      );
+    }
+
     return (
       <NavLink
         to={item.to}
@@ -207,7 +200,7 @@ export default function Sidebar({ mobileOpen, onClose, collapsed, onToggle }) {
               {section.items.map((item) => (
                 <MenuItem key={item.to} item={item} onClose={onClose} collapsed={collapsed} />
               ))}
-              {section.title !== 'PAYROLL' && <div className="section-gap" />}
+              {section.title !== 'MAIN' && <div className="section-gap" />}
             </div>
           ))}
         </nav>
