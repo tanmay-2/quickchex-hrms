@@ -1,9 +1,14 @@
 # ==============================================================================
 # QUICKCHEX HRMS BACKEND - REGULARIZATION.PY
 # Path: Attendance-portal/backend/app/api/v1/endpoints/regularization.py
-# Purpose: FastAPI route controller handling 'regularization' HTTP endpoints, authorization, and data processing.
+# Purpose: FastAPI route controller for attendance regularization requests (currently commented out / inactive).
+# Connects to (when enabled):
+#   - app.db.session.get_db (database session dependency)
+#   - app.schemas.regularization (RegularizationCreate, RegularizationResponse)
+#   - app.services.regularization_service (create_request, get_my_requests, get_all_requests)
 # ==============================================================================
 
+# All routes below are currently disabled/commented out (previously open endpoints using a temporary user_id = 1).
 # from fastapi import APIRouter, Depends
 # from sqlalchemy.orm import Session
 # from typing import List
