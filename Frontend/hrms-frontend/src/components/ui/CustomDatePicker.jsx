@@ -1,23 +1,7 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - CUSTOMDATEPICKER.JSX
-// Path: Frontend/hrms-frontend/src/components/ui/CustomDatePicker.jsx
-// Purpose: Reusable UI component 'CustomDatePicker' rendering structured interface controls and visual layouts.
-// UI Components:
-//   • <MONTH_NAMES />
-//   • <SHORT_MONTHS />
-//   • <WEEKDAYS />
-//   • <CustomDatePicker />
-// Key Functions & Handlers:
-//   • handleScrollOrResize()
-//   • handleClickOutside()
-//   • handleKeyDown()
-//   • handlePrevMonth()
-//   • handleNextMonth()
-//   • handleSelectDay()
-//   • handleSetToday()
-//   • handleClear()
-//   • ... and 5 more handlers
-// ==============================================================================
+// Purpose: Custom portaled calendar date-picker supporting days/months/years views and ISO YYYY-MM-DD formatting.
+// Connected files: ./CustomDatePicker.css, ./index.jsx, and filter toolbars across Admin/Employee/Manager views.
+
+// React hooks, ReactDOM portal, Lucide icons, and datepicker styles.
 
 import React, { useState, useRef, useEffect, useMemo, useCallback } from "react";
 import { createPortal } from "react-dom";
@@ -29,6 +13,7 @@ import {
 } from "lucide-react";
 import "./CustomDatePicker.css";
 
+// Static calendar month names and weekday column abbreviations.
 const MONTH_NAMES = [
   "January", "February", "March", "April", "May", "June",
   "July", "August", "September", "October", "November", "December"
@@ -72,6 +57,8 @@ function parseDateString(str) {
   return isNaN(parsed.getTime()) ? null : parsed;
 }
 
+// Purpose: Format a Date instance into an ISO YYYY-MM-DD string without timezone conversion.
+// Inputs: date (Date|null). Outputs: ISO string or empty string.
 function formatDateToISO(date) {
   if (!date) return "";
   const year = date.getFullYear();
@@ -80,6 +67,8 @@ function formatDateToISO(date) {
   return `${year}-${month}-${day}`;
 }
 
+// Purpose: Format a Date instance into a compact human-readable label (e.g., "09 Dec 2026").
+// Inputs: date (Date|null). Outputs: display string or empty string.
 function formatDisplayDate(date) {
   if (!date) return "";
   const day = String(date.getDate()).padStart(2, "0");
@@ -88,6 +77,9 @@ function formatDisplayDate(date) {
   return `${day} ${month} ${year}`;
 }
 
+// Purpose: Render accessible date-picker trigger button and portaled floating calendar popover.
+// Inputs: { value, onChange, placeholder, disabled, required, minDate, maxDate, className, id }.
+// Outputs: Date picker wrapper + floating document.body popover dialog when open.
 export default function CustomDatePicker({
   value,
   onChange,
