@@ -1,8 +1,8 @@
-/* =========================================================
-   LA ESFERA — ADMIN PORTAL LOGIN
-   Completely isolated styles.
-   DO NOT use generic .container / .form / .input / .right etc.
-   ========================================================= */
+/*
+ * File: Frontend/hrms-frontend/src/pages/Admin/AdminLogin.css
+ * Purpose: Dark-themed Admin Portal login stylesheet with animated globe/team hero graphics, floating status cards, glassmorphic form, and responsive mobile view.
+ * Connected files: AdminLogin.jsx
+ */
 
 .admin-login-root {
   --admin-bg: #05050d;
