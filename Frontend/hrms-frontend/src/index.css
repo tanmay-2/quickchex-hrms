@@ -1,5 +1,15 @@
-/* This file sets the shared colors, sizes, and basic look for the web pages. */
+/* ==========================================================================
+   QUICKCHEX HRMS WEB FRONTEND - INDEX.CSS
+   Path: Frontend/hrms-frontend/src/index.css
+   Purpose: Global base stylesheet defining CSS custom properties (:root tokens),
+            universal resets, mobile viewport/table overflow safety, decorative
+            search-icon suppression, and standardized buttons, cards, and inputs.
+   Connected Styles & Consumers: Shared across HRMS frontend pages/components
+                                 via global class names (.hrms-btn, .btn-*,
+                                 .hrms-card, .hrms-control).
+   ========================================================================== */
 
+/* Global design tokens: font stack, brand palette, surfaces, typography, borders, and sizing. */
 :root {
   --font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   
@@ -68,6 +78,7 @@
   --shadow-hover: 0 12px 24px -4px rgba(124, 58, 237, 0.12), 0 4px 8px -2px rgba(0, 0, 0, 0.05);
 }
 
+/* Universal box-sizing, margin/padding reset, default font, and mobile tap-highlight removal. */
 *,
 *::before,
 *::after {
@@ -78,6 +89,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Root viewport containers: full-width layout without horizontal overflow and crisp font rendering. */
 html,
 body,
 #root {
@@ -174,6 +186,7 @@ body,
    PART 2 & 3: STANDARDIZED UNIVERSAL BUTTON SYSTEM
    Equal heights, consistent radius (10px), minimum 44px touch targets on mobile
    ========================================================================== */
+/* Base interactive button styles: shared height, padding, radius, and click feedback. */
 .hrms-btn,
 .btn-primary,
 .btn-secondary,
@@ -199,6 +212,7 @@ body,
   transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
+/* Slight press-down feedback when any standard button is clicked. */
 .hrms-btn:active,
 .btn-primary:active,
 .btn-secondary:active,
@@ -206,6 +220,7 @@ body,
   transform: scale(0.98) !important;
 }
 
+/* Primary action button: filled brand purple with shadow and darker hover state. */
 .btn-primary {
   background: var(--primary, #7c3aed) !important;
   color: #ffffff !important;
@@ -218,6 +233,7 @@ body,
   box-shadow: 0 4px 12px rgba(124, 58, 237, 0.35) !important;
 }
 
+/* Secondary action button: white surface with subtle border and slate text. */
 .btn-secondary {
   background: #ffffff !important;
   color: #334155 !important;
@@ -231,6 +247,7 @@ body,
   color: #0f172a !important;
 }
 
+/* Destructive/danger action button: soft rose background and crimson border/text. */
 .btn-danger {
   background: #fff1f2 !important;
   color: #e11d48 !important;
@@ -242,6 +259,7 @@ body,
   border-color: #fda4af !important;
 }
 
+/* Square icon-only button matching the standard button height. */
 .btn-icon {
   width: var(--button-height, 44px) !important;
   height: var(--button-height, 44px) !important;
@@ -257,6 +275,7 @@ body,
   box-sizing: border-box !important;
 }
 
+/* Compact button variant for dense toolbars and table rows. */
 .btn-compact {
   height: 34px !important;
   min-height: 34px !important;
@@ -269,6 +288,7 @@ body,
    PART 2 & 6: STANDARDIZED UNIVERSAL CARD SYSTEM
    Consistent 16px corner radii, uniform border, subtle shadows, fluid grids
    ========================================================================== */
+/* Base card surface: rounded border, padding, elevation shadow, and fluid width. */
 .hrms-card,
 .card-standard {
   background: var(--card-bg, #ffffff) !important;
@@ -282,6 +302,7 @@ body,
   transition: box-shadow 0.2s ease, border-color 0.2s ease !important;
 }
 
+/* Tighter card padding on tablet and mobile viewports (<= 768px). */
 @media (max-width: 768px) {
   .hrms-card,
   .card-standard {
@@ -289,6 +310,7 @@ body,
   }
 }
 
+/* Responsive 3-column card grid (collapses to 2 columns <= 1024px, 1 column <= 600px). */
 .hrms-card-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -315,6 +337,7 @@ body,
    PART 4: STANDARDIZED FORM CONTROLS
    Consistent single-line height (44px), 10px corner radius, clear focus rings
    ========================================================================== */
+/* Standardized single-line text/date/number/password input styling (excludes .search-raw). */
 .hrms-control,
 input[type="text"]:not(.search-raw),
 input[type="search"]:not(.search-raw),
@@ -336,6 +359,7 @@ input[type="password"] {
   transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
+/* Focus ring highlight using the brand purple border and translucent glow. */
 .hrms-control:focus,
 input[type="text"]:focus,
 input[type="search"]:focus,
