@@ -1,18 +1,6 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - APP.JSX
-// Path: Frontend/hrms-frontend/src/App.jsx
-// Purpose: UI / application module.
-// UI Components:
-//   • <ManagerRoutes />
-//   • <ProtectedRoute />
-//   • <AuthFallback />
-//   • <ProfileDispatcher />
-//   • <SettingsDispatcher />
-//   • <App />
-// Key Functions & Handlers:
-//   • checkPasswordStatus()
-//   • handleGlobalPasswordSuccess()
-// ==============================================================================
+// Purpose: Root application router, role-based route guard, chunk-error recovery boundary, and global overlays.
+// Connected modules: Public auth pages, Admin/Dashboard pages, EmployeePortal layout/pages, TeamLeader pages,
+//   lazy-loaded ManagerRoutes, DashboardShell, ChangePasswordModal, CommandPalette, and HRMSChatbot.
 
 import React, { useState, useEffect } from "react";
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
@@ -32,13 +20,13 @@ import Profile from "./pages/Profile/Profile";
 import CompanyPolicies from "./pages/Dashboard/CompanyPolicies";
 import LeaveApplication from "./pages/Dashboard/LeaveApplication";
 
-import Attendance from "./pages/Attendance/Attendance"; // ✅ correct import
-import ViewAllAttendance from "./pages/Attendance/ViewAllAttendance"; // ✅ correct import
+import Attendance from "./pages/Attendance/Attendance";
+import ViewAllAttendance from "./pages/Attendance/ViewAllAttendance";
 
 
 import { DashboardShell } from "./components/header/DashboardHeader";
 
-// Admin Pages
+// Admin and shared dashboard pages
 import Departments from "./pages/Dashboard/Departments";
 import AllTickets from "./pages/Admin/AllTickets";
 import Tickets_emp from "./pages/Dashboard/Tickets_emp";
@@ -97,17 +85,19 @@ import AdminAttendanceRecords from "./pages/Admin/AdminAttendanceRecords";
 import AdminEmployeeAttendanceCalendar from "./pages/Admin/AdminEmployeeAttendanceCalendar";
 import AdminPayroll from "./pages/Admin/Payroll/AdminPayroll";
 
-//TL pages
+// Team Leader pages
 import TLDashboard from "./pages/TeamLeader/TLDashboard";
 import TLRegularization from "./pages/TeamLeader/TLRegularization";
 import TeamAttendance from "./pages/TeamLeader/TeamAttendance";
 import TeamLeaveApplication from "./pages/TeamLeader/TeamLeaveApplication";
 
-// 👔 Manager Portal (Lazy Loaded for Initial Bundle Optimization)
+// Lazy-load the Manager Portal route bundle to keep the initial bundle smaller
 const ManagerRoutes = React.lazy(() => import("./manager-portal/routes/ManagerRoutes"));
 
 
 
+// Checks whether an error was caused by a stale or failed dynamic JS chunk import.
+// Inputs: err (unknown error object or message). Outputs: boolean.
 function isChunkLoadError(err) {
   const msg = String(err?.message || err || "");
   return (
@@ -118,6 +108,8 @@ function isChunkLoadError(err) {
   );
 }
 
+// Reloads the page at most once every 30 seconds to recover from stale deployment chunk errors.
+// Inputs: err (unknown error). Outputs: boolean (true if a reload was triggered).
 function tryRecoverChunkError(err) {
   if (!isChunkLoadError(err) || typeof window === "undefined") return false;
   try {
@@ -128,24 +120,30 @@ function tryRecoverChunkError(err) {
       return true;
     }
   } catch {
-    // ignore storage errors
+    // Ignore sessionStorage access restrictions in private/sandboxed environments
   }
   return false;
 }
 
+// Top-level React error boundary that catches render/lifecycle crashes and triggers chunk recovery when applicable.
+// Inputs: props ({ children }). Outputs: React element tree or fallback error screen.
 class ErrorBoundary extends React.Component {
+  // Initializes error boundary state before child rendering.
   constructor(props) {
     super(props);
     this.state = { hasError: false, error: null, errorInfo: null };
   }
+  // Updates state so the next render shows the fallback UI when a descendant throws.
   static getDerivedStateFromError(error) {
     return { hasError: true, error };
   }
+  // Attempts chunk-error auto-recovery or stores component stack details for display/logging.
   componentDidCatch(error, errorInfo) {
     if (tryRecoverChunkError(error)) return;
     this.setState({ errorInfo });
     console.error('ErrorBoundary caught:', error, errorInfo);
   }
+  // Renders either the error recovery card (with dev-only stack details) or the wrapped children.
   render() {
     if (this.state.hasError) {
       const showTechDetails = import.meta.env.DEV;
@@ -181,15 +179,18 @@ class ErrorBoundary extends React.Component {
   }
 }
 
-// 🔐 Protected Route enforcing strict 1-to-1 role access (Admin -> Admin only, Manager -> Manager only, Employee -> Employee only)
+// Route guard enforcing authentication and strict role-based portal isolation.
+// Inputs: props ({ children, allowedRoles }). Outputs: children, a role redirect, or an unauthorized notice.
 const ProtectedRoute = ({ children, allowedRoles }) => {
   const token = localStorage.getItem("token") || localStorage.getItem("authToken");
   const role = (localStorage.getItem("role") || "").trim().toLowerCase();
 
+  // Redirect unauthenticated users to the login screen
   if (!token) {
     return <Navigate to="/login" replace />;
   }
 
+  // Block users who have a token but no recognized portal role assigned
   const validRoles = ["admin", "manager", "teamleader", "employee", "user"];
   if (!role || !validRoles.includes(role)) {
     return (
@@ -218,10 +219,11 @@ const ProtectedRoute = ({ children, allowedRoles }) => {
     );
   }
 
+  // Enforce allowedRoles and redirect mismatched roles back to their own portal home
   if (allowedRoles && allowedRoles.length > 0) {
     const allowed = allowedRoles.map((r) => r.toLowerCase());
 
-    // Normalize employee and user (both map to employee portal)
+    // Treat "user" as an alias for "employee", and "superadmin" as an alias for "admin"
     if (allowed.includes("employee") && !allowed.includes("user")) {
       allowed.push("user");
     }
@@ -229,7 +231,7 @@ const ProtectedRoute = ({ children, allowedRoles }) => {
       allowed.push("superadmin");
     }
 
-    // Strict 1-to-1 Isolation: Each role can ONLY access their own allowed routes
+    // Redirect to the user's designated portal if their role is not permitted on this route
     const isPermitted = allowed.includes(role);
 
     if (!isPermitted) {
@@ -244,7 +246,8 @@ const ProtectedRoute = ({ children, allowedRoles }) => {
   return children;
 };
 
-// 🧭 Safe Auth-Aware Fallback Route (Redirects to respective landing portal, or /login)
+// Redirects root and unknown paths to the active role's landing portal or to /login if unauthenticated.
+// Inputs: none. Outputs: <Navigate /> element.
 const AuthFallback = () => {
   const token = localStorage.getItem("token") || localStorage.getItem("authToken");
   const role = (localStorage.getItem("role") || "").trim().toLowerCase();
@@ -259,7 +262,8 @@ const AuthFallback = () => {
   return <Navigate to="/login" replace />;
 };
 
-// 🧭 Unified Profile & Settings Dispatchers
+// Redirects the generic /profile route to the role-appropriate profile page.
+// Inputs: none. Outputs: <Navigate /> element.
 const ProfileDispatcher = () => {
   const role = (localStorage.getItem("role") || "").trim().toLowerCase();
   if (role === "manager") return <Navigate to="/manager/profile" replace />;
@@ -268,19 +272,25 @@ const ProfileDispatcher = () => {
   return <Navigate to="/dashboard/profile" replace />;
 };
 
+// Redirects the generic /settings route to the manager or admin settings page.
+// Inputs: none. Outputs: <Navigate /> element.
 const SettingsDispatcher = () => {
   const role = (localStorage.getItem("role") || "").trim().toLowerCase();
   if (role === "manager") return <Navigate to="/manager/settings" replace />;
   return <Navigate to="/dashboard/settings" replace />;
 };
 
+// Root application component configuring session idle timeout, chunk-error recovery,
+// mandatory password-change enforcement, and all portal routes.
+// Inputs: none. Outputs: JSX application tree wrapped in ErrorBoundary.
 function App() {
   const location = useLocation();
   const [forceChangePassword, setForceChangePassword] = useState(false);
 
-  // ⏱️ Auto-signout after 2 minutes of inactivity/idleness
+  // Automatically sign out inactive users after the configured idle timeout
   useIdleTimeout();
 
+  // Listen for unhandled promise rejections so failed dynamic imports trigger chunk recovery
   useEffect(() => {
     const handleUnhandledRejection = (event) => {
       if (tryRecoverChunkError(event?.reason)) {
@@ -293,7 +303,9 @@ function App() {
     return () => window.removeEventListener("unhandledrejection", handleUnhandledRejection);
   }, []);
 
+  // Sync mandatory password-change modal state on route changes and cross-tab storage updates
   useEffect(() => {
+    // Reads auth and must_change_password flags from localStorage outside login/OTP pages.
     const checkPasswordStatus = () => {
       const token = localStorage.getItem("token") || localStorage.getItem("authToken");
       const mustChange = localStorage.getItem("must_change_password") === "true";
@@ -311,6 +323,8 @@ function App() {
     return () => window.removeEventListener("storage", checkPasswordStatus);
   }, [location.pathname]);
 
+  // Clears the forced password-change flag once the user completes the modal flow.
+  // Inputs: none. Outputs: void.
   const handleGlobalPasswordSuccess = () => {
     localStorage.setItem("must_change_password", "false");
     setForceChangePassword(false);
@@ -318,19 +332,20 @@ function App() {
 
   return (
     <ErrorBoundary>
+      {/* Global toast notifications, command palette, and application route table */}
       <Toaster position="top-right" toastOptions={{ duration: 3500 }} />
       <CommandPalette />
       <Routes>
 
-        {/* 🔓 Public Routes (Admin / General) */}
+        {/* Public authentication routes */}
         <Route path="/login" element={<LoginPage />} />
         <Route path="/otp" element={<OtpPage />} />
         <Route path="/reset-password" element={<ResetPassword />} />
 
-        {/* 🔁 Default Startup Route -> Auth-Aware Redirection */}
+        {/* Default root path redirects based on auth state and role */}
         <Route path="/" element={<AuthFallback />} />
 
-        {/* 👔 Manager Portal Namespace */}
+        {/* Lazy-loaded Manager Portal namespace */}
         <Route
           path="/manager/*"
           element={
@@ -342,7 +357,7 @@ function App() {
           }
         />
 
-        {/* 🔐 Protected Routes */}
+        {/* Admin portal home dashboard */}
         <Route
           path="/dashboard"
           element={
@@ -352,7 +367,7 @@ function App() {
           }
         />
 
-        {/* 🟣 Employee Portal (Purple Modern Design from Screenshot) */}
+        {/* Employee Portal layout and nested child routes */}
         <Route
           path="/dashboard_emp"
           element={
@@ -382,6 +397,7 @@ function App() {
           <Route path="create_ticket" element={<AllTickets />} />
         </Route>
 
+        {/* Team Leader home dashboard */}
         <Route
           path="/dashboard_tl"
           element={
@@ -391,7 +407,7 @@ function App() {
           }
         />
 
-        {/* 👔 Admin Managers & Team Attendance Module */}
+        {/* Admin manager oversight, team attendance, and payroll routes */}
         <Route
           path="/admin/managers"
           element={
@@ -458,6 +474,7 @@ function App() {
           }
         />
 
+        {/* Admin and shared employee directory and employee detail routes */}
         <Route
           path="/dashboard/employees"
           element={
@@ -513,6 +530,7 @@ function App() {
           }
         />
 
+        {/* Role access management and system settings routes */}
         <Route
           path="/dashboard/role-access"
           element={
@@ -578,6 +596,7 @@ function App() {
           }
         />
 
+        {/* Organization tree, investments, departments, company policies, and holidays routes */}
         <Route
           path="/dashboard/organization-tree"
           element={
@@ -667,7 +686,7 @@ function App() {
           }
         />
 
-        {/* Leave Routes for TL */}
+        {/* Team Leader leave and team leave routes */}
         <Route
           path="/dashboard_tl/leave"
           element={
@@ -686,6 +705,7 @@ function App() {
           }
         />
 
+        {/* Team Leader and admin attendance overview routes */}
         <Route
           path="/dashboard_tl/attendance"
           element={
@@ -706,7 +726,7 @@ function App() {
 
         <Route path="/attendance/all" element={<ViewAllAttendance />} />
 
-        {/* ✅ ATTENDANCE ROUTE (ONLY ONE) */}
+        {/* Team Leader team attendance route */}
         <Route
           path="/dashboard_tl/team_attendance"
           element={
@@ -716,6 +736,7 @@ function App() {
           }
         />
 
+        {/* Regularization, daily task, and Team Leader ticket routes */}
         <Route
           path="/dashboard_emp/regularization"
           element={
@@ -777,6 +798,7 @@ function App() {
 
 
 
+        {/* Salary, payroll items, resignation, termination, and notice period routes */}
         <Route
           path="/dashboard/salary"
           element={
@@ -835,6 +857,7 @@ function App() {
           }
         />
 
+        {/* Profile, ticket, and geo-location master routes */}
         <Route
           path="/dashboard/profile"
           element={
@@ -907,9 +930,7 @@ function App() {
           }
         />
 
-        {/* ─────────────────────────────────────────────────────────────
-          ADMIN SIDEBAR & PORTAL ROUTES
-          ───────────────────────────────────────────────────────────── */}
+        {/* Admin sidebar routes for alerts, contracts, devices, attendance, timesheets, leave, reports, and events */}
         <Route
           path="/dashboard/alerts"
           element={
@@ -1204,6 +1225,7 @@ function App() {
           }
         />
 
+        {/* FAQ, help desk, and notifications routes shared across authorized roles */}
         <Route
           path="/dashboard/faq"
           element={
@@ -1305,12 +1327,12 @@ function App() {
 
 
 
-        {/* 🧭 Safe Auth-Aware Fallback (Redirects authenticated users to their dashboard, unauthenticated to login) */}
+        {/* Wildcard fallback redirects unknown paths to the user portal or login */}
         <Route path="*" element={<AuthFallback />} />
 
       </Routes>
 
-      {/* 🔒 Mandatory Global Password Change Guard */}
+      {/* Mandatory password change modal shown when must_change_password is active */}
       <ChangePasswordModal
         isOpen={forceChangePassword}
         targetIdentifier={
@@ -1329,7 +1351,7 @@ function App() {
         onSuccess={handleGlobalPasswordSuccess}
       />
 
-      {/* 🤖 AI HR Assistant Floating Chatbot Widget */}
+      {/* Floating AI HR assistant chatbot widget */}
       <HRMSChatbot />
     </ErrorBoundary>
   );
