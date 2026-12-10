@@ -1,19 +1,5 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - MANAGERNOTIFICATIONS.JSX
-// Path: Frontend/hrms-frontend/src/manager-portal/pages/profile/ManagerNotifications.jsx
-// Purpose: Web portal page component managing 'ManagerNotifications' views, user interactions, and state.
-// UI Components:
-//   • <ManagerNotifications />
-//   • <Icon />
-// Key Functions & Handlers:
-//   • formatRelative()
-//   • getNotificationMeta()
-//   • handleSync()
-//   • markAllAsRead()
-//   • clearAll()
-//   • handleMarkOneRead()
-//   • handleNotificationClick()
-// ==============================================================================
+// Purpose: Manager Notifications Center page displaying alert feed, category icons, mark-read, and local clear-all actions.
+// Connected files: ./ProfilePages.css, ../../services/managerApiService.js (getNotifications, markNotificationRead, markAllNotificationsRead).
 
 import React, { useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
@@ -37,6 +23,8 @@ import {
 } from "../../services/managerApiService";
 import "./ProfilePages.css";
 
+// Purpose: Format an ISO timestamp string into relative display text (e.g., "5 min ago", "Yesterday").
+// Inputs: iso string. Outputs: relative time or short date label.
 const formatRelative = (iso) => {
   if (!iso) return "Just now";
   try {
@@ -59,6 +47,8 @@ const formatRelative = (iso) => {
   }
 };
 
+// Purpose: Resolve category badge color, Lucide icon component, and target destination route for a notification item.
+// Inputs: n notification record. Outputs: { Icon, bg, color, route, category }.
 const getNotificationMeta = (n) => {
   const typeStr = (n.notification_type || n.type || n.category || "").toLowerCase();
   const titleStr = (n.title || "").toLowerCase();
@@ -132,11 +122,14 @@ const getNotificationMeta = (n) => {
   };
 };
 
+// Purpose: Load and render manager alerts with mark-all-read, clear-all, and click-to-navigate handlers.
+// Inputs: none. Outputs: Notifications Center page JSX.
 export const ManagerNotifications = () => {
   const navigate = useNavigate();
   const [notifications, setNotifications] = useState([]);
   const [loading, setLoading] = useState(true);
 
+  // Fetch notification feed, strip session-cleared IDs from localStorage, and enrich items with UI metadata.
   const fetchNotifs = useCallback(async () => {
     setLoading(true);
     try {
@@ -184,6 +177,7 @@ export const ManagerNotifications = () => {
     return () => window.removeEventListener("manager-notifications-updated", handleSync);
   }, [fetchNotifs]);
 
+  // Mark every loaded notification as read on backend and broadcast sync event.
   const markAllAsRead = async () => {
     try {
       await markAllNotificationsRead();
@@ -197,6 +191,7 @@ export const ManagerNotifications = () => {
     });
   };
 
+  // Save dismissed notification IDs to localStorage, mark read on backend, and clear current list.
   const clearAll = async () => {
     const clearedIds = notifications.map((n) => n.id);
     const existingCleared = JSON.parse(
@@ -215,6 +210,7 @@ export const ManagerNotifications = () => {
     managerToast.info("Notification list cleared.", { title: "List Cleared" });
   };
 
+  // Mark a single notification read by ID and notify header/sidebar listeners.
   const handleMarkOneRead = async (id) => {
     try {
       await markNotificationRead(id);
@@ -225,6 +221,7 @@ export const ManagerNotifications = () => {
     window.dispatchEvent(new CustomEvent("manager-notifications-updated"));
   };
 
+  // Mark clicked notification read and navigate to the related manager portal screen.
   const handleNotificationClick = async (n) => {
     if (n.unread) {
       await handleMarkOneRead(n.id);
