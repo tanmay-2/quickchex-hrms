@@ -1,0 +1,1170 @@
+# Code Documentation Progress Tracker
+
+Branch: `add-comments` | Total scanned: 1164 | TODO: 505 | DONE: 8 | SKIPPED: 651
+
+| Status | File | Notes |
+|---|---|---|
+| DONE | .gitignore |  |
+| SKIPPED | DB_Tables.pdf | binary or database file |
+| SKIPPED | Quickchex_HRMS_Remaining_Tasks_and_VAPT_Roadmap.xlsx | binary or database file |
+| SKIPPED | README.md | markdown/license documentation |
+| SKIPPED | REQUIREMENTS.md | markdown/license documentation |
+| DONE | migrate_postgres.bat |  |
+| DONE | package.json | Documented in JSON_FILES_EXPLAINED.md |
+| DONE | render.yaml |  |
+| DONE | requirements.txt |  |
+| DONE | setup_and_migrate_postgres.py |  |
+| SKIPPED | skills-lock.json | lock file |
+| SKIPPED | .agents/skills/gravitas/PROMPT-TEMPLATE.md | assistant skill/reference file |
+| SKIPPED | .agents/skills/gravitas/SESSION_FAILURES.md | assistant skill/reference file |
+| SKIPPED | .agents/skills/gravitas/SKILL.md | assistant skill/reference file |
+| SKIPPED | .agents/skills/gravitas/agents/coordinator.md | assistant skill/reference file |
+| SKIPPED | .agents/skills/gravitas/agents/explore.md | assistant skill/reference file |
+| SKIPPED | .agents/skills/gravitas/agents/general.md | assistant skill/reference file |
+| SKIPPED | .agents/skills/gravitas/agents/plan.md | assistant skill/reference file |
+| SKIPPED | .agents/skills/gravitas/agents/verify.md | assistant skill/reference file |
+| SKIPPED | .agents/skills/gravitas/references/delegation.md | assistant skill/reference file |
+| SKIPPED | .agents/skills/gravitas/references/model-routing.md | assistant skill/reference file |
+| SKIPPED | .agents/skills/gravitas/references/reasoning.md | assistant skill/reference file |
+| SKIPPED | .agents/skills/gravitas/references/reconnaissance.md | assistant skill/reference file |
+| SKIPPED | .agents/skills/gravitas/references/recovery.md | assistant skill/reference file |
+| SKIPPED | .agents/skills/gravitas/references/task-contract.md | assistant skill/reference file |
+| SKIPPED | .agents/skills/gravitas/references/verification.md | assistant skill/reference file |
+| SKIPPED | .agents/skills/gravitas/resources/adversarial-critique.md | assistant skill/reference file |
+| SKIPPED | .agents/skills/gravitas/resources/anti-rationalization.md | assistant skill/reference file |
+| SKIPPED | .agents/skills/gravitas/resources/context-management.md | assistant skill/reference file |
+| SKIPPED | .agents/skills/gravitas/resources/gemini-native.md | assistant skill/reference file |
+| SKIPPED | .agents/skills/gravitas/resources/memory-protocol.md | assistant skill/reference file |
+| SKIPPED | .agents/skills/gravitas/resources/persona-protocol.md | assistant skill/reference file |
+| SKIPPED | .agents/skills/gravitas/resources/subagent-patterns.md | assistant skill/reference file |
+| SKIPPED | .agents/skills/gravitas/resources/tool-orchestration.md | assistant skill/reference file |
+| SKIPPED | .agents/skills/gravitas/resources/verification-engine.md | assistant skill/reference file |
+| SKIPPED | .agents/skills/gravitas/scripts/detect_project.py | assistant skill/reference file |
+| SKIPPED | .agents/skills/gravitas/scripts/doctor.py | assistant skill/reference file |
+| SKIPPED | .agents/skills/gravitas/scripts/run-checks.sh | assistant skill/reference file |
+| SKIPPED | .agents/skills/gravitas/scripts/verify.py | assistant skill/reference file |
+| SKIPPED | .agents/skills/gravitas/scripts/verify.sh | assistant skill/reference file |
+| DONE | .github/workflows/eas-update.yml |  |
+| DONE | Attendance-portal/backend/.env | Commented locally; gitignored so not committed |
+| TODO | Attendance-portal/backend/.env.example |  |
+| TODO | Attendance-portal/backend/.gitignore |  |
+| SKIPPED | Attendance-portal/backend/README.md | markdown/license documentation |
+| SKIPPED | Attendance-portal/backend/active_tunnel_url.txt | generated runtime log or output text |
+| SKIPPED | Attendance-portal/backend/all_routes.txt | generated runtime log or output text |
+| TODO | Attendance-portal/backend/apply_fixes.py |  |
+| TODO | Attendance-portal/backend/attendance_db_backup.sql |  |
+| SKIPPED | Attendance-portal/backend/cloudflared.exe | binary or database file |
+| TODO | Attendance-portal/backend/inspect_and_migrate_db.py |  |
+| TODO | Attendance-portal/backend/inspect_profiles.py |  |
+| TODO | Attendance-portal/backend/load_remaining_dump_data.py |  |
+| TODO | Attendance-portal/backend/migrate_data.py |  |
+| TODO | Attendance-portal/backend/migrate_default_passwords.py |  |
+| TODO | Attendance-portal/backend/migrate_missing_pg_data.py |  |
+| TODO | Attendance-portal/backend/migrate_payroll_tables.py |  |
+| TODO | Attendance-portal/backend/migrate_sqlite_to_postgres.py |  |
+| TODO | Attendance-portal/backend/punch_records_LE252.sql |  |
+| SKIPPED | Attendance-portal/backend/quickchex_backup.dump | binary or database file |
+| TODO | Attendance-portal/backend/requirements.txt |  |
+| TODO | Attendance-portal/backend/reset_admin.py |  |
+| TODO | Attendance-portal/backend/reset_and_init_db.py |  |
+| TODO | Attendance-portal/backend/restore_database.py |  |
+| TODO | Attendance-portal/backend/run_full_migration.py |  |
+| TODO | Attendance-portal/backend/run_tunnel_service.py |  |
+| TODO | Attendance-portal/backend/scratch_check_dbs.py |  |
+| TODO | Attendance-portal/backend/scratch_gen_token.py |  |
+| TODO | Attendance-portal/backend/scripts_clean_db.py |  |
+| TODO | Attendance-portal/backend/setup_and_migrate_postgres.py |  |
+| TODO | Attendance-portal/backend/start_backend_and_tunnel.py |  |
+| TODO | Attendance-portal/backend/sync_all_company_employees.py |  |
+| TODO | Attendance-portal/backend/sync_databases.py |  |
+| TODO | Attendance-portal/backend/sync_neon_to_local.py |  |
+| TODO | Attendance-portal/backend/sync_pg_to_sqlite.py |  |
+| TODO | Attendance-portal/backend/test_all_evening_logouts.py |  |
+| TODO | Attendance-portal/backend/test_all_scenarios_ist.py |  |
+| TODO | Attendance-portal/backend/test_auth_flow.py |  |
+| TODO | Attendance-portal/backend/test_auth_hierarchy.py |  |
+| TODO | Attendance-portal/backend/test_ist_timings.py |  |
+| SKIPPED | Attendance-portal/backend/tunnel_service.log | generated runtime log or output text |
+| TODO | Attendance-portal/backend/update_email.py |  |
+| TODO | Attendance-portal/backend/verify_routes.py |  |
+| TODO | Attendance-portal/backend/app/__init__.py |  |
+| SKIPPED | Attendance-portal/backend/app/attendance.db | binary or database file |
+| TODO | Attendance-portal/backend/app/main.py |  |
+| TODO | Attendance-portal/backend/app/api/__init__.py |  |
+| TODO | Attendance-portal/backend/app/api/v1/__init__.py |  |
+| TODO | Attendance-portal/backend/app/api/v1/api.py |  |
+| TODO | Attendance-portal/backend/app/api/v1/endpoints/add_emp_api.py |  |
+| TODO | Attendance-portal/backend/app/api/v1/endpoints/admin_api.py |  |
+| TODO | Attendance-portal/backend/app/api/v1/endpoints/attendance_api.py |  |
+| TODO | Attendance-portal/backend/app/api/v1/endpoints/attendance_task.py |  |
+| TODO | Attendance-portal/backend/app/api/v1/endpoints/auth.py |  |
+| TODO | Attendance-portal/backend/app/api/v1/endpoints/calendar_api.py |  |
+| TODO | Attendance-portal/backend/app/api/v1/endpoints/chatbot_api.py |  |
+| TODO | Attendance-portal/backend/app/api/v1/endpoints/compoff_api.py |  |
+| TODO | Attendance-portal/backend/app/api/v1/endpoints/contract_api.py |  |
+| TODO | Attendance-portal/backend/app/api/v1/endpoints/document_api.py |  |
+| TODO | Attendance-portal/backend/app/api/v1/endpoints/employee_api.py |  |
+| TODO | Attendance-portal/backend/app/api/v1/endpoints/hierarchy.py |  |
+| TODO | Attendance-portal/backend/app/api/v1/endpoints/leave_api.py |  |
+| TODO | Attendance-portal/backend/app/api/v1/endpoints/location.py |  |
+| TODO | Attendance-portal/backend/app/api/v1/endpoints/manager_api.py |  |
+| TODO | Attendance-portal/backend/app/api/v1/endpoints/monthly_routes.py |  |
+| TODO | Attendance-portal/backend/app/api/v1/endpoints/notification.py |  |
+| TODO | Attendance-portal/backend/app/api/v1/endpoints/otp_routes.py |  |
+| TODO | Attendance-portal/backend/app/api/v1/endpoints/payroll_api.py |  |
+| TODO | Attendance-portal/backend/app/api/v1/endpoints/policy_api.py |  |
+| TODO | Attendance-portal/backend/app/api/v1/endpoints/profile_api.py |  |
+| TODO | Attendance-portal/backend/app/api/v1/endpoints/regularization.py |  |
+| TODO | Attendance-portal/backend/app/api/v1/endpoints/regularization_api.py |  |
+| TODO | Attendance-portal/backend/app/api/v1/endpoints/resignation_api.py |  |
+| TODO | Attendance-portal/backend/app/api/v1/endpoints/tasks.py |  |
+| TODO | Attendance-portal/backend/app/api/v1/endpoints/tickets_api.py |  |
+| TODO | Attendance-portal/backend/app/api/v1/endpoints/users.py |  |
+| TODO | Attendance-portal/backend/app/api/v1/endpoints/work_location_api.py |  |
+| TODO | Attendance-portal/backend/app/assets/fonts/Poppins-Bold.ttf |  |
+| TODO | Attendance-portal/backend/app/assets/fonts/Poppins-Medium.ttf |  |
+| TODO | Attendance-portal/backend/app/assets/fonts/Poppins-Regular.ttf |  |
+| TODO | Attendance-portal/backend/app/assets/fonts/Poppins-SemiBold.ttf |  |
+| TODO | Attendance-portal/backend/app/core/config.py |  |
+| TODO | Attendance-portal/backend/app/core/constants.py |  |
+| TODO | Attendance-portal/backend/app/core/dependencies.py |  |
+| TODO | Attendance-portal/backend/app/core/exceptions.py |  |
+| TODO | Attendance-portal/backend/app/core/role_checker.py |  |
+| TODO | Attendance-portal/backend/app/core/security.py |  |
+| TODO | Attendance-portal/backend/app/core/storage.py |  |
+| TODO | Attendance-portal/backend/app/db/base.py |  |
+| TODO | Attendance-portal/backend/app/db/base_class.py |  |
+| TODO | Attendance-portal/backend/app/db/init_db.py |  |
+| TODO | Attendance-portal/backend/app/db/migrate_approvals.py |  |
+| TODO | Attendance-portal/backend/app/db/migrate_notifications.py |  |
+| TODO | Attendance-portal/backend/app/db/migrate_policy_metadata.py |  |
+| TODO | Attendance-portal/backend/app/db/migrate_work_locations.py |  |
+| TODO | Attendance-portal/backend/app/db/seed.py |  |
+| TODO | Attendance-portal/backend/app/db/session.py |  |
+| TODO | Attendance-portal/backend/app/db/table_manager.py |  |
+| TODO | Attendance-portal/backend/app/models/__init__.py |  |
+| TODO | Attendance-portal/backend/app/models/attendance.py |  |
+| TODO | Attendance-portal/backend/app/models/compoff_model.py |  |
+| TODO | Attendance-portal/backend/app/models/contract_model.py |  |
+| TODO | Attendance-portal/backend/app/models/document.py |  |
+| TODO | Attendance-portal/backend/app/models/leave.py |  |
+| TODO | Attendance-portal/backend/app/models/location.py |  |
+| TODO | Attendance-portal/backend/app/models/monthly_sheet_model.py |  |
+| TODO | Attendance-portal/backend/app/models/notification_model.py |  |
+| TODO | Attendance-portal/backend/app/models/organization_calendar.py |  |
+| TODO | Attendance-portal/backend/app/models/otp.py |  |
+| TODO | Attendance-portal/backend/app/models/payroll_model.py |  |
+| TODO | Attendance-portal/backend/app/models/policy_model.py |  |
+| TODO | Attendance-portal/backend/app/models/profile_model.py |  |
+| TODO | Attendance-portal/backend/app/models/regularization.py |  |
+| TODO | Attendance-portal/backend/app/models/resignation.py |  |
+| TODO | Attendance-portal/backend/app/models/resignation_model.py |  |
+| TODO | Attendance-portal/backend/app/models/role.py |  |
+| TODO | Attendance-portal/backend/app/models/task_model.py |  |
+| TODO | Attendance-portal/backend/app/models/ticket_model.py |  |
+| TODO | Attendance-portal/backend/app/models/user.py |  |
+| TODO | Attendance-portal/backend/app/models/work_location.py |  |
+| TODO | Attendance-portal/backend/app/repositories/attendance_repo.py |  |
+| TODO | Attendance-portal/backend/app/repositories/hierarchy_repo.py |  |
+| TODO | Attendance-portal/backend/app/repositories/location_repo.py |  |
+| TODO | Attendance-portal/backend/app/repositories/otp_repo.py |  |
+| TODO | Attendance-portal/backend/app/repositories/profile_repository.py |  |
+| TODO | Attendance-portal/backend/app/repositories/regularization_repo.py |  |
+| TODO | Attendance-portal/backend/app/repositories/task_repo.py |  |
+| TODO | Attendance-portal/backend/app/repositories/user_repo.py |  |
+| TODO | Attendance-portal/backend/app/schemas/add_emp_schema.py |  |
+| TODO | Attendance-portal/backend/app/schemas/attendance_schema.py |  |
+| TODO | Attendance-portal/backend/app/schemas/auth.py |  |
+| TODO | Attendance-portal/backend/app/schemas/daily_task_schema.py |  |
+| TODO | Attendance-portal/backend/app/schemas/hierarchy.py |  |
+| TODO | Attendance-portal/backend/app/schemas/leave.py |  |
+| TODO | Attendance-portal/backend/app/schemas/location.py |  |
+| TODO | Attendance-portal/backend/app/schemas/otp_schema.py |  |
+| TODO | Attendance-portal/backend/app/schemas/profile_schema.py |  |
+| TODO | Attendance-portal/backend/app/schemas/regularization.py |  |
+| TODO | Attendance-portal/backend/app/schemas/task.py |  |
+| TODO | Attendance-portal/backend/app/schemas/user.py |  |
+| TODO | Attendance-portal/backend/app/services/aicogni_service.py |  |
+| TODO | Attendance-portal/backend/app/services/attendance_service.py |  |
+| TODO | Attendance-portal/backend/app/services/auth_service.py |  |
+| TODO | Attendance-portal/backend/app/services/email_service.py |  |
+| TODO | Attendance-portal/backend/app/services/geo_service.py |  |
+| TODO | Attendance-portal/backend/app/services/graph_email_service.py |  |
+| TODO | Attendance-portal/backend/app/services/hierarchy_service.py |  |
+| TODO | Attendance-portal/backend/app/services/leave_service.py |  |
+| TODO | Attendance-portal/backend/app/services/location_service.py |  |
+| TODO | Attendance-portal/backend/app/services/notification_service.py |  |
+| TODO | Attendance-portal/backend/app/services/otp_service.py |  |
+| TODO | Attendance-portal/backend/app/services/payroll_service.py |  |
+| TODO | Attendance-portal/backend/app/services/policy_generator.py |  |
+| TODO | Attendance-portal/backend/app/services/policy_service.py |  |
+| TODO | Attendance-portal/backend/app/services/profile_service.py |  |
+| TODO | Attendance-portal/backend/app/services/regularization_service.py |  |
+| TODO | Attendance-portal/backend/app/services/task_service.py |  |
+| TODO | Attendance-portal/backend/app/services/teams_notifier.py |  |
+| TODO | Attendance-portal/backend/app/services/tickets_service.py |  |
+| TODO | Attendance-portal/backend/app/services/user_service.py |  |
+| TODO | Attendance-portal/backend/app/utils/excel_generator.py |  |
+| TODO | Attendance-portal/backend/app/utils/excel_utils.py |  |
+| SKIPPED | Attendance-portal/backend/logs/hrms_errors.log | generated runtime log or output text |
+| TODO | Attendance-portal/backend/tests/test_attendance.py |  |
+| TODO | Attendance-portal/backend/tests/test_auth.py |  |
+| TODO | Attendance-portal/backend/tests/test_auth_security.py |  |
+| TODO | Attendance-portal/backend/tests/test_regularization.py |  |
+| TODO | Attendance-portal/backend/tests/test_tasks.py |  |
+| TODO | Attendance-portal/backend/tests/test_users.py |  |
+| SKIPPED | Attendance-portal/backend/uploads/03f3e08b-9538-4c13-a017-b40b3694b7e4.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/0b194f8c-a51b-42ab-88bc-e8bc6cf73651.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/0d29559e-a170-44d5-a2da-d5c86c27ddb6.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/0de07847-2d6e-4b33-b4bf-5f975f64259f.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/190cdcf8-18c3-4f14-87f2-e71f40bed1f8.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/1bb3864c-89b4-45a5-a75f-9a51682a65d7.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/1d06e07e-35c9-4039-8cd5-d034085fa0ea.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/298f161a-2852-46b9-87b4-1a43cfca30b1.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/325e561c-c34d-408a-b239-3bb16c008b6c.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/341fc292-576f-4fe6-868c-990b928b245f.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/354b6f38-c628-494c-bec1-b7de92fc9d88.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/35d148e0-39a8-43fe-88ac-6f0393045115.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/3895f291-170a-4a7e-928f-a28cef7e8737.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/3e39cf8d-8879-422b-9795-c3383f39bc6b.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/43242788-d16c-4ce3-b38f-83db00fc39db.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/4bd004d2-3157-4bd3-b0ad-735ab93e9194.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/4c9f89a6-edf6-4282-ad6f-ba341ca5e60a.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/50925f63-26e5-43b4-a7a3-cc1f88c2e698.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/595d726f-b0c2-4b76-ab0e-e242b68d8fea.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/5bdd43de-b1cc-4d91-b416-e3616d9278e3.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/64b13b78-a792-4ac7-8868-c548ac86a5f7.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/6b793f2a-5991-4097-9301-a8f8baab66b2.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/6e60a1b4-ed64-4a93-b142-3f5f13bc3e88.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/816b985c-0c89-4f62-96c3-71efbe444f40.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/81f20a40-3cec-4aa1-a747-3a223d5e08b1.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/916bc3ed-fc97-4a09-ae9f-967c5dde65c7.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/92cdaa6c-2c7c-4f1e-9841-698b53719aca.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/96317ff0-a3f5-4b7e-9c3a-91b4f73a176a.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/9c5f66af-f4db-4bac-aac6-1ec6dd7fda12.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Abhishek_10April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Abhishek_11April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Abhishek_15April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Abhishek_16April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Kevin_09April_out.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Kevin_10April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Krishna_02May_in.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Krishna_05May_in.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Krishna_10April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Krishna_10April_out.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Krishna_11April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Krishna_13April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Krishna_13April_out.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Krishna_14April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Krishna_14April_out.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Krishna_15April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Krishna_15April_out.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Krishna_16April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Krishna_17April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Krishna_18April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Krishna_20April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Krishna_21April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Krishna_27April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Krishna_28April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Krishna_29April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Krishna_30April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Media (31).jfif | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Media (32).jfif | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Shravani_14April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Shravani_15April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Shravani_16April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Shravani_17April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Shravani_17April_out.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Shravani_20April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Shravani_24April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Shravani_28April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Vaishnavi_02May_in.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Vaishnavi_09April_out.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Vaishnavi_10April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Vaishnavi_11April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Vaishnavi_11April_out.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Vaishnavi_13April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Vaishnavi_13April_out.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Vaishnavi_14April_out.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Vaishnavi_15April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Vaishnavi_15April_out.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Vaishnavi_17April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Vaishnavi_18April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Vaishnavi_20April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Vaishnavi_20April_out.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Vaishnavi_21April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Vaishnavi_27April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Vishwaja_10April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Vishwaja_10April_out.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Vishwaja_11April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Vishwaja_15April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Vishwaja_16April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Vishwaja_18April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Vishwaja_23April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Vishwaja_29April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Vivek_09April_out.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Vivek_10April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Vivek_11April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Vivek_21April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Vivek_22April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Vivek_23April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/Vivek_29April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/ac5cf39f-6ecf-423a-b5d2-29e417edd5fb.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/ae26a6d7-6d22-4d68-8827-c571af220b7c.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/c44585a5-54e4-4899-b305-3224d0bd273f.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/cbed463c-fe02-4135-910f-3de4a56490ba.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/cc9e2fc1-dfac-4e2d-bc4b-76b13a3a49de.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/ce548d8a-4cf3-4071-80da-b061f702928e.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/d705acf6-92f1-40dc-983d-61077142bea3.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/df71a74f-8c5a-4180-b53d-f6a163e313c6.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/e0abd855-f0c6-4024-bd31-a1077afc4be7.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/e34f9a87-c1b5-4c40-9909-26841cb22d8c.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/eeb46a37-9657-4b32-96d5-e7d14817aab4.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/ef2ce1eb-d03b-458a-9ba0-f7232b1cfbbc.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/f4656862-c578-4f90-86f6-8c26ea486541.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/f4c7e39b-d903-4d2b-9885-e02fa0db94aa.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/fd485479-3bfa-4ec3-b377-81c6fdb24526.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_ADM003_20260928_111926_966077.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_ADM003_20260928_111934_310893.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_ADM003_20260929_151252_054378.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_ADM003_20260929_151254_554959.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_ADM003_20260930_105949_885279.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_ADM003_20261006_120720_652887.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_ADM003_20261006_142633_582098.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_EMP003_20261005_003624_788080.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_EMP003_20261005_004046_359329.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE087_20261102_222354_269856.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE087_20261103_092951_948881.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE087_20261103_223311_939420.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE087_20261105_103052_792673.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE087_20261105_215615_496268.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE087_20261106_094141_180152.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE087_20261106_211146_737080.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE087_20261107_092200_731240.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE087_20261109_131609_457507.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE087_20261112_093839_610525.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE087_20261113_103335_678628.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE087_20261113_223114_089494.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE087_20261114_095829_104440.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE109_20261104_111835_273026.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE109_20261104_194354_665453.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE109_20261105_103621_454522.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE109_20261106_104215_477853.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE109_20261109_135007_652816.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE109_20261113_112228_724524.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE109_20261114_121007_072700.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE120_20261102_183855_262976.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE120_20261103_091836_501462.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE120_20261103_193420_944187.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE120_20261104_093902_649040.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE120_20261104_202652_030001.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE120_20261105_092913_821357.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE120_20261105_195840_627795.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE120_20261106_091605_732118.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE120_20261106_184713_191557.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE120_20261112_091318_895816.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE145_20261102_190223_392855.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE145_20261103_104008_154019.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE145_20261104_195714_582859.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE145_20261105_104616_757216.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE164_20261006_144516_041291.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE164_20261006_150714_667174.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE164_20261007_153140_403335.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE164_20261007_153148_582252.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE164_20261007_155238_990304.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE164_20261007_170056_671081.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE164_20261102_195042_469322.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE164_20261103_104644_451336.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE164_20261103_201605_556232.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE164_20261105_092549_897093.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE164_20261105_203015_296511.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE164_20261106_100218_397837.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE164_20261107_104413_754675.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE173_20261102_195103_225022.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE173_20261103_111732_762754.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE173_20261103_204820_837993.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE173_20261104_200151_018553.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE173_20261105_102023_520569.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE173_20261105_194320_350942.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE173_20261106_104259_313173.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE173_20261107_114550_801736.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE173_20261112_104347_109712.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE173_20261112_195350_786371.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE173_20261113_111543_312165.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE173_20261113_201845_205277.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE175_20261102_190152_843991.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE175_20261103_103433_937339.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE175_20261103_202831_245659.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE175_20261104_194338_428833.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE175_20261105_104219_454948.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE175_20261106_113907_587584.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE199_20261102_213404_369387.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE199_20261103_080152_450251.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE199_20261103_204733_345154.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE199_20261104_202246_941693.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE199_20261105_200014_910580.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE199_20261106_084646_804594.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE199_20261112_081700_545906.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE199_20261112_210823_687011.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE199_20261126_201107_599707.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE207_20261102_184513_585729.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE207_20261103_094908_062627.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE207_20261103_184933_567202.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE207_20261105_094443_572957.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE207_20261105_184521_576391.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE207_20261106_095235_987865.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE207_20261107_105311_240861.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE207_20261112_095704_569228.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE207_20261112_185339_817853.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE207_20261113_111729_718913.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE209_20261102_192044_091757.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE209_20261105_114734_207971.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE209_20261105_204900_275927.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE209_20261106_110642_731648.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE209_20261107_101748_920336.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE209_20261112_095808_923439.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE209_20261112_190308_392002.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE209_20261113_112636_337015.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE210_20261113_085011_643755.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE210_20261113_183859_394437.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE214_20261103_090729_482330.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE214_20261105_115940_280051.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE214_20261106_105732_220549.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE214_20261113_104142_597666.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE214_20261114_103825_930604.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE214_20261116_121509_473290.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE214_20261116_121542_901061.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE214_20261117_124745_067198.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE214_20261127_115728_810518.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE216_20261103_114202_253684.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE216_20261104_093802_829380.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE216_20261105_135004_988773.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE216_20261106_095444_641274.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE219_20261104_093755_860086.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE219_20261104_194253_646062.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE219_20261105_093443_068837.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE219_20261105_191444_613627.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE219_20261106_094212_348037.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE222_20261103_085918_640249.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE222_20261104_093632_829370.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE222_20261106_100553_007777.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE222_20261106_194348_327903.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE222_20261107_092125_967439.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE222_20261112_101714_110733.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE222_20261113_093856_258541.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE222_20261116_121549_811607.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE222_20261117_124742_598421.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE223_20261102_212535_064074.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE223_20261103_101104_580601.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE223_20261103_222748_470017.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE223_20261105_135930_098367.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE223_20261106_112156_904162.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE223_20261106_195948_051545.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE223_20261107_102046_702486.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE223_20261107_194252_638486.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE223_20261112_132028_291535.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE223_20261113_100208_725818.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE223_20261114_092129_940093.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE223_20261116_121604_824273.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE224_20261102_194428_086712.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE224_20261103_101949_898107.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE224_20261103_192348_728539.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE224_20261105_113514_049662.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE224_20261105_203823_062715.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE224_20261106_103944_232803.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE224_20261106_212533_039402.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE224_20261107_103006_574643.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE224_20261112_111611_031259.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE224_20261113_112040_046565.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE231_20261102_184948_598333.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE231_20261103_083628_904173.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE231_20261103_180537_861591.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE233_20261102_184003_811096.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE233_20261103_093225_739141.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE233_20261103_183754_172635.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE233_20261105_093317_224744.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE233_20261105_203000_451093.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE233_20261106_092828_190129.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE234_20261102_185741_069867.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE234_20261103_094910_777313.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE234_20261103_185007_228895.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE234_20261105_094329_195796.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE234_20261105_184541_358141.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE234_20261106_094317_718176.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE234_20261106_185517_592045.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE234_20261107_094605_314535.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE234_20261112_094905_323948.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE234_20261112_185102_991066.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE234_20261113_094734_226495.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE234_20261113_185125_520296.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE234_20261127_094235_482613.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE235_20261103_095123_829301.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE235_20261103_190015_966343.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE235_20261105_095815_609810.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE235_20261105_190148_087348.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE235_20261106_095436_231549.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE235_20261106_172127_648664.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE235_20261112_094610_769023.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE235_20261112_185117_180130.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE235_20261113_095446_277751.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE238_20261103_091949_232977.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE238_20261104_093243_715974.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE238_20261105_101320_417368.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE238_20261106_084013_353217.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE239_20261104_111842_331522.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE239_20261105_105450_226688.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE239_20261105_105502_024131.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE239_20261105_105553_849267.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE239_20261105_105602_795681.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE239_20261109_134924_104096.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE239_20261113_084849_009860.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE239_20261113_175310_764632.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE239_20261114_082650_742503.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE239_20261114_181311_573388.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE239_20261116_121403_969015.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE243_20261102_182652_145064.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE243_20261103_084313_051198.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE243_20261103_190730_275708.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE243_20261104_093616_100214.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE243_20261104_190809_304938.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE243_20261105_085820_190630.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE243_20261105_184235_075629.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE243_20261106_090234_299985.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE247_20261102_180834_467176.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE247_20261103_083657_534203.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE247_20261103_193009_009514.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE247_20261105_091210_520339.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE247_20261105_183009_733109.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE247_20261106_083648_303455.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE247_20261106_190407_506948.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE247_20261112_085444_362848.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE247_20261112_181647_289987.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE247_20261113_084126_314202.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE247_20261113_181727_959740.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE247_20261114_091654_499119.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE248_20261102_184249_579715.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE248_20261103_101041_958218.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE248_20261103_191329_746038.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE248_20261104_112508_470768.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE248_20261105_085710_049627.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE248_20261105_193927_900903.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE248_20261106_093633_995057.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE248_20261106_201218_489051.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE248_20261107_101119_520005.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE248_20261112_091908_524571.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE248_20261113_093551_559118.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE248_20261113_183757_754672.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE248_20261114_135545_551443.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE248_20261116_121707_594932.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE248_20261117_124756_571084.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE249_20260928_105236_550208.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE249_20260928_105250_449403.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE249_20260929_113848_266584.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE249_20260929_113908_545168.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE252_20261109_124817_443332.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE252_20261112_081533_305163.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE252_20261114_133949_259107.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE252_20261116_in.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE252_20261116_out.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE252_20261121_in.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE252_20261121_out.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE252_20261210_102303_081359.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE252_20261210_102324_525187.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE255_20261102_184539_295574.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE255_20261104_090935_153430.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE255_20261104_183203_804851.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE255_20261105_093556_619978.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE255_20261105_185007_086487.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE255_20261106_092832_412285.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE255_20261106_182847_397489.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE255_20261107_090417_374331.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE255_20261112_093232_381693.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE255_20261112_183626_331104.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE257_20261102_203951_274686.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE257_20261103_121434_131967.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE257_20261103_201602_715110.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE257_20261104_120723_656922.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE257_20261104_200734_162953.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE855_20261004_193235_799898.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE855_20261004_194555_577287.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE855_20261005_004605_056734.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE855_20261005_004625_186129.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE855_20261006_004245_168777.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE883_20261004_184203_473999.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE883_20261004_184238_279044.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/punch_LE883_20261006_104222_689092.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/documents/b5d02a11-a055-4f35-9b2a-762ecb54790d.pdf | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/policies/96202b72da964f9ca720e08bc9175d1b_test_policy.pdf | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/policies/Laesfera Automation Task2.pdf | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/policies/code_of_conduct.pdf | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/profiles/profile_LE201.jfif | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/profiles/profile_LE201.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/profiles/profile_LE201.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/profiles/profile_LE211.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/profiles/profile_LE216.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/profiles/profile_LE217.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/profiles/profile_LE218.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/profiles/profile_LE218.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/profiles/profile_LE219.jfif | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/profiles/profile_LE219.jpeg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/profiles/profile_LE219.jpg | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/profiles/profile_LE219.png | uploaded user/runtime media asset |
+| SKIPPED | Attendance-portal/backend/uploads/profiles/profile_LE222.jpg | uploaded user/runtime media asset |
+| TODO | Frontend/hrms-frontend/.env |  |
+| TODO | Frontend/hrms-frontend/.env.example |  |
+| TODO | Frontend/hrms-frontend/.gitignore |  |
+| SKIPPED | Frontend/hrms-frontend/INTEGRATION.md | markdown/license documentation |
+| SKIPPED | Frontend/hrms-frontend/README.md | markdown/license documentation |
+| TODO | Frontend/hrms-frontend/eslint.config.js |  |
+| TODO | Frontend/hrms-frontend/index.html |  |
+| SKIPPED | Frontend/hrms-frontend/package-lock.json | lock file |
+| TODO | Frontend/hrms-frontend/package.json |  |
+| TODO | Frontend/hrms-frontend/vercel.json |  |
+| TODO | Frontend/hrms-frontend/vite.config.js |  |
+| TODO | Frontend/hrms-frontend/public/_redirects |  |
+| SKIPPED | Frontend/hrms-frontend/public/dashboard-banner-illustration.png | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/public/dashboard-birthday-illustration.png | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/public/device-registration-empty.jpg | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/public/favicon.svg | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/public/hero-3d-clean.png | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/public/icons.svg | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/public/laesfera_full_logo.png | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/public/laesfera_logo_white.png | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/public/login-master-reference.png | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/03f3e08b-9538-4c13-a017-b40b3694b7e4.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/0b194f8c-a51b-42ab-88bc-e8bc6cf73651.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/0d29559e-a170-44d5-a2da-d5c86c27ddb6.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/0de07847-2d6e-4b33-b4bf-5f975f64259f.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/190cdcf8-18c3-4f14-87f2-e71f40bed1f8.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/1bb3864c-89b4-45a5-a75f-9a51682a65d7.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/1d06e07e-35c9-4039-8cd5-d034085fa0ea.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/298f161a-2852-46b9-87b4-1a43cfca30b1.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/325e561c-c34d-408a-b239-3bb16c008b6c.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/341fc292-576f-4fe6-868c-990b928b245f.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/354b6f38-c628-494c-bec1-b7de92fc9d88.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/35d148e0-39a8-43fe-88ac-6f0393045115.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/3895f291-170a-4a7e-928f-a28cef7e8737.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/3e39cf8d-8879-422b-9795-c3383f39bc6b.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/43242788-d16c-4ce3-b38f-83db00fc39db.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/4bd004d2-3157-4bd3-b0ad-735ab93e9194.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/4c9f89a6-edf6-4282-ad6f-ba341ca5e60a.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/50925f63-26e5-43b4-a7a3-cc1f88c2e698.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/595d726f-b0c2-4b76-ab0e-e242b68d8fea.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/5bdd43de-b1cc-4d91-b416-e3616d9278e3.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/64b13b78-a792-4ac7-8868-c548ac86a5f7.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/6b793f2a-5991-4097-9301-a8f8baab66b2.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/6e60a1b4-ed64-4a93-b142-3f5f13bc3e88.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/816b985c-0c89-4f62-96c3-71efbe444f40.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/81f20a40-3cec-4aa1-a747-3a223d5e08b1.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/916bc3ed-fc97-4a09-ae9f-967c5dde65c7.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/92cdaa6c-2c7c-4f1e-9841-698b53719aca.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/96317ff0-a3f5-4b7e-9c3a-91b4f73a176a.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/9c5f66af-f4db-4bac-aac6-1ec6dd7fda12.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Abhishek_10April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Abhishek_11April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Abhishek_15April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Abhishek_16April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Kevin_09April_out.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Kevin_10April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Krishna_02May_in.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Krishna_05May_in.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Krishna_10April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Krishna_10April_out.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Krishna_11April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Krishna_13April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Krishna_13April_out.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Krishna_14April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Krishna_14April_out.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Krishna_15April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Krishna_15April_out.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Krishna_16April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Krishna_17April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Krishna_18April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Krishna_20April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Krishna_21April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Krishna_27April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Krishna_28April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Krishna_29April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Krishna_30April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Shravani_14April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Shravani_15April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Shravani_16April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Shravani_17April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Shravani_17April_out.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Shravani_20April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Shravani_24April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Shravani_28April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Vaishnavi_02May_in.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Vaishnavi_09April_out.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Vaishnavi_10April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Vaishnavi_11April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Vaishnavi_11April_out.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Vaishnavi_13April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Vaishnavi_13April_out.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Vaishnavi_14April_out.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Vaishnavi_15April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Vaishnavi_15April_out.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Vaishnavi_17April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Vaishnavi_18April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Vaishnavi_20April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Vaishnavi_20April_out.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Vaishnavi_21April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Vaishnavi_27April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Vishwaja_10April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Vishwaja_10April_out.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Vishwaja_11April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Vishwaja_15April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Vishwaja_16April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Vishwaja_18April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Vishwaja_23April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Vishwaja_29April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Vivek_09April_out.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Vivek_10April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Vivek_11April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Vivek_21April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Vivek_22April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Vivek_23April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/Vivek_29April_in.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/ac5cf39f-6ecf-423a-b5d2-29e417edd5fb.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/ae26a6d7-6d22-4d68-8827-c571af220b7c.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/c44585a5-54e4-4899-b305-3224d0bd273f.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/cbed463c-fe02-4135-910f-3de4a56490ba.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/cc9e2fc1-dfac-4e2d-bc4b-76b13a3a49de.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/ce548d8a-4cf3-4071-80da-b061f702928e.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/d705acf6-92f1-40dc-983d-61077142bea3.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/df71a74f-8c5a-4180-b53d-f6a163e313c6.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/e0abd855-f0c6-4024-bd31-a1077afc4be7.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/e34f9a87-c1b5-4c40-9909-26841cb22d8c.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/eeb46a37-9657-4b32-96d5-e7d14817aab4.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/ef2ce1eb-d03b-458a-9ba0-f7232b1cfbbc.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/f4656862-c578-4f90-86f6-8c26ea486541.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/f4c7e39b-d903-4d2b-9885-e02fa0db94aa.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/fd485479-3bfa-4ec3-b377-81c6fdb24526.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/documents/b5d02a11-a055-4f35-9b2a-762ecb54790d.pdf | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/policies/Laesfera Automation Task2.pdf | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/profiles/profile_LE201.jfif | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/profiles/profile_LE201.jpg | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/profiles/profile_LE201.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/profiles/profile_LE211.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/profiles/profile_LE216.jpg | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/profiles/profile_LE217.jpg | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/profiles/profile_LE218.jpg | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/profiles/profile_LE218.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/profiles/profile_LE219.jfif | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/profiles/profile_LE219.jpeg | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/profiles/profile_LE219.jpg | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/profiles/profile_LE219.png | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/public/uploads/profiles/profile_LE222.jpg | uploaded user/runtime media asset |
+| SKIPPED | Frontend/hrms-frontend/scratch/all_1024x768.png | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/scratch/all_1280x800.png | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/scratch/all_1366x768.png | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/scratch/all_1440x900.png | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/scratch/all_320x568.png | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/scratch/all_360x640.png | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/scratch/all_375x667.png | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/scratch/all_390x844.png | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/scratch/all_414x896.png | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/scratch/all_430x932.png | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/scratch/all_768x1024.png | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/scratch/all_820x1180.png | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/scratch/all_912x1368.png | image/icon asset |
+| TODO | Frontend/hrms-frontend/scratch/check-badges.mjs |  |
+| TODO | Frontend/hrms-frontend/scratch/check_desktop_search.mjs |  |
+| TODO | Frontend/hrms-frontend/scratch/check_flex.mjs |  |
+| TODO | Frontend/hrms-frontend/scratch/check_row2.mjs |  |
+| TODO | Frontend/hrms-frontend/scratch/check_select.mjs |  |
+| SKIPPED | Frontend/hrms-frontend/scratch/current_desktop.png | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/scratch/current_mobile.png | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/scratch/desktop_range_mode.png | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/scratch/mobile_range_mode.png | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/scratch/resp_320.png | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/scratch/resp_320_fixed.png | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/scratch/resp_360.png | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/scratch/resp_375.png | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/scratch/resp_390.png | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/scratch/resp_412.png | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/scratch/resp_430.png | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/scratch/screenshot_320x568.png | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/scratch/screenshot_360x640.png | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/scratch/screenshot_375x667.png | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/scratch/screenshot_390x844.png | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/scratch/screenshot_414x896.png | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/scratch/screenshot_fixed_360x640.png | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/scratch/screenshot_fixed_390x844.png | image/icon asset |
+| TODO | Frontend/hrms-frontend/scratch/test-two-sections.mjs |  |
+| TODO | Frontend/hrms-frontend/scratch/test_320.mjs |  |
+| TODO | Frontend/hrms-frontend/scratch/test_comprehensive.mjs |  |
+| TODO | Frontend/hrms-frontend/scratch/test_indicator.mjs |  |
+| SKIPPED | Frontend/hrms-frontend/scratch/test_indicator_mobile.png | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/scratch/test_indicator_mobile_pos.png | image/icon asset |
+| TODO | Frontend/hrms-frontend/scratch/test_logs_view.mjs |  |
+| TODO | Frontend/hrms-frontend/scratch/verify-all.mjs |  |
+| TODO | Frontend/hrms-frontend/scratch/verify-fixed.mjs |  |
+| TODO | Frontend/hrms-frontend/src/App.css |  |
+| TODO | Frontend/hrms-frontend/src/App.jsx |  |
+| TODO | Frontend/hrms-frontend/src/index.css |  |
+| TODO | Frontend/hrms-frontend/src/main.jsx |  |
+| SKIPPED | Frontend/hrms-frontend/src/assets/punch_in_3d.png | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/src/assets/punch_in_hero_3d.jpg | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/src/assets/punch_out_3d.png | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/src/assets/punch_out_hero_3d.jpg | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/src/assets/react.svg | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/src/assets/vite.svg | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/src/assets/img/4ae830ae-a239-4129-8b15-fd55ae2c8a11.png | image/icon asset |
+| TODO | Frontend/hrms-frontend/src/assets/img/ProfileImage.jfif |  |
+| SKIPPED | Frontend/hrms-frontend/src/assets/img/attendance-hero-reference.png | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/src/assets/img/device-registration-empty.jpg | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/src/assets/img/laesfera_full_logo.png | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/src/assets/img/laesfera_logo_white.png | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/src/assets/img/leave-balances-empty.jpg | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/src/assets/img/loginImg.jpg | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/src/assets/img/logo.png | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/src/assets/img/manager-login-3d.jpg | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/src/assets/img/manager-login-left-hd.png | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/src/assets/img/manager-login-left-mock.png | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/src/assets/img/manager-login-right-ref.png | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/src/assets/img/nav_img.png | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/src/assets/img/not_found.jpg | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/src/assets/img/profile_banner.png | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/src/assets/img/profile_img.jpg | image/icon asset |
+| TODO | Frontend/hrms-frontend/src/components/ChangePasswordModal.css |  |
+| TODO | Frontend/hrms-frontend/src/components/ChangePasswordModal.jsx |  |
+| TODO | Frontend/hrms-frontend/src/components/PayslipDocument.css |  |
+| TODO | Frontend/hrms-frontend/src/components/PayslipDocument.jsx |  |
+| TODO | Frontend/hrms-frontend/src/components/TopRightMenu.css |  |
+| TODO | Frontend/hrms-frontend/src/components/TopRightMenu.jsx |  |
+| TODO | Frontend/hrms-frontend/src/components/ApprovalProgress/ApprovalProgress.css |  |
+| TODO | Frontend/hrms-frontend/src/components/ApprovalProgress/ApprovalProgress.jsx |  |
+| TODO | Frontend/hrms-frontend/src/components/Chatbot/HRMSChatbot.css |  |
+| TODO | Frontend/hrms-frontend/src/components/Chatbot/HRMSChatbot.jsx |  |
+| TODO | Frontend/hrms-frontend/src/components/bottomnav/AdminBottomNav.css |  |
+| TODO | Frontend/hrms-frontend/src/components/bottomnav/AdminBottomNav.jsx |  |
+| TODO | Frontend/hrms-frontend/src/components/header/DashboardHeader.css |  |
+| TODO | Frontend/hrms-frontend/src/components/header/DashboardHeader.jsx |  |
+| TODO | Frontend/hrms-frontend/src/components/payroll/CustomDropdown.jsx |  |
+| TODO | Frontend/hrms-frontend/src/components/payroll/PayrollUIFix.css |  |
+| TODO | Frontend/hrms-frontend/src/components/sidebar/Sidebar.jsx |  |
+| TODO | Frontend/hrms-frontend/src/components/sidebar/Sidebar_emp.jsx |  |
+| TODO | Frontend/hrms-frontend/src/components/sidebar/sidebar.css |  |
+| TODO | Frontend/hrms-frontend/src/components/sidebar/sidebar_emp.css |  |
+| TODO | Frontend/hrms-frontend/src/components/sidebar/sidebar_tl.jsx |  |
+| TODO | Frontend/hrms-frontend/src/components/ui/BentoGridDashboard.css |  |
+| TODO | Frontend/hrms-frontend/src/components/ui/BentoGridDashboard.jsx |  |
+| TODO | Frontend/hrms-frontend/src/components/ui/CommandPalette.css |  |
+| TODO | Frontend/hrms-frontend/src/components/ui/CommandPalette.jsx |  |
+| TODO | Frontend/hrms-frontend/src/components/ui/CustomDatePicker.css |  |
+| TODO | Frontend/hrms-frontend/src/components/ui/CustomDatePicker.jsx |  |
+| TODO | Frontend/hrms-frontend/src/components/ui/CustomSelect.css |  |
+| TODO | Frontend/hrms-frontend/src/components/ui/CustomSelect.jsx |  |
+| TODO | Frontend/hrms-frontend/src/components/ui/SearchInput.css |  |
+| TODO | Frontend/hrms-frontend/src/components/ui/SearchInput.jsx |  |
+| TODO | Frontend/hrms-frontend/src/components/ui/SlideOverDrawer.css |  |
+| TODO | Frontend/hrms-frontend/src/components/ui/SlideOverDrawer.jsx |  |
+| TODO | Frontend/hrms-frontend/src/components/ui/index.jsx |  |
+| TODO | Frontend/hrms-frontend/src/components/ui/ui.css |  |
+| TODO | Frontend/hrms-frontend/src/config/authConfig.js |  |
+| TODO | Frontend/hrms-frontend/src/hooks/useIdleTimeout.js |  |
+| TODO | Frontend/hrms-frontend/src/manager-portal/auth/ManagerAuthContext.jsx |  |
+| TODO | Frontend/hrms-frontend/src/manager-portal/auth/ManagerProtectedRoute.jsx |  |
+| TODO | Frontend/hrms-frontend/src/manager-portal/auth/managerAuthService.js |  |
+| TODO | Frontend/hrms-frontend/src/manager-portal/components/ManagerAttendanceDetailsCard.jsx |  |
+| TODO | Frontend/hrms-frontend/src/manager-portal/components/ManagerBadge.jsx |  |
+| TODO | Frontend/hrms-frontend/src/manager-portal/components/ManagerCalendarView.jsx |  |
+| TODO | Frontend/hrms-frontend/src/manager-portal/components/ManagerModal.jsx |  |
+| TODO | Frontend/hrms-frontend/src/manager-portal/components/ManagerSelect.jsx |  |
+| TODO | Frontend/hrms-frontend/src/manager-portal/components/ManagerStatCard.css |  |
+| TODO | Frontend/hrms-frontend/src/manager-portal/components/ManagerStatCard.jsx |  |
+| TODO | Frontend/hrms-frontend/src/manager-portal/components/ManagerTable.jsx |  |
+| TODO | Frontend/hrms-frontend/src/manager-portal/components/ManagerToast.css |  |
+| TODO | Frontend/hrms-frontend/src/manager-portal/components/ManagerToast.jsx |  |
+| TODO | Frontend/hrms-frontend/src/manager-portal/layouts/ManagerBottomNav.css |  |
+| TODO | Frontend/hrms-frontend/src/manager-portal/layouts/ManagerBottomNav.jsx |  |
+| TODO | Frontend/hrms-frontend/src/manager-portal/layouts/ManagerHeader.jsx |  |
+| TODO | Frontend/hrms-frontend/src/manager-portal/layouts/ManagerLayout.css |  |
+| TODO | Frontend/hrms-frontend/src/manager-portal/layouts/ManagerLayout.jsx |  |
+| TODO | Frontend/hrms-frontend/src/manager-portal/layouts/ManagerSidebar.jsx |  |
+| TODO | Frontend/hrms-frontend/src/manager-portal/pages/approvals/Approvals.css |  |
+| TODO | Frontend/hrms-frontend/src/manager-portal/pages/approvals/LeaveApprovals.jsx |  |
+| TODO | Frontend/hrms-frontend/src/manager-portal/pages/approvals/RegularizationApprovals.jsx |  |
+| TODO | Frontend/hrms-frontend/src/manager-portal/pages/attendance/AttendanceLogs.css |  |
+| TODO | Frontend/hrms-frontend/src/manager-portal/pages/attendance/AttendanceLogs.jsx |  |
+| TODO | Frontend/hrms-frontend/src/manager-portal/pages/attendance/AttendancePages.css |  |
+| TODO | Frontend/hrms-frontend/src/manager-portal/pages/attendance/AttendanceRecords.css |  |
+| TODO | Frontend/hrms-frontend/src/manager-portal/pages/attendance/AttendanceRecords.jsx |  |
+| TODO | Frontend/hrms-frontend/src/manager-portal/pages/attendance/LiveAttendance.css |  |
+| TODO | Frontend/hrms-frontend/src/manager-portal/pages/attendance/TeamAttendance.jsx |  |
+| TODO | Frontend/hrms-frontend/src/manager-portal/pages/auth/ManagerAuth.css |  |
+| TODO | Frontend/hrms-frontend/src/manager-portal/pages/auth/ManagerLoginPage.css |  |
+| TODO | Frontend/hrms-frontend/src/manager-portal/pages/auth/ManagerLoginPage.jsx |  |
+| TODO | Frontend/hrms-frontend/src/manager-portal/pages/auth/ManagerOtpPage.jsx |  |
+| TODO | Frontend/hrms-frontend/src/manager-portal/pages/dashboard/ManagerDashboard.css |  |
+| TODO | Frontend/hrms-frontend/src/manager-portal/pages/dashboard/ManagerDashboard.jsx |  |
+| TODO | Frontend/hrms-frontend/src/manager-portal/pages/profile/ManagerChangePassword.jsx |  |
+| TODO | Frontend/hrms-frontend/src/manager-portal/pages/profile/ManagerNotifications.jsx |  |
+| TODO | Frontend/hrms-frontend/src/manager-portal/pages/profile/ManagerProfile.jsx |  |
+| TODO | Frontend/hrms-frontend/src/manager-portal/pages/profile/ManagerSettings.jsx |  |
+| TODO | Frontend/hrms-frontend/src/manager-portal/pages/profile/ProfilePages.css |  |
+| TODO | Frontend/hrms-frontend/src/manager-portal/pages/reports/AttendanceReports.jsx |  |
+| TODO | Frontend/hrms-frontend/src/manager-portal/pages/reports/Reports.css |  |
+| TODO | Frontend/hrms-frontend/src/manager-portal/pages/schedule/Schedule.css |  |
+| TODO | Frontend/hrms-frontend/src/manager-portal/pages/schedule/ShiftManagement.jsx |  |
+| TODO | Frontend/hrms-frontend/src/manager-portal/pages/schedule/TeamCalendar.css |  |
+| TODO | Frontend/hrms-frontend/src/manager-portal/pages/schedule/TeamCalendar.jsx |  |
+| TODO | Frontend/hrms-frontend/src/manager-portal/pages/team/Team.css |  |
+| TODO | Frontend/hrms-frontend/src/manager-portal/pages/team/TeamMemberDetail.jsx |  |
+| TODO | Frontend/hrms-frontend/src/manager-portal/pages/team/TeamMembers.jsx |  |
+| TODO | Frontend/hrms-frontend/src/manager-portal/routes/ManagerRoutes.jsx |  |
+| TODO | Frontend/hrms-frontend/src/manager-portal/services/managerApiService.js |  |
+| TODO | Frontend/hrms-frontend/src/manager-portal/styles/manager-theme.css |  |
+| SKIPPED | Frontend/hrms-frontend/src/pages/Login.zip | binary or database file |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/AdminAttendanceRecords.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/AdminAttendanceRecords.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/AdminEmployeeAttendanceCalendar.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/AdminLogin.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/AdminLogin.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/AdminManagerTeamView.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/AdminManagerTeamView.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/AdminManagersList.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/AdminManagersList.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/AdminNotificationsPage.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/AdminNotificationsPage.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/AlertPage.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/AlertPage.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/AllEmpAttendance.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/AllEmpAttendance.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/AllTickets.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/AllTickets.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/AttendanceDateDetailsModal.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/AttendanceDateDetailsModal.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/CompOffs.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/CompOffs.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/Dashboard.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/Dashboard.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/DashboardInfoPage.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/DashboardInfoPage.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/DeviceRegistration.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/DeviceRegistration.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/EmployeeDirectory.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/EmployeeDirectory.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/EmployeeProfile.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/EmployeeProfile.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/EmployeeProfileDetails.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/EmployeeProfileDetails.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/EmployeeReferral.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/EmployeeReferral.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/EmployeeTimesheetDetail.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/EmployeeTimesheetDetail.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/EmploymentContracts.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/EventsPage.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/EventsPage.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/FaqPage.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/FaqPage.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/GeoLocationMaster.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/GeoLocationMaster.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/Investments.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/Investments.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/LeaveBalances.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/LeaveBalances.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/LeaveManagementSettings.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/LeaveManagementSettings.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/Leaveapplication.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/Leaveapplication.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/OrganizationTree.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/OrganizationTree.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/PendingRequests.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/PendingRequests.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/ProcessAlerts.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/ProcessAlerts.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/ReferralRecords.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/ReferralRecords.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/Reports.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/Reports.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/RoleAccessManagement.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/RoleAccessManagement.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/Rollovers.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/Rollovers.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/SetupIssues.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/SetupIssues.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/TimesheetManagement.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/TimesheetManagement.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/TimesheetRecords.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/TimesheetRecords.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/TimesheetRequests.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/TimesheetRequests.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/employment-contracts.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/Payroll/AdminPayroll.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Admin/Payroll/AdminPayroll.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Attendance/Attendance.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Attendance/Attendance.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Attendance/AttendanceRecord.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Attendance/AttendanceRecord.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Attendance/ViewAllAttendance.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Dashboard/AttendanceAudit.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Dashboard/AttendanceAudit.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Dashboard/AttendanceFinalization.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Dashboard/AttendanceFinalization.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Dashboard/AttendanceLogs.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Dashboard/AttendanceLogs.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Dashboard/AttendanceRecord.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Dashboard/AttendanceRecord.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Dashboard/Attendance_FULL_REBUILD.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Dashboard/CompanyPolicies.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Dashboard/CompanyPolicies.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Dashboard/CustomDropdown.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Dashboard/DailyTask.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Dashboard/DailyTaskPage.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Dashboard/Dashboard_emp.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Dashboard/Dashboard_emp.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Dashboard/Departments.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Dashboard/EmployeeDetails.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Dashboard/Holidays.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Dashboard/Holidays.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Dashboard/LeaveApplication.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Dashboard/LeaveApplication.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Dashboard/NoticePeriod.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Dashboard/NoticePeriod.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Dashboard/NoticePeriodDetail.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Dashboard/NoticePeriodDetail.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Dashboard/PayrollItems.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Dashboard/PayrollItems.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Dashboard/PolicyDatePicker.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Dashboard/PolicyDatePicker.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Dashboard/PolicyUpdates.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Dashboard/PolicyUpdates.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Dashboard/RegularizationPage.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Dashboard/RegularizationPage.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Dashboard/Resignation.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Dashboard/Resignation.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Dashboard/Salary.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Dashboard/Salary.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Dashboard/Termination.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Dashboard/Termination.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Dashboard/Tickets_emp.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Dashboard/TopHeader.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Dashboard/topHeader.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/api.js |  |
+| TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/data.js |  |
+| TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/styles.css |  |
+| SKIPPED | Frontend/hrms-frontend/src/pages/EmployeePortal/assets/img/employee-login-reference-hero.png | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/src/pages/EmployeePortal/assets/img/la-esfera-logo.png | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/src/pages/EmployeePortal/assets/img/laesfera_full_logo.png | image/icon asset |
+| SKIPPED | Frontend/hrms-frontend/src/pages/EmployeePortal/assets/img/laesfera_logo_white.png | image/icon asset |
+| TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/components/AttendancePunch.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/components/AttendancePunch.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/components/AttendanceSuccessAnimation.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/components/AttendanceSuccessAnimation.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/components/Character3DScene.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/components/EmployeeOtpVerification.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/components/EmployeeOtpVerification.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/components/Header.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/components/Layout.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/components/PageHeader.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/components/PayslipDocument.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/components/Sidebar.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/components/StatCard.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/context/ThemeContext.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/pages/AttendanceRecords.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/pages/Dashboard.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/pages/EmployeeDirectory.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/pages/EmployeeDirectory.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/pages/GenericPage.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/pages/LeaveApplications.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/pages/LeaveApplications.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/pages/Login.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/pages/Login.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/pages/Profile.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/pages/Regularization.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/pages/Regularization.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Login/OtpPage.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Login/OtpPage.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Login/ResetPassword.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Login/loginPage.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Login/loginPage.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Profile/Profile.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/Profile/Profile.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Profile/components/ProfileHeader.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Profile/components/ProfileSidebar.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Profile/sections/Documents.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Profile/sections/Employment.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Profile/sections/Personal.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Profile/sections/Salary.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Profile/sections/Statutory.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Profile/sections/Transaction.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/Profile/sections/documents.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/TeamLeader/TLDashboard.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/TeamLeader/TLRegularization.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/TeamLeader/TeamAttendance.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/TeamLeader/TeamAttendance.jsx |  |
+| TODO | Frontend/hrms-frontend/src/pages/TeamLeader/TeamLeaveApplication.css |  |
+| TODO | Frontend/hrms-frontend/src/pages/TeamLeader/TeamLeaveApplication.jsx |  |
+| TODO | Frontend/hrms-frontend/src/services/apiClient.js |  |
+| TODO | Frontend/hrms-frontend/src/services/calendarService.js |  |
+| TODO | Frontend/hrms-frontend/src/services/payrollService.js |  |
+| TODO | Frontend/hrms-frontend/src/services/payrollTemplate.js |  |
+| TODO | Frontend/hrms-frontend/src/styles/dashboard-theme.css |  |
+| TODO | Frontend/hrms-frontend/src/styles/modern-web.css |  |
+| TODO | Frontend/hrms-frontend/src/theme/FloatingThemeToggle.jsx |  |
+| TODO | Frontend/hrms-frontend/src/theme/ThemeProvider.jsx |  |
+| TODO | Frontend/hrms-frontend/src/theme/app-theme.css |  |
+| TODO | Frontend/hrms-frontend/src/theme/tokens.css |  |
+| TODO | Frontend/hrms-frontend/src/utils/authUtils.js |  |
+| TODO | Frontend/hrms-frontend/src/utils/avatarUtils.js |  |
+| TODO | Frontend/hrms-frontend/src/utils/employeeDisplay.js |  |
+| TODO | Frontend/hrms-frontend/src/utils/employeeDisplay.test.js |  |
+| TODO | Frontend/hrms-frontend/src/utils/employeeImport.test.js |  |
+| TODO | Frontend/hrms-frontend/src/utils/employeeStore.js |  |
+| TODO | Frontend/hrms-frontend/src/utils/timezone.js |  |
+| TODO | mobile-app/.easignore |  |
+| TODO | mobile-app/.gitignore |  |
+| TODO | mobile-app/.npmrc |  |
+| SKIPPED | mobile-app/AGENTS.md | markdown/license documentation |
+| TODO | mobile-app/App.js |  |
+| SKIPPED | mobile-app/HOW_TO_BUILD_APK_AND_IN_APP_UPDATES.md | markdown/license documentation |
+| SKIPPED | mobile-app/LICENSE | markdown/license documentation |
+| SKIPPED | mobile-app/README.md | markdown/license documentation |
+| SKIPPED | mobile-app/apk_download_qr.png | image/icon asset |
+| TODO | mobile-app/app.json |  |
+| TODO | mobile-app/eas.json |  |
+| SKIPPED | mobile-app/expo_qr_code.png | image/icon asset |
+| TODO | mobile-app/index.js |  |
+| SKIPPED | mobile-app/la_esfera_live_qr.png | image/icon asset |
+| SKIPPED | mobile-app/la_esfera_qr.png | image/icon asset |
+| SKIPPED | mobile-app/package-lock.json | lock file |
+| TODO | mobile-app/package.json |  |
+| TODO | mobile-app/.claude/settings.json |  |
+| SKIPPED | mobile-app/.expo/dev/logs/export.log | generated runtime log or output text |
+| SKIPPED | mobile-app/assets/android-icon-background.png | image/icon asset |
+| SKIPPED | mobile-app/assets/android-icon-foreground.png | image/icon asset |
+| SKIPPED | mobile-app/assets/android-icon-monochrome.png | image/icon asset |
+| SKIPPED | mobile-app/assets/favicon.png | image/icon asset |
+| SKIPPED | mobile-app/assets/icon.png | image/icon asset |
+| SKIPPED | mobile-app/assets/splash-icon.png | image/icon asset |
+| TODO | mobile-app/src/components/ModernUI.js |  |
+| TODO | mobile-app/src/components/ui.js |  |
+| TODO | mobile-app/src/config/apiConfig.js |  |
+| TODO | mobile-app/src/screens/AdminDashboardScreen.js |  |
+| TODO | mobile-app/src/screens/AllAttendanceScreen.js |  |
+| TODO | mobile-app/src/screens/AttendanceScreen.js |  |
+| TODO | mobile-app/src/screens/DashboardScreen.js |  |
+| TODO | mobile-app/src/screens/DirectoryScreen.js |  |
+| TODO | mobile-app/src/screens/GeoLocationScreen.js |  |
+| TODO | mobile-app/src/screens/HolidaysScreen.js |  |
+| TODO | mobile-app/src/screens/HomeScreen.js |  |
+| TODO | mobile-app/src/screens/LeaveApprovalsScreen.js |  |
+| TODO | mobile-app/src/screens/LeaveScreen.js |  |
+| TODO | mobile-app/src/screens/LeavesScreen.js |  |
+| TODO | mobile-app/src/screens/LoginScreen.js |  |
+| TODO | mobile-app/src/screens/ManagerDashboardScreen.js |  |
+| TODO | mobile-app/src/screens/OtpScreen.js |  |
+| TODO | mobile-app/src/screens/PoliciesScreen.js |  |
+| TODO | mobile-app/src/screens/ProfileScreen.js |  |
+| TODO | mobile-app/src/screens/RegularizationScreen.js |  |
+| TODO | mobile-app/src/screens/ReportsScreen.js |  |
+| TODO | mobile-app/src/screens/SalaryScreen.js |  |
+| TODO | mobile-app/src/screens/TasksScreen.js |  |
+| TODO | mobile-app/src/screens/TicketsScreen.js |  |
+| TODO | mobile-app/src/screens/WebCloneScreen.js |  |
+| TODO | mobile-app/src/services/apiService.js |  |
+| TODO | mobile-app/src/services/attendanceService.js |  |
+| TODO | mobile-app/src/services/authService.js |  |
+| TODO | mobile-app/src/theme/tokens.js |  |
