@@ -1,6 +1,10 @@
 /* ==========================================================================
    MANAGER SCHEDULE & SHIFTS CSS
+   Shift roster grid and member assignment card styles.
+   Connected component: Frontend/hrms-frontend/src/manager-portal/pages/schedule/ShiftManagement.jsx.
    ========================================================================== */
+
+/* Responsive multi-column grid of shift cards */
 
 .mp-shift-roster-grid {
   display: grid;
@@ -56,6 +60,7 @@
   font-weight: 500;
 }
 
+/* Mobile stack fallback below 480px viewport width */
 @media (max-width: 480px) {
   .mp-shift-roster-grid {
     grid-template-columns: 1fr;
