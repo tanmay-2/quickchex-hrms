@@ -1,7 +1,8 @@
-/* ==========================================================================
-   MANAGER APPROVALS CSS
-   Scoped styles for Manager Approvals (Leave & Regularization)
-   ========================================================================== */
+/*
+ * File: Frontend/hrms-frontend/src/manager-portal/pages/approvals/Approvals.css
+ * Purpose: Complete desktop and mobile responsive card/tab/button styles for Manager Leave Approvals and Regularization Approvals pages.
+ * Connected files: LeaveApprovals.jsx, RegularizationApprovals.jsx
+ */
 
 @keyframes mp-pulse {
   0%, 100% { opacity: 0.6; }
@@ -1630,6 +1631,7 @@
   }
 }
 
+/* Small Mobile Leave Approval Overrides */
 @media (max-width: 360px) {
   .mp-leave-title {
     font-size: 20px;
