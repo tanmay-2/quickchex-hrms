@@ -1,5 +1,8 @@
-/* Geo Location Master
-   Page-scoped styles only. Shared Dashboard/Sidebar controls layout. */
+/*
+ * File: Frontend/hrms-frontend/src/pages/Admin/GeoLocationMaster.css
+ * Purpose: Page-scoped styles for GeoLocationMaster (.geo-page), including site cards and map/radius modals.
+ * Connected files: GeoLocationMaster.jsx.
+ */
 
 .dash-shell:has(.geo-page) .dash-inner,
 .dash-main:has(.geo-page) .dash-inner,
