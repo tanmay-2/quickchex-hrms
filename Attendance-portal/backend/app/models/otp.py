@@ -1,31 +1,29 @@
 # ==============================================================================
 # QUICKCHEX HRMS BACKEND - OTP.PY
 # Path: Attendance-portal/backend/app/models/otp.py
-# Purpose: SQLAlchemy ORM database model defining table schema and relationships for 'otp'.
-# Classes / Data Models:
-#   • OTP
+# Purpose: Defines the SQLAlchemy ORM model for storing email one-time
+#          passwords (OTPs) and their expiration timestamps.
+# Connected Modules / Tables:
+#   - Table: otp (mapped via app.db.base.Base)
+#   - Modules: app.repositories.otp_repo, app.db.init_db, app.models.__init__
 # ==============================================================================
 
-# Import Column, Integer, String, DateTime from sqlalchemy for module operations
+# SQLAlchemy column types, datetime utility, and declarative Base
 from sqlalchemy import Column, Integer, String, DateTime
-# Import datetime from datetime for module operations
 from datetime import datetime
-# Import Base from app.db.base for module operations
 from app.db.base import Base
 
 
-# Define class OTP inheriting from Base
+# Purpose: ORM model mapping email verification OTP records in the `otp` table.
+# Inputs/Columns: Target email address, OTP code string, expiration time, creation timestamp.
+# Outputs: SQLAlchemy OTP instances used for verification and cleanup.
 class OTP(Base):
-    # Set __tablename__ variable to store   tablename   value
+    # Target database table name
     __tablename__ = "otp"
 
-    # Define database column schema mapping for id
+    # Primary key, target email, OTP code, and expiration/creation timestamps
     id = Column(Integer, primary_key=True, index=True)
-    # Define database column schema mapping for email
     email = Column(String, index=True)
-    # Define database column schema mapping for otp
     otp = Column(String)
-    # Define database column schema mapping for expires at
     expires_at = Column(DateTime)
-    # Define database column schema mapping for created at
     created_at = Column(DateTime, default=datetime.utcnow)
