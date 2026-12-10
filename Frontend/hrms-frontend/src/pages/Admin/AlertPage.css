@@ -1,8 +1,8 @@
-/* ==========================================================================
-   ALERTS PAGE & LEAVE APPROVAL — Admin Portal Premium HRMS Design
-   Scoped to .alerts-page only.
-   Uses existing AdminLayout shell and header without duplicates.
-   ========================================================================== */
+/*
+ * File: Frontend/hrms-frontend/src/pages/Admin/AlertPage.css
+ * Purpose: Styles the Admin Alert Center page, sync banner, category filter tabs, alert cards grid, Leave Approval detail table/mobile cards, and modal dialogs.
+ * Connected files: Frontend/hrms-frontend/src/pages/Admin/AlertPage.jsx.
+ */
 
 /* Shell Host Overrides: matches full width and comfortable padding */
 .dash-shell:has(.alerts-page) .dash-inner,
