@@ -1,13 +1,5 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - CUSTOMDROPDOWN.JSX
-// Path: Frontend/hrms-frontend/src/components/payroll/CustomDropdown.jsx
-// Purpose: Reusable UI component 'CustomDropdown' rendering structured interface controls and visual layouts.
-// UI Components:
-//   • <CustomDropdown />
-// Key Functions & Handlers:
-//   • handleOutside()
-//   • handleEscape()
-// ==============================================================================
+// Purpose: Reusable accessible dropdown selector used across payroll pages.
+// Connects to: Frontend/hrms-frontend/src/components/payroll/PayrollUIFix.css and payroll management views.
 
 import React, {
   useEffect,
@@ -19,6 +11,9 @@ import {
   ChevronDown,
 } from "lucide-react";
 
+// Purpose: Render a custom accessible dropdown with optional field label and leading icon.
+// Inputs: { label, value, placeholder, options, onChange, icon }.
+// Outputs: JSX wrapper containing the label, trigger button, and listbox option menu.
 const CustomDropdown = ({
   label,
   value,
@@ -27,12 +22,14 @@ const CustomDropdown = ({
   onChange,
   icon: Icon,
 }) => {
+  // Track open/closed menu visibility and root wrapper ref for outside clicks.
   const [open, setOpen] =
     useState(false);
 
   const rootRef =
     useRef(null);
 
+  // Convert primitive strings/numbers into uniform { value, label } option entries.
   const normalizedOptions =
     options.map((option) =>
       typeof option === "object"
@@ -43,6 +40,7 @@ const CustomDropdown = ({
           }
     );
 
+  // Locate the option object matching the active value.
   const selected =
     normalizedOptions.find(
       (option) =>
@@ -50,7 +48,9 @@ const CustomDropdown = ({
         String(value)
     );
 
+  // Register global mousedown and Escape key listeners while mounted to close the menu.
   useEffect(() => {
+    // Close the menu when clicking anywhere outside rootRef.
     const handleOutside = (
       event
     ) => {
@@ -64,6 +64,7 @@ const CustomDropdown = ({
       }
     };
 
+    // Close the menu when the user presses Escape.
     const handleEscape = (
       event
     ) => {
@@ -104,12 +105,14 @@ const CustomDropdown = ({
         open ? "is-open" : ""
       }`}
     >
+      {/* Optional field label shown above the dropdown trigger */}
       {label && (
         <span className="pay-custom-dropdown-label">
           {label}
         </span>
       )}
 
+      {/* Trigger button displaying selected option text or placeholder */}
       <button
         type="button"
         className="pay-custom-dropdown-trigger"
@@ -145,6 +148,7 @@ const CustomDropdown = ({
         />
       </button>
 
+      {/* Dropdown listbox rendered only when menu is open */}
       {open && (
         <div
           className="pay-custom-dropdown-menu"
