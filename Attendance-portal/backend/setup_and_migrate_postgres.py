@@ -1,4 +1,15 @@
 #!/usr/bin/env python3
+# ==============================================================================
+# QUICKCHEX HRMS BACKEND - SETUP_AND_MIGRATE_POSTGRES.PY
+# Path: Attendance-portal/backend/setup_and_migrate_postgres.py
+# Purpose: Interactive CLI wizard to create/recreate a target PostgreSQL database, replicate schema and data from a source Neon PostgreSQL URL, reset sequences, print an audit table, and optionally update backend .env.
+# Connects to: Attendance-portal/backend/.env (DATABASE_URL) and source/target PostgreSQL servers via psycopg2.
+# Primary Functions:
+#   • print_banner(), parse_connection_params(), build_connection_url()
+#   • get_interactive_credentials(), ensure_target_database_exists()
+#   • get_neon_table_definitions(), migrate_all_data(), print_audit_summary()
+#   • update_backend_env(), main()
+# ==============================================================================
 """
 ==============================================================================
 Quickchex HRMS - Automated PostgreSQL Database Creator & Data Migrator
@@ -15,10 +26,11 @@ This script automates:
 ==============================================================================
 """
 
+# Import os and sys for environment variables, UTF-8 stdout setup, and early error exits.
 import os
 import sys
 
-# Configure UTF-8 stdout/stderr for Windows console compatibility
+# Configure UTF-8 stdout/stderr for Windows console compatibility with box/emoji characters.
 try:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="backslashreplace")
@@ -27,17 +39,19 @@ try:
 except Exception:
     pass
 
+# Import interactive password prompt, CLI parser, timestamp helper, URL encoding, and Path.
 import getpass
 import argparse
 import datetime
 import urllib.parse
 from pathlib import Path
 
-# Ensure backend root is on sys.path
+# Ensure backend root directory is on sys.path so relative imports resolve consistently.
 SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
+# Require psycopg2 and its bulk-insert/JSON adapters; exit cleanly with install tip if missing.
 try:
     import psycopg2
     from psycopg2 import sql
@@ -47,15 +61,20 @@ except ImportError:
     print("   pip install psycopg2-binary")
     sys.exit(1)
 
+# Optionally load backend .env so the default source Neon DATABASE_URL is pre-populated.
 try:
     from dotenv import load_dotenv
-    # Load environment from Attendance-portal/backend/.env
+    # Load environment variables from Attendance-portal/backend/.env.
     env_path = SCRIPT_DIR / ".env"
     load_dotenv(dotenv_path=env_path)
 except ImportError:
     pass
 
 
+# Function: print_banner
+# Purpose: Print the CLI wizard title banner to stdout.
+# Inputs: None.
+# Outputs: None.
 def print_banner():
     banner = """
 ╔═══════════════════════════════════════════════════════════════════════╗
@@ -66,8 +85,13 @@ def print_banner():
     print(banner)
 
 
+# Function: parse_connection_params
+# Purpose: Decode a PostgreSQL connection URL into user, password, host, port, dbname, and query flags.
+# Inputs: url_str (str PostgreSQL URI).
+# Outputs: Dictionary of decoded connection fields.
 def parse_connection_params(url_str):
     """Parses a postgresql:// URL into component dictionary."""
+    # Parse URL parts and URL-decode escaped credentials.
     parsed = urllib.parse.urlparse(url_str)
     return {
         "user": urllib.parse.unquote(parsed.username) if parsed.username else "postgres",
@@ -79,14 +103,23 @@ def parse_connection_params(url_str):
     }
 
 
+# Function: build_connection_url
+# Purpose: Safely encode connection fields into a PostgreSQL URI string.
+# Inputs: user, password, host, port, dbname, optional sslmode.
+# Outputs: Formatted postgresql:// connection string.
 def build_connection_url(user, password, host, port, dbname, sslmode=None):
     """Builds a postgresql:// URL from components."""
+    # Percent-encode special characters in username/password and append sslmode unless disabled.
     enc_user = urllib.parse.quote_plus(user)
     enc_pass = urllib.parse.quote_plus(password)
     query_str = f"?sslmode={sslmode}" if sslmode and sslmode != "disable" else ""
     return f"postgresql://{enc_user}:{enc_pass}@{host}:{port}/{dbname}{query_str}"
 
 
+# Function: get_interactive_credentials
+# Purpose: Prompt the user in the terminal for target PostgreSQL and source Neon credentials.
+# Inputs: None (reads user input from stdin and optional DATABASE_URL from .env).
+# Outputs: Dictionary with parsed target fields, target_url, and source_url.
 def get_interactive_credentials():
     """Interactively prompts user for target and source PostgreSQL details."""
     print("📋 [Step 1/5] Configure Target PostgreSQL Server:")
@@ -94,9 +127,11 @@ def get_interactive_credentials():
     print("  [1] Enter credentials step-by-step (Host, Port, User, Password, DB Name)")
     print("  [2] Paste a full PostgreSQL connection URL")
     
+    # Ask whether to paste a full URL or enter fields one by one.
     choice = input("\nEnter choice [1 or 2, default: 1]: ").strip() or "1"
     
     if choice == "2":
+        # Validate pasted URL scheme before parsing individual fields.
         target_url = input("\nPaste Target PostgreSQL URL: ").strip()
         while not target_url.startswith("postgresql://") and not target_url.startswith("postgres://"):
             print("⚠️ Invalid URL. It should start with postgresql://")
@@ -110,6 +145,7 @@ def get_interactive_credentials():
         target_dbname = parsed["dbname"]
         ssl_mode = parsed["query"].get("sslmode", ["prefer"])[0]
     else:
+        # Collect individual server host, port, credentials, DB name, and SSL preference.
         target_host = input("Server Host / IP [default: localhost]: ").strip() or "localhost"
         target_port_str = input("Server Port [default: 5432]: ").strip() or "5432"
         target_port = int(target_port_str)
@@ -123,6 +159,7 @@ def get_interactive_credentials():
         target_url = build_connection_url(target_user, target_pass, target_host, target_port, target_dbname, ssl_mode)
 
     print("\n📋 [Step 2/5] Source Neon Database:")
+    # Offer the existing DATABASE_URL in .env (with masked password) as the default data source.
     default_neon = os.getenv("DATABASE_URL", "")
     if default_neon:
         print(f"Current Source in .env:")
@@ -155,6 +192,10 @@ def get_interactive_credentials():
     }
 
 
+# Function: ensure_target_database_exists
+# Purpose: Connect to maintenance DB (postgres or template1) and create, recreate, or reuse the target database.
+# Inputs: host, port, user, password, dbname, ssl_mode.
+# Outputs: None (creates/drops target DB on server or exits if aborted/unreachable).
 def ensure_target_database_exists(host, port, user, password, dbname, ssl_mode):
     """
     Connects to the maintenance 'postgres' database on target server
@@ -162,6 +203,7 @@ def ensure_target_database_exists(host, port, user, password, dbname, ssl_mode):
     """
     print(f"\n🔌 Connecting to target server at {host}:{port} (maintenance DB: postgres)...")
     
+    # Build connection arguments and fall back to template1 if the postgres maintenance DB rejects login.
     conn_kwargs = {
         "host": host,
         "port": port,
@@ -173,11 +215,12 @@ def ensure_target_database_exists(host, port, user, password, dbname, ssl_mode):
         conn_kwargs["sslmode"] = ssl_mode
 
     try:
+        # Autocommit is required by PostgreSQL for CREATE DATABASE and DROP DATABASE commands.
         conn = psycopg2.connect(**conn_kwargs)
         conn.autocommit = True
         cur = conn.cursor()
     except Exception as e:
-        # Retry with template1 if postgres db is not accessible
+        # Retry with template1 if postgres db is not accessible.
         try:
             conn_kwargs["dbname"] = "template1"
             conn = psycopg2.connect(**conn_kwargs)
@@ -188,7 +231,7 @@ def ensure_target_database_exists(host, port, user, password, dbname, ssl_mode):
             print(f"   Error details: {e2}")
             sys.exit(1)
 
-    # Check if target db exists
+    # Check if target database already exists in pg_database.
     cur.execute("SELECT 1 FROM pg_database WHERE datname = %s;", (dbname,))
     exists = cur.fetchone() is not None
 
@@ -198,11 +241,12 @@ def ensure_target_database_exists(host, port, user, password, dbname, ssl_mode):
         cur.execute(sql.SQL("CREATE DATABASE {} WITH ENCODING 'UTF8' TEMPLATE template1;").format(sql.Identifier(dbname)))
         print(f"✅ Database '{dbname}' created successfully!")
     else:
+        # Prompt operator whether to sync into existing DB, drop and recreate fresh, or abort.
         print(f"ℹ️ Database '{dbname}' already exists on target server.")
         action = input("   Choose: [1] Overwrite/Sync tables, [2] Recreate fresh (drop & create), [3] Abort [default: 1]: ").strip() or "1"
         if action == "2":
             print(f"⚠️ Dropping and recreating '{dbname}'...")
-            # Terminate active connections first
+            # Terminate active connections first so DROP DATABASE does not fail with active-session errors.
             cur.execute("""
                 SELECT pg_terminate_backend(pid) 
                 FROM pg_stat_activity 
@@ -221,10 +265,15 @@ def ensure_target_database_exists(host, port, user, password, dbname, ssl_mode):
     conn.close()
 
 
+# Function: get_neon_table_definitions
+# Purpose: Inspect information_schema on source Neon and build a CREATE TABLE IF NOT EXISTS SQL DDL statement.
+# Inputs: source_cur (psycopg2 cursor on source DB), table_name (str table name in public schema).
+# Outputs: Full CREATE TABLE SQL string.
 def get_neon_table_definitions(source_cur, table_name):
     """
     Generates accurate DDL (columns, types, constraints, defaults) for any table in source Neon.
     """
+    # Query column names, data types, precision/lengths, nullability, and defaults in table order.
     source_cur.execute("""
         SELECT column_name, data_type, character_maximum_length, numeric_precision, numeric_scale, udt_name, is_nullable, column_default
         FROM information_schema.columns
@@ -233,7 +282,7 @@ def get_neon_table_definitions(source_cur, table_name):
     """, (table_name,))
     cols = source_cur.fetchall()
     
-    # Get Primary Key
+    # Fetch Primary Key columns for the table.
     source_cur.execute("""
         SELECT kcu.column_name
         FROM information_schema.table_constraints tc
@@ -246,11 +295,12 @@ def get_neon_table_definitions(source_cur, table_name):
     """, (table_name,))
     pk_cols = [r[0] for r in source_cur.fetchall()]
     
+    # Map each column's UDT and metadata into valid PostgreSQL DDL column syntax.
     col_defs = []
     for col in cols:
         name, dt, char_len, num_prec, num_scale, udt, is_null, c_def = col
         
-        # Determine exact PostgreSQL datatype
+        # Determine exact PostgreSQL datatype, converting nextval sequences to SERIAL/BIGSERIAL.
         if c_def and "nextval" in str(c_def):
             type_str = "BIGSERIAL" if udt in ("int8", "bigint") else "SERIAL"
         elif udt in ("varchar", "character varying"):
@@ -293,20 +343,27 @@ def get_neon_table_definitions(source_cur, table_name):
             
         nullable = "NOT NULL" if is_null == "NO" else ""
         default = ""
+        # Preserve literal defaults while letting SERIAL manage nextval defaults automatically.
         if c_def and "nextval" not in str(c_def):
             default = f"DEFAULT {c_def}"
             
         col_def = f'"{name}" {type_str} {nullable} {default}'.strip()
         col_defs.append(col_def)
         
+    # Append PRIMARY KEY constraint clause if the table defines primary key column(s).
     if pk_cols:
         pk_str = ", ".join([f'"{p}"' for p in pk_cols])
         col_defs.append(f"PRIMARY KEY ({pk_str})")
         
+    # Assemble final CREATE TABLE IF NOT EXISTS DDL string.
     ddl = f'CREATE TABLE IF NOT EXISTS "{table_name}" (\n  ' + ",\n  ".join(col_defs) + "\n);"
     return ddl
 
 
+# Function: migrate_all_data
+# Purpose: Replicate all tables and rows in 500-row batches from source Neon to target PostgreSQL and sync sequences.
+# Inputs: source_url (str), target_url (str).
+# Outputs: Dictionary mapping table_name -> (source_count, target_count).
 def migrate_all_data(source_url, target_url):
     """
     Connects to source Neon and target PostgreSQL, creates schemas, and transfers all data.
@@ -476,11 +533,16 @@ def migrate_all_data(source_url, target_url):
     except Exception as e:
         print(f"⚠️ Sequence synchronization notice: {e}")
 
+    # Close both database connections and return per-table counts for the final audit report.
     source_conn.close()
     target_conn.close()
     return results
 
 
+# Function: print_audit_summary
+# Purpose: Print a formatted side-by-side row comparison table of source vs target counts.
+# Inputs: results (dict mapping table name to (src_count, tgt_count) tuples).
+# Outputs: None (writes comparison table to stdout).
 def print_audit_summary(results):
     """Prints a structured summary comparison table."""
     print("\n" + "="*70)
@@ -490,6 +552,7 @@ def print_audit_summary(results):
     total_src = 0
     total_tgt = 0
 
+    # Accumulate totals and mark any row-count mismatch between source and target.
     for table, (src, tgt) in results.items():
         total_src += src
         total_tgt += tgt
@@ -505,6 +568,10 @@ def print_audit_summary(results):
     print("="*70)
 
 
+# Function: update_backend_env
+# Purpose: Back up Attendance-portal/backend/.env and replace DATABASE_URL with the migrated target database URL.
+# Inputs: new_database_url (str target PostgreSQL URI).
+# Outputs: None (writes backup and updates .env on disk).
 def update_backend_env(new_database_url):
     """Safely updates DATABASE_URL in Attendance-portal/backend/.env with backup."""
     env_file = SCRIPT_DIR / ".env"
@@ -512,14 +579,14 @@ def update_backend_env(new_database_url):
         print("⚠️ Backend .env file not found. Skipping auto-update.")
         return
 
-    # Create backup
+    # Create a timestamped backup of the current .env file before editing.
     timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
     backup_file = SCRIPT_DIR / f".env.backup_{timestamp}"
     content = env_file.read_text(encoding="utf-8")
     backup_file.write_text(content, encoding="utf-8")
     print(f"📁 Created backup of old .env at: {backup_file.name}")
 
-    # Replace DATABASE_URL
+    # Replace existing DATABASE_URL line or append one if missing.
     lines = content.splitlines()
     new_lines = []
     replaced = False
@@ -538,9 +605,14 @@ def update_backend_env(new_database_url):
     print("✅ Successfully updated DATABASE_URL in Attendance-portal/backend/.env!")
 
 
+# Function: main
+# Purpose: Parse CLI arguments or launch the interactive wizard, create the target DB, migrate all tables, verify counts, and optionally update .env.
+# Inputs: None (reads sys.argv / stdin / .env).
+# Outputs: None.
 def main():
     print_banner()
 
+    # Configure CLI flags so automation can pass target/source URLs non-interactively.
     parser = argparse.ArgumentParser(description="Quickchex PostgreSQL Server Auto-Setup & Neon Migration Tool")
     parser.add_argument("--target-url", help="Target PostgreSQL connection URL")
     parser.add_argument("--source-url", help="Source Neon PostgreSQL connection URL")
@@ -553,7 +625,7 @@ def main():
     parser.add_argument("--update-env", action="store_true", help="Automatically update backend .env with target URL")
     args = parser.parse_args()
 
-    # Determine credentials
+    # Determine credentials from --target-url, explicit host/user/db flags, or interactive prompts.
     if args.target_url:
         target_url = args.target_url
         parsed = parse_connection_params(target_url)
@@ -574,7 +646,7 @@ def main():
         target_url = build_connection_url(target_user, target_pass, target_host, target_port, target_dbname, ssl_mode)
         source_url = args.source_url or os.getenv("DATABASE_URL")
     else:
-        # Run Interactive Wizard
+        # Run Interactive Wizard when required CLI connection options are omitted.
         creds = get_interactive_credentials()
         target_host = creds["target_host"]
         target_port = creds["target_port"]
@@ -585,20 +657,21 @@ def main():
         target_url = creds["target_url"]
         source_url = creds["source_url"]
 
+    # Abort cleanly if no source Neon connection string is available.
     if not source_url:
         print("❌ Error: No Source Neon DATABASE_URL provided or found in .env.")
         sys.exit(1)
 
-    # 1. Ensure target DB exists or create it
+    # 1. Ensure target DB exists or create/recreate it.
     ensure_target_database_exists(target_host, target_port, target_user, target_pass, target_dbname, ssl_mode)
 
-    # 2. Migrate schemas, tables, and data
+    # 2. Migrate schemas, tables, rows, and sequences.
     results = migrate_all_data(source_url, target_url)
 
-    # 3. Print verification table
+    # 3. Print row-count verification table.
     print_audit_summary(results)
 
-    # 4. Prompt to update .env
+    # 4. Update .env automatically if --update-env was passed, or ask interactively.
     if args.update_env:
         update_backend_env(target_url)
     else:
@@ -613,5 +686,6 @@ def main():
     print("\n🎉 Migration completed successfully! Your PostgreSQL server is fully up to date.")
 
 
+# Launch the migration wizard when executed as the entry script.
 if __name__ == "__main__":
     main()
