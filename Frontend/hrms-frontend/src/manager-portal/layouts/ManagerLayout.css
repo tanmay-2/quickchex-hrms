@@ -1,7 +1,8 @@
-/* ==========================================================================
-   MANAGER PORTAL - LAYOUT CSS
-   Scoped completely under .manager-portal-shell
-   ========================================================================== */
+/*
+ * File: Frontend/hrms-frontend/src/manager-portal/layouts/ManagerLayout.css
+ * Purpose: Layout shell, collapsible sidebar, sticky manager header, punch controls/modal, and mobile drawer styles scoped under .manager-portal-shell.
+ * Connected files: ManagerLayout.jsx, ManagerSidebar.jsx, ManagerHeader.jsx, ../styles/manager-theme.css
+ */
 
 @import "../styles/manager-theme.css";
 
@@ -1118,6 +1119,7 @@
   display: none;
 }
 
+/* Mobile Sidebar Drawer Overlay & Responsive Shell Overrides */
 @media (max-width: 900px) {
   .mp-sidebar-backdrop {
     display: block;
