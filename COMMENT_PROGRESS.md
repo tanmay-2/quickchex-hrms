@@ -1,6 +1,6 @@
 # Code Documentation Progress Tracker
 
-Branch: `add-comments` | Total scanned: 1164 | TODO: 312 | DONE: 196 | SKIPPED: 656
+Branch: `add-comments` | Total scanned: 1164 | TODO: 304 | DONE: 204 | SKIPPED: 656
 
 | Status | File | Notes |
 |---|---|---|
@@ -199,9 +199,9 @@ Branch: `add-comments` | Total scanned: 1164 | TODO: 312 | DONE: 196 | SKIPPED: 
 | DONE | Attendance-portal/backend/app/services/policy_generator.py | Added PDF/template policy generation helper comments; py_compile and token parity (1328 tokens) passed |
 | DONE | Attendance-portal/backend/app/services/policy_service.py | Added policy CRUD and acknowledgment service comments; py_compile and token parity (247 tokens) passed |
 | DONE | Attendance-portal/backend/app/services/profile_service.py | Added employee profile provisioning and sync service comments; py_compile and token parity (3221 tokens) passed |
-| TODO | Attendance-portal/backend/app/services/regularization_service.py |  |
+| DONE | Attendance-portal/backend/app/services/regularization_service.py | Replaced boilerplate with simple-English header, function Purpose/Inputs/Outputs, and block comments; py_compile and token parity passed |
 | DONE | Attendance-portal/backend/app/services/task_service.py | Added daily task management and Excel export service comments; py_compile and token parity passed |
-| TODO | Attendance-portal/backend/app/services/teams_notifier.py |  |
+| DONE | Attendance-portal/backend/app/services/teams_notifier.py | Replaced boilerplate with Teams Bot/Graph header, function Purpose/Inputs/Outputs, and block comments; py_compile and token parity passed |
 | DONE | Attendance-portal/backend/app/services/tickets_service.py | Added support ticket service comments (Note: unused `get_profile_by_email` and `Session` imports left untouched); py_compile and token parity (283 tokens) passed |
 | DONE | Attendance-portal/backend/app/services/user_service.py | Added user account lookup/update service comments; py_compile and token parity (311 tokens) passed |
 | DONE | Attendance-portal/backend/app/utils/excel_generator.py | Added monthly Excel export helper comments (Note: `header_format` created but unused in existing code); py_compile and token parity (215 tokens) passed |
@@ -611,7 +611,7 @@ Branch: `add-comments` | Total scanned: 1164 | TODO: 312 | DONE: 196 | SKIPPED: 
 | SKIPPED | Attendance-portal/backend/uploads/profiles/profile_LE219.png | uploaded user/runtime media asset |
 | SKIPPED | Attendance-portal/backend/uploads/profiles/profile_LE222.jpg | uploaded user/runtime media asset |
 | DONE | Frontend/hrms-frontend/.env | Commented locally (gitignored; not committed); values unchanged |
-| TODO | Frontend/hrms-frontend/.env.example |  |
+| DONE | Frontend/hrms-frontend/.env.example | Documented every variable (reader module and expected format) without changing values |
 | DONE | Frontend/hrms-frontend/.gitignore | Added simple-English section comments for ignored logs, builds, and IDE files |
 | SKIPPED | Frontend/hrms-frontend/INTEGRATION.md | markdown/license documentation |
 | SKIPPED | Frontend/hrms-frontend/README.md | markdown/license documentation |
@@ -768,11 +768,11 @@ Branch: `add-comments` | Total scanned: 1164 | TODO: 312 | DONE: 196 | SKIPPED: 
 | SKIPPED | Frontend/hrms-frontend/scratch/all_768x1024.png | image/icon asset |
 | SKIPPED | Frontend/hrms-frontend/scratch/all_820x1180.png | image/icon asset |
 | SKIPPED | Frontend/hrms-frontend/scratch/all_912x1368.png | image/icon asset |
-| TODO | Frontend/hrms-frontend/scratch/check-badges.mjs |  |
-| TODO | Frontend/hrms-frontend/scratch/check_desktop_search.mjs |  |
-| TODO | Frontend/hrms-frontend/scratch/check_flex.mjs |  |
-| TODO | Frontend/hrms-frontend/scratch/check_row2.mjs |  |
-| TODO | Frontend/hrms-frontend/scratch/check_select.mjs |  |
+| DONE | Frontend/hrms-frontend/scratch/check-badges.mjs | Verified existing complete comments (19 comments) and espree AST parse |
+| DONE | Frontend/hrms-frontend/scratch/check_desktop_search.mjs | Verified existing complete comments (17 comments) and espree AST parse |
+| DONE | Frontend/hrms-frontend/scratch/check_flex.mjs | Verified existing complete comments (17 comments) and espree AST parse |
+| DONE | Frontend/hrms-frontend/scratch/check_row2.mjs | Verified existing complete comments (17 comments) and espree AST parse |
+| DONE | Frontend/hrms-frontend/scratch/check_select.mjs | Verified existing complete comments (17 comments) and espree AST parse |
 | SKIPPED | Frontend/hrms-frontend/scratch/current_desktop.png | image/icon asset |
 | SKIPPED | Frontend/hrms-frontend/scratch/current_mobile.png | image/icon asset |
 | SKIPPED | Frontend/hrms-frontend/scratch/desktop_range_mode.png | image/icon asset |
