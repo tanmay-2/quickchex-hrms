@@ -1,22 +1,22 @@
 # ==============================================================================
-# QUICKCHEX HRMS BACKEND - ROLE.PY
-# Path: Attendance-portal/backend/app/models/role.py
-# Purpose: SQLAlchemy ORM database model defining table schema and relationships for 'role'.
-# Classes / Data Models:
-#   • Role
+# File: Attendance-portal/backend/app/models/role.py
+# Purpose: Defines the SQLAlchemy ORM model for organization user authorization roles.
+# Connected modules/tables:
+#   - Inherits Base from app.db.base
+#   - Maps to table: roles
 # ==============================================================================
 
-# Import SQLAlchemy column types for mapping database table columns
+# Import SQLAlchemy column types and shared declarative Base
 from sqlalchemy import Column, Integer, String
-# Import declarative Base class for ORM mapping
 from app.db.base import Base
 
-# Database model defining user authorization roles within the organization
+# Purpose: Represent an authorization role within the organization (e.g., Admin, Manager, Employee).
+# Inputs: Role name (and optional primary key ID).
+# Outputs: Role ORM instance mapped to the 'roles' table.
 class Role(Base):
-    # Specify target database table name in PostgreSQL
+    # Target database table name
     __tablename__ = "roles"
 
-    # Primary key integer identifier for the user role
+    # Primary key and unique role name
     id = Column(Integer, primary_key=True, index=True)
-    # Unique text name representing the role (e.g., Admin, Manager, Employee)
     name = Column(String, unique=True)
