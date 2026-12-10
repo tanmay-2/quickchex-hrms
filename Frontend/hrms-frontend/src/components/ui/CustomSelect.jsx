@@ -2,12 +2,15 @@
 // QUICKCHEX HRMS WEB FRONTEND - CUSTOMSELECT.JSX
 // Path: Frontend/hrms-frontend/src/components/ui/CustomSelect.jsx
 // Purpose: Reusable UI component 'CustomSelect' rendering structured interface controls and visual layouts.
+// Connected Styles:
+//   • ./CustomSelect.css (sizes, trigger states, avatars, search bar, dark mode)
 // UI Components:
 //   • <CustomSelect />
 // Key Functions & Handlers:
 //   • handleClickOutside()
 //   • handleToggle()
 //   • handleSelect()
+//   • handleKeyDown()
 //   • getInitials()
 // ==============================================================================
 
@@ -17,6 +20,15 @@ import "./CustomSelect.css";
 
 /**
  * CustomSelect — Modern, polished, high-end select dropdown.
+ * Purpose: Accessible custom dropdown supporting rich option items, <option> children,
+ *          live search filtering, keyboard navigation, and dual onChange signatures.
+ * Props / Inputs:
+ *  - value, onChange, options, children, placeholder, searchable, disabled,
+ *    prefixIcon, size ("sm" | "md" | "lg"), className, id, name,
+ *    error / hasError / invalid, alignRight, ariaLabel, style
+ * Outputs:
+ *  - Renders trigger button, optional hidden form input, and dropdown listbox.
+ *  - Calls onChange(val, option, syntheticEvent) or falls back to onChange(syntheticEvent, option).
  * Supports:
  *  - Options array [{ value, label, sublabel, icon, avatarBg, code, disabled }] OR string array
  *  - Standard <option> children parsing
@@ -45,6 +57,7 @@ export default function CustomSelect({
   ariaLabel = "",
   style = {},
 }) {
+  // Dropdown visibility, search filter, keyboard active row, alignment, and DOM refs
   const [isOpen, setIsOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [activeIndex, setActiveIndex] = useState(-1);
@@ -159,6 +172,7 @@ export default function CustomSelect({
     }
   }, [isOpen, filteredOptions, value]);
 
+  // Toggle dropdown open/closed and reset search state on close
   const handleToggle = () => {
     if (disabled) return;
     setIsOpen((prev) => !prev);
@@ -168,6 +182,12 @@ export default function CustomSelect({
     }
   };
 
+  /**
+   * Commits an option selection, invoking `onChange` with both direct-value and
+   * event-like compatibility, then closes the dropdown.
+   * Inputs: option - Normalized option object.
+   * Outputs: Invokes `onChange` and resets dropdown state.
+   */
   const handleSelect = (option) => {
     if (option.disabled) return;
     if (onChange) {
@@ -195,6 +215,11 @@ export default function CustomSelect({
     setActiveIndex(-1);
   };
 
+  /**
+   * Handles keyboard navigation and selection on the trigger and search input.
+   * Inputs: e - React KeyboardEvent.
+   * Outputs: Opens/closes menu, moves `activeIndex`, or selects the active option.
+   */
   const handleKeyDown = useCallback(
     (e) => {
       if (disabled) return;
@@ -239,7 +264,11 @@ export default function CustomSelect({
     [disabled, isOpen, filteredOptions, activeIndex, searchTerm]
   );
 
-  // Helper to extract initials for avatar
+  /**
+   * Extracts up to two uppercase initials from an option label for avatar badges.
+   * Inputs: nameStr - Option label text.
+   * Outputs: Two-character uppercase string (defaults to "U" when empty).
+   */
   const getInitials = (nameStr = "") => {
     const parts = String(nameStr).trim().split(" ");
     if (parts.length >= 2) return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
@@ -271,6 +300,7 @@ export default function CustomSelect({
         aria-expanded={isOpen}
         aria-label={ariaLabel || placeholder || (typeof selectedOption?.label === "string" ? selectedOption.label : undefined)}
       >
+        {/* Selected option summary (avatar, label, code) or placeholder */}
         <div className="c-select-trigger-content">
           {prefixIcon && <span className="c-select-prefix-icon">{prefixIcon}</span>}
 
@@ -308,6 +338,7 @@ export default function CustomSelect({
           className={`c-select-dropdown ${isAlignRight ? "is-align-right" : ""}`}
           role="listbox"
         >
+          {/* Optional search bar shown when searchable is enabled */}
           {isSearchable && (
             <div className="c-select-search-wrap">
               <Search size={14} className="c-select-search-icon" />
@@ -333,6 +364,7 @@ export default function CustomSelect({
             </div>
           )}
 
+          {/* Scrollable listbox of filtered options */}
           <ul className="c-select-options-list" ref={listRef}>
             {filteredOptions.length === 0 ? (
               <li className="c-select-empty">No options found</li>
@@ -354,6 +386,7 @@ export default function CustomSelect({
                     onClick={() => handleSelect(opt)}
                     onMouseEnter={() => setActiveIndex(index)}
                   >
+                    {/* Left column: optional avatar, icon, label, and sublabel */}
                     <div className="c-select-option-left">
                       {(opt.avatarBg || opt.code) && (
                         <span
@@ -376,6 +409,7 @@ export default function CustomSelect({
                       </div>
                     </div>
 
+                    {/* Right column: optional code badge and active checkmark */}
                     <div className="c-select-option-right">
                       {opt.code && (
                         <span className="c-select-code-badge">{opt.code}</span>
