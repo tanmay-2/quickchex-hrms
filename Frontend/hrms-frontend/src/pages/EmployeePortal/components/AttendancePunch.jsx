@@ -279,14 +279,12 @@ async function getLocationWithStatus() {
   if (!navigator?.geolocation) {
     return { location: null, errorCode: 0, errorMessage: 'Location services not supported by browser' };
   }
-  const permState = await getGeolocationPermissionState();
-  if (permState === 'denied') {
-    return { location: null, errorCode: 1, errorMessage: LOCATION_BLOCKED_MSG };
-  }
   try {
+    // Invoke getCurrentPosition synchronously before any await so iOS Safari preserves tap gesture
     const loc = await getPositionOnce({ enableHighAccuracy: true, timeout: 8000, maximumAge: 0 });
     return { location: loc, errorCode: null, errorMessage: '' };
   } catch (firstErr) {
+    const permState = await getGeolocationPermissionState();
     // Only bail immediately on PERMISSION_DENIED if Permissions API confirms explicit denial;
     // otherwise retry once with coarse network/Wi-Fi accuracy (handles iOS Precise Location off).
     if (firstErr?.code === 1 && permState === 'denied') {
@@ -1946,7 +1944,12 @@ export default function AttendancePunch({
 
           <div className="punch-status-divider" />
 
-          <div className="punch-status-block location-block">
+          <div
+            className="punch-status-block location-block"
+            onClick={() => { if (liveGps.status !== 'detected') detectLiveLocation(); }}
+            style={liveGps.status !== 'detected' ? { cursor: 'pointer' } : undefined}
+            title={liveGps.status !== 'detected' ? 'Tap to detect GPS location' : undefined}
+          >
             <div className={`punch-status-icon-wrap ${liveGps.status === 'detected' || state.checkInLocation || state.checkOutLocation ? 'active' : ''}`}>
               <MapPin size={15} />
             </div>
