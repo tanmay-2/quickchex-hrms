@@ -1,10 +1,5 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - TEAMCALENDAR.JSX
-// Path: Frontend/hrms-frontend/src/manager-portal/pages/schedule/TeamCalendar.jsx
-// Purpose: Web portal page component managing 'TeamCalendar' views, user interactions, and state.
-// UI Components:
-//   • <TeamCalendar />
-// ==============================================================================
+// Purpose: Team Schedule & Calendar page loading team leaves and company holidays into ManagerCalendarView.
+// Connected files: ./TeamCalendar.css, ../../components/ManagerCalendarView.jsx, managerApiService.js, ManagerRoutes.jsx.
 
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import { ManagerCalendarView } from "../../components/ManagerCalendarView";
@@ -12,14 +7,18 @@ import { useManagerAuth } from "../../auth/ManagerAuthContext";
 import { getTeamLeaves, getHolidays } from "../../services/managerApiService";
 import "./TeamCalendar.css";
 
+// Purpose: Fetch team leave requests and official holidays, then render ManagerCalendarView or a loading skeleton.
+// Inputs: none (uses manager emp_code from ManagerAuthContext / localStorage). Outputs: Team calendar page JSX.
 export const TeamCalendar = () => {
   const { manager } = useManagerAuth();
   const [leaves, setLeaves] = useState([]);
   const [holidays, setHolidays] = useState([]);
   const [loading, setLoading] = useState(true);
+  // Refs guard against duplicate initial fetches and setState calls after unmount.
   const isMountedRef = useRef(true);
   const hasFetchedRef = useRef(false);
 
+  // Fetch team leaves and company holidays concurrently for the calendar view.
   const fetchCalendarData = useCallback(async () => {
     const empCode =
       manager?.id ||
@@ -51,6 +50,7 @@ export const TeamCalendar = () => {
     }
   }, [manager]);
 
+  // Trigger initial calendar data fetch once on mount and mark unmounted on cleanup.
   useEffect(() => {
     isMountedRef.current = true;
     if (!hasFetchedRef.current) {
