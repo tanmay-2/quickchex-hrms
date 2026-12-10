@@ -1,16 +1,6 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - ADMINMANAGERSLIST.JSX
-// Path: Frontend/hrms-frontend/src/pages/Admin/AdminManagersList.jsx
-// Purpose: Web portal page component managing 'AdminManagersList' views, user interactions, and state.
-// UI Components:
-//   • <AdminManagersList />
-// Key Functions & Handlers:
-//   • fetchManagers()
-//   • tryFetch()
-//   • cleanDepartment()
-//   • getInitials()
-//   • clearAllFilters()
-// ==============================================================================
+// File: Frontend/hrms-frontend/src/pages/Admin/AdminManagersList.jsx
+// Purpose: Displays the Admin Managers & Teams directory with KPI stats, search/department/team filters, and cards/table toggle views.
+// Connected files: AuthContext, Dashboard.css, AdminManagersList.css, CustomSelect, apiClient, AdminManagerTeamView.
 
 import React, { useState, useEffect, useContext, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
@@ -40,6 +30,9 @@ import { getApiUrl, apiRequest, authHeaders } from "../../services/apiClient";
 import CustomSelect from "../../components/ui/CustomSelect";
 import "./AdminManagersList.css";
 
+// Purpose: Main Admin Managers & Teams directory component displaying manager KPIs, filters, and card/table views.
+// Inputs: None (reads AuthContext, API endpoints, and filter state).
+// Outputs: JSX element rendering the managers list page.
 export default function AdminManagersList() {
   const navigate = useNavigate();
   const isInsideShell = useContext(DashboardShellContext);
@@ -52,10 +45,16 @@ export default function AdminManagersList() {
   const [selectedTeamFilter, setSelectedTeamFilter] = useState("all");
   const [viewMode, setViewMode] = useState("cards"); // "cards" | "table"
 
+  // Purpose: Fetch the managers roster from the backend API and populate component state.
+  // Inputs: None.
+  // Outputs: None (updates managers, loading, and error states).
   const fetchManagers = () => {
     setLoading(true);
     setError(null);
 
+    // Purpose: Attempt the asynchronous API request to retrieve manager records and handle fallback errors.
+    // Inputs: None.
+    // Outputs: Promise<void>.
     const tryFetch = async () => {
       // Try /admin/managers first, fallback to /api/v1/admin/managers
       try {
@@ -88,7 +87,9 @@ export default function AdminManagersList() {
     fetchManagers();
   }, []);
 
-  // Format department for clean display
+  // Purpose: Format a raw department string for clean UI display.
+  // Inputs: rawDept (string) - raw department label from API.
+  // Outputs: Formatted department string.
   const cleanDepartment = (rawDept) => {
     if (!rawDept) return "Operations";
     if (rawDept.includes("*")) {
@@ -98,7 +99,9 @@ export default function AdminManagersList() {
     return rawDept;
   };
 
-  // Get initials from manager name
+  // Purpose: Compute up to two uppercase initials from a manager's full name for avatar fallbacks.
+  // Inputs: name (string) - manager's display name.
+  // Outputs: Uppercase initials string.
   const getInitials = (name) => {
     if (!name || typeof name !== "string") return "M";
     const parts = name.trim().split(/\s+/).filter(Boolean);
@@ -156,6 +159,9 @@ export default function AdminManagersList() {
 
   const hasActiveFilters = Boolean(searchTerm.trim() || selectedDept !== "all" || selectedTeamFilter !== "all");
 
+  // Purpose: Reset all active search, department, and team-size filters back to defaults.
+  // Inputs: None.
+  // Outputs: None (updates filter state variables).
   const clearAllFilters = () => {
     setSearchTerm("");
     setSelectedDept("all");
