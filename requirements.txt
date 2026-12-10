@@ -1,64 +1,112 @@
 # ==============================================================================
 # Quickchex HRMS - Consolidated Backend Requirements
 # Root Requirements File (Synced with Attendance-portal/backend/requirements.txt)
+# Connects to: Root Python setup scripts and Attendance-portal/backend/app/*
 # Python: >= 3.10, recommended 3.12.8
 # ==============================================================================
 
 # Core Web Framework & ASGI Server
+# FastAPI REST API framework powering all backend endpoints
 fastapi==0.141.1
+# ASGI HTTP server running the FastAPI app
 uvicorn==0.52.1
+# Underlying ASGI toolkit used by FastAPI
 starlette==1.6.0
+# Request/response schema validation and serialization
 pydantic==2.13.4
+# Loads typed settings from environment variables
 pydantic-settings==2.15.0
+# Compiled Rust validation core used by Pydantic
 pydantic_core==2.46.4
+# Backport typing helpers required by FastAPI/Pydantic
 typing_extensions==4.16.0
+# Runtime type annotation inspector used by Pydantic
 typing-inspection==0.4.2
+# Annotation documentation helper dependency
 annotated-doc==0.0.5
+# Validation metadata types used with Pydantic Annotated fields
 annotated-types==0.8.0
+# Async I/O compatibility layer for Starlette/FastAPI
 anyio==4.14.2
+# Pure-Python HTTP/1.1 protocol parser used by Uvicorn
 h11==0.16.0
+# Fast C-based HTTP parser used by Uvicorn
 httptools==0.8.0
+# File-change watcher powering Uvicorn --reload mode
 watchfiles==1.2.0
+# WebSocket protocol library for ASGI servers
 websockets==17.0.1
+# Parses multipart/form-data file uploads and form fields in FastAPI
 python-multipart==0.0.32
 
 # Database & ORM
+# SQL ORM and query engine connecting to PostgreSQL/SQLite
 SQLAlchemy==2.0.51
+# Pre-built PostgreSQL database driver
 psycopg2-binary==2.9.10
+# Lightweight coroutine library required for SQLAlchemy async internals
 greenlet==3.5.4
 
 # Authentication, Cryptography & Security
+# Password hashing framework wrapping bcrypt
 passlib==1.7.4
+# Password hashing algorithm used by app/core/security.py
 bcrypt==4.0.1
+# JWT creation and verification library used for user auth tokens
 python-jose==3.5.0
+# Low-level cryptographic primitives for TLS and JWT signing
 cryptography==50.0.0
+# C Foreign Function Interface required by cryptography/bcrypt
 cffi==2.1.1
+# C parser dependency for cffi
 pycparser==3.0
+# ASN.1 encoding library required by rsa/python-jose
 pyasn1==0.6.4
+# Pure-Python RSA implementation used by python-jose
 rsa==4.9.1
+# Elliptic curve cryptography library used by python-jose
 ecdsa==0.19.2
 
 # Scheduled Tasks & Background Jobs
+# Runs periodic tasks like daily absent checks in attendance_task.py
 APScheduler==3.11.3
+# Detects local system timezone for APScheduler
 tzlocal==5.4.4
+# IANA timezone database supporting Asia/Kolkata (IST) calculations
 tzdata==2026.3
 
 # Data Processing, Sheets & Documents
+# Tabular data processing for attendance/payroll Excel reports and imports
 pandas==3.0.5
+# Numerical array library required by pandas
 numpy==2.5.2
+# Reads and writes .xlsx Excel files on the backend
 openpyxl==3.1.5
+# XML helper dependency for openpyxl
 et_xmlfile==2.0.0
+# PDF reading/generation library (fitz) used for payslip/document handling
 PyMuPDF>=1.24.0
+# Image processing library for selfie/avatar compression and resizing
 Pillow>=10.0.0
 
 # HTTP Requests, Networking & Config
+# Sync HTTP client used to call Microsoft Graph, Teams webhooks, and MapmyIndia APIs
 requests==2.34.2
+# Loads key=value variables from backend .env files into os.environ
 python-dotenv==1.2.2
+# YAML parser for config files
 PyYAML==6.0.3
+# Validates email formats in Pydantic EmailStr schemas
 email-validator==2.3.0
+# DNS toolkit used by email-validator to check mail domains
 dnspython==2.8.0
+# Internationalized domain name encoding support
 idna==3.18
+# Flexible date/time string parsing used across attendance and leave services
 python-dateutil==2.9.0.post0
+# CLI builder used by Uvicorn and management scripts
 click==8.4.2
+# Cross-platform colored terminal text output
 colorama==0.4.6
+# Python 2/3 compatibility utilities required by python-dateutil and ecdsa
 six==1.17.0
