@@ -1,6 +1,6 @@
 # Code Documentation Progress Tracker
 
-Branch: `add-comments` | Total scanned: 1164 | TODO: 180 | DONE: 328 | SKIPPED: 656
+Branch: `add-comments` | Total scanned: 1164 | TODO: 172 | DONE: 336 | SKIPPED: 656
 
 | Status | File | Notes |
 |---|---|---|
@@ -968,14 +968,14 @@ Branch: `add-comments` | Total scanned: 1164 | TODO: 180 | DONE: 328 | SKIPPED: 
 | DONE | Frontend/hrms-frontend/src/pages/Admin/LeaveManagementSettings.css |  |
 | DONE | Frontend/hrms-frontend/src/pages/Admin/LeaveManagementSettings.jsx |  |
 | DONE | Frontend/hrms-frontend/src/pages/Admin/Leaveapplication.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/Leaveapplication.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/OrganizationTree.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/OrganizationTree.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/PendingRequests.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/PendingRequests.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/ProcessAlerts.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/ProcessAlerts.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/ReferralRecords.css |  |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/Leaveapplication.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/OrganizationTree.css |  |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/OrganizationTree.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/PendingRequests.css |  |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/PendingRequests.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/ProcessAlerts.css |  |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/ProcessAlerts.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/ReferralRecords.css |  |
 | TODO | Frontend/hrms-frontend/src/pages/Admin/ReferralRecords.jsx |  |
 | TODO | Frontend/hrms-frontend/src/pages/Admin/Reports.css |  |
 | TODO | Frontend/hrms-frontend/src/pages/Admin/Reports.jsx |  |
