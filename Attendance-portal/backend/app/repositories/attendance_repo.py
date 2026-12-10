@@ -1,117 +1,89 @@
 # ==============================================================================
 # QUICKCHEX HRMS BACKEND - ATTENDANCE_REPO.PY
 # Path: Attendance-portal/backend/app/repositories/attendance_repo.py
-# Purpose: Data access repository encapsulating queries and mutations for 'attendance_repo'.
-# Primary Functions:
-#   • punch_in()
-#   • create_check_in()
-#   • update_check_out()
-#   • get_user_attendance()
+# Purpose: Data access repository for recording attendance punch-ins, check-ins,
+#          check-outs, and fetching an employee's attendance history.
+# Connected Modules / Tables:
+#   - app.models.attendance.Attendance (ORM model; note: currently marked __abstract__ = True)
+#   - app.services.attendance_service (get_ist_now, get_ist_today IST time helpers)
 # ==============================================================================
 
-# Import Session from sqlalchemy.orm for module operations
+# Import SQLAlchemy session, Attendance model, date/time utilities, FastAPI exception, and IST helpers
 from sqlalchemy.orm import Session
-# Import Attendance from app.models.attendance for module operations
 from app.models.attendance import Attendance
-# Import datetime, date from datetime for module operations
 from datetime import datetime, date
-# Import HTTPException from fastapi for module operations
 from fastapi import HTTPException
-# Import get_ist_now, get_ist_today from app.services.attendance_service for module operations
 from app.services.attendance_service import get_ist_now, get_ist_today
 
-# Define punch_in function to handle punch in
+# Record today's IST punch-in time, location, and selfie file path for an employee.
+# Inputs: db (SQLAlchemy Session), emp_code (str), location (str), file_path (str).
+# Outputs: Dict {"status": "Punch In Successful"}, or raises HTTPException(400) if already punched in today.
 def punch_in(db: Session, emp_code: str, location: str, file_path: str):
-    # Set today_ist variable to store today ist value
+    # Resolve current IST date and naive datetime
     today_ist = get_ist_today()
-    # Set now_ist variable to store now ist value
     now_ist = get_ist_now().replace(tzinfo=None)
 
-    # Initiate database query on specified model
+    # Look up an existing attendance row for this employee on today's IST date
     existing = db.query(Attendance).filter(
-        # Specify parameter value for Attendance.emp_code
         Attendance.emp_code == str(emp_code),
-        # Execute statement to process data and maintain state
         Attendance.date == today_ist
-    # Execute statement to process data and maintain state
     ).first()
 
-    # Evaluate condition to control execution branch
+    # Prevent punching in more than once on the same day
     if existing and existing.punch_in_time:
-        # Raise HTTP exception with status code and error details
         raise HTTPException(status_code=400, detail="Already punched in today")
 
-    # Check if target condition is false or object is missing
+    # Insert a new attendance row if none exists yet, otherwise populate the existing row
     if not existing:
-        # Set attendance variable to store attendance value
         attendance = Attendance(
-            # Set emp_code variable to store emp code value
             emp_code=str(emp_code),
-            # Set date variable to store date value
             date=today_ist,
-            # Set punch_in_time variable to store punch in time value
             punch_in_time=now_ist,
-            # Set punch_in_location variable to store punch in location value
             punch_in_location=location,
-            # Set punch_in_photo variable to store punch in photo value
             punch_in_photo=file_path
-        # Execute statement to process data and maintain state
         )
-        # Stage new entity instance into database session
         db.add(attendance)
-    # Execute fallback branch when conditions are not met
     else:
-        # Execute statement to process data and maintain state
         existing.punch_in_time = now_ist
-        # Execute statement to process data and maintain state
         existing.punch_in_location = location
-        # Execute statement to process data and maintain state
         existing.punch_in_photo = file_path
 
-    # Commit transaction to persist changes in database
+    # Persist the punch-in record and return confirmation
     db.commit()
-    # Return computed result or response payload to caller
     return {"status": "Punch In Successful"}
 
-# Define create_check_in function to handle create check in
+# Create a new attendance entry for today's IST date without punch timestamps yet.
+# Inputs: db (SQLAlchemy Session), emp_code (str).
+# Outputs: Newly created and refreshed Attendance model instance.
 def create_check_in(db: Session, emp_code: str):
-    # Set today_ist variable to store today ist value
+    # Initialize an Attendance row for today's IST date
     today_ist = get_ist_today()
-    # Set attendance variable to store attendance value
     attendance = Attendance(
-        # Set emp_code variable to store emp code value
         emp_code=str(emp_code),
-        # Set date variable to store date value
         date=today_ist
-    # Execute statement to process data and maintain state
     )
-    # Stage new entity instance into database session
+    # Save and refresh the new record so generated fields are populated
     db.add(attendance)
-    # Commit transaction to persist changes in database
     db.commit()
-    # Refresh instance state with updated database values
     db.refresh(attendance)
-    # Return computed result or response payload to caller
     return attendance
 
-# Define update_check_out function to handle update check out
+# Update an existing attendance record with the current IST check-out timestamp.
+# Inputs: db (SQLAlchemy Session), attendance (Attendance instance to update).
+# Outputs: Updated and refreshed Attendance model instance.
 def update_check_out(db: Session, attendance: Attendance):
-    # Set now_ist variable to store now ist value
+    # Set check_out to the current naive IST time and persist the change
     now_ist = get_ist_now().replace(tzinfo=None)
-    # Execute statement to process data and maintain state
     attendance.check_out = now_ist
-    # Commit transaction to persist changes in database
     db.commit()
-    # Refresh instance state with updated database values
     db.refresh(attendance)
-    # Return computed result or response payload to caller
     return attendance
 
-# Define get_user_attendance function to handle get user attendance
+# Retrieve all attendance records belonging to a specific employee code.
+# Inputs: db (SQLAlchemy Session), emp_code (str).
+# Outputs: List of Attendance model instances for the employee.
 def get_user_attendance(db: Session, emp_code: str):
-    # Initiate database query on specified model
+    # Query all attendance rows matching the employee code
     return db.query(Attendance).filter(
-        # Execute statement to process data and maintain state
         Attendance.emp_code == str(emp_code)
-    # Execute statement to process data and maintain state
     ).all()
