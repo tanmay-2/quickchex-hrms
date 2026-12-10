@@ -1,10 +1,7 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - MANAGERROUTES.JSX
-// Path: Frontend/hrms-frontend/src/manager-portal/routes/ManagerRoutes.jsx
-// Purpose: UI / application module.
-// UI Components:
-//   • <ManagerRoutes />
-// ==============================================================================
+// Purpose: Nested React Router definition for all /manager/* routes wrapped in ManagerAuthProvider, ManagerProtectedRoute, and ManagerLayout.
+// Connected files: App.jsx (lazy-loaded under /manager/*), ManagerAuthContext.jsx, ManagerProtectedRoute.jsx, ManagerLayout.jsx, and Manager Portal pages.
+
+// Router primitives, auth wrapper/guard, layout shell, and Manager Portal page components.
 
 import React from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
@@ -32,6 +29,8 @@ import { ManagerSettings } from "../pages/profile/ManagerSettings";
 import { ManagerChangePassword } from "../pages/profile/ManagerChangePassword";
 import CompanyPolicies from "../../pages/Dashboard/CompanyPolicies";
 
+// Purpose: Mount ManagerAuthProvider and route table for dashboard, team attendance, approvals, calendar, reports, and profile pages.
+// Inputs: none. Outputs: Configured <Routes> subtree for /manager/*.
 export const ManagerRoutes = () => {
   return (
     <ManagerAuthProvider>
