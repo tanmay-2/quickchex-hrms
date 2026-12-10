@@ -1,29 +1,34 @@
 # ==============================================================================
-# QUICKCHEX HRMS BACKEND - MIGRATE_NOTIFICATIONS.PY
-# Path: Attendance-portal/backend/app/db/migrate_notifications.py
-# Purpose: Database management, migration, or lifecycle initialization module for 'migrate_notifications'.
-# Primary Functions:
-#   • migrate_notification_table()
+# Creates or updates the notifications table and adds notification-read flags to
+# dynamic leave and regularization tables.
+# Connected modules/tables: app.db.session, app.db.base,
+#   app.models.notification_model (Notification), notifications,
+#   regularization*, leave*.
 # ==============================================================================
 
+# Logging, SQLAlchemy schema inspection, engine, and Notification model imports
 import logging
 from sqlalchemy import inspect, text
 from app.db.session import engine
 from app.db.base import Base
 from app.models.notification_model import Notification
 
+# Logger for reporting schema migration actions and warnings
 logger = logging.getLogger("uvicorn.error")
 
+# Purpose: Ensure the notifications table and dynamic leave/regularization read flags exist.
+# Inputs: None (uses the configured SQLAlchemy engine).
+# Outputs: None (creates or alters database tables in place).
 def migrate_notification_table():
     """Ensure the notifications table exists and has all required fields."""
+    # Create the notifications table from its ORM definition if it is missing
     inspector = inspect(engine)
     if not inspector.has_table("notifications"):
-        # Create table using model metadata
         Notification.__table__.create(bind=engine, checkfirst=True)
         logger.info("Created 'notifications' table successfully.")
         return
 
-    # Check for missing columns if table already exists
+    # Collect existing column names and define columns that may need to be added
     existing = {column["name"] for column in inspector.get_columns("notifications")}
     additions = {
         "recipient_user_id": "INTEGER",
@@ -39,7 +44,9 @@ def migrate_notification_table():
         "created_at": "TIMESTAMP",
         "read_at": "TIMESTAMP",
     }
+    # Apply missing columns to notifications and dynamic leave/regularization tables
     with engine.begin() as connection:
+        # Add each missing column to the notifications table
         for column_name, column_definition in additions.items():
             if column_name not in existing:
                 try:
@@ -50,7 +57,7 @@ def migrate_notification_table():
                 except Exception as e:
                     logger.warning(f"Could not add column {column_name} to 'notifications': {e}")
 
-        # Also ensure dynamic regularization and leave tables have is_notif_read
+        # Ensure all dynamic regularization and leave tables have an is_notif_read flag
         all_tables = inspector.get_table_names()
         dynamic_targets = [
             t for t in all_tables 
