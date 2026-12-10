@@ -2,6 +2,15 @@
 // QUICKCHEX HRMS WEB FRONTEND - COMMANDPALETTE.JSX
 // Path: Frontend/hrms-frontend/src/components/ui/CommandPalette.jsx
 // Purpose: Global Command Palette (Ctrl+K / Cmd+K) spotlight search for pages and actions.
+// Connected Styles & Dependencies:
+//   • ./CommandPalette.css (modal backdrop, search bar, result rows, footer hints)
+//   • react-router-dom useNavigate() for client-side route navigation
+// UI Components:
+//   • <CommandPalette />
+// Key Functions & Handlers:
+//   • handleKeyDown() (global shortcut listener)
+//   • handleSelect()
+//   • handleInputKeyDown()
 // ==============================================================================
 
 import React, { useState, useEffect, useRef } from "react";
@@ -21,6 +30,10 @@ import {
 } from "react-icons/pi";
 import "./CommandPalette.css";
 
+/**
+ * Static registry of quick actions and navigation destinations shown in the palette.
+ * Structure: Array of { id, title, category, icon, path }.
+ */
 const COMMAND_ITEMS = [
   // Quick Actions
   { id: "act-punch", title: "Record Today's Attendance", category: "Quick Actions", icon: <PiClockBold />, path: "/dashboard_emp" },
@@ -37,7 +50,14 @@ const COMMAND_ITEMS = [
   { id: "nav-pol", title: "Company Policies & Guidelines", category: "Navigation", icon: <PiShieldCheckBold />, path: "/dashboard_emp/policies" },
 ];
 
+/**
+ * CommandPalette
+ * Purpose: Renders a global spotlight search modal triggered by Ctrl+K / Cmd+K.
+ * Props / Inputs: None (reads global keyboard events and navigates via React Router).
+ * Outputs: Modal overlay with searchable action/page items, or null when closed.
+ */
 export default function CommandPalette() {
+  // Modal visibility, search query, active row index, router helper, and input ref
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -45,6 +65,7 @@ export default function CommandPalette() {
   const inputRef = useRef(null);
 
   // Global Ctrl+K / Cmd+K key listener
+  // Reset search state and focus the search input whenever the palette opens
   useEffect(() => {
     const handleKeyDown = (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
@@ -59,6 +80,7 @@ export default function CommandPalette() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen]);
 
+  // Reset search state and focus the search input whenever the palette opens
   useEffect(() => {
     if (isOpen) {
       setQuery("");
@@ -67,11 +89,17 @@ export default function CommandPalette() {
     }
   }, [isOpen]);
 
+  // Filter command entries case-insensitively across title and category
   const filteredItems = COMMAND_ITEMS.filter((item) =>
     item.title.toLowerCase().includes(query.toLowerCase()) ||
     item.category.toLowerCase().includes(query.toLowerCase())
   );
 
+  /**
+   * Closes the palette and navigates to the selected command's target route.
+   * Inputs: item - Command item object containing an optional `path`.
+   * Outputs: Updates open state and triggers router navigation if `item.path` exists.
+   */
   const handleSelect = (item) => {
     setIsOpen(false);
     if (item.path) {
@@ -79,6 +107,11 @@ export default function CommandPalette() {
     }
   };
 
+  /**
+   * Handles keyboard navigation (ArrowUp, ArrowDown, Enter) inside the search input.
+   * Inputs: e - React KeyboardEvent from the input element.
+   * Outputs: Cycles `selectedIndex` across filtered results or executes the active item.
+   */
   const handleInputKeyDown = (e) => {
     if (e.key === "ArrowDown") {
       e.preventDefault();
@@ -92,10 +125,12 @@ export default function CommandPalette() {
     }
   };
 
+  // Do not mount DOM nodes while the palette is closed
   if (!isOpen) return null;
 
   return (
     <div className="cmd-backdrop" onClick={() => setIsOpen(false)}>
+      {/* Stop backdrop click from closing when interacting inside the modal card */}
       <div className="cmd-modal" onClick={(e) => e.stopPropagation()}>
         {/* Search Input Bar */}
         <div className="cmd-input-bar">
@@ -119,6 +154,7 @@ export default function CommandPalette() {
         <div className="cmd-results">
           {filteredItems.length === 0 ? (
             <div className="cmd-empty">
+              {/* Empty state when search query matches no commands */}
               No matching pages or actions found for "{query}".
             </div>
           ) : (
@@ -131,6 +167,7 @@ export default function CommandPalette() {
                   onMouseEnter={() => setSelectedIndex(index)}
                   onClick={() => handleSelect(item)}
                 >
+                  {/* Command icon, title/category stack, and active arrow indicator */}
                   <div className="cmd-item-icon">{item.icon}</div>
                   <div className="cmd-item-info">
                     <span className="cmd-item-title">{item.title}</span>
