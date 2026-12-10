@@ -1,7 +1,8 @@
-/* ==========================================================================
-   MANAGER PORTAL - TEAM SCHEDULE & ATTENDANCE CALENDAR
-   Production-Quality Desktop + Mobile Responsive Stylesheet
-   ========================================================================== */
+/*
+ * File: Frontend/hrms-frontend/src/manager-portal/pages/schedule/TeamCalendar.css
+ * Purpose: Desktop two-column and mobile stacked styles for Team Schedule & Attendance Calendar, 42-day grid dots, schedule event cards, and event details modal.
+ * Connected files: TeamCalendar.jsx, ManagerCalendarView.jsx
+ */
 
 /* ── Container & Page Header ── */
 .mp-team-calendar-wrapper {
