@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - EMPLOYEETIMESHEETDETAIL.JSX
-// Path: Frontend/hrms-frontend/src/pages/Admin/EmployeeTimesheetDetail.jsx
-// Purpose: Web portal page component managing 'EmployeeTimesheetDetail' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/Admin/EmployeeTimesheetDetail.jsx
+ * Purpose: Admin detail page to view, add, approve, reject, and export monthly timesheet entries for a specific employee.
+ * Connected files: EmployeeTimesheetDetail.css, Dashboard.jsx, Sidebar.jsx, config/api.js.
+ */
 // UI Components:
 //   • <MONTHS />
 //   • <EMPLOYEE_MAP />
