@@ -1,6 +1,8 @@
 # ==============================================================================
-# QUICKCHEX HRMS BACKEND - HIERARCHY_SERVICE.PY
-# Path: Attendance-portal/backend/app/services/hierarchy_service.py
-# Purpose: Core business logic service orchestrating database transactions and workflow rules for 'hierarchy_service'.
+# Organization Hierarchy Service (hierarchy_service.py)
+# ==============================================================================
+# Purpose: Placeholder module reserved for reporting and organization hierarchy
+# business logic. Currently empty with no active functions or table dependencies.
+# Connected modules/tables: None currently imported or used.
 # ==============================================================================
 
