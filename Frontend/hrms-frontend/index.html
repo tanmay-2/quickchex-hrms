@@ -1,17 +1,21 @@
 <!-- This page starts the web screen and connects the main screen. -->
+<!-- HTML entry shell for the HRMS React SPA; loads /src/main.jsx, /favicon.svg, and works with public/_redirects for client-side routing. -->
 <!doctype html>
 <html lang="en">
   <head>
+    <!-- Document encoding, favicon, and external font/icon stylesheets -->
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" rel="stylesheet">
+    <!-- Responsive viewport settings and browser tab title -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
     <title>HRMS - La Esfera</title>
   </head>
   <body>
+    <!-- React mount container and Vite module entry point -->
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
