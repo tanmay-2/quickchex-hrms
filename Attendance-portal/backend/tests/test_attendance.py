@@ -1,6 +1,7 @@
 # ==============================================================================
-# QUICKCHEX HRMS BACKEND - TEST_ATTENDANCE.PY
-# Path: Attendance-portal/backend/tests/test_attendance.py
-# Purpose: Backend module.
+# File: test_attendance.py
+# Purpose: Placeholder test suite for attendance endpoints and attendance logic
+#          (no active test cases defined yet).
+# Connected modules: Attendance API endpoints and attendance service/models.
 # ==============================================================================
 
