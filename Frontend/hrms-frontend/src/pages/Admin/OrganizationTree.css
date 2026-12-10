@@ -1,6 +1,8 @@
-/* ==========================================================================
-   ORGANIZATION TREE — INTERACTIVE HIERARCHY STYLES
-   ========================================================================== */
+/*
+ * File: Frontend/hrms-frontend/src/pages/Admin/OrganizationTree.css
+ * Purpose: Scoped styles for the interactive OrganizationTree hierarchy page (.org-tree-page).
+ * Connected files: OrganizationTree.jsx.
+ */
 
 /* Shell Host Overrides */
 .dash-shell:has(.org-tree-page) .dash-inner,
