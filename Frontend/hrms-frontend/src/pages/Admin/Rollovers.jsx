@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - ROLLOVERS.JSX
-// Path: Frontend/hrms-frontend/src/pages/Admin/Rollovers.jsx
-// Purpose: Web portal page component managing 'Rollovers' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/Admin/Rollovers.jsx
+ * Purpose: Admin page for configuring and executing leave-cycle, anniversary, and intra-year leave rollovers.
+ * Connected files: Rollovers.css, Dashboard.jsx, Sidebar.jsx, config/api.js.
+ */
 // UI Components:
 //   • <ROLLOVER_OPTIONS />
 //   • <DEFAULT_LEAVE_CYCLE_DATA />
