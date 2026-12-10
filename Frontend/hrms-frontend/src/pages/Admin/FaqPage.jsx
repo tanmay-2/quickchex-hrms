@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - FAQPAGE.JSX
-// Path: Frontend/hrms-frontend/src/pages/Admin/FaqPage.jsx
-// Purpose: Web portal page component managing 'FaqPage' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/Admin/FaqPage.jsx
+ * Purpose: Admin FAQ page displaying searchable, categorized help questions and answers.
+ * Connected files: FaqPage.css, Dashboard.jsx, Sidebar.jsx.
+ */
 // UI Components:
 //   • <FAQ_DATA />
 //   • <FaqPage />
