@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - EMPLOYMENTCONTRACTS.JSX
-// Path: Frontend/hrms-frontend/src/pages/Admin/EmploymentContracts.jsx
-// Purpose: Web portal page component managing 'EmploymentContracts' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/Admin/EmploymentContracts.jsx
+ * Purpose: Admin page for managing employee employment contracts, sending contract forms, uploading documents, and tracking status.
+ * Connected files: employment-contracts.css, Dashboard.jsx, Sidebar.jsx, config/api.js.
+ */
 // UI Components:
 //   • <SAMPLE_CONTRACTS />
 //   • <ProofCell />
