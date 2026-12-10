@@ -1,20 +1,6 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - ATTENDANCEREPORTS.JSX
-// Path: Frontend/hrms-frontend/src/manager-portal/pages/reports/AttendanceReports.jsx
-// Purpose: Web portal page component managing 'AttendanceReports' views, user interactions, and state.
-// UI Components:
-//   • <MONTH_OPTIONS />
-//   • <AVATAR_PALETTES />
-//   • <AttendanceReports />
-// Key Functions & Handlers:
-//   • generateMonthOptions()
-//   • getAvatarStyle()
-//   • getInitials()
-//   • handleUpdate()
-//   • getStatusClass()
-//   • renderMobileCard()
-//   • renderSkeleton()
-// ==============================================================================
+// File: Frontend/hrms-frontend/src/manager-portal/pages/reports/AttendanceReports.jsx
+// Purpose: Monthly team attendance analytics, KPI summary cards, searchable table/mobile cards, CSV export, and per-employee breakdown modal.
+// Connected files: ManagerTable, ManagerSelect, managerToast, managerApiService.js, Reports.css
 
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import { ManagerTable } from "../../components/ManagerTable";
@@ -42,6 +28,9 @@ import {
 } from "../../services/managerApiService";
 import "./Reports.css";
 
+// Purpose: Build the last 6 monthly label strings for the report period selector.
+// Inputs: none.
+// Outputs: Array of "Month YYYY" display strings.
 const generateMonthOptions = () => {
   const options = [];
   const now = new Date();
@@ -64,6 +53,9 @@ const AVATAR_PALETTES = [
   { bg: "#F3E8FF", color: "#9333EA" }, // Violet
 ];
 
+// Purpose: Deterministically choose a pastel avatar color pair from an employee identifier string.
+// Inputs: str (employee code or name).
+// Outputs: { bg, color } palette object.
 const getAvatarStyle = (str = "") => {
   let hash = 0;
   for (let i = 0; i < str.length; i++) {
@@ -73,6 +65,9 @@ const getAvatarStyle = (str = "") => {
   return AVATAR_PALETTES[idx];
 };
 
+// Purpose: Derive two-letter uppercase initials for employee avatar badges.
+// Inputs: name (string).
+// Outputs: 2-character initials string.
 const getInitials = (name = "") => {
   if (!name) return "EM";
   const parts = name.trim().split(/\s+/).filter(Boolean);
@@ -82,6 +77,9 @@ const getInitials = (name = "") => {
   return parts[0].slice(0, 2).toUpperCase();
 };
 
+// Purpose: Render team attendance reports page with KPI summary, ManagerTable, CSV export, and detail modal.
+// Inputs: none.
+// Outputs: AttendanceReports page JSX.
 export const AttendanceReports = () => {
   const [selectedMonth, setSelectedMonth] = useState(MONTH_OPTIONS[0]);
   const [teamMembers, setTeamMembers] = useState([]);
@@ -90,7 +88,9 @@ export const AttendanceReports = () => {
   const [loading, setLoading] = useState(true);
   const [selectedMember, setSelectedMember] = useState(null);
 
-  // Fetch team, today attendance, and monthly matrix dynamically
+  // Purpose: Load team roster, today's attendance, and monthly matrix for the selected month string.
+  // Inputs: none (reads selectedMonth).
+  // Outputs: updates teamMembers, attendance, and matrixData.
   const fetchData = useCallback(async () => {
     setLoading(true);
     try {
@@ -294,7 +294,9 @@ export const AttendanceReports = () => {
         )
       : 0;
 
-  // CSV Export
+  // Purpose: Export filtered or full report rows into a downloaded CSV spreadsheet.
+  // Inputs: dataToExport (optional array of report row objects).
+  // Outputs: creates CSV download link and notifies user.
   const handleExportCSV = useCallback(
     (dataToExport) => {
       const exportList = Array.isArray(dataToExport) && dataToExport.length > 0
@@ -437,7 +439,9 @@ export const AttendanceReports = () => {
     },
   ];
 
-  // Helper to determine status class
+  // Purpose: Map attendance status label text to CSS pill modifier classes.
+  // Inputs: status (string).
+  // Outputs: CSS class suffix string.
   const getStatusClass = (status = "") => {
     const s = status.toLowerCase();
     if (s.includes("present")) return "present";
@@ -448,7 +452,9 @@ export const AttendanceReports = () => {
     return "present";
   };
 
-  // Mobile Report Card Renderer
+  // Purpose: Render a mobile-friendly summary card for a team member's attendance report row.
+  // Inputs: row (computed report object), idx (number).
+  // Outputs: Mobile card JSX element.
   const renderMobileCard = (row, idx) => {
     const avatarStyle = getAvatarStyle(row.code || row.employee);
     const initials = getInitials(row.employee);
@@ -550,7 +556,9 @@ export const AttendanceReports = () => {
     );
   };
 
-  // Skeleton Card Renderer
+  // Purpose: Render a loading skeleton placeholder card while report metrics compute.
+  // Inputs: i (index key).
+  // Outputs: Skeleton card JSX.
   const renderSkeleton = (i) => (
     <div key={i} className="mp-skeleton-card">
       <div className="mp-skeleton-head">
