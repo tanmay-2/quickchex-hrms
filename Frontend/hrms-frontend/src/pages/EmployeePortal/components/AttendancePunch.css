@@ -2021,6 +2021,18 @@ body.punch-flow-active .mp-main-container {
   color: #ffffff !important;
 }
 
+.mob-check-icon-box.is-pending {
+  background: #f8fafc !important;
+  border: 1.5px solid #cbd5e1 !important;
+}
+
+.mob-check-pending-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #cbd5e1;
+}
+
 .mob-check-label {
   font-size: 14px !important;
   font-weight: 500 !important;

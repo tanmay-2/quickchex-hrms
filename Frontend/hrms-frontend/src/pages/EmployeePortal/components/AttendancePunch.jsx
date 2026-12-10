@@ -262,32 +262,50 @@ function getPositionOnce(options) {
   });
 }
 
+async function getGeolocationPermissionState() {
+  try {
+    if (!navigator?.permissions?.query) return 'unknown';
+    const status = await navigator.permissions.query({ name: 'geolocation' });
+    return status?.state || 'unknown';
+  } catch {
+    return 'unknown';
+  }
+}
+
+const LOCATION_BLOCKED_MSG =
+  'Location permission is blocked or turned off. Allow Location in browser/site settings (on iPhone: Settings > Privacy & Security > Location Services > Safari Websites > While Using + Precise Location ON, and Safari site settings > Location > Allow).';
+
 async function getLocationWithStatus() {
   if (!navigator?.geolocation) {
     return { location: null, errorCode: 0, errorMessage: 'Location services not supported by browser' };
+  }
+  const permState = await getGeolocationPermissionState();
+  if (permState === 'denied') {
+    return { location: null, errorCode: 1, errorMessage: LOCATION_BLOCKED_MSG };
   }
   try {
     const loc = await getPositionOnce({ enableHighAccuracy: true, timeout: 8000, maximumAge: 0 });
     return { location: loc, errorCode: null, errorMessage: '' };
   } catch (firstErr) {
-    // Permission denied: do not retry
-    if (firstErr?.code === 1) {
+    // Only bail immediately on PERMISSION_DENIED if Permissions API confirms explicit denial;
+    // otherwise retry once with coarse network/Wi-Fi accuracy (handles iOS Precise Location off).
+    if (firstErr?.code === 1 && permState === 'denied') {
       return {
         location: null,
         errorCode: 1,
-        errorMessage: 'Location permission is blocked or turned off. Please allow Location access in your browser/device settings.',
+        errorMessage: LOCATION_BLOCKED_MSG,
       };
     }
-    // Indoors timeout or position unavailable: retry once with network/Wi-Fi accuracy
     try {
-      const fallbackLoc = await getPositionOnce({ enableHighAccuracy: false, timeout: 6000, maximumAge: 30000 });
+      const fallbackLoc = await getPositionOnce({ enableHighAccuracy: false, timeout: 6000, maximumAge: 60000 });
       return { location: fallbackLoc, errorCode: null, errorMessage: '' };
     } catch (secondErr) {
+      const resolvedCode = secondErr?.code ?? firstErr?.code ?? 2;
       console.warn('Geolocation warning (permission or timeout):', secondErr?.message || secondErr);
       return {
         location: null,
-        errorCode: secondErr?.code ?? firstErr?.code ?? 2,
-        errorMessage: secondErr?.message || firstErr?.message || 'Unable to access location',
+        errorCode: resolvedCode,
+        errorMessage: resolvedCode === 1 ? LOCATION_BLOCKED_MSG : (secondErr?.message || firstErr?.message || 'Unable to access location'),
       };
     }
   }
@@ -459,7 +477,28 @@ export default function AttendancePunch({
   }, []);
 
   React.useEffect(() => {
-    detectLiveLocation();
+    let active = true;
+    // Avoid un-gestured geolocation prompts on mount (iOS Safari/WebViews can auto-deny them);
+    // pre-warm location on mount only if permission is already granted.
+    getGeolocationPermissionState().then((permState) => {
+      if (!active) return;
+      if (permState === 'granted') {
+        detectLiveLocation();
+      } else if (permState === 'denied') {
+        setLiveGps({
+          status: 'error',
+          label: 'Unable to access location',
+          detail: 'Location permission denied',
+        });
+      } else {
+        setLiveGps({
+          status: 'idle',
+          label: 'Location ready on punch',
+          detail: 'GPS captured when punching',
+        });
+      }
+    });
+    return () => { active = false; };
   }, [detectLiveLocation]);
 
   const videoRef = React.useRef(null);
@@ -1028,9 +1067,15 @@ export default function AttendancePunch({
         }
       }
 
-      if (!loc && geoErr?.code !== 1 && liveGps.lat && liveGps.lon && liveGps.capturedAtMs && (Date.now() - liveGps.capturedAtMs) < 120000) {
-        loc = { latitude: liveGps.lat, longitude: liveGps.lon, accuracy: liveGps.accuracy ?? null };
-        geoErr = null;
+      const hasFreshLiveGps = Boolean(
+        liveGps.lat && liveGps.lon && liveGps.capturedAtMs && (Date.now() - liveGps.capturedAtMs) < 120000
+      );
+      if (!loc && hasFreshLiveGps) {
+        const permState = await getGeolocationPermissionState();
+        if (permState !== 'denied') {
+          loc = { latitude: liveGps.lat, longitude: liveGps.lon, accuracy: liveGps.accuracy ?? null };
+          geoErr = null;
+        }
       }
 
       if (loc) {
@@ -2079,44 +2124,32 @@ export default function AttendancePunch({
 
                 {/* 3 Real Verification Checks */}
                 <div className="mob-verify-checklist">
-                  <div className="mob-verify-item">
-                    <div className={`mob-check-icon-box ${verifyChecks.photo === 'verified' ? 'is-verified' : verifyChecks.photo === 'error' ? 'is-error' : 'is-checking'}`}>
-                      {verifyChecks.photo === 'verified' ? (
-                        <Check size={14} strokeWidth={3} />
-                      ) : verifyChecks.photo === 'error' ? (
-                        <X size={14} strokeWidth={3} />
-                      ) : (
-                        <Loader2 size={13} className="spin" />
-                      )}
-                    </div>
-                    <span className="mob-check-label">Photo verification</span>
-                  </div>
-
-                  <div className="mob-verify-item">
-                    <div className={`mob-check-icon-box ${verifyChecks.location === 'verified' ? 'is-verified' : verifyChecks.location === 'error' ? 'is-error' : 'is-checking'}`}>
-                      {verifyChecks.location === 'verified' ? (
-                        <Check size={14} strokeWidth={3} />
-                      ) : verifyChecks.location === 'error' ? (
-                        <X size={14} strokeWidth={3} />
-                      ) : (
-                        <Loader2 size={13} className="spin" />
-                      )}
-                    </div>
-                    <span className="mob-check-label">Location check</span>
-                  </div>
-
-                  <div className="mob-verify-item">
-                    <div className={`mob-check-icon-box ${verifyChecks.time === 'verified' ? 'is-verified' : verifyChecks.time === 'error' ? 'is-error' : 'is-checking'}`}>
-                      {verifyChecks.time === 'verified' ? (
-                        <Check size={14} strokeWidth={3} />
-                      ) : verifyChecks.time === 'error' ? (
-                        <X size={14} strokeWidth={3} />
-                      ) : (
-                        <Loader2 size={13} className="spin" />
-                      )}
-                    </div>
-                    <span className="mob-check-label">Time verification</span>
-                  </div>
+                  {[
+                    { key: 'photo', label: 'Photo verification', status: verifyChecks.photo },
+                    { key: 'location', label: 'Location check', status: verifyChecks.location },
+                    { key: 'time', label: 'Time verification', status: verifyChecks.time },
+                  ].map((item) => {
+                    const cls =
+                      item.status === 'verified' ? 'is-verified' :
+                      item.status === 'error' ? 'is-error' :
+                      item.status === 'checking' ? 'is-checking' : 'is-pending';
+                    return (
+                      <div className="mob-verify-item" key={item.key}>
+                        <div className={`mob-check-icon-box ${cls}`}>
+                          {item.status === 'verified' ? (
+                            <Check size={14} strokeWidth={3} />
+                          ) : item.status === 'error' ? (
+                            <X size={14} strokeWidth={3} />
+                          ) : item.status === 'checking' ? (
+                            <Loader2 size={13} className="spin" />
+                          ) : (
+                            <span className="mob-check-pending-dot" />
+                          )}
+                        </div>
+                        <span className="mob-check-label">{item.label}</span>
+                      </div>
+                    );
+                  })}
                 </div>
 
                 {/* Error handling during verification */}
