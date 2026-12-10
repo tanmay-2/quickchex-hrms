@@ -1,26 +1,6 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - ATTENDANCELOGS.JSX
-// Path: Frontend/hrms-frontend/src/manager-portal/pages/attendance/AttendanceLogs.jsx
-// Purpose: Web portal page component managing 'AttendanceLogs' views, user interactions, and state.
-// UI Components:
-//   • <MONTH_OPTIONS />
-//   • <DEFAULT_MONTH_INDEX />
-//   • <MONTH_NAMES />
-//   • <FULL_MONTH_NAMES />
-//   • <MonthYearPicker />
-//   • <AttendanceLogs />
-//   • <DETAILS_PAGE_SIZE />
-// Key Functions & Handlers:
-//   • getInitials()
-//   • getTodayISO()
-//   • getPastDateISO()
-//   • generateMonthOptions()
-//   • getStatusClass()
-//   • handlePrevYear()
-//   • handleNextYear()
-//   • handleApply()
-//   • ... and 5 more handlers
-// ==============================================================================
+// File: Frontend/hrms-frontend/src/manager-portal/pages/attendance/AttendanceLogs.jsx
+// Purpose: Detailed team attendance punch logs page with single-date/date-range filters, employee/dept/work-mode dropdowns, CSV export, desktop table, and mobile drill-down history view.
+// Connected files: ManagerBadge, ManagerSelect, managerToast, managerApiService.js, AttendancePages.css, AttendanceLogs.css
 
 import React, { useState, useEffect, useCallback, useMemo } from "react";
 import {
@@ -47,7 +27,9 @@ import { getAttendanceLogs } from "../../services/managerApiService";
 import "./AttendancePages.css";
 import "./AttendanceLogs.css";
 
-/* ─── Initials Avatar Helper ─────────────────────────────────────────────── */
+// Purpose: Derive two-letter uppercase initials for employee row avatars.
+// Inputs: name (string).
+// Outputs: 2-character uppercase initials or "??".
 const getInitials = (name) => {
   if (!name || typeof name !== "string") return "??";
   const parts = name.trim().split(/\s+/).filter(Boolean);
@@ -57,7 +39,9 @@ const getInitials = (name) => {
   return parts[0].slice(0, 2).toUpperCase();
 };
 
-/* ─── Date helpers ───────────────────────────────────────────────────────── */
+// Purpose: Return today's local date formatted as YYYY-MM-DD.
+// Inputs: none.
+// Outputs: ISO date string.
 const getTodayISO = () => {
   const d = new Date();
   const year = d.getFullYear();
@@ -66,6 +50,9 @@ const getTodayISO = () => {
   return `${year}-${month}-${day}`;
 };
 
+// Purpose: Compute a local YYYY-MM-DD date string for N days in the past.
+// Inputs: daysAgo (number, default 7).
+// Outputs: ISO date string.
 const getPastDateISO = (daysAgo = 7) => {
   const d = new Date();
   d.setDate(d.getDate() - daysAgo);
@@ -75,6 +62,9 @@ const getPastDateISO = (daysAgo = 7) => {
   return `${year}-${month}-${day}`;
 };
 
+// Purpose: Build selectable month objects covering 8 past months through 3 upcoming months.
+// Inputs: none.
+// Outputs: Array of { label, month, year }.
 const generateMonthOptions = () => {
   const options = [];
   const now = new Date();
@@ -99,7 +89,9 @@ const DEFAULT_MONTH_INDEX = Math.max(
   )
 );
 
-/* ─── Status pill variant class ─────────────────────────────────────────── */
+// Purpose: Map raw attendance status strings to status pill CSS modifier names.
+// Inputs: statusStr (string).
+// Outputs: CSS modifier suffix string.
 const getStatusClass = (statusStr) => {
   const s = (statusStr || "").toLowerCase();
   if (s.includes("present") || s.includes("in progress")) return "present";
@@ -122,6 +114,9 @@ const FULL_MONTH_NAMES = [
   "July", "August", "September", "October", "November", "December"
 ];
 
+// Purpose: Interactive month and year modal picker used on mobile log filter screens.
+// Inputs: isOpen, value ({ month, year }), onApply, onCancel callbacks.
+// Outputs: Modal picker JSX or null when closed.
 export const MonthYearPicker = ({ isOpen, value, onApply, onCancel }) => {
   if (!isOpen) return null;
 
@@ -151,6 +146,9 @@ export const MonthYearPicker = ({ isOpen, value, onApply, onCancel }) => {
   const handlePrevYear = () => setTempYear((y) => y - 1);
   const handleNextYear = () => setTempYear((y) => y + 1);
 
+  // Purpose: Confirm chosen month/year and invoke parent onApply callback with formatted label.
+  // Inputs: none (reads tempMonth and tempYear).
+  // Outputs: calls onApply({ month, year, label }).
   const handleApply = () => {
     const label = `${FULL_MONTH_NAMES[tempMonth - 1]} ${tempYear}`;
     onApply({
@@ -304,6 +302,9 @@ export const MonthYearPicker = ({ isOpen, value, onApply, onCancel }) => {
   );
 };
 
+// Purpose: Render team attendance logs across desktop table and mobile two-screen master/detail layout.
+// Inputs: none.
+// Outputs: AttendanceLogs page JSX.
 export const AttendanceLogs = () => {
   // Mobile Viewport Detection
   const [isMobile, setIsMobile] = useState(() => {
@@ -339,6 +340,9 @@ export const AttendanceLogs = () => {
   const [selectedClientSite, setSelectedClientSite] = useState("all");
   const [search, setSearch] = useState("");
 
+  // Purpose: Apply selected month from picker to both single-date and date-range bounds and reset pagination.
+  // Inputs: newMonth ({ month, year, label }).
+  // Outputs: updates selectedMonth, date bounds, and resets page to 1.
   const handleApplyMonth = (newMonth) => {
     setSelectedMonth(newMonth);
     setMonthPickerOpen(false);
@@ -426,7 +430,9 @@ export const AttendanceLogs = () => {
   const [detailsPage, setDetailsPage] = useState(1);
   const DETAILS_PAGE_SIZE = 10;
 
-  // Fetch Attendance Logs from Backend API
+  // Purpose: Fetch filtered/paginated team attendance logs from backend API.
+  // Inputs: isSilent (boolean, shows spinner badge without full skeleton).
+  // Outputs: populates logs, total, totalPages, and filter dropdown metadata.
   const fetchLogs = useCallback(async (isSilent = false) => {
     if (isSilent) {
       setRefreshing(true);
@@ -523,7 +529,9 @@ export const AttendanceLogs = () => {
     };
   }, [fetchLogs]);
 
-  // Reset Filters
+  // Purpose: Reset all date, employee, department, status, work-mode, and search filters back to defaults.
+  // Inputs: none.
+  // Outputs: restores default filter state and shows info toast.
   const handleResetFilters = () => {
     setDateMode("single");
     setSelectedMonth(MONTH_OPTIONS[DEFAULT_MONTH_INDEX]);
@@ -540,7 +548,9 @@ export const AttendanceLogs = () => {
     managerToast.info("Filters reset to default current date.", { title: "Filters Reset" });
   };
 
-  // Export current dataset to CSV
+  // Purpose: Download currently visible attendance log rows as a UTF-8 CSV file.
+  // Inputs: none (reads logs and date filter state).
+  // Outputs: triggers browser file download or displays empty/success toast.
   const handleExportCSV = () => {
     if (!logs || logs.length === 0) {
       managerToast.error("No attendance log records available to export.", { title: "Export Empty" });
@@ -611,7 +621,9 @@ export const AttendanceLogs = () => {
     return list;
   }, [page, totalPages]);
 
-  // ─── Fetch Selected Employee Full Month History (Screen 2) ────────────────
+  // Purpose: Load an individual employee's full-month attendance logs for Screen 2 mobile drill-down.
+  // Inputs: empCode, month (1-12), year.
+  // Outputs: updates detailsLogs, detailsLoading, and detailsError state.
   const fetchEmployeeHistory = useCallback(async (empCode, month, year) => {
     setDetailsLoading(true);
     setDetailsError(null);
