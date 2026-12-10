@@ -1,36 +1,45 @@
 # ==============================================================================
-# LEAVE REQUESTS AND APPROVALS (leave_api.py)
-# ==============================================================================
-# This file lets employees ask for time off (leave) and lets managers and admins
-# approve or reject those leave requests.
+# QUICKCHEX HRMS BACKEND - LEAVE_API.PY
+# Path: Attendance-portal/backend/app/api/v1/endpoints/leave_api.py
+# Purpose: FastAPI route controller for employee leave applications, team/admin
+#          leave views, leave balance statistics, and manager/admin approvals.
+# Connects to:
+#   - app.db.session (get_db) for database sessions
+#   - app.services.leave_service for leave creation, balance debit, team/admin queries
+#   - app.api.v1.endpoints.attendance_api (_resolve_emp_code) for user identification
+#   - app.core.dependencies (SECRET_KEY, ALGORITHM) for decoding approver JWT tokens
+#   - LeaveRequest & attendance tables (indirectly via leave_service)
+# API Routes / Endpoints:
+#   - POST /apply -> apply_for_leave()
+#   - GET /history/{emp_code} -> get_leave_history()
+#   - GET /team/{tl_emp_code} -> get_team_leave_requests()
+#   - PUT/POST /{leave_id}/approve -> approve_leave()
+#   - PUT/POST /{leave_id}/reject -> reject_leave()
+#   - GET /stats/{emp_code} -> get_user_leave_stats()
+#   - GET /admin/all -> get_all_leaves_admin_endpoint()
 # ==============================================================================
 
-# Import APIRouter, Depends, HTTPException, status, Request from fastapi for module operations
+# FastAPI routing/request primitives, SQLAlchemy Session, DB dependency, and leave service
 from fastapi import APIRouter, Depends, HTTPException, status, Request
-# Import Session from sqlalchemy.orm for module operations
 from sqlalchemy.orm import Session
-# Import get_db from app.db.session for module operations
 from app.db.session import get_db
-# Import leave_service from app.services for module operations
 from app.services import leave_service
-# Import List, Optional from typing for module operations
 from typing import List, Optional
 
-# Set router variable to store router value
+# Router instance for leave endpoints (mounted under leave prefix by main router)
 router = APIRouter(tags=["Leaves"])
 
 
 # ==============================================================================
-# 📝 ASK FOR LEAVE: Employee submits a new leave request
+# ASK FOR LEAVE: Employee submits a new leave request
 # ==============================================================================
+# Purpose: Submits a leave application on behalf of the authenticated employee.
+# Inputs: request (FastAPI Request containing JSON leave payload and auth header), db (DB session).
+# Output: Dict with status, message, and created leave record details.
 @router.post("/apply")
-# Define apply_for_leave function to handle apply for leave
 async def apply_for_leave(
-    # Define request schema field with type Request,
     request: Request,
-    # Define db schema field with type Session and default value
     db: Session = Depends(get_db)
-# Execute statement to process data and maintain state
 ):
     """
     How asking for leave works step by step:
@@ -39,60 +48,43 @@ async def apply_for_leave(
     3. Saves the request into the database so their boss can see it.
     4. Marks the status as 'Pending Manager Approval'.
     """
+    # Parse request body safely, then resolve employee code and create leave request
     try:
-        # Import _resolve_emp_code from app.api.v1.endpoints.attendance_api for module operations
         from app.api.v1.endpoints.attendance_api import _resolve_emp_code
-        # Begin guarded execution block to trap exceptions
         try:
-            # Set data variable to store data value
             data = await request.json()
-        # Catch and handle specific exception if raised
         except Exception:
-            # Set data variable to store data value
             data = {}
             
-        # Step 1: Find out who is asking for leave
+        # Resolve employee from JWT/headers, falling back to emp_code in payload
         emp_code = _resolve_emp_code(request, db, data) or data.get("emp_code")
-        # Check if target condition is false or object is missing
         if not emp_code:
-            # Raise HTTP exception with status code and error details
             raise HTTPException(status_code=401, detail="Please log in first to apply for leave.")
             
-        # Step 2: Save the leave request to the database
+        # Persist the leave request via leave_service and return combined payload
         res = leave_service.create_leave_request(db, data, emp_code)
-        # Return computed result or response payload to caller
         return {
-            # Execute statement to process data and maintain state
             "status": "success",
-            # Execute statement to process data and maintain state
             "message": "Leave application submitted successfully. Awaiting manager approval.",
-            # Execute statement to process data and maintain state
             "data": res,
-            # Execute statement to process data and maintain state
             **res
-        # Execute statement to process data and maintain state
         }
-    # Catch and handle specific exception if raised
     except HTTPException:
-        # Raise exception to abort current operation with error
         raise
-    # Catch and handle specific exception if raised
     except Exception as e:
-        # Raise HTTP exception with status code and error details
         raise HTTPException(status_code=500, detail=str(e))
 
 
 # ==============================================================================
-# 📋 PAST LEAVES: See all past leaves for this employee
+# PAST LEAVES: See all past leaves for this employee
 # ==============================================================================
+# Purpose: Retrieves all historical and pending leave requests for a given employee.
+# Inputs: emp_code (str), db (DB session).
+# Output: List of leave request records for the employee.
 @router.get("/history/{emp_code}")
-# Define get_leave_history function to handle get leave history
 def get_leave_history(
-    # Define emp_code schema field with type str,
     emp_code: str,
-    # Define db schema field with type Session and default value
     db: Session = Depends(get_db)
-# Execute statement to process data and maintain state
 ):
     """
     Shows a list of all leaves this employee asked for in the past,
@@ -102,16 +94,15 @@ def get_leave_history(
 
 
 # ==============================================================================
-# 👥 TEAM LEAVES: Boss sees leave requests from their team
+# TEAM LEAVES: Boss sees leave requests from their team
 # ==============================================================================
+# Purpose: Lists leave requests submitted by employees reporting to a team lead.
+# Inputs: tl_emp_code (str, team lead's emp_code), db (DB session).
+# Output: List of team leave request records for manager review.
 @router.get("/team/{tl_emp_code}")
-# Define get_team_leave_requests function to handle get team leave requests
 def get_team_leave_requests(
-    # Define tl_emp_code schema field with type str,
     tl_emp_code: str, 
-    # Define db schema field with type Session and default value
     db: Session = Depends(get_db)
-# Execute statement to process data and maintain state
 ):
     """
     Shows the manager all the leave requests sent by their team members,
@@ -121,20 +112,17 @@ def get_team_leave_requests(
 
 
 # ==============================================================================
-# ✅ APPROVE LEAVE: Boss or Admin approves the leave
+# APPROVE LEAVE: Boss or Admin approves the leave
 # ==============================================================================
+# Purpose: Approves a leave request, deducts leave balance, and updates attendance records.
+# Inputs: leave_id (int), request (Request with optional comment/remarks and Bearer JWT), db (DB session).
+# Output: Dict with status, confirmation message, and updated leave record.
 @router.put("/{leave_id}/approve")
-# Define HTTP POST route endpoint handler
 @router.post("/{leave_id}/approve")
-# Define approve_leave function to handle approve leave
 async def approve_leave(
-    # Define leave_id schema field with type int,
     leave_id: int,
-    # Define request schema field with type Request,
     request: Request,
-    # Define db schema field with type Session and default value
     db: Session = Depends(get_db)
-# Execute statement to process data and maintain state
 ):
     """
     Approves the leave:
@@ -142,74 +130,50 @@ async def approve_leave(
     2. Takes the approved days out of the employee's remaining leave balance.
     3. Updates the attendance table so those days are marked as 'Leave'.
     """
+    # Extract optional approval comment/remarks if JSON body is provided
     comment = ""
-    # Begin guarded execution block to trap exceptions
     try:
-        # Set body variable to store body value
         body = await request.json()
-        # Set comment variable to store comment value
         comment = body.get("comment") or body.get("remarks") or ""
-    # Catch and handle specific exception if raised
     except Exception:
-        # Placeholder statement performing no operation
         pass
 
-    # Resolve admin identifier from JWT token
+    # Decode approver identity from Authorization Bearer JWT if present
     admin_name = "Admin Approver"
-    # Set auth_h variable to store auth h value
     auth_h = request.headers.get("authorization", "")
-    # Evaluate condition to control execution branch
     if auth_h.startswith("Bearer "):
-        # Begin guarded execution block to trap exceptions
         try:
-            # Import jwt from jose for module operations
             from jose import jwt
-            # Import SECRET_KEY, ALGORITHM from app.core.dependencies for module operations
             from app.core.dependencies import SECRET_KEY, ALGORITHM
-            # Set payload variable to store payload value
             payload = jwt.decode(auth_h.split(" ")[1], SECRET_KEY, algorithms=[ALGORITHM])
-            # Set admin_name variable to store admin name value
             admin_name = payload.get("sub") or admin_name
-        # Catch and handle specific exception if raised
         except Exception:
-            # Placeholder statement performing no operation
             pass
 
-    # Begin guarded execution block to trap exceptions
+    # Apply approval atomically in leave_service and map domain/not-found errors to HTTP codes
     try:
-        # Perform atomic approval and balance debit
         result = leave_service.admin_action_leave(db, leave_id, "Approved", admin_name=admin_name, comment=comment)
-        # Check if target condition is false or object is missing
         if not result:
-            # Raise HTTP exception with status code and error details
             raise HTTPException(status_code=404, detail="Leave request not found")
-        # Return computed result or response payload to caller
         return {"status": "success", "message": "Leave application approved successfully.", "data": result, **result}
-    # Catch and handle specific exception if raised
     except ValueError as ve:
-        # Raise HTTP exception with status code and error details
         raise HTTPException(status_code=400, detail=str(ve))
-    # Catch and handle specific exception if raised
     except Exception as e:
-        # Raise HTTP exception with status code and error details
         raise HTTPException(status_code=500, detail=str(e))
 
 
 # ==============================================================================
-# ❌ REJECT LEAVE: Boss or Admin rejects the leave
+# REJECT LEAVE: Boss or Admin rejects the leave
 # ==============================================================================
+# Purpose: Rejects a leave request without deducting days from the employee's balance.
+# Inputs: leave_id (int), request (Request with optional reason/comment and Bearer JWT), db (DB session).
+# Output: Dict with status, confirmation message, and updated leave record.
 @router.put("/{leave_id}/reject")
-# Define HTTP POST route endpoint handler
 @router.post("/{leave_id}/reject")
-# Define reject_leave function to handle reject leave
 async def reject_leave(
-    # Define leave_id schema field with type int,
     leave_id: int,
-    # Define request schema field with type Request,
     request: Request,
-    # Define db schema field with type Session and default value
     db: Session = Depends(get_db)
-# Execute statement to process data and maintain state
 ):
     """
     Rejects the leave:
@@ -217,80 +181,60 @@ async def reject_leave(
     2. Saves the reason why the leave was rejected so the employee can read it.
     3. Does NOT deduct any days from the employee's leave balance.
     """
+    # Extract optional rejection reason or remarks from request body
     comment = ""
-    # Begin guarded execution block to trap exceptions
     try:
-        # Set body variable to store body value
         body = await request.json()
-        # Set comment variable to store comment value
         comment = body.get("comment") or body.get("reason") or body.get("remarks") or ""
-    # Catch and handle specific exception if raised
     except Exception:
-        # Placeholder statement performing no operation
         pass
 
-    # Set admin_name variable to store admin name value
+    # Decode reviewer identity from Authorization Bearer JWT if present
     admin_name = "Admin Approver"
-    # Set auth_h variable to store auth h value
     auth_h = request.headers.get("authorization", "")
-    # Evaluate condition to control execution branch
     if auth_h.startswith("Bearer "):
-        # Begin guarded execution block to trap exceptions
         try:
-            # Import jwt from jose for module operations
             from jose import jwt
-            # Import SECRET_KEY, ALGORITHM from app.core.dependencies for module operations
             from app.core.dependencies import SECRET_KEY, ALGORITHM
-            # Set payload variable to store payload value
             payload = jwt.decode(auth_h.split(" ")[1], SECRET_KEY, algorithms=[ALGORITHM])
-            # Set admin_name variable to store admin name value
             admin_name = payload.get("sub") or admin_name
-        # Catch and handle specific exception if raised
         except Exception:
-            # Placeholder statement performing no operation
             pass
 
-    # Begin guarded execution block to trap exceptions
+    # Record rejection in leave_service and handle missing or invalid requests
     try:
-        # Mark leave application as rejected
         result = leave_service.admin_action_leave(db, leave_id, "Rejected", admin_name=admin_name, comment=comment)
-        # Check if target condition is false or object is missing
         if not result:
-            # Raise HTTP exception with status code and error details
             raise HTTPException(status_code=404, detail="Leave request not found")
-        # Return computed result or response payload to caller
         return {"status": "success", "message": "Request rejected successfully.", "data": result, **result}
-    # Catch and handle specific exception if raised
     except ValueError as ve:
-        # Raise HTTP exception with status code and error details
         raise HTTPException(status_code=400, detail=str(ve))
-    # Catch and handle specific exception if raised
     except Exception as e:
-        # Raise HTTP exception with status code and error details
         raise HTTPException(status_code=500, detail=str(e))
 
 
 # ==============================================================================
-# 📊 ENDPOINT: Employee Leave Statistics & Quotas
+# ENDPOINT: Employee Leave Statistics & Quotas
 # ==============================================================================
+# Purpose: Returns leave quotas, used days, and pending counts for an employee.
+# Inputs: emp_code (str), db (DB session).
+# Output: Leave stats summary object from leave_service.
 @router.get("/stats/{emp_code}")
-# Define get_user_leave_stats function to handle get user leave stats
 def get_user_leave_stats(
-    # Define emp_code schema field with type str,
     emp_code: str, 
-    # Define db schema field with type Session and default value
     db: Session = Depends(get_db)
-# Execute statement to process data and maintain state
 ):
     """Returns available leave balances, used days, and pending request counts."""
     return leave_service.get_leave_stats(db, emp_code)
 
 
 # ==============================================================================
-# 🏢 ENDPOINT: Master Company-Wide Leaves List (Admin View)
+# ENDPOINT: Master Company-Wide Leaves List (Admin View)
 # ==============================================================================
+# Purpose: Fetches all employee leave requests across the organization for HR/Admin review.
+# Inputs: db (DB session).
+# Output: List of all leave records from leave_service.
 @router.get("/admin/all")
-# Define get_all_leaves_admin_endpoint function to handle get all leaves admin endpoint
 def get_all_leaves_admin_endpoint(db: Session = Depends(get_db)):
     """Fetches all employee leave applications across the organization for HR review."""
     return leave_service.get_all_leaves_admin(db)
