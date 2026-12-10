@@ -1,6 +1,8 @@
-/* ==========================================================================
-   AdminManagerTeamView.css — Responsive Roster, Team Views & Add Member Modal
-   ========================================================================== */
+/*
+ * File: Frontend/hrms-frontend/src/pages/Admin/AdminManagerTeamView.css
+ * Purpose: Styles the Admin Manager Team View roster table, mobile member cards, pagination controls, Add New Member modal, and responsive layouts.
+ * Connected files: Frontend/hrms-frontend/src/pages/Admin/AdminManagerTeamView.jsx.
+ */
 
 .amtv-desktop-table {
   display: block;
