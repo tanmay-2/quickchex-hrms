@@ -1,3 +1,9 @@
+/*
+ * File: Frontend/hrms-frontend/src/pages/Admin/FaqPage.css
+ * Purpose: Styles for the admin FaqPage accordion, search bar, and shell host overrides.
+ * Connected files: FaqPage.jsx.
+ */
+
 /* Shell Host Overrides */
 .dash-shell:has(.admin-faq-page) .dash-inner,
 .dash-main:has(.admin-faq-page) .dash-inner,
