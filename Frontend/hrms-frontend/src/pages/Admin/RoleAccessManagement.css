@@ -1,7 +1,8 @@
-/* ==========================================================================
-   ROLE & ACCESS CONTROL — MODERN SAAS PURPLE DESIGN SYSTEM
-   Pixel-perfect mobile implementation matching exact design specifications
-   ========================================================================== */
+/*
+ * File: Frontend/hrms-frontend/src/pages/Admin/RoleAccessManagement.css
+ * Purpose: Scoped styles for the admin RoleAccessManagement page.
+ * Connected files: RoleAccessManagement.jsx.
+ */
 
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
 
