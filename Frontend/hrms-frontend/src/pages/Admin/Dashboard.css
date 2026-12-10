@@ -1,9 +1,8 @@
-/* ==========================================================================
-   ADMIN OVERVIEW DASHBOARD — PREMIUM 3D UPGRADE
-   Purple/white SaaS command-center with glassmorphism, particles,
-   floating 3D elements, animated KPI cards, and staggered entrances.
-   All classes scoped to .dash-shell to prevent global CSS conflicts.
-   ========================================================================== */
+/*
+ * File: Frontend/hrms-frontend/src/pages/Admin/Dashboard.css
+ * Purpose: Styles the Admin Overview Dashboard shell layout, animated banner, KPI cards, chart panels, announcements, feeds, FAQ panel, floating action buttons, and mobile layout.
+ * Connected files: Frontend/hrms-frontend/src/pages/Admin/Dashboard.jsx.
+ */
 
 /* =========================================================
    GOOGLE FONTS
