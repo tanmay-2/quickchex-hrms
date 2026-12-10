@@ -1,6 +1,6 @@
 # Code Documentation Progress Tracker
 
-Branch: `add-comments` | Total scanned: 1164 | TODO: 429 | DONE: 80 | SKIPPED: 655
+Branch: `add-comments` | Total scanned: 1164 | TODO: 349 | DONE: 160 | SKIPPED: 655
 
 | Status | File | Notes |
 |---|---|---|
@@ -129,90 +129,90 @@ Branch: `add-comments` | Total scanned: 1164 | TODO: 429 | DONE: 80 | SKIPPED: 6
 | DONE | Attendance-portal/backend/app/core/constants.py | Added shared backend constant definitions comments; py_compile and token parity (13 tokens) passed |
 | DONE | Attendance-portal/backend/app/core/dependencies.py | Added FastAPI auth/user resolution dependencies and header/JWT helper comments; py_compile and token parity (665 tokens) passed |
 | DONE | Attendance-portal/backend/app/core/exceptions.py | Added custom exception classes and global FastAPI error handler comments; py_compile and token parity (959 tokens) passed |
-| TODO | Attendance-portal/backend/app/core/role_checker.py |  |
-| TODO | Attendance-portal/backend/app/core/security.py |  |
-| TODO | Attendance-portal/backend/app/core/storage.py |  |
-| TODO | Attendance-portal/backend/app/db/base.py |  |
-| TODO | Attendance-portal/backend/app/db/base_class.py |  |
-| TODO | Attendance-portal/backend/app/db/init_db.py |  |
-| TODO | Attendance-portal/backend/app/db/migrate_approvals.py |  |
-| TODO | Attendance-portal/backend/app/db/migrate_notifications.py |  |
-| TODO | Attendance-portal/backend/app/db/migrate_policy_metadata.py |  |
-| TODO | Attendance-portal/backend/app/db/migrate_work_locations.py |  |
-| TODO | Attendance-portal/backend/app/db/seed.py |  |
-| TODO | Attendance-portal/backend/app/db/session.py |  |
-| TODO | Attendance-portal/backend/app/db/table_manager.py |  |
-| TODO | Attendance-portal/backend/app/models/__init__.py |  |
-| TODO | Attendance-portal/backend/app/models/attendance.py |  |
-| TODO | Attendance-portal/backend/app/models/compoff_model.py |  |
-| TODO | Attendance-portal/backend/app/models/contract_model.py |  |
-| TODO | Attendance-portal/backend/app/models/document.py |  |
-| TODO | Attendance-portal/backend/app/models/leave.py |  |
-| TODO | Attendance-portal/backend/app/models/location.py |  |
-| TODO | Attendance-portal/backend/app/models/monthly_sheet_model.py |  |
-| TODO | Attendance-portal/backend/app/models/notification_model.py |  |
-| TODO | Attendance-portal/backend/app/models/organization_calendar.py |  |
-| TODO | Attendance-portal/backend/app/models/otp.py |  |
-| TODO | Attendance-portal/backend/app/models/payroll_model.py |  |
-| TODO | Attendance-portal/backend/app/models/policy_model.py |  |
-| TODO | Attendance-portal/backend/app/models/profile_model.py |  |
-| TODO | Attendance-portal/backend/app/models/regularization.py |  |
-| TODO | Attendance-portal/backend/app/models/resignation.py |  |
-| TODO | Attendance-portal/backend/app/models/resignation_model.py |  |
-| TODO | Attendance-portal/backend/app/models/role.py |  |
-| TODO | Attendance-portal/backend/app/models/task_model.py |  |
-| TODO | Attendance-portal/backend/app/models/ticket_model.py |  |
-| TODO | Attendance-portal/backend/app/models/user.py |  |
-| TODO | Attendance-portal/backend/app/models/work_location.py |  |
-| TODO | Attendance-portal/backend/app/repositories/attendance_repo.py |  |
-| TODO | Attendance-portal/backend/app/repositories/hierarchy_repo.py |  |
-| TODO | Attendance-portal/backend/app/repositories/location_repo.py |  |
-| TODO | Attendance-portal/backend/app/repositories/otp_repo.py |  |
-| TODO | Attendance-portal/backend/app/repositories/profile_repository.py |  |
-| TODO | Attendance-portal/backend/app/repositories/regularization_repo.py |  |
-| TODO | Attendance-portal/backend/app/repositories/task_repo.py |  |
-| TODO | Attendance-portal/backend/app/repositories/user_repo.py |  |
-| TODO | Attendance-portal/backend/app/schemas/add_emp_schema.py |  |
-| TODO | Attendance-portal/backend/app/schemas/attendance_schema.py |  |
-| TODO | Attendance-portal/backend/app/schemas/auth.py |  |
-| TODO | Attendance-portal/backend/app/schemas/daily_task_schema.py |  |
-| TODO | Attendance-portal/backend/app/schemas/hierarchy.py |  |
-| TODO | Attendance-portal/backend/app/schemas/leave.py |  |
-| TODO | Attendance-portal/backend/app/schemas/location.py |  |
-| TODO | Attendance-portal/backend/app/schemas/otp_schema.py |  |
-| TODO | Attendance-portal/backend/app/schemas/profile_schema.py |  |
-| TODO | Attendance-portal/backend/app/schemas/regularization.py |  |
-| TODO | Attendance-portal/backend/app/schemas/task.py |  |
-| TODO | Attendance-portal/backend/app/schemas/user.py |  |
-| TODO | Attendance-portal/backend/app/services/aicogni_service.py |  |
-| TODO | Attendance-portal/backend/app/services/attendance_service.py |  |
-| TODO | Attendance-portal/backend/app/services/auth_service.py |  |
-| TODO | Attendance-portal/backend/app/services/email_service.py |  |
-| TODO | Attendance-portal/backend/app/services/geo_service.py |  |
-| TODO | Attendance-portal/backend/app/services/graph_email_service.py |  |
-| TODO | Attendance-portal/backend/app/services/hierarchy_service.py |  |
-| TODO | Attendance-portal/backend/app/services/leave_service.py |  |
-| TODO | Attendance-portal/backend/app/services/location_service.py |  |
-| TODO | Attendance-portal/backend/app/services/notification_service.py |  |
-| TODO | Attendance-portal/backend/app/services/otp_service.py |  |
-| TODO | Attendance-portal/backend/app/services/payroll_service.py |  |
-| TODO | Attendance-portal/backend/app/services/policy_generator.py |  |
-| TODO | Attendance-portal/backend/app/services/policy_service.py |  |
-| TODO | Attendance-portal/backend/app/services/profile_service.py |  |
+| DONE | Attendance-portal/backend/app/core/role_checker.py | Added role normalization, admin bypass, and 403 guard comments; py_compile and token parity (279 tokens) passed |
+| DONE | Attendance-portal/backend/app/core/security.py | Added bcrypt hashing and JWT signing/decoding helper comments; py_compile and token parity (214 tokens) passed |
+| DONE | Attendance-portal/backend/app/core/storage.py | Added backend root and upload path resolution comments; py_compile and token parity (54 tokens) passed |
+| DONE | Attendance-portal/backend/app/db/base.py | Added SQLAlchemy declarative base comments; py_compile and token parity (12 tokens) passed |
+| DONE | Attendance-portal/backend/app/db/base_class.py | Added legacy base-class reference comments; py_compile and token parity (1 token) passed |
+| DONE | Attendance-portal/backend/app/db/init_db.py | Added table init, payroll unique index deduplication, and ticket schema DDL comments; py_compile and token parity (443 tokens) passed |
+| DONE | Attendance-portal/backend/app/db/migrate_approvals.py | Added multi-table approval migration and backfill comments; py_compile and token parity (661 tokens) passed |
+| DONE | Attendance-portal/backend/app/db/migrate_notifications.py | Added notifications table creation and read-flag migration comments; py_compile and token parity (359 tokens) passed |
+| DONE | Attendance-portal/backend/app/db/migrate_policy_metadata.py | Added policy metadata schema migration comments; py_compile and token parity (132 tokens) passed |
+| DONE | Attendance-portal/backend/app/db/migrate_work_locations.py | Added client site and employee work-mode migration comments; py_compile and token parity (622 tokens) passed |
+| DONE | Attendance-portal/backend/app/db/seed.py | Added initial role, admin user, and holiday/policy seed comments; py_compile and token parity (815 tokens) passed |
+| DONE | Attendance-portal/backend/app/db/session.py | Added SQLAlchemy engine, DB URL fallback, and session dependency comments; py_compile and token parity (646 tokens) passed |
+| DONE | Attendance-portal/backend/app/db/table_manager.py | Added monthly partition table DDL and dynamic query helper comments; py_compile and token parity (986 tokens) passed |
+| DONE | Attendance-portal/backend/app/models/__init__.py | Added ORM model registry export comments; py_compile and token parity (215 tokens) passed |
+| DONE | Attendance-portal/backend/app/models/attendance.py | Added attendance base/table ORM model comments; py_compile and token parity (281 tokens) passed |
+| DONE | Attendance-portal/backend/app/models/compoff_model.py | Added compensatory off ORM model comments; py_compile and token parity (425 tokens) passed |
+| DONE | Attendance-portal/backend/app/models/contract_model.py | Added employment contract ORM model comments; py_compile and token parity (415 tokens) passed |
+| DONE | Attendance-portal/backend/app/models/document.py | Added employee document ORM model comments; py_compile and token parity (126 tokens) passed |
+| DONE | Attendance-portal/backend/app/models/leave.py | Added leave request, balance, and holiday ORM model comments (Note: `Holiday.created_at` passes `DateTime` class as default in existing code); py_compile and token parity (455 tokens) passed |
+| DONE | Attendance-portal/backend/app/models/location.py | Documented commented-out legacy `Location` model (referenced by `location_repo.py`); py_compile and token parity (1 token) passed |
+| DONE | Attendance-portal/backend/app/models/monthly_sheet_model.py | Added monthly sheet ORM model comments; py_compile and token parity (206 tokens) passed |
+| DONE | Attendance-portal/backend/app/models/notification_model.py | Added notification ORM model comments; py_compile and token parity (461 tokens) passed |
+| DONE | Attendance-portal/backend/app/models/organization_calendar.py | Added organization calendar ORM model comments; py_compile and token parity (171 tokens) passed |
+| DONE | Attendance-portal/backend/app/models/otp.py | Added OTP verification ORM model comments; py_compile and token parity (82 tokens) passed |
+| DONE | Attendance-portal/backend/app/models/payroll_model.py | Added payroll profile, run, record, payslip, settings, and conversion ORM model comments; py_compile and token parity (2143 tokens) passed |
+| DONE | Attendance-portal/backend/app/models/policy_model.py | Added company policy ORM model comments; py_compile and token parity (266 tokens) passed |
+| DONE | Attendance-portal/backend/app/models/profile_model.py | Added employee profile ORM model comments (Note: `pran_number = Column(Boolean)` in existing code left untouched); py_compile and token parity (428 tokens) passed |
+| DONE | Attendance-portal/backend/app/models/regularization.py | Added attendance regularization ORM model comments; py_compile and token parity (332 tokens) passed |
+| DONE | Attendance-portal/backend/app/models/resignation.py | Added legacy resignation ORM model comments; py_compile and token parity (164 tokens) passed |
+| DONE | Attendance-portal/backend/app/models/resignation_model.py | Added resignation request/exit workflow ORM model comments; py_compile and token parity (538 tokens) passed |
+| DONE | Attendance-portal/backend/app/models/role.py | Added user role ORM model comments; py_compile and token parity (52 tokens) passed |
+| DONE | Attendance-portal/backend/app/models/task_model.py | Added daily task ORM model comments; py_compile and token parity (157 tokens) passed |
+| DONE | Attendance-portal/backend/app/models/ticket_model.py | Added support ticket ORM model and schema comments; py_compile and token parity (427 tokens) passed |
+| DONE | Attendance-portal/backend/app/models/user.py | Added user auth ORM model and `emp_code` alias comments; py_compile and token parity (143 tokens) passed |
+| DONE | Attendance-portal/backend/app/models/work_location.py | Added client site, attendance settings, and work-mode assignment model comments; py_compile and token parity (428 tokens) passed |
+| DONE | Attendance-portal/backend/app/repositories/attendance_repo.py | Added attendance repository query comments (Note: references `punch_in_photo`/`check_out`, may be legacy); py_compile and token parity (327 tokens) passed |
+| DONE | Attendance-portal/backend/app/repositories/hierarchy_repo.py | Documented empty hierarchy repository placeholder; py_compile and token parity (1 token) passed |
+| DONE | Attendance-portal/backend/app/repositories/location_repo.py | Added location repository query comments (Note: imports commented-out `Location` model); py_compile and token parity (148 tokens) passed |
+| DONE | Attendance-portal/backend/app/repositories/otp_repo.py | Added OTP purge/create/lookup/delete repository comments; py_compile and token parity (315 tokens) passed |
+| DONE | Attendance-portal/backend/app/repositories/profile_repository.py | Added profile lookup/create/update repository comments; py_compile and token parity (215 tokens) passed |
+| DONE | Attendance-portal/backend/app/repositories/regularization_repo.py | Documented empty regularization repository placeholder; py_compile and token parity (1 token) passed |
+| DONE | Attendance-portal/backend/app/repositories/task_repo.py | Added task repository query comments (Note: references `Task`/`assigned_to` not on `DailyTask`); py_compile and token parity (137 tokens) passed |
+| DONE | Attendance-portal/backend/app/repositories/user_repo.py | Added user lookup/create repository comments; py_compile and token parity (137 tokens) passed |
+| DONE | Attendance-portal/backend/app/schemas/add_emp_schema.py | Added employee creation Pydantic schema comments; py_compile and token parity (217 tokens) passed |
+| DONE | Attendance-portal/backend/app/schemas/attendance_schema.py | Added attendance response Pydantic schema comments; py_compile and token parity (117 tokens) passed |
+| DONE | Attendance-portal/backend/app/schemas/auth.py | Added login, OTP, password reset, and SSO schema comments; py_compile and token parity (110 tokens) passed |
+| DONE | Attendance-portal/backend/app/schemas/daily_task_schema.py | Added monthly sheet and daily task schema comments; py_compile and token parity (139 tokens) passed |
+| DONE | Attendance-portal/backend/app/schemas/hierarchy.py | Documented empty hierarchy schema placeholder; py_compile and token parity (1 token) passed |
+| DONE | Attendance-portal/backend/app/schemas/leave.py | Added leave request/response schema comments; py_compile and token parity (101 tokens) passed |
+| DONE | Attendance-portal/backend/app/schemas/location.py | Added location response schema comments; py_compile and token parity (83 tokens) passed |
+| DONE | Attendance-portal/backend/app/schemas/otp_schema.py | Added OTP request schema comments; py_compile and token parity (43 tokens) passed |
+| DONE | Attendance-portal/backend/app/schemas/profile_schema.py | Added profile update and team member schema comments (Note: duplicate `blood_group` field in existing class); py_compile and token parity (634 tokens) passed |
+| DONE | Attendance-portal/backend/app/schemas/regularization.py | Added regularization schema comments; py_compile and token parity (133 tokens) passed |
+| DONE | Attendance-portal/backend/app/schemas/task.py | Added task schema comments; py_compile and token parity (93 tokens) passed |
+| DONE | Attendance-portal/backend/app/schemas/user.py | Added user Pydantic schema comments; py_compile and token parity (135 tokens) passed |
+| DONE | Attendance-portal/backend/app/services/aicogni_service.py | Added Graph auth, Teams chat delivery, exclusion check, and morning/night alert comments; py_compile and token parity (2925 tokens) passed |
+| DONE | Attendance-portal/backend/app/services/attendance_service.py | Added punch-in/out, IST repair, monthly table sync, and shift calculation comments; py_compile and token parity (2385 tokens) passed |
+| DONE | Attendance-portal/backend/app/services/auth_service.py | Added password/OTP/SSO login flow comments (Note: inner `_deliver_otp_email` unused and domain typo fallbacks left untouched); py_compile and token parity (3966 tokens) passed |
+| DONE | Attendance-portal/backend/app/services/email_service.py | Added SMTP email delivery service comments; py_compile and token parity (331 tokens) passed |
+| DONE | Attendance-portal/backend/app/services/geo_service.py | Added geofence, Haversine distance, and reverse geocoding comments; py_compile and token parity (2352 tokens) passed |
+| DONE | Attendance-portal/backend/app/services/graph_email_service.py | Added Microsoft Graph email sending service comments; py_compile and token parity (380 tokens) passed |
+| DONE | Attendance-portal/backend/app/services/hierarchy_service.py | Documented empty hierarchy service placeholder; py_compile and token parity (1 token) passed |
+| DONE | Attendance-portal/backend/app/services/leave_service.py | Added leave balance, approval, conflict, and attendance sync comments (Note: `manager_action_leave` docstring vs code discrepancy noted); py_compile and token parity (5082 tokens) passed |
+| DONE | Attendance-portal/backend/app/services/location_service.py | Documented commented-out legacy location service; py_compile and token parity (1 token) passed |
+| DONE | Attendance-portal/backend/app/services/notification_service.py | Added notification creation and user alert service comments; py_compile and token parity (706 tokens) passed |
+| DONE | Attendance-portal/backend/app/services/otp_service.py | Added OTP generation, delivery, and verification service comments; py_compile and token parity (439 tokens) passed |
+| DONE | Attendance-portal/backend/app/services/payroll_service.py | Added monthly payroll engine, pro-rata, statutory deductions, payslip PDF, and YTD calculation comments; py_compile and token parity (14970 tokens) passed |
+| DONE | Attendance-portal/backend/app/services/policy_generator.py | Added PDF/template policy generation helper comments; py_compile and token parity (1328 tokens) passed |
+| DONE | Attendance-portal/backend/app/services/policy_service.py | Added policy CRUD and acknowledgment service comments; py_compile and token parity (247 tokens) passed |
+| DONE | Attendance-portal/backend/app/services/profile_service.py | Added employee profile provisioning and sync service comments; py_compile and token parity (3221 tokens) passed |
 | TODO | Attendance-portal/backend/app/services/regularization_service.py |  |
 | TODO | Attendance-portal/backend/app/services/task_service.py |  |
 | TODO | Attendance-portal/backend/app/services/teams_notifier.py |  |
-| TODO | Attendance-portal/backend/app/services/tickets_service.py |  |
-| TODO | Attendance-portal/backend/app/services/user_service.py |  |
-| TODO | Attendance-portal/backend/app/utils/excel_generator.py |  |
-| TODO | Attendance-portal/backend/app/utils/excel_utils.py |  |
+| DONE | Attendance-portal/backend/app/services/tickets_service.py | Added support ticket service comments (Note: unused `get_profile_by_email` and `Session` imports left untouched); py_compile and token parity (283 tokens) passed |
+| DONE | Attendance-portal/backend/app/services/user_service.py | Added user account lookup/update service comments; py_compile and token parity (311 tokens) passed |
+| DONE | Attendance-portal/backend/app/utils/excel_generator.py | Added monthly Excel export helper comments (Note: `header_format` created but unused in existing code); py_compile and token parity (215 tokens) passed |
+| DONE | Attendance-portal/backend/app/utils/excel_utils.py | Documented commented-out Excel export utility; py_compile and token parity (1 token) passed |
 | SKIPPED | Attendance-portal/backend/logs/hrms_errors.log | generated runtime log or output text |
-| TODO | Attendance-portal/backend/tests/test_attendance.py |  |
-| TODO | Attendance-portal/backend/tests/test_auth.py |  |
-| TODO | Attendance-portal/backend/tests/test_auth_security.py |  |
-| TODO | Attendance-portal/backend/tests/test_regularization.py |  |
-| TODO | Attendance-portal/backend/tests/test_tasks.py |  |
-| TODO | Attendance-portal/backend/tests/test_users.py |  |
+| DONE | Attendance-portal/backend/tests/test_attendance.py | Documented empty attendance test placeholder; py_compile and token parity (1 token) passed |
+| DONE | Attendance-portal/backend/tests/test_auth.py | Added auth endpoint test script comments; py_compile and token parity (96 tokens) passed |
+| DONE | Attendance-portal/backend/tests/test_auth_security.py | Added auth security unit test and mock session comments; py_compile, token parity (347 tokens), and unittest (3 tests) passed |
+| DONE | Attendance-portal/backend/tests/test_regularization.py | Documented empty regularization test placeholder; py_compile and token parity (1 token) passed |
+| DONE | Attendance-portal/backend/tests/test_tasks.py | Documented empty tasks test placeholder; py_compile and token parity (1 token) passed |
+| DONE | Attendance-portal/backend/tests/test_users.py | Documented empty users test placeholder; py_compile and token parity (1 token) passed |
 | SKIPPED | Attendance-portal/backend/uploads/03f3e08b-9538-4c13-a017-b40b3694b7e4.png | uploaded user/runtime media asset |
 | SKIPPED | Attendance-portal/backend/uploads/0b194f8c-a51b-42ab-88bc-e8bc6cf73651.png | uploaded user/runtime media asset |
 | SKIPPED | Attendance-portal/backend/uploads/0d29559e-a170-44d5-a2da-d5c86c27ddb6.png | uploaded user/runtime media asset |
