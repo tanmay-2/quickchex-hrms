@@ -1,8 +1,15 @@
 /* =========================================================
    SEARCH INPUT — Standard UI Primitives
-   Provides ONE clean single-bordered search input box
+   Connected component: Frontend/hrms-frontend/src/components/ui/SearchInput.jsx
+   Purpose: Provides ONE clean single-bordered search input box with focus ring,
+            dark mode support, hidden icon slot, reset field, and clear button.
    ========================================================= */
 
+/* ---------------------------------------------------------
+   Outer Input Wrapper & Focus / Dark Theme States
+   Inputs: .ui-search-input container and optional [data-theme="dark"] ancestor.
+   Outputs: Single-bordered rounded box with purple focus-within ring.
+   --------------------------------------------------------- */
 .ui-search-input {
   display: inline-flex;
   align-items: center;
@@ -38,6 +45,11 @@
   box-shadow: 0 0 0 3px rgba(139, 99, 244, 0.22) !important;
 }
 
+/* ---------------------------------------------------------
+   Icon Slot Override
+   Inputs: .ui-search-input__icon rendered when an icon prop is passed.
+   Outputs: Keeps the decorative icon visually hidden in this primitive layout.
+   --------------------------------------------------------- */
 .ui-search-input__icon {
   display: none !important;
   width: 0 !important;
@@ -49,6 +61,11 @@
   opacity: 0 !important;
 }
 
+/* ---------------------------------------------------------
+   Native Input Reset & Typography
+   Inputs: .ui-search-input__field <input> element.
+   Outputs: Borderless full-height text input inheriting container styling.
+   --------------------------------------------------------- */
 .ui-search-input__field {
   all: unset !important;
   box-sizing: border-box !important;
@@ -83,6 +100,11 @@
   background: transparent !important;
 }
 
+/* ---------------------------------------------------------
+   Clear Search Button
+   Inputs: .ui-search-input__clear button rendered when input has a value.
+   Outputs: Circular icon button with hover highlight to clear the search query.
+   --------------------------------------------------------- */
 .ui-search-input__clear {
   display: inline-flex;
   align-items: center;
