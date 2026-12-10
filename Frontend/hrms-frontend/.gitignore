@@ -1,4 +1,7 @@
-# Logs
+# Git ignore rules for the HRMS React frontend (Frontend/hrms-frontend).
+# Keeps generated build artifacts, installed packages, logs, and local editor files out of version control.
+
+# Log directories and package-manager debug logs
 logs
 *.log
 npm-debug.log*
@@ -7,12 +10,13 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# Installed dependencies, Vite production/SSR build output, and local env overrides
 node_modules
 dist
 dist-ssr
 *.local
 
-# Editor directories and files
+# IDE, OS metadata, and editor swap/project files (keep shared VS Code extension recommendations)
 .vscode/*
 !.vscode/extensions.json
 .idea
