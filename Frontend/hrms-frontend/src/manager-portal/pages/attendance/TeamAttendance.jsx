@@ -1,20 +1,6 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - TEAMATTENDANCE.JSX
-// Path: Frontend/hrms-frontend/src/manager-portal/pages/attendance/TeamAttendance.jsx
-// Purpose: Web portal page component managing 'TeamAttendance' views, user interactions, and state.
-// UI Components:
-//   • <TeamAttendance />
-// Key Functions & Handlers:
-//   • getInitials()
-//   • formatTime()
-//   • formatHours()
-//   • formatLastUpdated()
-//   • handleClickOutside()
-//   • handleSync()
-//   • handleVisibilityChange()
-//   • handleRefresh()
-//   • ... and 3 more handlers
-// ==============================================================================
+// File: Frontend/hrms-frontend/src/manager-portal/pages/attendance/TeamAttendance.jsx
+// Purpose: Real-time live team attendance monitor with stat filters, search, auto-polling table (desktop), and mobile summary cards.
+// Connected files: managerToast, managerApiService.js, LiveAttendance.css
 
 import React, { useState, useMemo, useEffect, useCallback, useRef } from "react";
 import { useNavigate } from "react-router-dom";
@@ -39,7 +25,9 @@ import { managerToast } from "../../components/ManagerToast";
 import { getTeam, getTodayAttendance, getTeamLeaves } from "../../services/managerApiService";
 import "./LiveAttendance.css";
 
-// Helper: Initials Avatar (Dynamic generation)
+// Purpose: Extract two-letter uppercase initials for team member avatars.
+// Inputs: name (string).
+// Outputs: 2-character initials string or "??".
 export const getInitials = (name) => {
   if (!name || typeof name !== "string") return "??";
   const parts = name.trim().split(/\s+/).filter(Boolean);
@@ -49,7 +37,9 @@ export const getInitials = (name) => {
   return parts[0].slice(0, 2).toUpperCase();
 };
 
-// Helper: Time Display formatting
+// Purpose: Normalize 24-hour or ISO timestamps into 12-hour "HH:MM AM/PM" display strings.
+// Inputs: val (time or ISO timestamp string).
+// Outputs: Formatted time string or "--:--".
 export const formatTime = (val) => {
   if (!val || val === "—" || val === "-" || val === "null" || val === "--:--") return "--:--";
   const trimmed = String(val).trim();
@@ -74,7 +64,9 @@ export const formatTime = (val) => {
   return trimmed;
 };
 
-// Helper: Work Hours Display formatting
+// Purpose: Convert numeric or colon-delimited work duration into compact "Xh Ym" format.
+// Inputs: val (number or duration string).
+// Outputs: Formatted hours string or "--:--".
 export const formatHours = (val) => {
   if (!val || val === "—" || val === "-" || val === "00:00" || val === "0h 00m" || val === "--:--" || val === "0 Hrs") {
     return "--:--";
@@ -95,7 +87,9 @@ export const formatHours = (val) => {
   return s;
 };
 
-// Helper: Last Updated Timestamp formatting
+// Purpose: Format a Date value into "DD Mon YYYY, HH:MM AM/PM" for sync timestamps.
+// Inputs: d (Date or date string).
+// Outputs: Formatted timestamp string.
 export const formatLastUpdated = (d) => {
   if (!d) return "";
   const dateObj = d instanceof Date ? d : new Date(d);
@@ -111,6 +105,9 @@ export const formatLastUpdated = (d) => {
   return `${day} ${month} ${year}, ${String(hours).padStart(2, "0")}:${mins} ${ampm}`;
 };
 
+// Purpose: Render live team attendance page with KPI filter cards, debounced/live sync polling, desktop table, and mobile cards.
+// Inputs: none.
+// Outputs: TeamAttendance JSX component.
 export const TeamAttendance = () => {
   const navigate = useNavigate();
   const [searchTerm, setSearchTerm] = useState("");
@@ -136,7 +133,9 @@ export const TeamAttendance = () => {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // Fetch Live Team Attendance from backend
+  // Purpose: Load team roster, today's punches, and leave records in parallel and merge per-employee live status.
+  // Inputs: silent (boolean, suppresses loading spinner and error toast).
+  // Outputs: updates members and lastUpdated state.
   const fetchData = useCallback(async (silent = false) => {
     if (!silent) {
       if (members.length === 0) setLoading(true);
@@ -303,7 +302,9 @@ export const TeamAttendance = () => {
     };
   }, [fetchData]);
 
-  // Manual Refresh Handler
+  // Purpose: Manually refresh live attendance feeds and show confirmation toast.
+  // Inputs: none.
+  // Outputs: awaits fetchData(false) and notifies user.
   const handleRefresh = async () => {
     setRefreshing(true);
     await fetchData(false);
@@ -337,19 +338,25 @@ export const TeamAttendance = () => {
     return filteredMembers.slice(start, start + pageSize);
   }, [filteredMembers, page, pageSize]);
 
-  // Filter pill click
+  // Purpose: Apply a status filter pill and reset pagination to page 1.
+  // Inputs: filterKey ("all" | "present" | "late" | "leave" | "absent").
+  // Outputs: updates statusFilter and page state.
   const handleFilterSelect = (filterKey) => {
     setStatusFilter(filterKey);
     setPage(1);
   };
 
-  // Stat card toggle filter
+  // Purpose: Toggle a stat card status filter on click (clicks again to clear back to "all").
+  // Inputs: filterKey (status string).
+  // Outputs: toggles statusFilter and resets page to 1.
   const handleStatCardClick = (filterKey) => {
     setStatusFilter((prev) => (prev === filterKey ? "all" : filterKey));
     setPage(1);
   };
 
-  // Render Status Badge (Option B colored dot pill)
+  // Purpose: Render a color-coded status badge pill with dot indicator.
+  // Inputs: status ("present" | "late" | "leave" | "absent").
+  // Outputs: Styled status badge JSX span.
   const renderBadge = (status) => {
     const config = {
       present: { label: "Present", color: "#10B981", bg: "#ECFDF5", border: "#D1FAE5" },
