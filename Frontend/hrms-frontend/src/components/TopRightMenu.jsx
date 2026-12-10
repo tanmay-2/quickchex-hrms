@@ -1,7 +1,13 @@
 // ==============================================================================
 // QUICKCHEX HRMS WEB FRONTEND - TOPRIGHTMENU.JSX
 // Path: Frontend/hrms-frontend/src/components/TopRightMenu.jsx
-// Purpose: Reusable UI component 'TopRightMenu' rendering structured interface controls and visual layouts.
+// Purpose: Header utility bar displaying the current date, user avatar/initials
+//          trigger, and a profile dropdown menu with logout action.
+// Connected Styles, Utilities & Consumers:
+//   • Styles: ./TopRightMenu.css
+//   • Utilities: handleGlobalLogout from ../utils/authUtils
+//   • Consumers: pages/Dashboard/TopHeader.jsx, pages/Profile/Profile.jsx,
+//                pages/TeamLeader/TLDashboard.jsx
 // UI Components:
 //   • <TopRightMenu />
 // Key Functions & Handlers:
@@ -20,7 +26,13 @@ import {
 import "./TopRightMenu.css";
 import { handleGlobalLogout } from "../utils/authUtils";
 
+// Component: TopRightMenu
+// Purpose: Renders the top-right header date indicator and clickable user avatar with a profile dropdown.
+// Props: profileImage (string), fullName (string), email (string),
+//        headerCollapsed (unused prop), setHeaderCollapsed (unused prop).
+// Outputs: JSX container with date button and avatar dropdown menu.
 function TopRightMenu({ profileImage, fullName, email, headerCollapsed, setHeaderCollapsed }) {
+  // Dropdown visibility state and container ref for outside-click detection.
   const [open, setOpen] = useState(false);
   const ref = useRef();
   const navigate = useNavigate();
@@ -37,9 +49,11 @@ function TopRightMenu({ profileImage, fullName, email, headerCollapsed, setHeade
     return () => document.removeEventListener("mousedown", handleClick);
   }, []);
 
+  // Helper: extracts up to 2 uppercase initials from the user's full name (or '?' if empty).
   const getInitials = (n) =>
     n ? n.trim().split(" ").filter(Boolean).map(w => w[0]).slice(0, 2).join("").toUpperCase() : "?";
 
+  // Signs the user out via the shared logout utility and redirects via router navigate.
   const handleLogout = () => {
     handleGlobalLogout({ navigate });
   };
@@ -48,6 +62,7 @@ function TopRightMenu({ profileImage, fullName, email, headerCollapsed, setHeade
   const today = new Date();
   const formattedDate = `${String(today.getDate()).padStart(2, "0")}-${String(today.getMonth() + 1).padStart(2, "0")}-${today.getFullYear()}`;
 
+  // Track broken avatar image URLs and reset error state when profileImage prop changes.
   const [imgError, setImgError] = useState(false);
 
   useEffect(() => {
@@ -65,6 +80,7 @@ function TopRightMenu({ profileImage, fullName, email, headerCollapsed, setHeade
 
       {/* AVATAR WRAPPER */}
       <div className="de-profile-wrapper-header" style={{ position: 'relative' }}>
+        {/* Avatar button: shows profile photo when available, otherwise user initials */}
         <div 
           className="de-header-avatar" 
           onClick={() => setOpen(!open)}
@@ -80,6 +96,7 @@ function TopRightMenu({ profileImage, fullName, email, headerCollapsed, setHeade
         {/* DROPDOWN */}
         {open && (
           <div className="de-profile-dropdown" style={{ position: 'absolute', right: 0, top: 'calc(100% + 10px)', zIndex: 100 }}>
+            {/* User identity summary inside dropdown */}
             <div className="de-dropdown-user">
               <div className="de-dropdown-avatar">
                 {profileImage && !imgError ? (
@@ -96,6 +113,7 @@ function TopRightMenu({ profileImage, fullName, email, headerCollapsed, setHeade
 
             <div className="de-dropdown-divider" />
 
+            {/* Navigation and logout menu options */}
             <ul className="de-dropdown-menu">
               <li className="de-dropdown-item"><PiUserCircleDuotone className="de-di-icon"/> My Profile</li>
               <li className="de-dropdown-item"><PiSlidersHorizontalDuotone className="de-di-icon"/> Settings</li>
