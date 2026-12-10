@@ -1,59 +1,56 @@
 # ==============================================================================
 # QUICKCHEX HRMS BACKEND - LOCATION.PY
 # Path: Attendance-portal/backend/app/api/v1/endpoints/location.py
-# Purpose: FastAPI route controller handling 'location' HTTP endpoints, authorization, and data processing.
+# Purpose: FastAPI route controller for fetching user GPS/location records.
+# Connects to:
+#   - app.db.session.get_db (database session dependency)
+#   - app.schemas.location.LocationWithUserResponse (response schema)
+#   - app.services.location_service (get_all_user_locations, get_last_location)
+#   - app.core.dependencies (require_roles, get_current_user)
+#   - app.core.constants.ADMIN and app.models.user.User
 # API Routes / Endpoints:
 #   • router.get('/', response_model=List[LocationWithUserResponse]) -> get_all_locations_api()
 #   • router.get('/me') -> get_my_last_location()
 # ==============================================================================
 
-# Import APIRouter, Depends from fastapi for module operations
+# FastAPI, SQLAlchemy, and typing imports
 from fastapi import APIRouter, Depends
-# Import Session from sqlalchemy.orm for module operations
 from sqlalchemy.orm import Session
-# Import List from typing for module operations
 from typing import List
 
-# Import get_db from app.db.session for module operations
+# Project database, schema, service, auth dependency, constant, and model imports
 from app.db.session import get_db
-# Import LocationWithUserResponse from app.schemas.location for module operations
 from app.schemas.location import LocationWithUserResponse
-# Import get_all_user_locations, get_last_location from app.services.location_service for module operations
 from app.services.location_service import get_all_user_locations, get_last_location
-# Import require_roles, get_current_user from app.core.dependencies for module operations
 from app.core.dependencies import require_roles, get_current_user
-# Import ADMIN from app.core.constants for module operations
 from app.core.constants import ADMIN
-# Import User from app.models.user for module operations
 from app.models.user import User
 
-# Set router variable to store router value
+# Router mounted under /locations
 router = APIRouter(prefix="/locations", tags=["Location"])
 
 
-# 🔒 Admin → All locations
+# Admin-only route to retrieve location records for all users
+# Purpose: Fetch all tracked user locations for administrative review.
+# Inputs: db (SQLAlchemy Session), _ (enforces ADMIN role via require_roles).
+# Outputs: List of LocationWithUserResponse items.
 @router.get("/", response_model=List[LocationWithUserResponse])
-# Define get_all_locations_api function to handle get all locations api
 def get_all_locations_api(
-    # Define db schema field with type Session and default value
     db: Session = Depends(get_db),
-    # Define _ schema field with type User and default value
     _: User = Depends(require_roles([ADMIN]))
-# Execute statement to process data and maintain state
 ):
-    # Return computed result or response payload to caller
+    # Delegate fetching all user locations to the location service
     return get_all_user_locations(db)
 
 
-# 👤 User → Last location
+# Authenticated user route to fetch the caller's most recent location
+# Purpose: Return the last recorded location for the currently logged-in user.
+# Inputs: db (SQLAlchemy Session), user (authenticated User).
+# Outputs: Latest location record for the user (from get_last_location).
 @router.get("/me")
-# Define get_my_last_location function to handle get my last location
 def get_my_last_location(
-    # Define db schema field with type Session and default value
     db: Session = Depends(get_db),
-    # Define user schema field with type User and default value
     user: User = Depends(get_current_user)
-# Execute statement to process data and maintain state
 ):
-    # Return computed result or response payload to caller
+    # Delegate lookup of the current user's latest location to the location service
     return get_last_location(db, user.id)
