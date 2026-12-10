@@ -1,21 +1,6 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - ADMINATTENDANCERECORDS.JSX
-// Path: Frontend/hrms-frontend/src/pages/Admin/AdminAttendanceRecords.jsx
-// Purpose: Web portal page component managing 'AdminAttendanceRecords' views, user interactions, and state.
-// UI Components:
-//   • <MetricDonut />
-//   • <AdminAttendanceRecords />
-// Key Functions & Handlers:
-//   • getToken()
-//   • getTodayLocalStr()
-//   • showToast()
-//   • fetchRecords()
-//   • handleClearFilters()
-//   • handleExportCSV()
-//   • handleFileSelect()
-//   • handleUploadSubmit()
-//   • ... and 8 more handlers
-// ==============================================================================
+// File: Frontend/hrms-frontend/src/pages/Admin/AdminAttendanceRecords.jsx
+// Purpose: Admin company-wide attendance viewer with multi-filter bar, KPI donut cards, mobile sheet filters, Excel bulk upload modal, CSV export, and per-day drilldown modal.
+// Connected files: AdminAttendanceRecords.css, AttendanceDateDetailsModal.jsx, DashboardHeader.jsx, apiClient.js
 
 import React, { useState, useEffect, useRef, useContext, useMemo } from "react";
 import { createPortal } from "react-dom";
@@ -47,8 +32,14 @@ import { getApiBaseUrl } from "../../services/apiClient";
 import AttendanceDateDetailsModal from "./AttendanceDateDetailsModal";
 import "./AdminAttendanceRecords.css";
 
+// Purpose: Read active JWT auth token from localStorage.
+// Inputs: none.
+// Outputs: Bearer token string or empty string.
 const getToken = () => localStorage.getItem("token") || "";
 
+// Purpose: Return today's local calendar date formatted as YYYY-MM-DD.
+// Inputs: none.
+// Outputs: ISO date string.
 const getTodayLocalStr = () => {
   const d = new Date();
   const year = d.getFullYear();
@@ -57,7 +48,9 @@ const getTodayLocalStr = () => {
   return `${year}-${month}-${day}`;
 };
 
-/* ── MetricDonut: Option B circular ring indicator ── */
+// Purpose: Render a compact SVG progress ring donut matching each mobile KPI card's proportion.
+// Inputs: value (number), total (number), color (CSS hex string).
+// Outputs: SVG ring element.
 function MetricDonut({ value, total, color }) {
   const radius = 8;
   const circumference = 2 * Math.PI * radius; // ~50.265
@@ -90,6 +83,9 @@ function MetricDonut({ value, total, color }) {
   );
 }
 
+// Purpose: Render Admin Attendance Records page supporting desktop table/filters, mobile cards/sheet filters, Excel upload, and CSV export.
+// Inputs: none.
+// Outputs: AdminAttendanceRecords page JSX.
 export default function AdminAttendanceRecords() {
   const navigate = useNavigate();
   const isInsideShell = useContext(DashboardShellContext);
@@ -127,8 +123,12 @@ export default function AdminAttendanceRecords() {
   const [uploadResult, setUploadResult] = useState(null);
   const fileInputRef = useRef(null);
 
-  // Toast
+  // Toast state for transient success/error banners
   const [toast, setToast] = useState(null);
+
+  // Purpose: Display a temporary floating notification toast and auto-dismiss after 4 seconds.
+  // Inputs: msg (string), type ("success" | "error").
+  // Outputs: updates toast state.
   const showToast = (msg, type = "success") => {
     setToast({ msg, type });
     setTimeout(() => setToast(null), 4000);
@@ -158,7 +158,9 @@ export default function AdminAttendanceRecords() {
       .catch(() => {});
   }, []);
 
-  // Fetch records
+  // Purpose: Query backend admin attendance endpoint with all active filters.
+  // Inputs: none (reads filter state variables).
+  // Outputs: updates records, clientSitesList, and loading state.
   const fetchRecords = () => {
     setLoading(true);
     const q = [];
@@ -192,6 +194,9 @@ export default function AdminAttendanceRecords() {
     fetchRecords();
   }, [dateStr, selectedMonth, selectedYear, managerFilter, employeeFilter, deptFilter, statusFilter, workModeFilter, clientSiteFilter, searchQuery]);
 
+  // Purpose: Reset all date, manager, employee, department, status, work-mode, client-site, search, and chip filters.
+  // Inputs: none.
+  // Outputs: restores default state.
   const handleClearFilters = () => {
     setDateStr(getTodayLocalStr());
     setSelectedMonth(new Date().getMonth() + 1);
@@ -206,7 +211,9 @@ export default function AdminAttendanceRecords() {
     setChipFilter("all");
   };
 
-  // CSV Export
+  // Purpose: Export filtered admin attendance records to a UTF-8 CSV download.
+  // Inputs: none.
+  // Outputs: downloads CSV file and shows status toast.
   const handleExportCSV = () => {
     if (!records.length) {
       showToast("No records available to export", "error");
@@ -247,7 +254,9 @@ export default function AdminAttendanceRecords() {
     showToast("Attendance CSV downloaded successfully!", "success");
   };
 
-  // Excel Upload
+  // Purpose: Capture chosen Excel/CSV file from file input and clear previous upload output.
+  // Inputs: e (input change event).
+  // Outputs: updates uploadFile and resets uploadResult.
   const handleFileSelect = (e) => {
     const f = e.target.files && e.target.files[0];
     if (f) {
@@ -256,6 +265,9 @@ export default function AdminAttendanceRecords() {
     }
   };
 
+  // Purpose: Upload chosen attendance spreadsheet to backend import API and refresh table on success.
+  // Inputs: none.
+  // Outputs: dispatches attendance-updated event and closes modal on success.
   const handleUploadSubmit = async () => {
     if (!uploadFile) return;
     setUploadLoading(true);
@@ -285,6 +297,9 @@ export default function AdminAttendanceRecords() {
     }
   };
 
+  // Purpose: Close Excel import modal and clear selected file and result message.
+  // Inputs: none.
+  // Outputs: resets modal upload state.
   const handleCloseUploadModal = () => {
     setUploadModalOpen(false);
     setUploadFile(null);
