@@ -1,47 +1,101 @@
+# ==============================================================================
+# QUICKCHEX HRMS BACKEND - REQUIREMENTS.TXT
+# Path: Attendance-portal/backend/requirements.txt
+# Purpose: Pinned Python package dependencies for running the FastAPI backend API, scheduler, database ORM, auth, and exports.
+# Connects to: Backend virtual environment setup (pip install -r requirements.txt) and root requirements.txt.
+# ==============================================================================
+
+# Generates OpenAPI documentation annotations for FastAPI parameters.
 annotated-doc==0.0.5
+# Provides metadata markers used by Pydantic field validation.
 annotated-types==0.8.0
+# Async I/O compatibility library used by FastAPI and Starlette.
 anyio==4.14.2
+# Runs scheduled background jobs such as daily absent-check triggers.
 APScheduler==3.11.3
+# Hashes and verifies user login passwords securely.
 bcrypt==4.0.1
+# Foreign function interface required by cryptography and bcrypt bindings.
 cffi==2.1.1
+# Command-line argument parsing used by Uvicorn.
 click==8.4.2
+# Adds colored terminal text support on Windows.
 colorama==0.4.6
+# Cryptographic primitives used for JWT signing and TLS helpers.
 cryptography==50.0.0
+# DNS toolkit used by email-validator to check mail domains.
 dnspython==2.8.0
+# Elliptic-curve cryptography helper required by python-jose.
 ecdsa==0.19.2
+# Validates employee email addresses in Pydantic request schemas.
 email-validator==2.3.0
+# XML helper used by openpyxl when reading or writing Excel files.
 et_xmlfile==2.0.0
+# Main web API framework serving all HRMS REST endpoints.
 fastapi==0.141.1
+# Lightweight coroutine support required by SQLAlchemy async internals.
 greenlet==3.5.4
+# Pure-Python HTTP/1.1 protocol parser used by Uvicorn.
 h11==0.16.0
+# Fast C-based HTTP parser used by Uvicorn.
 httptools==0.8.0
+# Internationalized domain name encoding used by email and HTTP libraries.
 idna==3.18
+# Numerical array dependency required by pandas.
 numpy==2.5.2
+# Reads and generates .xlsx Excel reports for attendance and payroll exports.
 openpyxl==3.1.5
+# Tabular data library used to process exports and bulk Excel imports.
 pandas==3.0.5
+# Password hashing wrapper supporting bcrypt context configuration.
 passlib==1.7.4
+# ASN.1 encoding support required by RSA and cryptography libraries.
 pyasn1==0.6.4
+# C parser dependency required by cffi.
 pycparser==3.0
+# Request and response schema validation library used across FastAPI routes.
 pydantic==2.13.4
+# Loads strongly typed settings and environment variables from .env.
 pydantic-settings==2.15.0
+# High-speed Rust validation core powering Pydantic v2.
 pydantic_core==2.46.4
+# Date and relative-time calculations used for monthly table and leave logic.
 python-dateutil==2.9.0.post0
+# Loads key-value configuration variables from local .env files.
 python-dotenv==1.2.2
+# Creates and decodes JWT authentication tokens.
 python-jose==3.5.0
+# Parses multipart form uploads for profile photos, selfies, and documents.
 python-multipart==0.0.32
+# Parses YAML configuration files.
 PyYAML==6.0.3
+# Pure-Python RSA helper used by python-jose for JWT verification.
 rsa==4.9.1
+# Python 2/3 compatibility utilities required by python-dateutil and ecdsa.
 six==1.17.0
+# Database ORM and SQL toolkit connecting the backend to PostgreSQL or SQLite.
 SQLAlchemy==2.0.51
+# ASGI toolkit that FastAPI is built on top of.
 starlette==1.6.0
+# Runtime type inspection helpers used by Pydantic.
 typing-inspection==0.4.2
+# Backports of newer Python type hints.
 typing_extensions==4.16.0
+# IANA timezone database used for IST (Asia/Kolkata) timestamps.
 tzdata==2026.3
+# Finds the host machine local timezone for APScheduler.
 tzlocal==5.4.4
+# ASGI web server that runs the FastAPI application.
 uvicorn==0.52.1
+# Watches source files for changes when Uvicorn runs with --reload.
 watchfiles==1.2.0
+# WebSocket protocol support used by Uvicorn.
 websockets==17.0.1
+# PostgreSQL database adapter driver used by SQLAlchemy.
 psycopg2-binary==2.9.10
+# Synchronous HTTP client used for outgoing Teams bot, chatbot, and webhook calls.
 requests==2.34.2
+# Reads and processes PDF files (also known as fitz).
 PyMuPDF>=1.24.0
+# Processes and resizes uploaded employee images and selfies.
 Pillow>=10.0.0
