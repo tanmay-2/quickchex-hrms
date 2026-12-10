@@ -1,24 +1,6 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - EMPLOYEEPROFILE.JSX
-// Path: Frontend/hrms-frontend/src/pages/Admin/EmployeeProfile.jsx
-// Purpose: Web portal page component managing 'EmployeeProfile' views, user interactions, and state.
-// UI Components:
-//   • <SECTIONS />
-//   • <ALL_DIRECTORY_DEFAULT />
-//   • <TONES />
-//   • <SEEDS />
-//   • <EmployeeProfile />
-// Key Functions & Handlers:
-//   • getInitials()
-//   • formatDate()
-//   • statusOf()
-//   • readProfileName()
-//   • makeProfile()
-//   • loadSavedProfile()
-//   • saveProfileEdits()
-//   • handle()
-//   • ... and 12 more handlers
-// ==============================================================================
+// File: Frontend/hrms-frontend/src/pages/Admin/EmployeeProfile.jsx
+// Purpose: Renders the editable multi-section Employee Profile page (Personal, Employment, Statutory, Salary, Tax, Documents, Transactions, Change Logs).
+// Connected files: EmployeeProfile.css, DashboardHeader.jsx, employeeStore.js, apiClient.js, react-router-dom.
 
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import { useNavigate, useParams, useLocation } from "react-router-dom";
@@ -79,6 +61,9 @@ const TONES = [
   "tone-amber", "tone-cyan", "tone-rose", "tone-indigo",
 ];
 
+// Purpose: Extracts two uppercase initials from a full employee name.
+// Inputs: name (string).
+// Outputs: Uppercase initials or "—".
 const getInitials = (name) => {
   if (!name) return "—";
   const parts = String(name).trim().split(/\s+/);
@@ -87,6 +72,9 @@ const getInitials = (name) => {
   return (first + last).toUpperCase();
 };
 
+// Purpose: Formats a date value into "DD Mon YYYY" (en-GB) display text.
+// Inputs: value (string|Date).
+// Outputs: Formatted date string or "—".
 const formatDate = (value) => {
   if (!value) return "—";
   const d = new Date(value);
@@ -94,12 +82,18 @@ const formatDate = (value) => {
   return d.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
 };
 
+// Purpose: Derives employment status ("Contract", "Probation", or "Active") from employee metadata.
+// Inputs: base (object) - Employee summary record.
+// Outputs: Status label string.
 const statusOf = (base) => {
   if (base.type === "Contract") return "Contract";
   if (base.joined > "2026-01-01") return "Probation";
   return "Active";
 };
 
+// Purpose: Reads the currently logged-in admin/HR user name from localStorage for audit logs.
+// Inputs: None.
+// Outputs: User display name (defaults to "HR Admin").
 const readProfileName = () => {
   try {
     const storedUser = JSON.parse(localStorage.getItem("user") || "null");
@@ -136,6 +130,9 @@ const SEEDS = [
 ];
 
 /* Build a full, realistic profile object for a directory member */
+// Purpose: Builds a complete multi-section employee profile object combining API/directory fields with deterministic seed fallbacks.
+// Inputs: base (object) - Base employee object.
+// Outputs: Structured profile object or null.
 const makeProfile = (base) => {
   if (!base) return null;
   const idx = Math.max(0, parseInt(String(base.id || base.emp_code || "").replace(/\D/g, ""), 10) - 1);
@@ -266,6 +263,9 @@ const makeProfile = (base) => {
 };
 
 /* Read/merge any locally saved edits for a profile id */
+// Purpose: Loads locally saved profile edits for a given employee ID from localStorage.
+// Inputs: id (string) - Employee ID/code.
+// Outputs: Saved profile object or null.
 const loadSavedProfile = (id) => {
   try {
     const raw = localStorage.getItem("employee_profiles");
@@ -277,6 +277,9 @@ const loadSavedProfile = (id) => {
   }
 };
 
+// Purpose: Persists edited profile fields to localStorage keyed by employee ID.
+// Inputs: profile (object) - Updated profile object.
+// Outputs: None.
 const saveProfileEdits = (profile) => {
   try {
     const raw = localStorage.getItem("employee_profiles");
@@ -292,6 +295,9 @@ const saveProfileEdits = (profile) => {
    MAIN COMPONENT
    ========================================================= */
 
+// Purpose: Main EmployeeProfile component providing section navigation, prev/next directory switching, search, and inline profile editing.
+// Inputs: None (reads employeeId route param and navigation state).
+// Outputs: JSX element wrapped in DashboardShell.
 const EmployeeProfile = () => {
   const navigate = useNavigate();
   const location = useLocation();
@@ -381,18 +387,27 @@ const EmployeeProfile = () => {
     ).slice(0, 8);
   }, [search, directory]);
 
+  // Purpose: Navigates to another employee's profile page and resets quick search dropdown.
+  // Inputs: id (string) - Target employee ID.
+  // Outputs: None.
   const goToEmployee = (id) => {
     navigate(`/dashboard/employees/${id}`);
     setShowSearchDrop(false);
     setSearch("");
   };
 
+  // Purpose: Navigates to the previous employee in the directory list.
+  // Inputs: None.
+  // Outputs: None.
   const goPrev = () => {
     if (!directory.length) return;
     const prev = directory[(currentIndex - 1 + directory.length) % directory.length];
     goToEmployee(prev.id);
   };
 
+  // Purpose: Navigates to the next employee in the directory list.
+  // Inputs: None.
+  // Outputs: None.
   const goNext = () => {
     if (!directory.length) return;
     const next = directory[(currentIndex + 1) % directory.length];
@@ -400,6 +415,9 @@ const EmployeeProfile = () => {
   };
 
   /* Edit field helpers */
+  // Purpose: Updates a nested section field on the in-memory employee profile during edit mode.
+  // Inputs: sectionKey (string), field (string), value (any).
+  // Outputs: None.
   const handleFieldChange = (sectionKey, field, value) => {
     setEmployee((prev) => ({
       ...prev,
@@ -407,6 +425,9 @@ const EmployeeProfile = () => {
     }));
   };
 
+  // Purpose: Persists current profile edits to localStorage, exits edit mode, and shows confirmation toast.
+  // Inputs: None.
+  // Outputs: None.
   const handleSave = () => {
     if (!employee) return;
     saveProfileEdits(employee);
@@ -414,6 +435,9 @@ const EmployeeProfile = () => {
     toast.success(`${employee.name}'s profile changes saved.`);
   };
 
+  // Purpose: Discards unsaved profile edits and restores the last saved or generated profile state.
+  // Inputs: None.
+  // Outputs: None.
   const handleCancel = () => {
     setIsEditing(false);
     const saved = loadSavedProfile(employeeId);
@@ -421,16 +445,25 @@ const EmployeeProfile = () => {
     setEmployee(saved || makeProfile(base));
   };
 
+  // Purpose: Expands or collapses an accordion card section inside the Personal tab.
+  // Inputs: key (string) - Card identifier.
+  // Outputs: None.
   const toggleCard = (key) => {
     setOpenCards((prev) =>
       prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]
     );
   };
 
+  // Purpose: Shows a toast notification when previewing a document row.
+  // Inputs: doc (object) - Document metadata row.
+  // Outputs: None.
   const handleViewDoc = (doc) => {
     toast.success(`Opening ${doc.name}`);
   };
 
+  // Purpose: Generates and downloads a placeholder PDF file for the selected document row.
+  // Inputs: doc (object) - Document metadata row.
+  // Outputs: None.
   const handleDownloadDoc = (doc) => {
     const blob = new Blob(["Placeholder document content for " + doc.name], {
       type: "application/pdf",
