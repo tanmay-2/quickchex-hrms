@@ -1,54 +1,48 @@
 # ==============================================================================
 # QUICKCHEX HRMS BACKEND - TASK.PY
 # Path: Attendance-portal/backend/app/schemas/task.py
-# Purpose: Pydantic data validation and serialization schema definitions for 'task'.
-# Classes / Data Models:
-#   • TaskCreate
-#   • TaskResponse
-#   • TaskUpdate
+# Purpose: Pydantic schemas for creating, returning, and updating daily employee tasks.
+# Connected modules: app.api.v1.endpoints.tasks (TaskCreate, TaskResponse), app.models.task.
 # ==============================================================================
 
-# Import BaseModel from pydantic for module operations
+# Import Pydantic base model, optional type helper, and date type
 from pydantic import BaseModel
-# Import Optional from typing for module operations
 from typing import Optional
-# Import date from datetime for module operations
 from datetime import date
  
  
-# ✅ CREATE (Employee)
+# Purpose: Validates a new daily task submission linked to an employee's monthly task sheet.
+# Inputs: monthly_sheet_id, task_date, task_title, description (optional).
+# Outputs: Validated TaskCreate schema instance.
 class TaskCreate(BaseModel):
-    # Define monthly_sheet_id schema field with type int
+    # Parent monthly sheet ID and date of the task
     monthly_sheet_id: int
-    # Define task_date schema field with type date
     task_date: date
-    # Define task_title schema field with type str
+    # Short task title and optional detailed description
     task_title: str
-    # Define description schema field with type Optional[str] and default value
     description: Optional[str] = None
  
  
-# ✅ RESPONSE (TL / Admin / Employee)
+# Purpose: Formats a daily task record for team lead, admin, and employee API responses.
+# Inputs: id, task_date, task_title, description.
+# Outputs: Serialized TaskResponse schema instance.
 class TaskResponse(BaseModel):
-    # Define id schema field with type int
+    # Task identifier, date, title, and optional description
     id: int
-    # Define task_date schema field with type date
     task_date: date
-    # Define task_title schema field with type str
     task_title: str
-    # Define description schema field with type Optional[str]
     description: Optional[str]
  
-    # Define class Config to encapsulate data and behavior
+    # Purpose: Enables Pydantic to read fields directly from SQLAlchemy ORM objects.
     class Config:
-        # Set from_attributes variable to store from attributes value
         from_attributes = True
  
  
-# ✅ UPDATE (same-day only)
+# Purpose: Validates partial updates to an existing task (used for same-day edits).
+# Inputs: task_title (optional), description (optional).
+# Outputs: Validated TaskUpdate schema instance.
 class TaskUpdate(BaseModel):
-    # Define task_title schema field with type Optional[str] and default value
+    # Editable task title and description fields
     task_title: Optional[str] = None
-    # Define description schema field with type Optional[str] and default value
     description: Optional[str] = None
  
