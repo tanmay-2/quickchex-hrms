@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - LEAVEMANAGEMENTSETTINGS.JSX
-// Path: Frontend/hrms-frontend/src/pages/Admin/LeaveManagementSettings.jsx
-// Purpose: Web portal page component managing 'LeaveManagementSettings' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/Admin/LeaveManagementSettings.jsx
+ * Purpose: Admin page for configuring leave policies, leave types, accrual rules, and approval settings.
+ * Connected files: LeaveManagementSettings.css, Dashboard.jsx, Sidebar.jsx, config/api.js.
+ */
 // UI Components:
 //   • <INITIAL_GENERAL_SETTINGS />
 //   • <MONTH_OPTIONS />
