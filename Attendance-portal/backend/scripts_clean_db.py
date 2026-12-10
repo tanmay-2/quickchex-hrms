@@ -1,22 +1,31 @@
 # ==============================================================================
 # QUICKCHEX HRMS BACKEND - SCRIPTS_CLEAN_DB.PY
 # Path: Attendance-portal/backend/scripts_clean_db.py
-# Purpose: Database management, migration, or lifecycle initialization module for 'scripts_clean_db'.
+# Purpose: Upgrade regularization tables to the two-level manager/admin approval schema and normalize employee names, managers, and default password hashes in profile_master.
+# Connects to: app/core/security.py (hash_password) and local PostgreSQL hrms_db on 127.0.0.1:5432.
 # Primary Functions:
 #   • run_migration()
 # ==============================================================================
 
+# Import psycopg2 for raw PostgreSQL execution and hash_password from app/core/security.py.
 import psycopg2
 from app.core.security import hash_password
 
+# Function: run_migration
+# Purpose: Create/alter regularization tables, update admin/manager/employee profiles and reporting lines, and fix sample regularization data.
+# Inputs: None (connects directly to local PostgreSQL hrms_db).
+# Outputs: None (commits database updates in place).
 def run_migration():
+    # Open a connection to local PostgreSQL hrms_db and hash the shared default password once.
     conn = psycopg2.connect("postgresql://postgres:root@127.0.0.1:5432/hrms_db")
     cur = conn.cursor()
     pwd_hash = hash_password("Welcome@123")
 
+    # 1. Create core and monthly regularization tables if missing and add two-level workflow columns.
     print("1. Updating regularizations tables...")
     for tbl in ["regularizations", "regularization_2026_08", "regularization_2026_09", "regularization_2026_10"]:
         try:
+            # Ensure base regularization table exists before adding workflow columns.
             cur.execute(f"""
                 CREATE TABLE IF NOT EXISTS {tbl} (
                     id SERIAL PRIMARY KEY,
@@ -29,7 +38,7 @@ def run_migration():
                     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
                 );
             """)
-            # Add new columns if not exist
+            # Add new manager/admin approval tracking columns if they do not exist yet.
             columns = [
                 ("employee_id", "VARCHAR(50)"),
                 ("employee_name", "VARCHAR(150)"),
@@ -42,15 +51,19 @@ def run_migration():
                 ("admin_comment", "TEXT"),
                 ("updated_at", "TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
             ]
+            # Alter table safely using ADD COLUMN IF NOT EXISTS for idempotency.
             for col_name, col_type in columns:
                 cur.execute(f"ALTER TABLE {tbl} ADD COLUMN IF NOT EXISTS {col_name} {col_type};")
         except Exception as e:
+            # Roll back failed table alteration and proceed to the next table.
             conn.rollback()
             print(f"Error updating {tbl}: {e}")
             continue
+    # Commit schema updates across all regularization tables.
     conn.commit()
     print("Regularization tables updated.")
 
+    # 2. Clean duplicate Aaquib Ansari row (id=12, emp_code='2') to assign ops email and supervisor LE249.
     print("2. Cleaning duplicate Aaquib row 12...")
     cur.execute("""
         UPDATE profile_master
@@ -67,6 +80,7 @@ def run_migration():
         WHERE id = 12 AND emp_code = '2';
     """, (pwd_hash,))
 
+    # 3. Standardize primary Administrator record (ADM001).
     print("3. Updating Aaquib Khan (ADM001)...")
     cur.execute("""
         UPDATE profile_master
@@ -84,6 +98,7 @@ def run_migration():
         WHERE emp_code = 'ADM001';
     """, (pwd_hash,))
 
+    # 4. Update employee profile 15 (Bikita Hait) under supervisor LE249.
     print("4. Updating Bikita Hait (15)...")
     cur.execute("""
         UPDATE profile_master
@@ -101,6 +116,7 @@ def run_migration():
         WHERE emp_code = '15';
     """, (pwd_hash,))
 
+    # 5. Configure manager records so each manager reports to ADM001.
     print("5. Updating Managers...")
     managers = [
         ('LE249', 'Payal', 'Mishra', 'payal.m@laesfera.co', 'Operations Manager', 'Operations', '+91 98765 43249'),
@@ -109,6 +125,7 @@ def run_migration():
         ('28', 'Kevin', 'Joshi', 'kevin.j@laesfera.co', 'Operations Manager', 'Operations', '+91 98765 43228'),
         ('MGR001', 'Payal', 'Kaur', 'payal@company.com', 'Engineering Manager', 'Engineering', '+91 98765 43210'),
     ]
+    # Loop over managers tuple list and update each manager profile in profile_master.
     for code, fn, ln, em, desig, dept, phone in managers:
         cur.execute("""
             UPDATE profile_master
@@ -126,6 +143,7 @@ def run_migration():
             WHERE emp_code = %s;
         """.replace("%dept", "%s"), (fn, ln, em, desig, dept, phone, pwd_hash, code))
 
+    # 6. Map normalized employee codes to clean (first_name, last_name) pairs.
     print("6. Cleaning names and assigning supervisors for all employees...")
     clean_names = {
         '1': ('Aachal', 'Patel'),
@@ -200,8 +218,10 @@ def run_migration():
     # Manager LE249: code 15 (Bikita), and 42 to 55, plus 56-69 (28 members)
     # Manager MGR001: EMP001, EMP002 (2 members)
 
+    # Update each employee's name, default password, and assigned manager based on emp_code range.
     for code, (fn, ln) in clean_names.items():
         c_int = int(code)
+        # Assign reporting_supervisor ID from numeric code buckets.
         if c_int in range(1, 15):
             sup = '16'
         elif c_int in range(18, 28):
@@ -211,6 +231,7 @@ def run_migration():
         else:
             sup = 'LE249'
 
+        # Apply cleaned profile attributes while keeping existing phone/password if already populated.
         cur.execute("""
             UPDATE profile_master
             SET first_name = %s,
@@ -226,7 +247,7 @@ def run_migration():
             WHERE emp_code = %s;
         """, (fn, ln, sup, pwd_hash, code))
 
-    # EMP001 and EMP002 under MGR001
+    # Assign EMP001 and EMP002 to manager MGR001 and set their default password.
     cur.execute("""
         UPDATE profile_master
         SET reporting_supervisor = 'MGR001',
@@ -236,7 +257,7 @@ def run_migration():
         WHERE emp_code IN ('EMP001', 'EMP002');
     """, (pwd_hash,))
 
-    # Fix existing regularization requests for Bikita (emp_code='15')
+    # Fix existing regularization requests for Bikita (emp_code='15') to point at manager LE249.
     cur.execute("""
         UPDATE regularization_2026_09
         SET employee_id = '15',
@@ -248,9 +269,11 @@ def run_migration():
         WHERE emp_code = '15';
     """)
 
+    # Commit all changes and close the PostgreSQL connection.
     conn.commit()
     print("Database data cleanup and sync completed successfully!")
     conn.close()
 
+# Run the cleanup script when executed directly.
 if __name__ == '__main__':
     run_migration()
