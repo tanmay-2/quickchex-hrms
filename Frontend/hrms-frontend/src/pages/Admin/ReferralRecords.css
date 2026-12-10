@@ -1,8 +1,8 @@
-/* =========================================================
-   REFERRAL RECORDS PAGE
-   Scoped to .referral-records-page
-   Theme: HRMS Purple (#7c3aed / #6d28d9 / #5b21b6)
-   ========================================================= */
+/*
+ * File: Frontend/hrms-frontend/src/pages/Admin/ReferralRecords.css
+ * Purpose: Scoped styles for the admin ReferralRecords page (.referral-records-page).
+ * Connected files: ReferralRecords.jsx.
+ */
 
 .referral-records-page {
   --rr-purple: #7c3aed;
