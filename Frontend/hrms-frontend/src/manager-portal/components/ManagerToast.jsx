@@ -1,14 +1,5 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - MANAGERTOAST.JSX
-// Path: Frontend/hrms-frontend/src/manager-portal/components/ManagerToast.jsx
-// Purpose: Reusable UI component 'ManagerToast' rendering structured interface controls and visual layouts.
-// UI Components:
-//   • <ManagerToastCard />
-//   • <ManagerToaster />
-// Key Functions & Handlers:
-//   • getIcon()
-//   • defaultTitle()
-// ==============================================================================
+// Purpose: Custom toast card, helper API (`managerToast`), and top-right Toaster mount for the Manager Portal.
+// Connected styles/files: ./ManagerToast.css, ManagerLayout.jsx, and Manager Portal pages/approvals.
 
 import React from "react";
 import toast, { Toaster } from "react-hot-toast";
@@ -21,15 +12,15 @@ import {
 } from "lucide-react";
 import "./ManagerToast.css";
 
-/**
- * Visual Toast Card component for Manager Portal alerts
- */
+// Purpose: Visual toast alert card rendering status icon, title, message, and dismiss button.
+// Inputs: { t, type, title, message }. Outputs: Toast notification card JSX.
 export const ManagerToastCard = ({
   t,
   type = "success",
   title,
   message,
 }) => {
+  // Select matching Lucide status icon for the toast severity variant.
   const getIcon = () => {
     switch (type) {
       case "success":
@@ -44,6 +35,7 @@ export const ManagerToastCard = ({
     }
   };
 
+  // Resolve fallback heading when caller omits an explicit toast title.
   const defaultTitle = () => {
     switch (type) {
       case "success":
@@ -87,9 +79,8 @@ export const ManagerToastCard = ({
   );
 };
 
-/**
- * Reusable helper object for triggering Manager Portal toasts
- */
+// Purpose: Manager Portal toast trigger helpers (success, error, warning, info, dismiss).
+// Inputs: message string, optional options { title, duration, id }. Outputs: react-hot-toast id.
 export const managerToast = {
   success: (message, options = {}) => {
     const title =
@@ -172,10 +163,8 @@ export const managerToast = {
   dismiss: (id) => toast.dismiss(id),
 };
 
-/**
- * Global Toaster element mounted in ManagerLayout.
- * Positioned fixed top-right with extremely high z-index (in front of all headers, modals, sidebars).
- */
+// Purpose: Mount react-hot-toast Toaster at top-right with highest z-index in ManagerLayout.
+// Inputs: none. Outputs: <Toaster /> overlay component.
 export const ManagerToaster = () => {
   return (
     <Toaster
