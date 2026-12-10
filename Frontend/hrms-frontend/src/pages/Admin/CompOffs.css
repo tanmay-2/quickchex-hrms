@@ -1,8 +1,8 @@
-/* ==========================================================================
-   COMP OFFS PAGE STYLES — HRMS NEW PURPLE THEME
-   Scoped strictly to .compoffs-page
-   Implements Option B - Review-First Dashboard Mobile Responsive Redesign
-   ========================================================================== */
+/*
+ * File: Frontend/hrms-frontend/src/pages/Admin/CompOffs.css
+ * Purpose: Styles the Admin Compensatory Off Earnings page including stat summary cards, tab pills, filter controls, mobile cards, desktop table, and review/add modals.
+ * Connected files: Frontend/hrms-frontend/src/pages/Admin/CompOffs.jsx.
+ */
 
 /* Shell host overrides to use full available width */
 .dash-shell:has(.compoffs-page) .dash-inner,
