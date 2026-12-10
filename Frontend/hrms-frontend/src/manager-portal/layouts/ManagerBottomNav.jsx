@@ -1,22 +1,21 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - MANAGERBOTTOMNAV.JSX
-// Path: Frontend/hrms-frontend/src/manager-portal/layouts/ManagerBottomNav.jsx
-// Purpose: UI / application module.
-// UI Components:
-//   • <ManagerBottomNav />
-//   • <Icon />
-// ==============================================================================
+// Purpose: Mobile bottom navigation bar for the Manager Portal (<= 768px screens).
+// Connected styles/files: ./ManagerBottomNav.css, ManagerLayout.jsx, ManagerSidebar.jsx.
 
+// React Router navigation hooks, Lucide icons, and bottom bar styles.
 import React from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { LayoutDashboard, Users, CheckCircle2, MoreHorizontal } from "lucide-react";
 import "./ManagerBottomNav.css";
 
+// Purpose: Render fixed 4-button mobile bottom bar for Dashboard, Team, Approvals, and sidebar toggle.
+// Inputs: none (reads current route path via useLocation).
+// Outputs: Mobile navigation <nav> element.
 export const ManagerBottomNav = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const path = location.pathname;
 
+  // Primary mobile tabs and active-state route prefix matching rules.
   const navItems = [
     {
       id: "dashboard",
@@ -57,6 +56,7 @@ export const ManagerBottomNav = () => {
 
   return (
     <nav className="mp-bottom-nav" aria-label="Mobile Bottom Navigation">
+      {/* Render each bottom tab button; "More" dispatches custom event to toggle full sidebar */}
       {navItems.map((item) => {
         const Icon = item.icon;
         return (
