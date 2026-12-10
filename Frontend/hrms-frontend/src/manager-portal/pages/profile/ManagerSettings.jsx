@@ -1,21 +1,12 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - MANAGERSETTINGS.JSX
-// Path: Frontend/hrms-frontend/src/manager-portal/pages/profile/ManagerSettings.jsx
-// Purpose: Web portal page component managing 'ManagerSettings' views, user interactions, and state.
-// UI Components:
-//   • <STORAGE_KEY />
-//   • <DEFAULT_PREFERENCES />
-//   • <ManagerSettings />
-// Key Functions & Handlers:
-//   • handleToggle()
-//   • handleSave()
-// ==============================================================================
+// Purpose: Manager Portal Settings page allowing managers to toggle and persist notification preferences in localStorage.
+// Connected files: ./ProfilePages.css, ../../components/ManagerToast.jsx, ManagerRoutes.jsx.
 
 import React, { useState } from "react";
 import { Sliders, Save, Check } from "lucide-react";
 import { managerToast } from "../../components/ManagerToast";
 import "./ProfilePages.css";
 
+// LocalStorage key and default boolean notification preferences for Manager Portal alerts.
 const STORAGE_KEY = "manager_portal_settings_preferences";
 
 const DEFAULT_PREFERENCES = {
@@ -27,7 +18,10 @@ const DEFAULT_PREFERENCES = {
   weeklyDigest: false,
 };
 
+// Purpose: Render toggle switches for manager alert channels and save preferences to localStorage.
+// Inputs: none. Outputs: Settings page JSX.
 export const ManagerSettings = () => {
+  // Rehydrate saved manager notification preferences from localStorage with defaults fallback.
   const [preferences, setPreferences] = useState(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
@@ -40,6 +34,7 @@ export const ManagerSettings = () => {
 
   const [saving, setSaving] = useState(false);
 
+  // Flip a single boolean preference flag by key.
   const handleToggle = (key) => {
     setPreferences((prev) => ({
       ...prev,
@@ -47,6 +42,7 @@ export const ManagerSettings = () => {
     }));
   };
 
+  // Persist current preferences object to localStorage and show toast confirmation.
   const handleSave = async () => {
     setSaving(true);
     try {
