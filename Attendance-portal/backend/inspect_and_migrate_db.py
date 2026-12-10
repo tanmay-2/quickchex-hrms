@@ -3,13 +3,18 @@
 # Path: Attendance-portal/backend/inspect_and_migrate_db.py
 # Description: Connects to PostgreSQL, checks for missing table columns against
 # SQLAlchemy model definitions, and safely runs ALTER TABLE ADD COLUMN statements.
+# Connects to: app/db/session.py (PostgreSQL SQLAlchemy engine) and database tables
+#              leave_requests and profile_master.
 # ==============================================================================
 
+# Import the configured SQLAlchemy database engine from app/db/session.py
 from app.db.session import engine
+# Import SQL text wrapper to execute raw DDL/metadata queries safely
 from sqlalchemy import text
 
-# Dictionary of required columns for each PostgreSQL database table
+# Dictionary mapping table names to lists of (column_name, sql_type_definition) tuples required by the app
 REQUIRED_COLUMNS = {
+    # Columns added for multi-level Manager/Admin leave approval workflows
     "leave_requests": [
         ("overall_status", "VARCHAR DEFAULT 'PENDING_MANAGER'"),
         ("manager_status", "VARCHAR DEFAULT 'PENDING'"),
@@ -28,11 +33,15 @@ REQUIRED_COLUMNS = {
         ("manager_name", "VARCHAR"),
         ("approval_level", "INTEGER DEFAULT 1"),
     ],
+    # Columns added to store employee bio/about details on their profile
     "profile_master": [
         ("about", "TEXT DEFAULT ''"),
     ]
 }
 
+# Purpose: Checks PostgreSQL metadata and adds any missing columns defined in REQUIRED_COLUMNS.
+# Inputs: None (uses global engine and REQUIRED_COLUMNS).
+# Outputs: None (applies DDL changes directly inside a database transaction).
 def migrate():
     """
     Connects to database, queries information_schema.columns to check existing columns,
