@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - ORGANIZATIONTREE.JSX
-// Path: Frontend/hrms-frontend/src/pages/Admin/OrganizationTree.jsx
-// Purpose: Web portal page component managing 'OrganizationTree' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/Admin/OrganizationTree.jsx
+ * Purpose: Admin page displaying the interactive company reporting hierarchy, department tree, and role permissions.
+ * Connected files: OrganizationTree.css, Dashboard.jsx, Sidebar.jsx, config/api.js.
+ */
 // UI Components:
 //   • <ORG_DATA />
 //   • <DEFAULT_PERMISSIONS />
