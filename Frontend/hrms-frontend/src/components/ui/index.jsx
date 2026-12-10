@@ -1,17 +1,5 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - INDEX.JSX
-// Path: Frontend/hrms-frontend/src/components/ui/index.jsx
-// Purpose: Reusable UI component 'index' rendering structured interface controls and visual layouts.
-// UI Components:
-//   • <Button />
-//   • <Card />
-//   • <CardHeader />
-//   • <CardBody />
-//   • <Stat />
-//   • <Field />
-//   • <Input />
-//   • <Textarea />
-// ==============================================================================
+// Purpose: Barrel export of shared design-system UI primitives (Button, Card, Field, Select, Badge, Table, etc.).
+// Connected files: ./ui.css, ./CustomSelect.jsx, ./CustomDatePicker.jsx, ./SearchInput.jsx, ThemeProvider.jsx.
 
 /**
  * Shared UI primitives for the La Esfera HRMS.
@@ -25,6 +13,9 @@ import "./ui.css";
 import { useTheme } from "../../theme/ThemeProvider";
 
 /* --- Button -------------------------------------------------------------- */
+// Purpose: Styled button supporting variant, size, block layout, and loading spinner state.
+// Inputs: { children, variant, size, block, loading, disabled, type, className, ...rest }.
+// Outputs: <button> element.
 export function Button({
   children,
   variant = "primary",
@@ -55,6 +46,9 @@ export function Button({
 }
 
 /* --- Card ---------------------------------------------------------------- */
+// Purpose: Elevated card surface with optional padding and interactive hover state.
+// Inputs: { children, padded, interactive, className, ...rest }.
+// Outputs: <div> card container.
 export function Card({ children, padded = false, interactive = false, className = "", ...rest }) {
   const classes = [
     "ui-card",
@@ -72,6 +66,7 @@ export function Card({ children, padded = false, interactive = false, className 
   );
 }
 
+// Purpose: Header row inside a Card with title, optional subtitle, and action slot.
 export function CardHeader({ title, subtitle, action }) {
   return (
     <div className="ui-card__header">
@@ -84,11 +79,14 @@ export function CardHeader({ title, subtitle, action }) {
   );
 }
 
+// Purpose: Body wrapper inside a Card.
 export function CardBody({ children, className = "" }) {
   return <div className={`ui-card__body ${className}`.trim()}>{children}</div>;
 }
 
 /* --- Stat ---------------------------------------------------------------- */
+// Purpose: KPI stat tile wrapped in a Card with fallback dash for empty values.
+// Inputs: { label, value, hint }. Outputs: Card stat tile.
 export function Stat({ label, value, hint }) {
   const isEmpty = value === null || value === undefined || value === "";
 
@@ -106,6 +104,7 @@ export function Stat({ label, value, hint }) {
 }
 
 /* --- Form fields --------------------------------------------------------- */
+// Purpose: Form field wrapper displaying label, required asterisk, control children, and error/hint text.
 export function Field({ label, htmlFor, required = false, error, hint, children }) {
   return (
     <div className="ui-field">
@@ -122,6 +121,7 @@ export function Field({ label, htmlFor, required = false, error, hint, children 
   );
 }
 
+// Purpose: Styled text input with aria-invalid binding.
 export function Input({ invalid = false, className = "", ...rest }) {
   return (
     <input
@@ -132,6 +132,7 @@ export function Input({ invalid = false, className = "", ...rest }) {
   );
 }
 
+// Purpose: Styled multiline textarea with aria-invalid binding.
 export function Textarea({ invalid = false, className = "", ...rest }) {
   return (
     <textarea
@@ -142,8 +143,10 @@ export function Textarea({ invalid = false, className = "", ...rest }) {
   );
 }
 
+// CustomSelect wrapper preserving native Select prop signature.
 import CustomSelectComponent from "./CustomSelect";
 
+// Purpose: Styled select wrapper delegating options and selection handling to CustomSelectComponent.
 export function Select({ invalid = false, className = "", children, ...rest }) {
   return (
     <CustomSelectComponent
@@ -168,6 +171,7 @@ export function normaliseStatus(raw) {
   return "neutral";
 }
 
+// Purpose: Render a status pill badge colored from normalized attendance/leave status text.
 export function Badge({ status, children, className = "" }) {
   const tone = normaliseStatus(status ?? children);
   return (
@@ -178,11 +182,13 @@ export function Badge({ status, children, className = "" }) {
   );
 }
 
+// Purpose: Render a compact colored status indicator dot.
 export function StatusDot({ status }) {
   return <span className={`ui-dot ui-dot--${normaliseStatus(status)}`} aria-hidden="true" />;
 }
 
 /* --- Table --------------------------------------------------------------- */
+// Purpose: Responsive horizontal scroll wrapper around a design-system table.
 export function Table({ children, className = "" }) {
   return (
     <div className="ui-table-wrap">
@@ -192,6 +198,7 @@ export function Table({ children, className = "" }) {
 }
 
 /* --- States -------------------------------------------------------------- */
+// Purpose: Centered empty-state panel with optional icon, message body, and action button.
 export function EmptyState({ icon, title, children, action }) {
   return (
     <div className="ui-empty">
@@ -203,6 +210,7 @@ export function EmptyState({ icon, title, children, action }) {
   );
 }
 
+// Purpose: Loading spinner with optional accessible label text.
 export function Spinner({ size = "md", label }) {
   if (!label) return <span className={`ui-spinner ui-spinner--${size}`} role="status" aria-label="Loading" />;
 
@@ -214,6 +222,7 @@ export function Spinner({ size = "md", label }) {
   );
 }
 
+// Purpose: Animated shimmer placeholder skeleton bar for loading UI states.
 export function Skeleton({ width = "100%", height = 16, radius, style = {} }) {
   return (
     <span
@@ -225,6 +234,7 @@ export function Skeleton({ width = "100%", height = 16, radius, style = {} }) {
 }
 
 /* --- Theme toggle -------------------------------------------------------- */
+// Purpose: Retained no-op export after standardizing on a single light theme.
 export function ThemeToggle() {
   return null;
 }
