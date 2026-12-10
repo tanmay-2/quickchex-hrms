@@ -1,6 +1,9 @@
-/* ==============================================================================
-   LA ESFERA HRMS - AI ASSISTANT CHATBOT STYLES (HRMSChatbot.css)
-   ============================================================================== */
+/*
+ * Styles for the floating ERA HR AI Assistant chatbot widget.
+ * Connected component: HRMSChatbot.jsx
+ * Covers trigger button, chat window, header pills, message bubbles, leave action cards,
+ * voice listening banner, footer input bar, and mobile drawer responsiveness.
+ */
 
 .hrms-chatbot-container {
   position: fixed;
@@ -11,7 +14,7 @@
   transition: opacity 0.2s ease, visibility 0.2s ease;
 }
 
-/* Automatically disable/hide Ask HR AI whenever any slide-over drawer or modal dialog is open */
+/* Hide chatbot trigger and window whenever another modal dialog or drawer is open */
 body:has(.amtv-modal-overlay) .hrms-chatbot-container,
 body:has(.amtv-modal-container) .hrms-chatbot-container,
 body:has([role="dialog"]:not(.hrms-chatbot-window)) .hrms-chatbot-container,
@@ -23,7 +26,7 @@ body.modal-open-hide-bottom-nav .hrms-chatbot-container {
   visibility: hidden !important;
 }
 
-/* Floating Trigger Button */
+/* Floating trigger button and status pulse dot */
 .hrms-chatbot-trigger-btn {
   display: inline-flex;
   align-items: center;
@@ -70,7 +73,7 @@ body.modal-open-hide-bottom-nav .hrms-chatbot-container {
   letter-spacing: -0.01em;
 }
 
-/* Chatbot Floating Window */
+/* Floating chat window container and open animation */
 .hrms-chatbot-window {
   width: 410px;
   height: 560px;
@@ -91,7 +94,7 @@ body.modal-open-hide-bottom-nav .hrms-chatbot-container {
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-/* Header */
+/* Chat window header and assistant status */
 .hrms-chatbot-header {
   background: linear-gradient(135deg, #1e1b4b 0%, #312e81 60%, #4338ca 100%);
   color: #ffffff;
@@ -152,7 +155,7 @@ body.modal-open-hide-bottom-nav .hrms-chatbot-container {
   gap: 8px;
 }
 
-/* Segmented Micro-Pill Language Selector */
+/* Segmented language selector pills (EN / HI / MR) */
 .chatbot-lang-pills {
   display: inline-flex;
   align-items: center;
@@ -221,7 +224,7 @@ body.modal-open-hide-bottom-nav .hrms-chatbot-container {
   color: #ffffff;
 }
 
-/* Messages Area */
+/* Scrollable message history and user/bot message bubbles */
 .hrms-chatbot-messages {
   flex: 1;
   overflow-y: auto;
@@ -303,9 +306,7 @@ body.modal-open-hide-bottom-nav .hrms-chatbot-container {
   color: #334155;
 }
 
-/* -------------------------------------------------------------
-   ACTION CARD: Leave Application Confirmation
-   ------------------------------------------------------------- */
+/* Interactive leave application draft confirmation card */
 .chatbot-action-card {
   margin-top: 10px;
   background: #ffffff;
@@ -461,7 +462,7 @@ body.modal-open-hide-bottom-nav .hrms-chatbot-container {
   border-top: 1px solid #fecaca;
 }
 
-/* Quick Suggestion Chips */
+/* Clickable prompt suggestion chips below bot replies */
 .chatbot-suggestions-wrapper {
   display: flex;
   flex-wrap: wrap;
@@ -491,7 +492,7 @@ body.modal-open-hide-bottom-nav .hrms-chatbot-container {
   transform: translateY(-1px);
 }
 
-/* Typing Indicator */
+/* Animated three-dot typing indicator shown while awaiting AI response */
 .chatbot-typing-bubble {
   display: flex;
   align-items: center;
@@ -521,7 +522,7 @@ body.modal-open-hide-bottom-nav .hrms-chatbot-container {
   margin-left: 4px;
 }
 
-/* Voice Listening Banner */
+/* Active voice recognition status banner */
 .chatbot-listening-banner {
   background: #fee2e2;
   color: #991b1b;
@@ -542,7 +543,7 @@ body.modal-open-hide-bottom-nav .hrms-chatbot-container {
   animation: pulse-ring 1s infinite;
 }
 
-/* Footer / Input Bar */
+/* Footer message input bar */
 .hrms-chatbot-footer {
   padding: 10px 12px;
   background: #ffffff;
@@ -570,7 +571,7 @@ body.modal-open-hide-bottom-nav .hrms-chatbot-container {
   box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
 }
 
-/* Voice Mic Button */
+/* Voice microphone button and active recording pulse */
 .chatbot-mic-btn {
   width: 34px;
   height: 34px;
@@ -630,9 +631,7 @@ body.modal-open-hide-bottom-nav .hrms-chatbot-container {
   cursor: not-allowed;
 }
 
-/* ==============================================================================
-   MOBILE RESPONSIVENESS & BOTTOM NAVIGATION CLEARANCE (<= 900px)
-   ============================================================================== */
+/* Mobile drawer layout and bottom navigation bar clearance (<= 900px) */
 @media (max-width: 900px) {
   .hrms-chatbot-container {
     bottom: calc(env(safe-area-inset-bottom, 8px) + 76px);
@@ -657,7 +656,7 @@ body.modal-open-hide-bottom-nav .hrms-chatbot-container {
     font-size: 13px;
   }
 
-  /* When open on mobile, render as a sleek bottom drawer modal */
+  /* Full-width bottom sheet layout when chat is open on mobile */
   .hrms-chatbot-window {
     position: fixed;
     bottom: 0;
@@ -680,6 +679,7 @@ body.modal-open-hide-bottom-nav .hrms-chatbot-container {
   }
 }
 
+/* Compact trigger sizing for small mobile viewports (<= 480px) */
 @media (max-width: 480px) {
   .hrms-chatbot-container {
     bottom: calc(env(safe-area-inset-bottom, 8px) + 72px);
