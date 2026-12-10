@@ -1,7 +1,8 @@
-/* ==========================================================================
-   ATTENDANCE LOGS CSS — MOBILE REDESIGN & FAITHFUL REFERENCE IMPLEMENTATION
-   Matches Screen 1 (4-Cards List) and Screen 2 (Employee Attendance Details)
-   ========================================================================== */
+/*
+ * File: Frontend/hrms-frontend/src/manager-portal/pages/attendance/AttendanceLogs.css
+ * Purpose: Responsive two-screen mobile card list, employee drill-down history view, desktop filter bar, and MonthYearPicker modal styles.
+ * Connected files: AttendanceLogs.jsx, AttendancePages.css
+ */
 
 .mp-logs-container {
   display: flex;
