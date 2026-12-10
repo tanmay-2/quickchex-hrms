@@ -1,68 +1,64 @@
 # ==============================================================================
 # QUICKCHEX HRMS BACKEND - USER.PY
 # Path: Attendance-portal/backend/app/schemas/user.py
-# Purpose: Pydantic data validation and serialization schema definitions for 'user'.
-# Classes / Data Models:
-#   • UserBase
-#   • UserCreate
-#   • UserResponse
-#   • UserLogin
-#   • VerifyOtp
+# Purpose: Pydantic schemas for user registration, login, OTP verification, and user responses.
+# Connected modules: app.api.v1.endpoints.users, app.services.user_service, app.models.user.
 # ==============================================================================
 
-# Import BaseModel, EmailStr, Field from pydantic for module operations
+# Import Pydantic base model/field validators and optional type helper
 from pydantic import BaseModel, EmailStr, Field
-# Import Optional from typing for module operations
 from typing import Optional
 
 
-# 🔹 Base Schema
+# Purpose: Shared base user fields with minimum name length and email validation.
+# Inputs: name, email, role.
+# Outputs: Validated UserBase schema instance.
 class UserBase(BaseModel):
-    name: str = Field(..., min_length=2)   # ✅ use name everywhere
-    # Define email schema field with type EmailStr
-    email: EmailStr
-    # Define role schema field with type str
-    role: str
-
-
-# 🔹 Create Schema
-class UserCreate(BaseModel):
-    # Define name schema field with type str and default value
+    # User display name, validated email, and access role
     name: str = Field(..., min_length=2)
-    # Define email schema field with type EmailStr
     email: EmailStr
-    # Placeholder statement performing no operation
-    password: str = Field(..., min_length=6)
-    # Define role schema field with type str
     role: str
 
 
-# 🔹 Response Schema (🔥 FIXED)
-class UserResponse(BaseModel):
-    # Define id schema field with type int
-    id: int
-    name: str               # ✅ matches service
-    # Define email schema field with type EmailStr
+# Purpose: Validates payload when creating a new user account with a password.
+# Inputs: name, email, password (min 6 chars), role.
+# Outputs: Validated UserCreate schema instance.
+class UserCreate(BaseModel):
+    # User identity, email, password, and assigned role
+    name: str = Field(..., min_length=2)
     email: EmailStr
-    role: str | None        # safe for null
-    # Define is_active schema field with type bool
+    password: str = Field(..., min_length=6)
+    role: str
+
+
+# Purpose: Formats user account details returned by API endpoints.
+# Inputs: id, name, email, role, is_active.
+# Outputs: Serialized UserResponse schema instance.
+class UserResponse(BaseModel):
+    # User ID, name, email, nullable role, and active flag
+    id: int
+    name: str
+    email: EmailStr
+    role: str | None
     is_active: bool
 
-    # Define class Config to encapsulate data and behavior
+    # Purpose: Enables Pydantic to read fields directly from SQLAlchemy ORM objects.
     class Config:
-        # Set from_attributes variable to store from attributes value
         from_attributes = True
 
 
-# 🔹 Login Schema
+# Purpose: Validates user email payload for login requests.
+# Inputs: email (EmailStr).
+# Outputs: Validated UserLogin schema instance.
 class UserLogin(BaseModel):
-    # Define email schema field with type EmailStr
+    # Registered user email address
     email: EmailStr
 
 
-# 🔹 OTP Verify Schema
+# Purpose: Validates email and OTP code payload for OTP verification.
+# Inputs: email (EmailStr), otp (str).
+# Outputs: Validated VerifyOtp schema instance.
 class VerifyOtp(BaseModel):
-    # Define email schema field with type EmailStr
+    # Registered email and submitted OTP code
     email: EmailStr
-    # Define otp schema field with type str
     otp: str
