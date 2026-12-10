@@ -1,15 +1,7 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - SHIFTMANAGEMENT.JSX
-// Path: Frontend/hrms-frontend/src/manager-portal/pages/schedule/ShiftManagement.jsx
-// Purpose: Web portal page component managing 'ShiftManagement' views, user interactions, and state.
-// UI Components:
-//   • <BASE_SHIFTS />
-//   • <ShiftManagement />
-//   • <Icon />
-// Key Functions & Handlers:
-//   • handleApproveSwap()
-//   • handleRejectSwap()
-// ==============================================================================
+// Purpose: Shift & Working Hours Allocation page displaying team shift groups and local shift swap approval actions.
+// Connected files: ./Schedule.css, ../../components/ManagerBadge.jsx, ../../services/managerApiService.js (getTeam).
+
+// React hooks, Lucide icons, Manager UI primitives, toast feedback, and API service.
 
 import React, { useState, useEffect, useCallback } from "react";
 import { Sun, Moon, Clock, User, ArrowRightLeft, Plus } from "lucide-react";
@@ -19,6 +11,7 @@ import toast, { Toaster } from "react-hot-toast";
 import { getTeam } from "../../services/managerApiService";
 import "./Schedule.css";
 
+// Company shift definitions (name, timings, grace period, icon, and accent color).
 const BASE_SHIFTS = [
   {
     id: "shift-gen",
@@ -46,9 +39,12 @@ const BASE_SHIFTS = [
   },
 ];
 
+// Purpose: Load manager's team members, allocate them into the 3 base shifts, and handle shift swap decisions.
+// Inputs: none. Outputs: Shift roster and swap request management JSX.
 export const ShiftManagement = () => {
   const [teamMembers, setTeamMembers] = useState([]);
   const [loading, setLoading] = useState(true);
+  // Load persisted swap requests from localStorage.
   const [swaps, setSwaps] = useState(() => {
     try {
       const saved = localStorage.getItem("manager_shift_swaps");
@@ -58,6 +54,7 @@ export const ShiftManagement = () => {
     }
   });
 
+  // Fetch team members for shift roster population.
   const fetchTeam = useCallback(async () => {
     setLoading(true);
     try {
@@ -89,6 +86,7 @@ export const ShiftManagement = () => {
     return { ...sh, members: assigned };
   });
 
+  // Mark a shift swap request approved and persist to localStorage.
   const handleApproveSwap = (id) => {
     setSwaps((prev) => {
       const updated = prev.map((s) => (s.id === id ? { ...s, status: "approved" } : s));
@@ -98,6 +96,7 @@ export const ShiftManagement = () => {
     toast.success("Shift swap request sanctioned.");
   };
 
+  // Mark a shift swap request rejected and persist to localStorage.
   const handleRejectSwap = (id) => {
     setSwaps((prev) => {
       const updated = prev.map((s) => (s.id === id ? { ...s, status: "rejected" } : s));
