@@ -1,7 +1,8 @@
-/* ==========================================================================
-   MANAGER PORTAL — ATTENDANCE REPORTS CSS
-   Mobile-first responsive styling with desktop table fallback
-   ========================================================================== */
+/*
+ * File: Frontend/hrms-frontend/src/manager-portal/pages/reports/Reports.css
+ * Purpose: Styles for Manager Attendance Reports KPI cards, search toolbar, mobile employee summary cards, detail modal, and breakpoint toggles.
+ * Connected files: AttendanceReports.jsx, ManagerTable.jsx
+ */
 
 /* Page Container */
 .mp-reports-page {
