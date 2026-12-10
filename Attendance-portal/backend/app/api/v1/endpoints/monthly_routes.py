@@ -1,7 +1,10 @@
 # ==============================================================================
 # QUICKCHEX HRMS BACKEND - MONTHLY_ROUTES.PY
 # Path: Attendance-portal/backend/app/api/v1/endpoints/monthly_routes.py
-# Purpose: FastAPI route controller handling 'monthly_routes' HTTP endpoints, authorization, and data processing.
+# Purpose: FastAPI route controller for fetching and creating employee monthly sheet records.
+# Connects to:
+#   - app.db.session.get_db (database session dependency)
+#   - app.models.monthly_sheet_model.MonthlySheet (monthly_sheets table)
 # API Routes / Endpoints:
 #   • router.get('/monthly-sheets/by-employee') -> get_monthly_sheet()
 #   • router.post('/monthly-sheets/') -> create_monthly_sheet()
@@ -9,86 +12,66 @@
 #   • SheetCreate
 # ==============================================================================
 
-# Import APIRouter, Depends, HTTPException from fastapi for module operations
+# FastAPI, SQLAlchemy, Pydantic, and project DB/model imports
 from fastapi import APIRouter, Depends, HTTPException
-# Import Session from sqlalchemy.orm for module operations
 from sqlalchemy.orm import Session
-# Import BaseModel from pydantic for module operations
 from pydantic import BaseModel
-# Import get_db from app.db.session for module operations
 from app.db.session import get_db
-# Import MonthlySheet from app.models.monthly_sheet_model for module operations
 from app.models.monthly_sheet_model import MonthlySheet
 
-# Set router variable to store router value
+# Router for monthly sheet endpoints
 router = APIRouter(tags=["Monthly Sheets"])
 
-# Schema to handle the JSON body from React
+# Request payload schema for creating or looking up an employee's monthly sheet
+# Purpose: Validate JSON body sent from the frontend.
+# Fields: emp_code (str), month (int), year (int).
 class SheetCreate(BaseModel):
-    # Define emp_code schema field with type str
     emp_code: str
-    # Define month schema field with type int
     month: int
-    # Define year schema field with type int
     year: int
 
-# Define HTTP GET route endpoint handler
+# Route to retrieve a monthly sheet for a specific employee, month, and year
+# Purpose: Look up an existing MonthlySheet record by employee code, month, and year.
+# Inputs: emp_code (str), month (int), year (int), db (SQLAlchemy Session).
+# Outputs: Matching MonthlySheet object, or {"id": None, "message": "No sheet found"} if absent.
 @router.get("/monthly-sheets/by-employee")
-# Define get_monthly_sheet function to handle get monthly sheet
 def get_monthly_sheet(emp_code: str, month: int, year: int, db: Session = Depends(get_db)):
-    # Initiate database query on specified model
+    # Query MonthlySheet matching the employee code and target month/year
     sheet = db.query(MonthlySheet).filter(
-        # Specify parameter value for MonthlySheet.emp_code
         MonthlySheet.emp_code == emp_code,
-        # Specify parameter value for MonthlySheet.month
         MonthlySheet.month == month,
-        # Execute statement to process data and maintain state
         MonthlySheet.year == year
-    # Execute statement to process data and maintain state
     ).first()
     
-    # Check if target condition is false or object is missing
+    # Return a placeholder payload instead of 404 when no sheet exists yet
     if not sheet:
-        # Return computed result or response payload to caller
         return {"id": None, "message": "No sheet found"}
-    # Return computed result or response payload to caller
     return sheet
 
-# Define HTTP POST route endpoint handler
+# Route to create a monthly sheet if one does not already exist
+# Purpose: Idempotently create a MonthlySheet record for an employee/month/year.
+# Inputs: sheet_data (SheetCreate payload), db (SQLAlchemy Session).
+# Outputs: Existing MonthlySheet if already present, otherwise the newly created MonthlySheet.
 @router.post("/monthly-sheets/")
-# Define create_monthly_sheet function to handle create monthly sheet
 def create_monthly_sheet(sheet_data: SheetCreate, db: Session = Depends(get_db)):
-    # Initiate database query on specified model
+    # Check whether a sheet already exists for this employee, month, and year
     existing = db.query(MonthlySheet).filter(
-        # Specify parameter value for MonthlySheet.emp_code
         MonthlySheet.emp_code == sheet_data.emp_code,
-        # Specify parameter value for MonthlySheet.month
         MonthlySheet.month == sheet_data.month,
-        # Execute statement to process data and maintain state
         MonthlySheet.year == sheet_data.year
-    # Execute statement to process data and maintain state
     ).first()
     
-    # Evaluate condition to control execution branch
+    # Return existing sheet to avoid duplicate rows
     if existing:
-        # Return computed result or response payload to caller
         return existing
 
-    # Set new_sheet variable to store new sheet value
+    # Create and persist the new MonthlySheet record
     new_sheet = MonthlySheet(
-        # Set emp_code variable to store emp code value
         emp_code=sheet_data.emp_code, 
-        # Set month variable to store month value
         month=sheet_data.month, 
-        # Set year variable to store year value
         year=sheet_data.year
-    # Execute statement to process data and maintain state
     )
-    # Stage new entity instance into database session
     db.add(new_sheet)
-    # Commit transaction to persist changes in database
     db.commit()
-    # Refresh instance state with updated database values
     db.refresh(new_sheet)
-    # Return computed result or response payload to caller
     return new_sheet
