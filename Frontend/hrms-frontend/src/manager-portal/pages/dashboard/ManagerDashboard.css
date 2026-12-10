@@ -1,6 +1,8 @@
-/* ==========================================================================
-   MANAGER DASHBOARD CSS — OPTION B ACTION-FIRST DASHBOARD
-   ========================================================================== */
+/*
+ * File: Frontend/hrms-frontend/src/manager-portal/pages/dashboard/ManagerDashboard.css
+ * Purpose: Styles for Manager Portal Dashboard including welcome banner, KPI grid, approvals/roster lists, weekly trend chart box, personal attendance card/table/modal, and responsive breakpoints.
+ * Connected files: ManagerDashboard.jsx, ManagerAttendanceDetailsCard.jsx
+ */
 
 /* ── Dashboard Container ─────────────────────────────────────────────────── */
 .mp-dashboard-container {
