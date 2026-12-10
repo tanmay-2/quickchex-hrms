@@ -1,13 +1,18 @@
 /* ==========================================================================
    MANAGER PORTAL MOBILE BOTTOM NAVIGATION
-   Fixed at the bottom on mobile devices (max-width: 768px)
+   Fixed bottom navigation bar shown on mobile devices (max-width: 768px).
+   Connected component: Frontend/hrms-frontend/src/manager-portal/layouts/ManagerBottomNav.jsx.
    ========================================================================== */
+
+/* Hidden on desktop viewports above 768px */
 
 .mp-bottom-nav {
   display: none;
 }
 
+/* Mobile breakpoint enabling fixed bottom navigation bar */
 @media (max-width: 768px) {
+  /* Bottom bar container pinned with safe-area padding */
   .mp-bottom-nav {
     display: flex;
     position: fixed;
@@ -26,6 +31,7 @@
     user-select: none;
   }
 
+  /* Navigation button items, icon pill badge, and label typography */
   .mp-bottom-nav-item {
     flex: 1;
     display: flex;
@@ -59,6 +65,7 @@
     line-height: 1;
   }
 
+  /* Highlight active route button in purple brand tint */
   .mp-bottom-nav-item.active {
     color: #7C3AED;
   }
