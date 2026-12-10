@@ -1,27 +1,6 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - DASHBOARD.JSX
-// Path: Frontend/hrms-frontend/src/pages/Admin/Dashboard.jsx
-// Purpose: Web portal page component managing 'Dashboard' views, user interactions, and state.
-// UI Components:
-//   • <BIRTHDAY_IMAGE />
-//   • <BANNER_IMAGE />
-//   • <COMPANY_NAME />
-//   • <DEPT_COLORS />
-//   • <INITIAL_DEPARTMENT_DATA />
-//   • <INITIAL_HEADCOUNT_DATA />
-//   • <INITIAL_JOINEE_DATA />
-//   • <STAT_CARDS />
-// Key Functions & Handlers:
-//   • readStoredUser()
-//   • getEmployeeName()
-//   • getEmployeePhoto()
-//   • getInitials()
-//   • handleOutsideClick()
-//   • syncUserDetails()
-//   • fetchDashboardData()
-//   • handleSync()
-//   • ... and 6 more handlers
-// ==============================================================================
+// File: Frontend/hrms-frontend/src/pages/Admin/Dashboard.jsx
+// Purpose: Renders the Admin Overview Dashboard with attendance KPI bar, department/headcount/joinee Recharts analytics, announcements, FAQ drawer, floating actions, and mobile summary view.
+// Connected files: Dashboard.css, Sidebar.jsx, ThemeProvider, DashboardHeader.jsx, apiClient.js.
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -241,6 +220,9 @@ const FloatingParticles = () => null;
    3D ROCKET SCENE
    ========================================================= */
 
+// Purpose: Decorative rocket orbital illustration for the dashboard header banner.
+// Inputs: None.
+// Outputs: JSX scene container.
 const RocketScene = () => (
   <div className="dash-banner-rocket-scene" aria-hidden="true">
     {/* Orbiting bubbles centered around a point */}
@@ -274,6 +256,9 @@ const RocketScene = () => (
    KPI BAR
    ========================================================= */
 
+// Purpose: Renders the 4 attendance summary KPI progress cards above the dashboard charts.
+// Inputs: cards (Array) - Array of KPI metric descriptors.
+// Outputs: JSX KPI strip.
 const KpiBar = ({ cards = KPI_CARDS }) => (
   <div className="dash-kpi-bar">
     {cards.map((card) => {
@@ -313,6 +298,9 @@ const USER_STORAGE_KEYS = [
   "loginData", "profile", "employeeData", "auth",
 ];
 
+// Purpose: Reads parsed user metadata from localStorage or sessionStorage using known auth keys.
+// Inputs: None.
+// Outputs: User profile object or null.
 const readStoredUser = () => {
   for (const store of [localStorage, sessionStorage]) {
     for (const key of USER_STORAGE_KEYS) {
@@ -348,6 +336,9 @@ const readStoredUser = () => {
   return null;
 };
 
+// Purpose: Resolves the signed-in employee/admin display name from stored user objects or flat storage keys.
+// Inputs: None.
+// Outputs: Display name string (defaults to "Team Member").
 const getEmployeeName = () => {
   const data = readStoredUser();
   if (data) {
@@ -372,10 +363,16 @@ const getEmployeeName = () => {
   return "Team Member";
 };
 
+// Purpose: Placeholder getter returning null when profile avatar URL is not stored.
+// Inputs: None.
+// Outputs: Null.
 const getEmployeePhoto = () => {
   return null;
 };
 
+// Purpose: Extracts up to two uppercase initials from a full name string.
+// Inputs: name (string).
+// Outputs: Uppercase initials string.
 const getInitials = (name) =>
   String(name || "")
     .split(/\s+/)
@@ -389,6 +386,9 @@ const getInitials = (name) =>
    DASHBOARD
    ========================================================= */
 
+// Purpose: Main Admin Dashboard component orchestrating live API fetches, charts, stat cards, and responsive desktop/mobile layouts.
+// Inputs: None.
+// Outputs: JSX element wrapped in Shell.
 const Dashboard = () => {
   const navigate = useNavigate();
   const [expanded, setExpanded] = useState(false);
@@ -644,6 +644,9 @@ const Dashboard = () => {
   const absentCount = kpiCards.find((c) => c.key === "absent")?.value ?? 0;
   const attendanceRate = totalEmployees > 0 ? Math.round((presentCount / totalEmployees) * 100) : 0;
 
+  // Purpose: Returns a time-of-day greeting label ("Good Morning", "Good Afternoon", or "Good Evening").
+  // Inputs: None.
+  // Outputs: Greeting string.
   const getGreeting = () => {
     const hr = new Date().getHours();
     if (hr < 12) return "Good Morning";
@@ -651,6 +654,9 @@ const Dashboard = () => {
     return "Good Evening";
   };
 
+  // Purpose: Smoothly scrolls the browser window back to the top of the dashboard.
+  // Inputs: None.
+  // Outputs: None.
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -1179,6 +1185,9 @@ const Dashboard = () => {
    Layout shell (sidebar + main scroll area)
    ================================================================ */
 
+// Purpose: Shared layout shell wrapping the collapsible Sidebar and scrollable main dashboard area.
+// Inputs: expanded (boolean), setExpanded (function), children (ReactNode).
+// Outputs: Layout shell JSX.
 export const Shell = ({ expanded, setExpanded, children }) => (
   <div className="dash-shell">
     <Sidebar expanded={expanded} setExpanded={setExpanded} />
@@ -1192,12 +1201,18 @@ export const Shell = ({ expanded, setExpanded, children }) => (
    Welcome banner with 3D rocket scene (Delegates to shared DashboardHeader)
    ================================================================ */
 
+// Purpose: Renders the shared top welcome banner by delegating to DashboardHeader.
+// Inputs: props (object).
+// Outputs: DashboardHeader JSX.
 export const TopBanner = (props) => <DashboardHeader {...props} />;
 
 /* ================================================================
    Notification dropdown
    ================================================================ */
 
+// Purpose: Renders an interactive notification dropdown menu with local read state tracking.
+// Inputs: items (Array), onViewAll (function).
+// Outputs: Notification dropdown JSX.
 const NotificationDropdown = ({ items, onViewAll }) => {
   const navigate = useNavigate();
   const [readIds, setReadIds] = useState(
@@ -1249,6 +1264,9 @@ const NotificationDropdown = ({ items, onViewAll }) => {
    Banner avatar (photo or icon) with profile menu
    ================================================================ */
 
+// Purpose: Renders the banner profile avatar button and dropdown menu with settings, help, and sign-out actions.
+// Inputs: name (string), photo (string|null).
+// Outputs: Profile menu JSX.
 const TopBannerAvatar = ({ name, photo }) => {
   const navigate = useNavigate();
   const [imageFailed, setImageFailed] = useState(false);
@@ -1356,6 +1374,9 @@ const FAQ_ITEMS = [
   },
 ];
 
+// Purpose: Renders the slide-over FAQ & instant answers drawer with client-side question search and accordion items.
+// Inputs: open (boolean), onClose (function), onViewAll (function).
+// Outputs: FAQ drawer and backdrop JSX.
 const FaqHelpPanel = ({ open, onClose, onViewAll }) => {
   const [query, setQuery] = useState("");
   const [openIndex, setOpenIndex] = useState(0);
@@ -1471,6 +1492,9 @@ const FaqHelpPanel = ({ open, onClose, onViewAll }) => {
    Chart panel
    ================================================================ */
 
+// Purpose: Reusable dashboard chart container with optional legend items and click/keyboard navigation support.
+// Inputs: title (string), legend (Array), children (ReactNode), onClick (function).
+// Outputs: Chart panel JSX.
 const ChartPanel = ({ title, legend, children, onClick }) => (
   <div
     className={`dash-ov-panel dash-ov-chart-panel${onClick ? " dash-ov-clickable" : ""}`}
@@ -1519,6 +1543,9 @@ const ChartPanel = ({ title, legend, children, onClick }) => (
    Stat card with animation delay
    ================================================================ */
 
+// Purpose: Renders an animated dashboard summary metric button linking to a detail overview page.
+// Inputs: label, value, alert, tone, icon, onClick, animDelay.
+// Outputs: Stat card button JSX.
 const StatCard = ({ label, value, alert, tone, icon: Icon, onClick, animDelay }) => (
   <button
     type="button"
@@ -1546,6 +1573,9 @@ const StatCard = ({ label, value, alert, tone, icon: Icon, onClick, animDelay })
    Announcement card
    ================================================================ */
 
+// Purpose: Renders a clickable company announcement summary card inside the Announcements panel.
+// Inputs: title, date, time, tone, onClick.
+// Outputs: Announcement button JSX.
 const AnnouncementCard = ({ title, date, time, tone, onClick }) => (
   <button
     type="button"
@@ -1575,6 +1605,9 @@ const AnnouncementCard = ({ title, date, time, tone, onClick }) => (
    Birthday / empty-state illustration (SVG-based 3D desk scene)
    ================================================================ */
 
+// Purpose: Displays the birthday/anniversary celebration image or falls back to an inline SVG desk illustration.
+// Inputs: None.
+// Outputs: Illustration JSX.
 const BirthdayIllustration = () => {
   const [imageFailed, setImageFailed] = useState(false);
 
@@ -1642,6 +1675,9 @@ const BirthdayIllustration = () => {
    Employee feed post
    ================================================================ */
 
+// Purpose: Renders an individual birthday or employee social feed post item.
+// Inputs: post (object), authorName (string).
+// Outputs: List item JSX.
 const FeedPost = ({ post, authorName }) => (
   <li className="dash-ov-feed-post">
     <div className={`dash-ov-feed-avatar is-${post.tone}`} aria-label={post.name}>
