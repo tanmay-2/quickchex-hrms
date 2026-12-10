@@ -1,13 +1,6 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - EMPLOYEEPROFILEDETAILS.JSX
-// Path: Frontend/hrms-frontend/src/pages/Admin/EmployeeProfileDetails.jsx
-// Purpose: Web portal page component managing 'EmployeeProfileDetails' views, user interactions, and state.
-// UI Components:
-//   • <API_BASE />
-//   • <EmployeeProfileDetails />
-// Key Functions & Handlers:
-//   • handleBack()
-// ==============================================================================
+// File: Frontend/hrms-frontend/src/pages/Admin/EmployeeProfileDetails.jsx
+// Purpose: Renders an employee's detailed profile page with tabs for Overview, Attendance, Leave, Regularization, Comp-Off, and Applications.
+// Connected files: EmployeeProfileDetails.css, employeeDisplay.js, apiClient.js, react-router-dom.
 
 import React, { useState, useEffect, useMemo } from 'react';
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
@@ -22,6 +15,9 @@ import { getApiBaseUrl } from '../../services/apiClient';
 
 const API_BASE = getApiBaseUrl();
 
+// Purpose: Fetches employee profile, leaves, and regularizations from APIs and renders tabbed HRMS details.
+// Inputs: None (reads employeeId param and router location state).
+// Outputs: JSX element rendering employee profile views or loading/error cards.
 export default function EmployeeProfileDetails() {
   const { employeeId } = useParams();
   const navigate = useNavigate();
@@ -48,6 +44,9 @@ export default function EmployeeProfileDetails() {
   useEffect(() => {
     let isMounted = true;
 
+    // Purpose: Fetches the target employee profile record from direct endpoint or directory fallback.
+    // Inputs: None.
+    // Outputs: Promise<void>.
     async function loadData() {
       if (!employee) setLoading(true);
       setError(null);
@@ -149,6 +148,9 @@ export default function EmployeeProfileDetails() {
   }, [employee, employeeId]);
 
   // Handle Back Navigation
+  // Purpose: Navigates back to the Employee Directory matching whether caller is in employee or admin portal.
+  // Inputs: None.
+  // Outputs: None (triggers router navigation).
   const handleBack = () => {
     if (location.pathname.startsWith('/dashboard_emp')) {
       navigate('/dashboard_emp/employee-directory');
