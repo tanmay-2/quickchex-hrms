@@ -1,59 +1,100 @@
-# Environment / secrets
+# ==============================================================================
+# ROOT GIT IGNORE CONFIGURATION
+# Purpose: Tells Git which files and folders across the Quickchex monorepo to
+#          keep untracked (secrets, build outputs, caches, DB dumps, temp files).
+# Connects to: Git CLI across Attendance-portal/backend, Frontend/hrms-frontend, mobile-app.
+# ==============================================================================
+
+# Environment / secrets (keep API keys, DB passwords, and tokens out of Git)
+# Ignores default .env files
 .env
+# Ignores environment-specific overrides like .env.local or .env.production
 .env.*
+# Exception: tracks .env.example template files so required variable names stay documented
 !.env.example
 
-# Python
+# Python dependencies and compiled bytecode
+# Ignores local Python virtual environment (.venv)
 .venv/
+# Ignores legacy virtual environment folder name (venv)
 venv/
+# Ignores Python bytecode cache directories
 __pycache__/
+# Ignores compiled Python files (.pyc, .pyo, .pyd)
 *.py[cod]
 
-# Node
+# Node.js packages and frontend production build folder
+# Ignores installed npm packages
 node_modules/
+# Ignores compiled Vite web bundle output
 dist/
 
-# Local databases
+# Local SQLite database files created during local development or fallback
+# Ignores .db SQLite database files
 *.db
+# Ignores .sqlite database files
 *.sqlite
+# Ignores .sqlite3 database files
 *.sqlite3
 
-# Database backups
+# Database backups and dump files (prevent sensitive data leaks in Git)
+# Ignores PostgreSQL custom binary dump archives
 *.dump
+# Ignores .backup files
 *.backup
+# Ignores .bak files
 *.bak
 
-# Runtime uploads
+# Runtime uploads stored locally by the FastAPI backend
+# Ignores uploaded documents, profile photos, ticket files, and attendance selfies
 uploads/
 
-# Frontend uploaded/user files
+# Frontend uploaded/user files inside the React public folder
+# Ignores user-uploaded files saved under Frontend/hrms-frontend/public/uploads
 Frontend/hrms-frontend/public/uploads/
 
-# Certificates / credentials
+# Certificates and plain-text credential files
+# Ignores TLS/SSL PEM certificates and keys
 *.pem
+# Ignores private key files
 *.key
+# Ignores public certificate files
 *.crt
+# Ignores local text file holding email/app passwords
 AppPassword.txt
 
-# Logs
+# Application and server log files
+# Ignores all .log output files
 *.log
 
-# IDE
+# IDE and editor workspace settings
+# Ignores VS Code user settings directory
 .vscode/
+# Ignores JetBrains IntelliJ / PyCharm project settings directory
 .idea/
 
-# Temporary/testing files
+# Temporary, scratch, and one-off helper scripts
+# Ignores scratch folders used for ad-hoc checks
 scratch/
+# Ignores nested duplicate Quickchex directory if present
 Quickchex/
-
+# Ignores temporary CommonJS scratch scripts
 *.cjs
+# Ignores saved prompt text files
 prompt_*.txt
+# Ignores exported or sample Excel spreadsheets
 *.xlsx
+# Ignores one-off Python scratch scripts at the repo root
 scratch_*.py
+# Ignores dumped FastAPI route listing text files
 all_routes.txt
+# Ignores temporary root-level migration scripts matching *migration*.py
 *migration*.py
+# Ignores temporary sync helper scripts matching *sync*.py
 *sync*.py
-
+# Ignores local Cloudflare Tunnel executable binary
 cloudflared.exe
+# Ignores runtime file recording the active Cloudflare Tunnel URL
 active_tunnel_url.txt
+# Ignores raw SQL dump and export files
 *.sql
