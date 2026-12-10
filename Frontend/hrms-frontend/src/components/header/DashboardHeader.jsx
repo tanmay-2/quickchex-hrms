@@ -1,43 +1,6 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - DASHBOARDHEADER.JSX
-// Path: Frontend/hrms-frontend/src/components/header/DashboardHeader.jsx
-// Purpose: Reusable UI component 'DashboardHeader' rendering structured interface controls and visual layouts.
-// UI Components:
-//   • <COMPANY_NAME />
-//   • <HEADER_EXCLUDED_ROUTES />
-//   • <ROUTE_HEADER_MAP />
-//   • <DashboardShellContext />
-//   • <USER_STORAGE_KEYS />
-//   • <NOTIFICATIONS />
-//   • <HeaderCardIllustration />
-//   • <DashboardHeader />
-// Key Functions & Handlers:
-//   • getInitials()
-//   • matchParameterizedRoute()
-//   • readStoredUser()
-//   • getStoredUserName()
-//   • getStoredUserEmail()
-//   • getStoredUserRole()
-//   • resolvePhotoUrl()
-//   • getEmployeePhoto()
-//   • ... and 4 more handlers
-// ==============================================================================
-
-/*
- * DashboardHeader.jsx
- * ─────────────────────────────────────────────────────────────────
- * THE ONE reusable shared Header Component for all /dashboard/* and /admin/* pages.
- * Replaced with the premium purple reference design featuring:
- *  • White circular badge with LA ESFERA logo
- *  • Dynamic route-aware Page Title & Subtitle (white typography)
- *  • Deep purple gradient with soft decorative background shapes
- *  • 3D Notification bell with live orange unread badge
- *  • Decorative 3D document/alert card illustration
- *  • Live ticking Date and Time pill (e.g. Wednesday, 08 Oct 2026 | 03:42 PM)
- *  • Integrated profile dropdown & sign-out
- *  • Full responsiveness from 320px to 1920px with zero overflow
- * ─────────────────────────────────────────────────────────────────
- */
+// File: Frontend/hrms-frontend/src/components/header/DashboardHeader.jsx
+// Purpose: Shared top purple header bar and DashboardShell layout wrapper for Admin and Portal routes, including route-based titles, live notifications dropdown, and profile/logout menu.
+// Connected files: DashboardHeader.css, Sidebar.jsx, authUtils.js, apiClient.js
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -68,6 +31,9 @@ import { getApiBaseUrl } from "../../services/apiClient";
 
 const COMPANY_NAME = "LA ESFERA MULTISERVICES LLP";
 
+// Purpose: Build two-letter uppercase initials from an employee name, falling back to stored emp_code or "EM".
+// Inputs: name (string).
+// Outputs: 2-character initials string.
 export const getInitials = (name) => {
   if (!name || typeof name !== "string") {
     const code = localStorage.getItem("emp_code") || localStorage.getItem("hrms_user_emp_code");
@@ -91,6 +57,7 @@ const HEADER_EXCLUDED_ROUTES = [
   "/dashboard/employee-referral",
 ];
 
+// Route-to-header title/subtitle lookup map used across Admin and Dashboard pages.
 export const ROUTE_HEADER_MAP = {
   "/dashboard": {
     title: "Dashboard",
@@ -513,12 +480,16 @@ export const ROUTE_HEADER_MAP = {
   },
 };
 
+// Purpose: Match dynamic Express-style parameterized route patterns (e.g., "/admin/employees/:employeeId") against a pathname.
+// Inputs: pattern (string), path (string).
+// Outputs: boolean.
 const matchParameterizedRoute = (pattern, path) => {
   if (!pattern.includes("/:")) return false;
   const regexPattern = "^" + pattern.replace(/:[a-zA-Z0-9_]+/g, "[^/]+") + "$";
   return new RegExp(regexPattern).test(path);
 };
 
+// Context flag preventing duplicate nested headers inside DashboardShell.
 export const DashboardShellContext = React.createContext(false);
 
 const USER_STORAGE_KEYS = [
@@ -535,6 +506,9 @@ const NOTIFICATIONS = [
 
 /* ─── helpers ───────────────────────────────────────────────── */
 
+// Purpose: Search localStorage and sessionStorage keys for a serialized user/employee object.
+// Inputs: none.
+// Outputs: Parsed user object or null.
 const readStoredUser = () => {
   for (const store of [localStorage, sessionStorage]) {
     for (const key of USER_STORAGE_KEYS) {
@@ -551,6 +525,9 @@ const readStoredUser = () => {
   return null;
 };
 
+// Purpose: Extract the logged-in user's full display name from stored user objects or flat storage keys.
+// Inputs: none.
+// Outputs: Display name string (defaults to "Team Member").
 export const getStoredUserName = () => {
   const d = readStoredUser();
   if (d) {
@@ -584,6 +561,9 @@ export const getStoredUserName = () => {
   return "Team Member";
 };
 
+// Purpose: Retrieve the logged-in user's email from stored profile data or storage keys.
+// Inputs: none.
+// Outputs: Email string or empty string.
 export const getStoredUserEmail = () => {
   const d = readStoredUser();
   if (d && d.email) return d.email;
@@ -598,12 +578,18 @@ export const getStoredUserEmail = () => {
   return "";
 };
 
+// Purpose: Retrieve the user's designation or role label from stored user data.
+// Inputs: none.
+// Outputs: Role/designation string or empty string.
 export const getStoredUserRole = () => {
   const d = readStoredUser();
   if (d && (d.designation || d.role)) return d.designation || d.role;
   return localStorage.getItem("designation") || localStorage.getItem("role") || "";
 };
 
+// Purpose: Normalize stored photo paths or URLs into valid web paths.
+// Inputs: raw (string).
+// Outputs: Resolved image URL or null.
 const resolvePhotoUrl = (raw) => {
   if (!raw || typeof raw !== "string") return null;
   const clean = raw.trim();
@@ -617,6 +603,9 @@ const resolvePhotoUrl = (raw) => {
   return `/${normalized.replace(/^\/+/, "")}`;
 };
 
+// Purpose: Placeholder photo accessor returning null because UI enforces initials avatars.
+// Inputs: none.
+// Outputs: null.
 const getEmployeePhoto = () => {
   // Personal profile photographs disabled across UI: initials only
   return null;
@@ -627,6 +616,9 @@ const getEmployeePhoto = () => {
    Features crisp 3D Organization Tree hierarchy icon with unique SVG IDs
    ═══════════════════════════════════════════════════════════════ */
 
+// Purpose: Render decorative SVG artwork cards (policy document or organization chart preview) inside the header banner.
+// Inputs: idSuffix, isOrgTree, isPolicies flags.
+// Outputs: SVG illustration container JSX.
 const HeaderCardIllustration = ({ idSuffix = "default", isOrgTree = false, isPolicies = false }) => {
   const dropFilterId = `dhCardDrop_${idSuffix}`;
   const bodyGradId = `dhCardBodyGrad_${idSuffix}`;
@@ -794,6 +786,9 @@ const HeaderCardIllustration = ({ idSuffix = "default", isOrgTree = false, isPol
    DASHBOARD HEADER COMPONENT
    ═══════════════════════════════════════════════════════════════ */
 
+// Purpose: Main shared top navigation banner with route-based page titles, notification bell dropdown, and user profile menu.
+// Inputs: title, subtitle, name, photo, onViewAllNotifications, showBack, backUrl, onBack, __isShellTopLevel.
+// Outputs: Responsive header JSX or null when inside DashboardShell or on excluded routes.
 export const DashboardHeader = ({
   title: customTitle,
   subtitle: customSubtitle,
@@ -1075,6 +1070,9 @@ export const DashboardHeader = ({
     return getInitials(displayUserName);
   }, [displayUserName]);
 
+  // Purpose: Sign out the current user via shared logout utility and navigate to login.
+  // Inputs: none.
+  // Outputs: triggers global logout cleanup and redirect.
   const handleSignOut = () => {
     handleGlobalLogout({ navigate });
   };
@@ -1368,6 +1366,9 @@ export const DashboardHeader = ({
    DASHBOARD SHELL COMPONENT (Default layout for dashboard pages)
    ═══════════════════════════════════════════════════════════════ */
 
+// Purpose: Shared layout shell rendering Sidebar alongside DashboardHeader and page children without duplicate headers.
+// Inputs: children, customTitle, customSubtitle, name, photo, showBack, backUrl, onBack.
+// Outputs: Shell layout JSX wrapped in DashboardShellContext.Provider.
 export const DashboardShell = ({
   children,
   customTitle,
