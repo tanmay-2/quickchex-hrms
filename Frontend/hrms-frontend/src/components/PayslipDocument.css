@@ -1,9 +1,15 @@
 /* ==========================================================================
    PAYSLIP DOCUMENT COMPONENT STYLES
-   Corporate Violet/Indigo Theme (La Esfera Brand) - Strictly NO orange
-   Fully Responsive for Desktop & Mobile Viewports
+   Path: Frontend/hrms-frontend/src/components/PayslipDocument.css
+   Purpose: Styles the printable/viewable salary payslip sheet including
+            company header, purple employee info band, payroll days strip,
+            two-column earnings/deductions tables, net salary bar, and mobile layout.
+            Corporate Violet/Indigo Theme (La Esfera Brand) - Strictly NO orange.
+            Fully Responsive for Desktop & Mobile Viewports.
+   Connected Component: PayslipDocument.jsx
    ========================================================================== */
 
+/* Root payslip sheet container: fixed max width, white paper surface, and overflow visible for print/PDF. */
 .payslip-sheet {
   width: 100%;
   max-width: 860px;
@@ -22,7 +28,7 @@
   box-sizing: border-box;
 }
 
-/* Company Header */
+/* Company Header: flex row separating company name/address (left) and payslip title/period (right). */
 .payslip-company-header,
 .payslip-company-row {
   display: flex;
@@ -60,6 +66,7 @@
   font-weight: 500;
 }
 
+/* Right-aligned title and pay period summary block. */
 .payslip-title-copy,
 .payslip-title-block {
   text-align: right;
@@ -82,7 +89,7 @@
   color: #475569;
 }
 
-/* Employee Details Band - Royal Purple Gradient (No Orange) */
+/* Employee Details Band: Royal Purple gradient summary box with 2-column metadata grid. */
 .payslip-employee-band {
   margin: 0 32px 14px;
   background: linear-gradient(135deg, #4c1d95 0%, #5b21b6 50%, #6d28d9 100%) !important;
@@ -92,6 +99,7 @@
   box-sizing: border-box;
 }
 
+/* 2-column grid for employee attributes (code, name, location, PAN, bank, etc.). */
 .payslip-employee-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -134,7 +142,7 @@
   word-break: break-word;
 }
 
-/* Payroll Days Strip */
+/* Payroll Days Strip: 4-column bar showing Total, Paid, Arrear, and Absent days. */
 .payslip-payroll-strip {
   display: grid;
   grid-template-columns: 1.15fr 1fr 1fr 1fr;
@@ -181,7 +189,7 @@
   font-weight: 700;
 }
 
-/* Two Columns: Earnings and Deductions */
+/* Two Columns: side-by-side Earnings and Deductions breakdown tables. */
 .payslip-two-column {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -202,11 +210,13 @@
   box-sizing: border-box;
 }
 
+/* Vertical divider separating the Deductions column from Earnings on desktop. */
 .payslip-pay-section.deductions,
 .payslip-section.deductions {
   border-left: 1px solid #e2e8f0;
 }
 
+/* Section title bar with semantic color (green for earnings, red for deductions). */
 .payslip-section-heading {
   display: flex;
   align-items: center;
@@ -225,6 +235,7 @@
   color: #dc2626;
 }
 
+/* Column sub-header row ("Earning/Deduction Head" vs "Total Amount"). */
 .payslip-table-header {
   display: flex !important;
   justify-content: space-between !important;
@@ -261,6 +272,7 @@
   margin-left: auto;
 }
 
+/* Individual line item row with dashed bottom separator and right-aligned tabular numbers. */
 .payslip-line {
   display: flex;
   justify-content: space-between;
@@ -289,6 +301,7 @@
   color: #0f172a;
 }
 
+/* Summary total row pinned to the bottom of each section (Gross Earnings / Gross Deductions). */
 .payslip-line.total {
   margin-top: auto;
   padding-top: 10px;
@@ -307,7 +320,7 @@
   color: #0f172a;
 }
 
-/* Net Salary Bar - Purple/Violet (Strictly No Orange) */
+/* Net Salary Bar: soft violet highlighted row displaying final take-home pay. */
 .payslip-net-bar {
   display: flex;
   align-items: center;
@@ -335,7 +348,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Amount in Words */
+/* Amount in Words row: displays net salary spelled out in English Rupees. */
 .payslip-words {
   display: flex;
   gap: 8px;
@@ -363,7 +376,7 @@
   font-weight: 500;
 }
 
-/* Note */
+/* Footer disclaimer note (computer-generated statement). */
 .payslip-note {
   margin: 0 32px;
   padding: 12px 18px 20px;
@@ -375,7 +388,8 @@
 }
 
 /* ==========================================================================
-   RESPONSIVE MEDIA QUERIES (Mobile and Tablets)
+   RESPONSIVE MEDIA QUERIES (Mobile and Tablets <= 768px)
+   Stacks header, employee grid, 2x2 payroll strip, and earnings/deductions vertically.
    ========================================================================== */
 
 @media (max-width: 768px) {
@@ -417,7 +431,8 @@
     border-radius: 6px;
   }
 
-  .payslip-employee-grid {
+  /* 2-column grid for employee attributes (code, name, location, PAN, bank, etc.). */
+.payslip-employee-grid {
     grid-template-columns: 1fr;
     gap: 7px;
     padding: 12px 12px;
