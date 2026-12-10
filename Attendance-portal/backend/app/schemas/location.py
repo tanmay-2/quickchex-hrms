@@ -1,59 +1,48 @@
 # ==============================================================================
 # QUICKCHEX HRMS BACKEND - LOCATION.PY
 # Path: Attendance-portal/backend/app/schemas/location.py
-# Purpose: Pydantic data validation and serialization schema definitions for 'location'.
-# Classes / Data Models:
-#   • LocationResponse
-#   • LocationWithUserResponse
+# Purpose: Pydantic response schemas for employee GPS/location log records.
+# Connected modules: app.api.v1.endpoints.location (uses LocationWithUserResponse), app.models.location.
 # ==============================================================================
 
-# Import BaseModel from pydantic for module operations
+# Import Pydantic base model and datetime type
 from pydantic import BaseModel
-# Import datetime from datetime for module operations
 from datetime import datetime
 
 
-# Define class LocationResponse inheriting from BaseModel
+# Purpose: Formats a basic employee location record without user profile details.
+# Inputs: id, user_id, latitude, longitude, type, created_at.
+# Outputs: Serialized LocationResponse schema instance.
 class LocationResponse(BaseModel):
-    # Define id schema field with type int
+    # Location record and user identifiers
     id: int
-    # Define user_id schema field with type int
     user_id: int
-    # Define latitude schema field with type float
+    # GPS coordinates, punch/location type, and timestamp
     latitude: float
-    # Define longitude schema field with type float
     longitude: float
-    # Define type schema field with type str
     type: str
-    # Define created_at schema field with type datetime
     created_at: datetime
 
-    # Define class Config to encapsulate data and behavior
+    # Purpose: Enables Pydantic to read fields directly from SQLAlchemy ORM objects.
     class Config:
-        # Set from_attributes variable to store from attributes value
         from_attributes = True
 
 
-# Define class LocationWithUserResponse inheriting from BaseModel
+# Purpose: Formats a location record joined with user name and email for admin listing endpoints.
+# Inputs: id, user_id, user_name, email, latitude, longitude, type, created_at.
+# Outputs: Serialized LocationWithUserResponse schema instance.
 class LocationWithUserResponse(BaseModel):
-    # Define id schema field with type int
+    # Location record and user profile identifiers
     id: int
-    # Define user_id schema field with type int
     user_id: int
-    # Define user_name schema field with type str
     user_name: str
-    # Define email schema field with type str
     email: str
-    # Define latitude schema field with type float
+    # GPS coordinates, punch/location type, and timestamp
     latitude: float
-    # Define longitude schema field with type float
     longitude: float
-    # Define type schema field with type str
     type: str
-    # Define created_at schema field with type datetime
     created_at: datetime
 
-    # Define class Config to encapsulate data and behavior
+    # Purpose: Enables Pydantic to read fields directly from SQLAlchemy ORM objects.
     class Config:
-        # Set from_attributes variable to store from attributes value
         from_attributes = True
