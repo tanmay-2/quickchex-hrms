@@ -1,4 +1,13 @@
+/* =========================================================================
+   TopRightMenu.css
+   Path: Frontend/hrms-frontend/src/components/TopRightMenu.css
+   Purpose: Layout, avatar badge, dropdown menu, and mobile responsive styles
+            for the top-right header utility menu and legacy header controls.
+   Connected Component: TopRightMenu.jsx
+   ========================================================================= */
+
 /* ================= MAIN ================= */
+/* Horizontal flex container holding top-right header controls. */
 .top-right-menu {
   display: flex;
   align-items: center;
@@ -71,6 +80,7 @@
   transition: 0.2s;
 }
 
+/* Circular avatar badge displayed in the header button (.de-header-avatar) and img fallback. */
 .de-header-avatar {
   width: 38px;
   height: 38px;
@@ -93,6 +103,7 @@
   display: block;
 }
 
+/* Slightly larger circular avatar shown inside the open profile dropdown header. */
 .de-dropdown-avatar {
   width: 44px;
   height: 44px;
@@ -139,7 +150,7 @@
 }
 
 /* =========================================================
-   Mobile Responsiveness (<=768px)
+   Mobile Responsiveness (<=768px): tightens spacing, avatar size, and dropdown width.
    ========================================================= */
 @media (max-width: 768px) {
   .header-top-right {
