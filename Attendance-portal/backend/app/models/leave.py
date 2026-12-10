@@ -1,115 +1,93 @@
 # ==============================================================================
 # QUICKCHEX HRMS BACKEND - LEAVE.PY
 # Path: Attendance-portal/backend/app/models/leave.py
-# Purpose: SQLAlchemy ORM database model defining table schema and relationships for 'leave'.
-# Classes / Data Models:
-#   • LeaveRequest
-#   • LeaveBalance
-#   • Holiday
+# Purpose: Defines SQLAlchemy ORM models for employee leave requests, leave
+#          balances, and company holidays.
+# Connected Modules / Tables:
+#   - Tables: leave_requests (FK to profile_master.emp_code), leave_balances, holidays
+#   - Related Models: Profile (app.models.profile_model via `leaves` relationship)
+#   - API / Services: app.api.v1.endpoints.{admin_api, attendance_api, chatbot_api, manager_api},
+#                     app.services.{leave_service, aicogni_service, teams_notifier, profile_service},
+#                     app.db.{init_db, seed}, app.main, app.models.__init__
 # ==============================================================================
 
-# Import Column, String, Date, Float, ForeignKey, Integer, Boolean, DateTime from sqlalchemy for module operations
+# SQLAlchemy column types, ORM relationship helper, and declarative Base
 from sqlalchemy import Column, String, Date, Float, ForeignKey, Integer, Boolean, DateTime
-# Import relationship from sqlalchemy.orm for module operations
 from sqlalchemy.orm import relationship
-# Import Base from app.db.base for module operations
 from app.db.base import Base
 
-# Define class LeaveRequest inheriting from Base
+# Purpose: ORM model mapping employee leave applications and two-level approval state in `leave_requests`.
+# Inputs/Columns: Employee code, leave category/dates/duration, reason, manager and admin review fields.
+# Outputs: SQLAlchemy LeaveRequest instances linked to the employee's Profile record.
 class LeaveRequest(Base):
-    # Set __tablename__ variable to store   tablename   value
+    # Target database table name
     __tablename__ = "leave_requests"
 
-    # Define database column schema mapping for id
+    # Primary key and foreign-key link to the employee's profile
     id = Column(Integer, primary_key=True, index=True)
-    # Define database column schema mapping for emp code
     emp_code = Column(String, ForeignKey("profile_master.emp_code"))
    
-    # Define database column schema mapping for category
+    # Leave type and requested date range
     category = Column(String)
-    # Define database column schema mapping for start date
     start_date = Column(Date)
-    # Define database column schema mapping for end date
     end_date = Column(Date)
    
-    # Define database column schema mapping for total days
+    # Total leave days and half-day breakdown metadata
     total_days = Column(Float)
-    # Define database column schema mapping for has half days
     has_half_days = Column(Boolean, default=False)
-    # Define database column schema mapping for half day details
     half_day_details = Column(String, nullable=True)
    
-    # Define database column schema mapping for reason
+    # Employee reason and overall status string
     reason = Column(String)
-    # Define database column schema mapping for status
     status = Column(String, default="Pending")
 
-    # Two-level approval workflow fields
+    # Two-level approval workflow fields (manager and admin review tracking)
     overall_status = Column(String, default="PENDING_MANAGER")
-    # Define database column schema mapping for manager status
     manager_status = Column(String, default="PENDING")
-    # Define database column schema mapping for admin status
     admin_status = Column(String, default="PENDING")
-    # Define database column schema mapping for manager reviewed by
     manager_reviewed_by = Column(String, nullable=True)
-    # Define database column schema mapping for manager reviewed at
     manager_reviewed_at = Column(DateTime, nullable=True)
-    # Define database column schema mapping for manager comment
     manager_comment = Column(String, nullable=True)
-    # Define database column schema mapping for manager rejection reason
     manager_rejection_reason = Column(String, nullable=True)
-    # Define database column schema mapping for admin reviewed by
     admin_reviewed_by = Column(String, nullable=True)
-    # Define database column schema mapping for admin reviewed at
     admin_reviewed_at = Column(DateTime, nullable=True)
-    # Define database column schema mapping for admin comment
     admin_comment = Column(String, nullable=True)
-    # Define database column schema mapping for admin rejection reason
     admin_rejection_reason = Column(String, nullable=True)
-    # Define database column schema mapping for submitted at
     submitted_at = Column(DateTime, nullable=True)
-    # Define database column schema mapping for employee name
     employee_name = Column(String, nullable=True)
-    # Define database column schema mapping for manager id
     manager_id = Column(String, nullable=True)
-    # Define database column schema mapping for manager name
     manager_name = Column(String, nullable=True)
-    # Define database column schema mapping for approval level
     approval_level = Column(Integer, default=1)
 
-    # Relationship points to Profile
+    # ORM relationship back to the employee's Profile record
     employee = relationship("Profile", back_populates="leaves")
 
 
-# Define class LeaveBalance inheriting from Base
+# Purpose: ORM model tracking allowed and used leave quotas per employee in `leave_balances`.
+# Inputs/Columns: Unique employee code, allowed leave days, and used leave days.
+# Outputs: SQLAlchemy LeaveBalance instances.
 class LeaveBalance(Base):
-    # Set __tablename__ variable to store   tablename   value
+    # Target database table name
     __tablename__ = "leave_balances"
-    # Define database column schema mapping for id
+    # Primary key, unique employee code, and leave balance counters
     id = Column(Integer, primary_key=True, index=True)
-    # Define database column schema mapping for emp code
     emp_code = Column(String, unique=True, index=True)
-    # Define database column schema mapping for allowed leaves
     allowed_leaves = Column(Float, default=21.0)
-    # Define database column schema mapping for used leaves
     used_leaves = Column(Float, default=0.0)
 
 
-# Define class Holiday inheriting from Base
+# Purpose: ORM model storing company holiday dates and metadata in `holidays`.
+# Inputs/Columns: Holiday name, date, weekday label, holiday type, active status, creation timestamp.
+# Outputs: SQLAlchemy Holiday instances.
 class Holiday(Base):
-    # Set __tablename__ variable to store   tablename   value
+    # Target database table name
     __tablename__ = "holidays"
-    # Define database column schema mapping for id
+    # Primary key and holiday calendar details
     id = Column(Integer, primary_key=True, index=True)
-    # Define database column schema mapping for name
     name = Column(String(100), nullable=False)
-    # Define database column schema mapping for holiday date
     holiday_date = Column(Date, nullable=False)
-    # Define database column schema mapping for day of week
     day_of_week = Column(String(50), nullable=True)
-    # Define database column schema mapping for type
+    # Classification (e.g. Gazetted), active flag, and creation timestamp
     type = Column(String(50), default="Gazetted")
-    # Define database column schema mapping for status
     status = Column(String(50), default="Active")
-    # Define database column schema mapping for created at
     created_at = Column(DateTime, default=DateTime)
