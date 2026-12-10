@@ -1,22 +1,6 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - REGULARIZATIONAPPROVALS.JSX
-// Path: Frontend/hrms-frontend/src/manager-portal/pages/approvals/RegularizationApprovals.jsx
-// Purpose: Web portal page component managing 'RegularizationApprovals' views, user interactions, and state.
-// UI Components:
-//   • <SkeletonCard />
-//   • <DetailDrawer />
-//   • <RegularizationApprovals />
-// Key Functions & Handlers:
-//   • isPending()
-//   • isApproved()
-//   • isRejected()
-//   • statusLabel()
-//   • badgeVariant()
-//   • formatDate()
-//   • formatTime()
-//   • formatDateTime()
-//   • ... and 6 more handlers
-// ==============================================================================
+// File: Frontend/hrms-frontend/src/manager-portal/pages/approvals/RegularizationApprovals.jsx
+// Purpose: Manager approval workflow for attendance regularization requests with search, Pending/History tabs, detail drawer, and approve/reject modals.
+// Connected files: ManagerBadge, ManagerModal, managerToast, managerApiService.js, Approvals.css
 
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import {
@@ -44,12 +28,17 @@ import "./Approvals.css";
 
 /* ─── Status helpers ─────────────────────────────────────────────────────── */
 
-/** Raw DB statuses: PENDING_MANAGER, PENDING_ADMIN, COMPLETED, APPROVED, REJECTED, etc. */
+// Purpose: Check if a raw regularization status is still awaiting manager review.
+// Inputs: s (string status).
+// Outputs: boolean.
 const isPending = (s) => {
   const u = (s || "").toUpperCase();
   return u === "PENDING_MANAGER" || u === "PENDING";
 };
 
+// Purpose: Check whether a request has been approved by the manager or completed overall.
+// Inputs: s (string status).
+// Outputs: boolean.
 const isApproved = (s) => {
   const u = (s || "").toUpperCase();
   return (
@@ -60,6 +49,9 @@ const isApproved = (s) => {
   );
 };
 
+// Purpose: Check whether a request has been rejected at manager or admin stage.
+// Inputs: s (string status).
+// Outputs: boolean.
 const isRejected = (s) => {
   const u = (s || "").toUpperCase();
   return (
@@ -69,6 +61,9 @@ const isRejected = (s) => {
   );
 };
 
+// Purpose: Convert raw backend status enum into human-readable label text.
+// Inputs: s (string status).
+// Outputs: Display label string.
 const statusLabel = (s) => {
   const u = (s || "").toUpperCase();
   if (u === "PENDING_MANAGER" || u === "PENDING") return "Pending Review";
@@ -84,6 +79,9 @@ const statusLabel = (s) => {
   return s || "Unknown";
 };
 
+// Purpose: Map request status to a ManagerBadge color variant.
+// Inputs: s (string status).
+// Outputs: "warning" | "success" | "danger" | "info".
 const badgeVariant = (s) => {
   if (isPending(s)) return "warning";
   if (isApproved(s)) return "success";
@@ -91,7 +89,9 @@ const badgeVariant = (s) => {
   return "info";
 };
 
-/** Format ISO / raw date → "05 Oct 2026" */
+// Purpose: Format a date value as "DD Mon YYYY".
+// Inputs: val (ISO date string or pre-formatted text).
+// Outputs: Formatted date string or em dash.
 const formatDate = (val) => {
   if (!val || val === "-" || val === "—") return "—";
   try {
@@ -108,7 +108,9 @@ const formatDate = (val) => {
   }
 };
 
-/** Format time string → "09:30 AM" */
+// Purpose: Format a timestamp or time string into 12-hour "HH:MM AM/PM" display.
+// Inputs: val (time or datetime string).
+// Outputs: Formatted time string or em dash.
 const formatTime = (val) => {
   if (!val || val === "-" || val === "—" || val === "None") return "—";
   try {
@@ -126,7 +128,9 @@ const formatTime = (val) => {
   }
 };
 
-/** Format datetime → "05 Oct 2026, 09:42 AM" */
+// Purpose: Format a datetime string into "DD Mon YYYY, HH:MM AM/PM".
+// Inputs: val (datetime string).
+// Outputs: Formatted datetime string or em dash.
 const formatDateTime = (val) => {
   if (!val || val === "-" || val === "—") return "—";
   try {
@@ -147,7 +151,9 @@ const formatDateTime = (val) => {
   }
 };
 
-/** Generate dynamic initials: Parth Patil -> PP */
+// Purpose: Generate two-letter uppercase initials for an employee avatar.
+// Inputs: name (string).
+// Outputs: 2-character initials string.
 const getInitials = (name) => {
   if (!name || name === "Employee") return "EM";
   const parts = name.trim().split(/\s+/).filter(Boolean);
@@ -157,7 +163,9 @@ const getInitials = (name) => {
   return parts[0].slice(0, 2).toUpperCase();
 };
 
-/** Dynamic reason banner categorization */
+// Purpose: Classify a regularization request into a colored banner style based on issue keywords or missing punches.
+// Inputs: req (regularization request object).
+// Outputs: Object with { label, variant, iconType }.
 const getReasonMeta = (req) => {
   const reasonText = (
     req.issue ||
@@ -251,7 +259,9 @@ const getReasonMeta = (req) => {
   };
 };
 
-/* ─── Skeleton Card Component (Stable height) ────────────────────────────── */
+// Purpose: Render a loading placeholder card matching real regularization card height to prevent layout shift.
+// Inputs: none.
+// Outputs: Skeleton card JSX.
 const SkeletonCard = () => (
   <div className="mp-reg-skeleton-card">
     <div className="mp-reg-skeleton-head">
@@ -271,7 +281,9 @@ const SkeletonCard = () => (
   </div>
 );
 
-/* ─── Detail Drawer ──────────────────────────────────────────────────────── */
+// Purpose: Slide-over drawer displaying complete request details, original swipe punches, justification, and action buttons.
+// Inputs: req, onClose, onApprove, onReject, actionLoading.
+// Outputs: Slide-over drawer JSX or null.
 const DetailDrawer = ({ req, onClose, onApprove, onReject, actionLoading }) => {
   if (!req) return null;
   const name = req.employee_name || req.employeeName || req.name || req.emp_code || "Employee";
@@ -519,8 +531,9 @@ const DetailDrawer = ({ req, onClose, onApprove, onReject, actionLoading }) => {
   );
 };
 
-/* ─── Main RegularizationApprovals Component ────────────────────────────── */
-
+// Purpose: Main manager regularization approval page with search, Pending/History tabs, optimistic actions, and cross-tab sync events.
+// Inputs: none.
+// Outputs: RegularizationApprovals page JSX.
 export const RegularizationApprovals = () => {
   const [requests, setRequests] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -537,10 +550,9 @@ export const RegularizationApprovals = () => {
   const isMountedRef = useRef(true);
   const isFetchingRef = useRef(false);
 
-  /**
-   * Safe, non-flickering fetch requests
-   * isSilent: When true, never triggers full-page loading skeleton
-   */
+  // Purpose: Load team regularization requests safely without re-triggering full skeleton on silent background syncs.
+  // Inputs: isSilent (boolean, default false).
+  // Outputs: updates requests, loading, refreshing, and error state.
   const fetchRequests = useCallback(async (isSilent = false) => {
     if (isFetchingRef.current) return;
     isFetchingRef.current = true;
@@ -589,14 +601,18 @@ export const RegularizationApprovals = () => {
     };
   }, [fetchRequests]);
 
-  // User click on Refresh
+  // Purpose: Trigger a manual background refresh of regularization requests.
+  // Inputs: none.
+  // Outputs: awaits fetchRequests(true).
   const handleRefresh = async () => {
     if (refreshing) return;
     setRefreshing(true);
     await fetchRequests(true);
   };
 
-  // Approve action
+  // Purpose: Optimistically approve a regularization request and dispatch global sync event.
+  // Inputs: id (request ID).
+  // Outputs: calls approveRegularization API and shows toast feedback.
   const handleApprove = async (id) => {
     setApproveConfirm(null);
     setActionLoading(true);
@@ -635,7 +651,9 @@ export const RegularizationApprovals = () => {
     }
   };
 
-  // Reject action
+  // Purpose: Reject a regularization request with required manager remarks and refresh data.
+  // Inputs: none (reads rejectModal and remarks state).
+  // Outputs: calls rejectRegularization API, clears modal, and shows toast feedback.
   const handleReject = async () => {
     if (!rejectModal) return;
     const targetId = rejectModal.id;
