@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - LEAVEBALANCES.JSX
-// Path: Frontend/hrms-frontend/src/pages/Admin/LeaveBalances.jsx
-// Purpose: Web portal page component managing 'LeaveBalances' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/Admin/LeaveBalances.jsx
+ * Purpose: Admin page for viewing, adjusting, and exporting employee leave balances across leave cycles.
+ * Connected files: LeaveBalances.css, Dashboard.jsx, Sidebar.jsx, config/api.js.
+ */
 // UI Components:
 //   • <LEAVE_CYCLES />
 //   • <LeaveBalances />
