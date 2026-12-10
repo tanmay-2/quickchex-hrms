@@ -1,6 +1,6 @@
 # Code Documentation Progress Tracker
 
-Branch: `add-comments` | Total scanned: 1164 | TODO: 349 | DONE: 160 | SKIPPED: 655
+Branch: `add-comments` | Total scanned: 1164 | TODO: 312 | DONE: 196 | SKIPPED: 656
 
 | Status | File | Notes |
 |---|---|---|
@@ -200,7 +200,7 @@ Branch: `add-comments` | Total scanned: 1164 | TODO: 349 | DONE: 160 | SKIPPED: 
 | DONE | Attendance-portal/backend/app/services/policy_service.py | Added policy CRUD and acknowledgment service comments; py_compile and token parity (247 tokens) passed |
 | DONE | Attendance-portal/backend/app/services/profile_service.py | Added employee profile provisioning and sync service comments; py_compile and token parity (3221 tokens) passed |
 | TODO | Attendance-portal/backend/app/services/regularization_service.py |  |
-| TODO | Attendance-portal/backend/app/services/task_service.py |  |
+| DONE | Attendance-portal/backend/app/services/task_service.py | Added daily task management and Excel export service comments; py_compile and token parity passed |
 | TODO | Attendance-portal/backend/app/services/teams_notifier.py |  |
 | DONE | Attendance-portal/backend/app/services/tickets_service.py | Added support ticket service comments (Note: unused `get_profile_by_email` and `Session` imports left untouched); py_compile and token parity (283 tokens) passed |
 | DONE | Attendance-portal/backend/app/services/user_service.py | Added user account lookup/update service comments; py_compile and token parity (311 tokens) passed |
@@ -610,18 +610,18 @@ Branch: `add-comments` | Total scanned: 1164 | TODO: 349 | DONE: 160 | SKIPPED: 
 | SKIPPED | Attendance-portal/backend/uploads/profiles/profile_LE219.jpg | uploaded user/runtime media asset |
 | SKIPPED | Attendance-portal/backend/uploads/profiles/profile_LE219.png | uploaded user/runtime media asset |
 | SKIPPED | Attendance-portal/backend/uploads/profiles/profile_LE222.jpg | uploaded user/runtime media asset |
-| TODO | Frontend/hrms-frontend/.env |  |
+| DONE | Frontend/hrms-frontend/.env | Commented locally (gitignored; not committed); values unchanged |
 | TODO | Frontend/hrms-frontend/.env.example |  |
-| TODO | Frontend/hrms-frontend/.gitignore |  |
+| DONE | Frontend/hrms-frontend/.gitignore | Added simple-English section comments for ignored logs, builds, and IDE files |
 | SKIPPED | Frontend/hrms-frontend/INTEGRATION.md | markdown/license documentation |
 | SKIPPED | Frontend/hrms-frontend/README.md | markdown/license documentation |
-| TODO | Frontend/hrms-frontend/eslint.config.js |  |
-| TODO | Frontend/hrms-frontend/index.html |  |
+| DONE | Frontend/hrms-frontend/eslint.config.js | Added ESLint flat-config comments; AST parity passed |
+| DONE | Frontend/hrms-frontend/index.html | Added HTML entry shell, asset/font, viewport, and root container comments |
 | SKIPPED | Frontend/hrms-frontend/package-lock.json | lock file |
-| TODO | Frontend/hrms-frontend/package.json |  |
-| TODO | Frontend/hrms-frontend/vercel.json |  |
-| TODO | Frontend/hrms-frontend/vite.config.js |  |
-| TODO | Frontend/hrms-frontend/public/_redirects |  |
+| DONE | Frontend/hrms-frontend/package.json | Explained all keys in JSON_FILES_EXPLAINED.md without editing JSON |
+| DONE | Frontend/hrms-frontend/vercel.json | Explained SPA rewrite keys in JSON_FILES_EXPLAINED.md without altering JSON |
+| DONE | Frontend/hrms-frontend/vite.config.js | Added Vite build and API proxy comments; AST parity and vite build passed |
+| DONE | Frontend/hrms-frontend/public/_redirects | Added Netlify SPA fallback redirect rule comments |
 | SKIPPED | Frontend/hrms-frontend/public/dashboard-banner-illustration.png | image/icon asset |
 | SKIPPED | Frontend/hrms-frontend/public/dashboard-birthday-illustration.png | image/icon asset |
 | SKIPPED | Frontend/hrms-frontend/public/device-registration-empty.jpg | image/icon asset |
@@ -800,10 +800,10 @@ Branch: `add-comments` | Total scanned: 1164 | TODO: 349 | DONE: 160 | SKIPPED: 
 | TODO | Frontend/hrms-frontend/scratch/test_logs_view.mjs |  |
 | TODO | Frontend/hrms-frontend/scratch/verify-all.mjs |  |
 | TODO | Frontend/hrms-frontend/scratch/verify-fixed.mjs |  |
-| TODO | Frontend/hrms-frontend/src/App.css |  |
-| TODO | Frontend/hrms-frontend/src/App.jsx |  |
-| TODO | Frontend/hrms-frontend/src/index.css |  |
-| TODO | Frontend/hrms-frontend/src/main.jsx |  |
+| DONE | Frontend/hrms-frontend/src/App.css | Added global layout utility and responsive breakpoint comments; PostCSS parity passed |
+| DONE | Frontend/hrms-frontend/src/App.jsx | Added root router, role guard, chunk reload, and portal shell comments; AST parity and vite build passed |
+| DONE | Frontend/hrms-frontend/src/index.css | Added base stylesheet and CSS variable/utility section comments; PostCSS parity passed |
+| DONE | Frontend/hrms-frontend/src/main.jsx | Added React DOM root mount comments; AST parity and vite build passed |
 | SKIPPED | Frontend/hrms-frontend/src/assets/punch_in_3d.png | image/icon asset |
 | SKIPPED | Frontend/hrms-frontend/src/assets/punch_in_hero_3d.jpg | image/icon asset |
 | SKIPPED | Frontend/hrms-frontend/src/assets/punch_out_3d.png | image/icon asset |
@@ -811,7 +811,7 @@ Branch: `add-comments` | Total scanned: 1164 | TODO: 349 | DONE: 160 | SKIPPED: 
 | SKIPPED | Frontend/hrms-frontend/src/assets/react.svg | image/icon asset |
 | SKIPPED | Frontend/hrms-frontend/src/assets/vite.svg | image/icon asset |
 | SKIPPED | Frontend/hrms-frontend/src/assets/img/4ae830ae-a239-4129-8b15-fd55ae2c8a11.png | image/icon asset |
-| TODO | Frontend/hrms-frontend/src/assets/img/ProfileImage.jfif |  |
+| SKIPPED | Frontend/hrms-frontend/src/assets/img/ProfileImage.jfif | binary image file |
 | SKIPPED | Frontend/hrms-frontend/src/assets/img/attendance-hero-reference.png | image/icon asset |
 | SKIPPED | Frontend/hrms-frontend/src/assets/img/device-registration-empty.jpg | image/icon asset |
 | SKIPPED | Frontend/hrms-frontend/src/assets/img/laesfera_full_logo.png | image/icon asset |
@@ -827,18 +827,18 @@ Branch: `add-comments` | Total scanned: 1164 | TODO: 349 | DONE: 160 | SKIPPED: 
 | SKIPPED | Frontend/hrms-frontend/src/assets/img/not_found.jpg | image/icon asset |
 | SKIPPED | Frontend/hrms-frontend/src/assets/img/profile_banner.png | image/icon asset |
 | SKIPPED | Frontend/hrms-frontend/src/assets/img/profile_img.jpg | image/icon asset |
-| TODO | Frontend/hrms-frontend/src/components/ChangePasswordModal.css |  |
-| TODO | Frontend/hrms-frontend/src/components/ChangePasswordModal.jsx |  |
-| TODO | Frontend/hrms-frontend/src/components/PayslipDocument.css |  |
-| TODO | Frontend/hrms-frontend/src/components/PayslipDocument.jsx |  |
-| TODO | Frontend/hrms-frontend/src/components/TopRightMenu.css |  |
-| TODO | Frontend/hrms-frontend/src/components/TopRightMenu.jsx |  |
-| TODO | Frontend/hrms-frontend/src/components/ApprovalProgress/ApprovalProgress.css |  |
-| TODO | Frontend/hrms-frontend/src/components/ApprovalProgress/ApprovalProgress.jsx |  |
-| TODO | Frontend/hrms-frontend/src/components/Chatbot/HRMSChatbot.css |  |
-| TODO | Frontend/hrms-frontend/src/components/Chatbot/HRMSChatbot.jsx |  |
-| TODO | Frontend/hrms-frontend/src/components/bottomnav/AdminBottomNav.css |  |
-| TODO | Frontend/hrms-frontend/src/components/bottomnav/AdminBottomNav.jsx |  |
+| DONE | Frontend/hrms-frontend/src/components/ChangePasswordModal.css | Added password modal CSS section comments; PostCSS parity passed |
+| DONE | Frontend/hrms-frontend/src/components/ChangePasswordModal.jsx | Added password change modal validation and submit comments; AST parity passed |
+| DONE | Frontend/hrms-frontend/src/components/PayslipDocument.css | Added printable payslip CSS section comments; PostCSS parity passed |
+| DONE | Frontend/hrms-frontend/src/components/PayslipDocument.jsx | Added payslip document layout and earning/deduction comments; AST parity passed |
+| DONE | Frontend/hrms-frontend/src/components/TopRightMenu.css | Added top-right user menu CSS comments; PostCSS parity passed |
+| DONE | Frontend/hrms-frontend/src/components/TopRightMenu.jsx | Added top-right user menu dropdown and logout comments; AST parity passed |
+| DONE | Frontend/hrms-frontend/src/components/ApprovalProgress/ApprovalProgress.css | Added two-level approval progress CSS comments; PostCSS parity passed |
+| DONE | Frontend/hrms-frontend/src/components/ApprovalProgress/ApprovalProgress.jsx | Added two-level approval status indicator comments; AST parity passed |
+| DONE | Frontend/hrms-frontend/src/components/Chatbot/HRMSChatbot.css | Added ERA chatbot widget CSS comments; PostCSS parity passed |
+| DONE | Frontend/hrms-frontend/src/components/Chatbot/HRMSChatbot.jsx | Added ERA chatbot widget API, state, and UI comments; AST parity passed |
+| DONE | Frontend/hrms-frontend/src/components/bottomnav/AdminBottomNav.css | Added mobile admin bottom nav CSS comments; PostCSS parity passed |
+| DONE | Frontend/hrms-frontend/src/components/bottomnav/AdminBottomNav.jsx | Added mobile admin bottom nav and sidebar toggle comments; AST parity passed |
 | TODO | Frontend/hrms-frontend/src/components/header/DashboardHeader.css |  |
 | TODO | Frontend/hrms-frontend/src/components/header/DashboardHeader.jsx |  |
 | TODO | Frontend/hrms-frontend/src/components/payroll/CustomDropdown.jsx |  |
@@ -850,14 +850,14 @@ Branch: `add-comments` | Total scanned: 1164 | TODO: 349 | DONE: 160 | SKIPPED: 
 | TODO | Frontend/hrms-frontend/src/components/sidebar/sidebar_tl.jsx |  |
 | TODO | Frontend/hrms-frontend/src/components/ui/BentoGridDashboard.css |  |
 | TODO | Frontend/hrms-frontend/src/components/ui/BentoGridDashboard.jsx |  |
-| TODO | Frontend/hrms-frontend/src/components/ui/CommandPalette.css |  |
-| TODO | Frontend/hrms-frontend/src/components/ui/CommandPalette.jsx |  |
-| TODO | Frontend/hrms-frontend/src/components/ui/CustomDatePicker.css |  |
+| DONE | Frontend/hrms-frontend/src/components/ui/CommandPalette.css | Added command palette CSS comments; PostCSS parity passed |
+| DONE | Frontend/hrms-frontend/src/components/ui/CommandPalette.jsx | Added global Ctrl+K/Cmd+K command palette comments; AST parity passed |
+| DONE | Frontend/hrms-frontend/src/components/ui/CustomDatePicker.css | Added popover calendar CSS comments; PostCSS parity passed |
 | TODO | Frontend/hrms-frontend/src/components/ui/CustomDatePicker.jsx |  |
-| TODO | Frontend/hrms-frontend/src/components/ui/CustomSelect.css |  |
-| TODO | Frontend/hrms-frontend/src/components/ui/CustomSelect.jsx |  |
-| TODO | Frontend/hrms-frontend/src/components/ui/SearchInput.css |  |
-| TODO | Frontend/hrms-frontend/src/components/ui/SearchInput.jsx |  |
+| DONE | Frontend/hrms-frontend/src/components/ui/CustomSelect.css | Added custom dropdown CSS comments; PostCSS parity passed |
+| DONE | Frontend/hrms-frontend/src/components/ui/CustomSelect.jsx | Added custom accessible select component comments; AST parity passed |
+| DONE | Frontend/hrms-frontend/src/components/ui/SearchInput.css | Added search input primitive CSS comments; PostCSS parity passed |
+| DONE | Frontend/hrms-frontend/src/components/ui/SearchInput.jsx | Added debounced search input component comments; AST parity passed |
 | TODO | Frontend/hrms-frontend/src/components/ui/SlideOverDrawer.css |  |
 | TODO | Frontend/hrms-frontend/src/components/ui/SlideOverDrawer.jsx |  |
 | TODO | Frontend/hrms-frontend/src/components/ui/index.jsx |  |
@@ -866,14 +866,14 @@ Branch: `add-comments` | Total scanned: 1164 | TODO: 349 | DONE: 160 | SKIPPED: 
 | TODO | Frontend/hrms-frontend/src/hooks/useIdleTimeout.js |  |
 | TODO | Frontend/hrms-frontend/src/manager-portal/auth/ManagerAuthContext.jsx |  |
 | TODO | Frontend/hrms-frontend/src/manager-portal/auth/ManagerProtectedRoute.jsx |  |
-| TODO | Frontend/hrms-frontend/src/manager-portal/auth/managerAuthService.js |  |
+| DONE | Frontend/hrms-frontend/src/manager-portal/auth/managerAuthService.js | Added manager portal login/OTP/token service comments; AST parity passed |
 | TODO | Frontend/hrms-frontend/src/manager-portal/components/ManagerAttendanceDetailsCard.jsx |  |
-| TODO | Frontend/hrms-frontend/src/manager-portal/components/ManagerBadge.jsx |  |
+| DONE | Frontend/hrms-frontend/src/manager-portal/components/ManagerBadge.jsx | Added manager status pill badge component comments; AST parity passed |
 | TODO | Frontend/hrms-frontend/src/manager-portal/components/ManagerCalendarView.jsx |  |
-| TODO | Frontend/hrms-frontend/src/manager-portal/components/ManagerModal.jsx |  |
+| DONE | Frontend/hrms-frontend/src/manager-portal/components/ManagerModal.jsx | Added manager modal dialog comments; AST parity passed |
 | TODO | Frontend/hrms-frontend/src/manager-portal/components/ManagerSelect.jsx |  |
 | TODO | Frontend/hrms-frontend/src/manager-portal/components/ManagerStatCard.css |  |
-| TODO | Frontend/hrms-frontend/src/manager-portal/components/ManagerStatCard.jsx |  |
+| DONE | Frontend/hrms-frontend/src/manager-portal/components/ManagerStatCard.jsx | Added manager KPI stat card comments; AST parity passed |
 | TODO | Frontend/hrms-frontend/src/manager-portal/components/ManagerTable.jsx |  |
 | TODO | Frontend/hrms-frontend/src/manager-portal/components/ManagerToast.css |  |
 | TODO | Frontend/hrms-frontend/src/manager-portal/components/ManagerToast.jsx |  |
