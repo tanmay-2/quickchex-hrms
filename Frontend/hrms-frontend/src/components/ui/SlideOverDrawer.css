@@ -1,4 +1,9 @@
-/* Right-side Slide-Over Drawer */
+/*
+ * Right-side slide-over drawer overlay, keyframes, header, close button, and body scrolling styles.
+ * Connected component: Frontend/hrms-frontend/src/components/ui/SlideOverDrawer.jsx.
+ */
+
+/* Full-screen translucent dimmed backdrop pinned to right edge */
 .drawer-backdrop {
   position: fixed;
   inset: 0;
@@ -10,11 +15,13 @@
   animation: drawerFadeIn 0.2s ease-out;
 }
 
+/* Backdrop fade-in and panel slide-in animations */
 @keyframes drawerFadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
 }
 
+/* Sliding white drawer container anchored at right edge */
 .drawer-panel {
   height: 100%;
   max-width: 650px;
@@ -31,6 +38,7 @@
   to { transform: translateX(0); }
 }
 
+/* Drawer header layout, title/subtitle text, and close button */
 .drawer-header {
   display: flex;
   align-items: center;
@@ -78,6 +86,7 @@
   color: #0f172a;
 }
 
+/* Scrollable inner body wrapper for caller-supplied drawer content */
 .drawer-content {
   flex: 1;
   overflow-y: auto;
