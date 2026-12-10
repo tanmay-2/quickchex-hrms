@@ -1,16 +1,6 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - ADMINLOGIN.JSX
-// Path: Frontend/hrms-frontend/src/pages/Admin/AdminLogin.jsx
-// Purpose: Web portal page component managing 'AdminLogin' views, user interactions, and state.
-// UI Components:
-//   • <LOGIN_URL />
-//   • <AdminLogin />
-// Key Functions & Handlers:
-//   • getErrorMessage()
-//   • handleForgotPassword()
-//   • handleSSO()
-//   • handleSubmit()
-// ==============================================================================
+// File: Frontend/hrms-frontend/src/pages/Admin/AdminLogin.jsx
+// Purpose: Dedicated dark-themed Admin Portal login screen validating credentials and forwarding admins to OTP verification.
+// Connected files: AdminLogin.css, apiClient.js
 
 import React, { useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -39,6 +29,9 @@ import { getApiUrl } from "../../services/apiClient";
 
 const LOGIN_URL = getApiUrl("/api/v1/auth/login");
 
+// Purpose: Admin authentication page with live clock display, password visibility toggle, and OTP challenge redirect.
+// Inputs: none.
+// Outputs: AdminLogin JSX page.
 const AdminLogin = () => {
   const navigate = useNavigate();
   const location = useLocation();
@@ -97,6 +90,9 @@ const AdminLogin = () => {
     });
   }, [currentTime]);
 
+  // Purpose: Normalize string, array, or object authentication error responses into a readable message.
+  // Inputs: data (API response body or string).
+  // Outputs: Error message string.
   const getErrorMessage = (data) => {
     if (!data) {
       return "Unable to sign in. Please check your credentials.";
@@ -131,6 +127,9 @@ const AdminLogin = () => {
     return "Invalid admin credentials. Please try again.";
   };
 
+  // Purpose: Navigate to forgot-password workflow passing along prefilled email and portal source state.
+  // Inputs: none.
+  // Outputs: routes to /forgot-password.
   const handleForgotPassword = () => {
     navigate("/forgot-password", {
       state: {
@@ -140,6 +139,9 @@ const AdminLogin = () => {
     });
   };
 
+  // Purpose: Display informational notice when unconfigured SSO login is clicked.
+  // Inputs: none.
+  // Outputs: updates errorMessage and successMessage state.
   const handleSSO = () => {
     setErrorMessage("");
     setSuccessMessage(
@@ -147,6 +149,9 @@ const AdminLogin = () => {
     );
   };
 
+  // Purpose: Submit admin credentials to auth API and route verified accounts to OTP verification.
+  // Inputs: event (form submit event).
+  // Outputs: navigates to /otp or displays API error message.
   const handleSubmit = async (event) => {
     event.preventDefault();
 
