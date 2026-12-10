@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - REFERRALRECORDS.JSX
-// Path: Frontend/hrms-frontend/src/pages/Admin/ReferralRecords.jsx
-// Purpose: Web portal page component managing 'ReferralRecords' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/Admin/ReferralRecords.jsx
+ * Purpose: Admin page for viewing, filtering, and updating employee referral records and payout statuses.
+ * Connected files: ReferralRecords.css, Dashboard.jsx, Sidebar.jsx, config/api.js.
+ */
 // UI Components:
 //   • <RRSelect />
 //   • <ReferralRecords />

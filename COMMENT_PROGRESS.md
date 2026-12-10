@@ -1,6 +1,6 @@
 # Code Documentation Progress Tracker
 
-Branch: `add-comments` | Total scanned: 1164 | TODO: 172 | DONE: 336 | SKIPPED: 656
+Branch: `add-comments` | Total scanned: 1164 | TODO: 164 | DONE: 344 | SKIPPED: 656
 
 | Status | File | Notes |
 |---|---|---|
@@ -976,14 +976,14 @@ Branch: `add-comments` | Total scanned: 1164 | TODO: 172 | DONE: 336 | SKIPPED: 
 | DONE | Frontend/hrms-frontend/src/pages/Admin/ProcessAlerts.css |  |
 | DONE | Frontend/hrms-frontend/src/pages/Admin/ProcessAlerts.jsx |  |
 | DONE | Frontend/hrms-frontend/src/pages/Admin/ReferralRecords.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/ReferralRecords.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/Reports.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/Reports.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/RoleAccessManagement.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/RoleAccessManagement.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/Rollovers.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/Rollovers.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/SetupIssues.css |  |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/ReferralRecords.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/Reports.css |  |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/Reports.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/RoleAccessManagement.css |  |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/RoleAccessManagement.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/Rollovers.css |  |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/Rollovers.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/SetupIssues.css |  |
 | TODO | Frontend/hrms-frontend/src/pages/Admin/SetupIssues.jsx |  |
 | TODO | Frontend/hrms-frontend/src/pages/Admin/TimesheetManagement.css |  |
 | TODO | Frontend/hrms-frontend/src/pages/Admin/TimesheetManagement.jsx |  |
