@@ -1,25 +1,6 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - COMPOFFS.JSX
-// Path: Frontend/hrms-frontend/src/pages/Admin/CompOffs.jsx
-// Purpose: Web portal page component managing 'CompOffs' views, user interactions, and state.
-// UI Components:
-//   • <DEFAULT_EARNINGS />
-//   • <HALF_DAY_OPTIONS />
-//   • <FILTER_HALF_DAY_OPTIONS />
-//   • <STATUS_FILTER_OPTIONS />
-//   • <SORT_OPTIONS />
-//   • <STORAGE_KEY />
-//   • <CompOffs />
-// Key Functions & Handlers:
-//   • getInitials()
-//   • showToast()
-//   • handleClickOutside()
-//   • fetchCompOffs()
-//   • handleApprove()
-//   • handleReject()
-//   • handleOpenReview()
-//   • handleAddSubmit()
-// ==============================================================================
+// File: Frontend/hrms-frontend/src/pages/Admin/CompOffs.jsx
+// Purpose: Renders the Admin Comp Off Earnings management view with summary cards, search/status/duration filters, mobile review cards, desktop table, and modals.
+// Connected files: CompOffs.css, CustomSelect, CustomDatePicker, employeeStore, apiClient.
 
 import React, { useState, useMemo, useEffect, useRef } from "react";
 import {
@@ -81,6 +62,9 @@ const SORT_OPTIONS = [
 
 const STORAGE_KEY = "hrms_compoff_earnings_records";
 
+// Purpose: Computes up to two uppercase initials from an employee's full name.
+// Inputs: name (string) - Employee full name.
+// Outputs: Uppercase initials string (defaults to "CO").
 const getInitials = (name) => {
   if (!name || typeof name !== "string") return "CO";
   const parts = name.trim().split(/\s+/).filter(Boolean);
@@ -89,6 +73,9 @@ const getInitials = (name) => {
   return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
 };
 
+// Purpose: Admin CompOffs component managing compensatory off credit requests, approvals, rejections, filtering, and new credit creation.
+// Inputs: None.
+// Outputs: JSX element rendering Comp Offs dashboard and modals.
 export default function CompOffs() {
   const [activeTab, setActiveTab] = useState("pending"); // "pending" | "completed"
 
@@ -143,6 +130,9 @@ export default function CompOffs() {
 
   // Toast
   const [toast, setToast] = useState(null);
+  // Purpose: Displays a temporary toast message for 3 seconds.
+  // Inputs: message (string), type ("success" | "warning" | "error").
+  // Outputs: None (updates toast state).
   const showToast = (message, type = "success") => {
     setToast({ message, type });
     setTimeout(() => setToast(null), 3000);
@@ -178,6 +168,9 @@ export default function CompOffs() {
     }
   }, [earnings]);
 
+  // Purpose: Fetches compensatory off earning requests from the backend API and maps them for UI rendering.
+  // Inputs: None.
+  // Outputs: Promise<void>.
   const fetchCompOffs = async () => {
     try {
       setIsLoading(true);
@@ -294,6 +287,9 @@ export default function CompOffs() {
   }, [earnings, activeTab, searchQuery, statusFilter, halfDayFilter, sortBy]);
 
   // Actions
+  // Purpose: Approves a comp off earning request via backend API and moves it to completed status.
+  // Inputs: id (string|number) - Request ID.
+  // Outputs: Promise<void>.
   const handleApprove = async (id) => {
     try {
       await apiRequest(`/api/v1/leave/comp-off/${id}/approve`, { method: "PUT" });
@@ -323,6 +319,9 @@ export default function CompOffs() {
     }
   };
 
+  // Purpose: Rejects a comp off earning request via backend API and moves it to completed status.
+  // Inputs: id (string|number) - Request ID.
+  // Outputs: Promise<void>.
   const handleReject = async (id) => {
     try {
       await apiRequest(`/api/v1/leave/comp-off/${id}/reject`, { method: "PUT" });
@@ -352,11 +351,17 @@ export default function CompOffs() {
     }
   };
 
+  // Purpose: Opens the review modal populated with the chosen comp off request record.
+  // Inputs: item (object) - Comp off request object.
+  // Outputs: None.
   const handleOpenReview = (item) => {
     setSelectedRequest(item);
     setReviewModalOpen(true);
   };
 
+  // Purpose: Submits a new compensatory off earning record to the backend API with localStorage fallback.
+  // Inputs: e (Event) - Form submit event.
+  // Outputs: Promise<void>.
   const handleAddSubmit = async (e) => {
     e.preventDefault();
     if (!newEarning.comment.trim()) return;
