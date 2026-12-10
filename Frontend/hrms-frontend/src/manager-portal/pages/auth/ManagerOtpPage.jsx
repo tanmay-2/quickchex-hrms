@@ -1,16 +1,5 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - MANAGEROTPPAGE.JSX
-// Path: Frontend/hrms-frontend/src/manager-portal/pages/auth/ManagerOtpPage.jsx
-// Purpose: Web portal page component managing 'ManagerOtpPage' views, user interactions, and state.
-// UI Components:
-//   • <ManagerOtpPage />
-// Key Functions & Handlers:
-//   • handleChange()
-//   • handleKeyDown()
-//   • handlePaste()
-//   • handleSubmit()
-//   • handleResend()
-// ==============================================================================
+// Purpose: 6-digit OTP verification page for Manager Portal login (supports paste, keyboard navigation, and resend countdown).
+// Connected files: ./ManagerAuth.css, ../../auth/ManagerAuthContext.jsx, ../../components/ManagerToast.jsx.
 
 import React, { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
@@ -20,14 +9,18 @@ import logo from "../../../assets/img/logo.png";
 import { managerToast } from "../../components/ManagerToast";
 import "./ManagerAuth.css";
 
+// Purpose: Render 6-box numeric OTP verification form and redirect to /manager/dashboard on success.
+// Inputs: none (reads verifyOtp, pendingOtpEmail, loading from ManagerAuthContext). Outputs: OTP form JSX.
 export const ManagerOtpPage = () => {
   const navigate = useNavigate();
   const { verifyOtp, pendingOtpEmail, loading } = useManagerAuth();
 
+  // Hold 6-digit OTP boxes, 60-second resend timer, and input refs for focus movement.
   const [otp, setOtp] = useState(["1", "2", "3", "4", "5", "6"]);
   const [timer, setTimer] = useState(60);
   const inputRefs = useRef([]);
 
+  // Count down resend cooldown timer once per second until it reaches zero.
   useEffect(() => {
     if (timer > 0) {
       const interval = setInterval(() => setTimer((t) => t - 1), 1000);
@@ -35,6 +28,7 @@ export const ManagerOtpPage = () => {
     }
   }, [timer]);
 
+  // Accept single numeric digit and advance focus to the next OTP box.
   const handleChange = (index, value) => {
     if (!/^\d*$/.test(value)) return;
 
@@ -47,12 +41,14 @@ export const ManagerOtpPage = () => {
     }
   };
 
+  // Move focus backward on Backspace when current digit box is empty.
   const handleKeyDown = (index, e) => {
     if (e.key === "Backspace" && !otp[index] && index > 0) {
       inputRefs.current[index - 1]?.focus();
     }
   };
 
+  // Populate all 6 boxes when user pastes a full 6-digit code.
   const handlePaste = (e) => {
     e.preventDefault();
     const pasted = e.clipboardData.getData("text").trim();
@@ -62,6 +58,7 @@ export const ManagerOtpPage = () => {
     }
   };
 
+  // Submit 6-digit OTP to backend verification and navigate to dashboard on success.
   const handleSubmit = async (e) => {
     e.preventDefault();
     const fullOtp = otp.join("");
@@ -79,6 +76,7 @@ export const ManagerOtpPage = () => {
     }
   };
 
+  // Reset resend countdown once cooldown timer reaches 0.
   const handleResend = () => {
     if (timer > 0) return;
     setTimer(60);
