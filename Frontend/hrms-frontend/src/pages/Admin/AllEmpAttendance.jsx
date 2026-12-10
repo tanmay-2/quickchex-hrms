@@ -1,23 +1,6 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - ALLEMPATTENDANCE.JSX
-// Path: Frontend/hrms-frontend/src/pages/Admin/AllEmpAttendance.jsx
-// Purpose: Web portal page component managing 'AllEmpAttendance' views, user interactions, and state.
-// UI Components:
-//   • <API_BASE_URL />
-//   • <MetricDonut />
-//   • <AllEmpAttendance />
-//   • <AllEmpAttendanceContent />
-// Key Functions & Handlers:
-//   • handleOutside()
-//   • handleSync()
-//   • handleVisibilityChange()
-//   • fetchAdminAttendance()
-//   • getInitials()
-//   • sanitizeTime()
-//   • sanitizeHours()
-//   • sanitizeRemark()
-//   • ... and 3 more handlers
-// ==============================================================================
+// File: Frontend/hrms-frontend/src/pages/Admin/AllEmpAttendance.jsx
+// Purpose: Displays real-time daily attendance summaries, search/department filters, desktop table, and mobile cards for all employees.
+// Connected files: AllEmpAttendance.css, DashboardHeader.jsx, apiClient.js, react-router-dom.
 
 import React, { useEffect, useMemo, useState, useContext, useRef } from "react";
 import {
@@ -44,7 +27,9 @@ import { getApiBaseUrl } from "../../services/apiClient";
 
 const API_BASE_URL = getApiBaseUrl();
 
-/* ── MetricDonut: Option B circular ring indicator ── */
+// Purpose: Renders a compact SVG donut ring representing an attendance metric ratio for mobile KPI cards.
+// Inputs: value (number), total (number), color (string) - Metric count, total employees, and ring hex color.
+// Outputs: SVG element.
 function MetricDonut({ value, total, color }) {
   const radius = 8;
   const circumference = 2 * Math.PI * radius; // ~50.265
@@ -80,6 +65,9 @@ function MetricDonut({ value, total, color }) {
 /* ============================================================
    ROOT COMPONENT WITH SHELL INTEGRATION
    ============================================================ */
+// Purpose: Top-level component ensuring AllEmpAttendanceContent is wrapped inside DashboardShell when needed.
+// Inputs: props (object).
+// Outputs: JSX element rendering daily attendance monitor.
 export default function AllEmpAttendance(props) {
   const isInsideShell = useContext(DashboardShellContext);
 
@@ -97,6 +85,9 @@ export default function AllEmpAttendance(props) {
 /* ============================================================
    CONTENT COMPONENT
    ============================================================ */
+// Purpose: Manages live polling, visibility sync, department/search filtering, and desktop/mobile attendance views.
+// Inputs: None.
+// Outputs: JSX element rendering KPI cards and employee attendance list.
 function AllEmpAttendanceContent() {
   const navigate = useNavigate();
   const [data, setData] = useState([]);
@@ -162,6 +153,9 @@ function AllEmpAttendanceContent() {
     };
   }, []);
 
+  // Purpose: Fetches today's live admin attendance summary for all employees from the backend API.
+  // Inputs: silent (boolean) - When true, updates data without flashing loading skeleton or errors.
+  // Outputs: Promise<void>.
   const fetchAdminAttendance = async (silent = false) => {
     if (!silent) {
       setIsLoading(true);
@@ -297,6 +291,9 @@ function AllEmpAttendanceContent() {
   /* ========================================================
      HELPERS
      ======================================================== */
+  // Purpose: Extracts up to two uppercase initials from an employee's name for avatar display.
+  // Inputs: name (string) - Employee display name.
+  // Outputs: Uppercase initials string (defaults to "EM").
   const getInitials = (name) => {
     if (!name || typeof name !== "string") return "EM";
     const parts = name.trim().split(/\s+/).filter(Boolean);
@@ -306,6 +303,9 @@ function AllEmpAttendanceContent() {
     return name.substring(0, 2).toUpperCase();
   };
 
+  // Purpose: Normalizes empty, placeholder, or null punch timestamps into clean display text or "—".
+  // Inputs: val (string) - Raw punch timestamp.
+  // Outputs: Trimmed time string or "—".
   const sanitizeTime = (val) => {
     if (!val || val === "" || val === "--:--" || val === "-" || val === "null" || val === "None") {
       return "—";
@@ -313,6 +313,9 @@ function AllEmpAttendanceContent() {
     return String(val).trim();
   };
 
+  // Purpose: Converts raw decimal or formatted active hour strings into "Xh YYm" display notation.
+  // Inputs: val (string|number), rowStatus (string).
+  // Outputs: Formatted duration string.
   const sanitizeHours = (val, rowStatus) => {
     if (!val || val === "" || val === "0.0 Hrs" || val === "0.0" || val === "0" || val === "null") {
       return "0h 00m";
@@ -330,6 +333,9 @@ function AllEmpAttendanceContent() {
     return str;
   };
 
+  // Purpose: Normalizes raw attendance remark values into clean human-readable status labels.
+  // Inputs: remark (string), status (string).
+  // Outputs: Normalized remark string.
   const sanitizeRemark = (remark, status) => {
     const normStatus = String(status || "").toLowerCase();
     const normRemark = String(remark || "").trim();
@@ -350,6 +356,9 @@ function AllEmpAttendanceContent() {
     return normRemark;
   };
 
+  // Purpose: Maps status and remark strings into a normalized uppercase label and CSS modifier class.
+  // Inputs: status (string), remark (string).
+  // Outputs: Object with display text and CSS className.
   const getStatusDisplayAndClass = (status, remark) => {
     const s = String(status || "").trim().toLowerCase();
     const r = String(remark || "").trim().toLowerCase();
@@ -369,6 +378,9 @@ function AllEmpAttendanceContent() {
     return { display: "ABSENT", className: "absent" };
   };
 
+  // Purpose: Navigates to the employee's individual attendance detail route when a mobile card is activated.
+  // Inputs: empCode (string) - Employee code.
+  // Outputs: None (triggers router navigation).
   const handleEmployeeClick = (empCode) => {
     if (empCode) {
       navigate(`/admin/employees/${empCode}/attendance`);
@@ -382,6 +394,9 @@ function AllEmpAttendanceContent() {
     year: "numeric",
   });
 
+  // Purpose: Updates the active department filter and closes the desktop department dropdown menu.
+  // Inputs: value (string) - Selected department value.
+  // Outputs: None.
   const handleDepartmentChange = (value) => {
     setDepartment(value);
     setDropdownOpen(false);
