@@ -1,9 +1,7 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - MANAGERATTENDANCEDETAILSCARD.JSX
-// Path: Frontend/hrms-frontend/src/manager-portal/components/ManagerAttendanceDetailsCard.jsx
-// Purpose: Renders the logged-in manager's personal monthly Attendance Details
-//          table (month selector, CSV export, pagination, daily log modal).
-// ==============================================================================
+// Purpose: Renders the logged-in manager's personal monthly Attendance Details card (month filter, CSV export, pagination, daily log modal).
+// Connected files: ../services/managerApiService.js (getMyMonthlyAttendance), ./ManagerToast.jsx, TeamAttendance.jsx / AttendanceRecords.jsx.
+
+// React hooks, Lucide icons, monthly attendance API helper, and toast notifications.
 
 import React, { useState, useEffect, useMemo } from "react";
 import {
@@ -17,6 +15,8 @@ import {
 import { getMyMonthlyAttendance } from "../services/managerApiService";
 import { managerToast } from "./ManagerToast";
 
+// Purpose: Generate rolling month/year dropdown options spanning 24 months back and 12 months ahead.
+// Inputs: none. Outputs: Array<{ label, year, month }>.
 function generateMonthOptions() {
   const options = [];
   const now = new Date();
@@ -39,6 +39,8 @@ const DEFAULT_INDEX = Math.max(
   )
 );
 
+// Purpose: Convert a 12h/24h time string into minutes since midnight for worked-duration fallback math.
+// Inputs: tStr time string. Outputs: integer minutes or null.
 function parseTimeToMins(tStr) {
   if (!tStr || tStr === "—" || tStr === "-") return null;
   const match = String(tStr).match(/(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(AM|PM)?/i);
@@ -51,6 +53,8 @@ function parseTimeToMins(tStr) {
   return h * 60 + m;
 }
 
+// Purpose: Parse worked hours string/number (e.g. "9h 15m", "9:15", 9.25) into total minutes.
+// Inputs: wh worked-hours value. Outputs: integer minutes or null.
 function parseWorkedMins(wh) {
   if (!wh || wh === "—" || wh === "-") return null;
   if (typeof wh === "number") return Math.round(wh * 60);
@@ -67,6 +71,8 @@ function parseWorkedMins(wh) {
   return !isNaN(fl) && fl > 0 ? Math.round(fl * 60) : null;
 }
 
+// Purpose: Format daily worked duration from stored field or check-in/check-out time difference.
+// Inputs: record object. Outputs: formatted duration string (e.g., "9h 05m") or em-dash.
 function formatWorkedHours(record) {
   const inTime = record.checkIn || record.check_in;
   const outTime = record.checkOut || record.check_out;
@@ -94,6 +100,8 @@ function formatWorkedHours(record) {
   return rawHrs || "—";
 }
 
+// Purpose: Determine normalized row status label (Holiday, Leave, Weekly Off, Present >=9h, or Invalid <9h).
+// Inputs: r attendance record object. Outputs: status string.
 function getRecordStatus(r) {
   const rawStatus = String(r.status || "").trim();
   if (
@@ -142,6 +150,8 @@ const STATUS_BADGE_MAP = {
   "In Progress": { cls: "in-progress", label: "In Progress" },
 };
 
+// Purpose: Render a styled status badge pill for a daily attendance row.
+// Inputs: status string, optional holidayName string. Outputs: pill <span> element.
 function renderStatusBadge(status, holidayName) {
   const s = String(status || "").trim();
   if (s === "Holiday") {
@@ -175,6 +185,8 @@ function renderStatusBadge(status, holidayName) {
   );
 }
 
+// Purpose: Render monthly attendance table/cards, CSV export, pagination, and daily punch log modal for manager's own attendance.
+// Inputs: { refreshKey } optional counter forcing reload. Outputs: Attendance Details card + daily log modal.
 export const ManagerAttendanceDetailsCard = ({ refreshKey = 0 }) => {
   const [selectedMonthIndex, setSelectedMonthIndex] = useState(
     DEFAULT_INDEX >= 0 ? DEFAULT_INDEX : 0
@@ -187,6 +199,7 @@ export const ManagerAttendanceDetailsCard = ({ refreshKey = 0 }) => {
 
   const activeMonth = MONTH_OPTIONS[selectedMonthIndex] || MONTH_OPTIONS[0];
 
+  // Fetch monthly attendance on month change or global attendance/regularization update events.
   useEffect(() => {
     let mounted = true;
 
@@ -222,6 +235,7 @@ export const ManagerAttendanceDetailsCard = ({ refreshKey = 0 }) => {
     };
   }, [activeMonth.year, activeMonth.month, refreshKey]);
 
+  // Compute pagination slice and export filtered month records to CSV download.
   const totalRecords = records.length;
   const effectivePageSize = pageSize === 0 ? totalRecords || 1 : pageSize;
   const totalPages = Math.ceil(totalRecords / effectivePageSize) || 1;
