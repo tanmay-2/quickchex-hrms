@@ -1,51 +1,35 @@
 # ==============================================================================
-# QUICKCHEX HRMS BACKEND - INIT_DB.PY
-# Path: Attendance-portal/backend/app/db/init_db.py
-# Purpose: Database management, migration, or lifecycle initialization module for 'init_db'.
-# Primary Functions:
-#   • init_db()
+# Database initialization: creates tables, ensures indexes/columns, and runs migrations.
+# Connected modules/tables: app.db.session, app.db.base, app.models.*,
+#   payroll_records, payslips, payroll_profiles, payroll_runs, tickets,
+#   app.db.migrate_policy_metadata, app.db.migrate_notifications.
 # ==============================================================================
 
-# app/db/init_db.py
-
-# Import engine from app.db.session for module operations
+# SQLAlchemy text helper, database engine, and shared declarative Base
 from sqlalchemy import text
 from app.db.session import engine
-# Import Base from app.db.base for module operations
 from app.db.base import Base
 
-# 🔥 1. IMPORT ALL MODELS HERE 
-# (This ensures SQLAlchemy sees them before creating the tables, without causing circular loops!)
+# Import all ORM models so SQLAlchemy registers their metadata before create_all runs
 from app.models.user import User
-# Import Attendance from app.models.attendance for module operations
 from app.models.attendance import Attendance
-# Import Role from app.models.role for module operations
 from app.models.role import Role
-# Import OTP from app.models.otp for module operations
 from app.models.otp import OTP
-# Import Regularization from app.models.regularization for module operations
 from app.models.regularization import Regularization
+# Location model import is intentionally disabled
 # from app.models.location import Location
 from app.models.task_model import DailyTask
-# Import MonthlySheet from app.models.monthly_sheet_model for module operations
 from app.models.monthly_sheet_model import MonthlySheet
-# Import Profile from app.models.profile_model for module operations
 from app.models.profile_model import Profile
-# Import LeaveRequest, LeaveBalance, Holiday from app.models.leave for module operations
 from app.models.leave import LeaveRequest, LeaveBalance, Holiday
-# Import EmployeeDocument from app.models.document for module operations
 from app.models.document import EmployeeDocument
-# Import Policy from app.models.policy_model for module operations
 from app.models.policy_model import Policy
-# Import Ticket from app.models.ticket_model for module operations
 from app.models.ticket_model import Ticket
-# Import PayrollProfile, Payslip, PayrollSetting, PayrollRun, InternConversionRecord, PayrollRecord from app.models.payroll_model for module operations
 from app.models.payroll_model import PayrollProfile, Payslip, PayrollSetting, PayrollRun, InternConversionRecord, PayrollRecord
-# Import ClientSite, AttendanceSettings, EmployeeWorkModeAssignment from app.models.work_location for module operations
 from app.models.work_location import ClientSite, AttendanceSettings, EmployeeWorkModeAssignment
-# Import Notification from app.models.notification_model for module operations
 from app.models.notification_model import Notification
 
+# Unique index definitions (table, index name, columns) needed for ON CONFLICT upserts
 PAYROLL_UNIQUE_INDEXES = [
     ("payroll_records", "uq_payroll_records_emp_month_year", ("emp_code", "month", "year")),
     ("payslips", "uq_payslips_emp_month_year", ("emp_code", "month", "year")),
@@ -54,11 +38,16 @@ PAYROLL_UNIQUE_INDEXES = [
 ]
 
 
+# Purpose: Deduplicate payroll rows and ensure required unique indexes exist.
+# Inputs: None (uses global engine and PAYROLL_UNIQUE_INDEXES).
+# Outputs: None (updates payroll tables and indexes in place).
 def ensure_payroll_unique_indexes():
     """Deduplicates payroll tables (keeping latest id) and ensures unique indexes exist for ON CONFLICT upserts."""
+    # Process each payroll table in its own transaction so one failure does not block others
     for table_name, index_name, cols in PAYROLL_UNIQUE_INDEXES:
         cols_csv = ", ".join(cols)
         try:
+            # Remove older duplicate rows keeping the highest id, then create the unique index
             with engine.begin() as conn:
                 conn.execute(text(f"""
                     DELETE FROM {table_name}
@@ -77,8 +66,12 @@ def ensure_payroll_unique_indexes():
             print(f"⚠️ Could not verify unique index {index_name} on {table_name}: {exc}")
 
 
+# Purpose: Add missing category, attachment, and closure columns to the tickets table.
+# Inputs: None (uses global engine).
+# Outputs: None (alters the tickets table if needed).
 def ensure_ticket_columns():
     """Adds ticket attachment, category, and closure reason columns safely if missing."""
+    # DDL statements to safely add optional columns to existing tickets tables
     alters = [
         "ALTER TABLE tickets ADD COLUMN IF NOT EXISTS category VARCHAR;",
         "ALTER TABLE tickets ADD COLUMN IF NOT EXISTS attachment_name VARCHAR;",
@@ -87,6 +80,7 @@ def ensure_ticket_columns():
         "ALTER TABLE tickets ADD COLUMN IF NOT EXISTS closed_by VARCHAR;",
         "ALTER TABLE tickets ADD COLUMN IF NOT EXISTS closed_at TIMESTAMPTZ;",
     ]
+    # Run all ALTER TABLE statements inside a single transaction
     try:
         with engine.begin() as conn:
             for ddl in alters:
@@ -95,19 +89,19 @@ def ensure_ticket_columns():
         print(f"⚠️ Could not verify ticket table columns: {exc}")
 
 
-# Define init_db function to handle init db
+# Purpose: Initialize all database tables and apply startup schema migrations.
+# Inputs: None.
+# Outputs: None (creates tables, indexes, and missing columns in the database).
 def init_db():
     """
     Creates all tables in the database based on the imported models.
     """
+    # Create all tables registered on Base.metadata and ensure payroll/ticket schema updates
     Base.metadata.create_all(bind=engine)
     ensure_payroll_unique_indexes()
     ensure_ticket_columns()
-    # Import migrate_policy_metadata from app.db.migrate_policy_metadata for module operations
+    # Run policy metadata and notification table migrations
     from app.db.migrate_policy_metadata import migrate_policy_metadata
-    # Invoke migrate_policy_metadata to perform operational action
     migrate_policy_metadata()
-    # Import migrate_notification_table from app.db.migrate_notifications for module operations
     from app.db.migrate_notifications import migrate_notification_table
-    # Invoke migrate_notification_table to perform operational action
     migrate_notification_table()
