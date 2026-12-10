@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - ROLEACCESSMANAGEMENT.JSX
-// Path: Frontend/hrms-frontend/src/pages/Admin/RoleAccessManagement.jsx
-// Purpose: Web portal page component managing 'RoleAccessManagement' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/Admin/RoleAccessManagement.jsx
+ * Purpose: Admin page for managing user roles, module-level permissions, and access control assignments.
+ * Connected files: RoleAccessManagement.css, Dashboard.jsx, Sidebar.jsx, config/api.js.
+ */
 // UI Components:
 //   • <API_BASE />
 //   • <PERMISSION_MODULES />
