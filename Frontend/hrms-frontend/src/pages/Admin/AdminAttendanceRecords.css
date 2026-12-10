@@ -1,7 +1,8 @@
-/* ==========================================================================
-   ADMIN ATTENDANCE RECORDS — OPTION B RESPONSIVE DESIGN SYSTEM
-   Route: /admin/attendance
-   ========================================================================== */
+/*
+ * File: Frontend/hrms-frontend/src/pages/Admin/AdminAttendanceRecords.css
+ * Purpose: Responsive Admin Attendance Records styles for desktop filters/tables, mobile KPI cards/chips, filter bottom sheet, and Excel upload modal.
+ * Connected files: AdminAttendanceRecords.jsx
+ */
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
