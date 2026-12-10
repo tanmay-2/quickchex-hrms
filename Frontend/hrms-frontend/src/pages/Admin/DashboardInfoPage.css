@@ -1,4 +1,8 @@
-/* This file sets the look of the extra information page for the person in charge. */
+/*
+ * File: Frontend/hrms-frontend/src/pages/Admin/DashboardInfoPage.css
+ * Purpose: Styles the Dashboard detail info overview page metrics cards, summary card, status badge, and mobile layout.
+ * Connected files: Frontend/hrms-frontend/src/pages/Admin/DashboardInfoPage.jsx.
+ */
 
 .dashboard-info-page {
   min-height: 100vh;
