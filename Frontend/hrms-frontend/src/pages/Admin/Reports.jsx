@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - REPORTS.JSX
-// Path: Frontend/hrms-frontend/src/pages/Admin/Reports.jsx
-// Purpose: Web portal page component managing 'Reports' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/Admin/Reports.jsx
+ * Purpose: Admin page for generating, filtering, previewing, and exporting HR, attendance, leave, and payroll reports.
+ * Connected files: Reports.css, Dashboard.jsx, Sidebar.jsx, config/api.js.
+ */
 // UI Components:
 //   • <REPORT_TABS />
 //   • <CATEGORIES />
