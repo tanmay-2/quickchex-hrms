@@ -1,11 +1,8 @@
-# ==============================================================================
-# QUICKCHEX HRMS BACKEND - MIGRATE_WORK_LOCATIONS.PY
-# Path: Attendance-portal/backend/app/db/migrate_work_locations.py
-# Purpose: Database management, migration, or lifecycle initialization module for 'migrate_work_locations'.
-# Primary Functions:
-#   • migrate_work_location_tables()
-# ==============================================================================
+# Creates and seeds work-location configuration tables and backfills monthly attendance columns.
+# Connected to: `app.db.session.engine`, `client_sites`, `attendance_settings`,
+# `employee_work_mode_assignments`, and all `attendance_*` monthly tables.
 
+# Configure UTF-8 console output so status messages do not fail on Windows shells
 import sys
 try:
     if hasattr(sys.stdout, "reconfigure"):
@@ -15,23 +12,29 @@ try:
 except Exception:
     pass
 
+# Standard library, SQLAlchemy text helper, and database engine
 import json
 from sqlalchemy import text
 from app.db.session import engine
 
+# Purpose: Ensure work-location tables exist, seed default rows, and update monthly attendance tables.
+# Inputs: None.
+# Outputs: None (creates/alters tables and inserts default rows if empty).
 def migrate_work_location_tables():
     """
     Ensures client_sites, attendance_settings, and employee_work_mode_assignments
     tables exist and are seeded with dynamic defaults (NCDX, UBI, etc.).
     """
+    # Choose SQL syntax fragments compatible with either SQLite or PostgreSQL
     is_sqlite = str(engine.url).startswith("sqlite")
     pk_str = "INTEGER PRIMARY KEY AUTOINCREMENT" if is_sqlite else "SERIAL PRIMARY KEY"
     bool_str = "BOOLEAN"
     dt_str = "DATETIME DEFAULT CURRENT_TIMESTAMP" if is_sqlite else "TIMESTAMP DEFAULT CURRENT_TIMESTAMP"
 
+    # Run table creation, default seeding, and column backfills in one transaction
     try:
         with engine.begin() as conn:
-            # 1. Create client_sites
+            # Create the `client_sites` table for external client office locations and geofences
             conn.execute(text(f"""
                 CREATE TABLE IF NOT EXISTS client_sites (
                     id {pk_str},
@@ -47,7 +50,7 @@ def migrate_work_location_tables():
                 );
             """))
 
-            # 2. Create attendance_settings
+            # Create the `attendance_settings` table for global office geofence and WFH rules
             conn.execute(text(f"""
                 CREATE TABLE IF NOT EXISTS attendance_settings (
                     id {pk_str},
@@ -66,7 +69,7 @@ def migrate_work_location_tables():
                 );
             """))
 
-            # 3. Create employee_work_mode_assignments
+            # Create the `employee_work_mode_assignments` table for per-employee mode permissions
             conn.execute(text(f"""
                 CREATE TABLE IF NOT EXISTS employee_work_mode_assignments (
                     id {pk_str},
@@ -79,7 +82,7 @@ def migrate_work_location_tables():
                 );
             """))
 
-            # 4. Seed default client sites if table is empty (e.g. NCDX and UBI)
+            # Seed default client sites (NCDX and UBI) when the table is empty
             existing_count = conn.execute(text("SELECT COUNT(*) FROM client_sites;")).scalar() or 0
             if existing_count == 0:
                 is_active_val = "1" if is_sqlite else "TRUE"
@@ -91,7 +94,7 @@ def migrate_work_location_tables():
                 """))
                 print("✅ Seeded default dynamic client sites: NCDX, UBI")
 
-            # 5. Seed default attendance settings row if empty
+            # Seed a default global attendance settings row when none exists
             sett_count = conn.execute(text("SELECT COUNT(*) FROM attendance_settings;")).scalar() or 0
             if sett_count == 0:
                 t_val = "1" if is_sqlite else "TRUE"
@@ -110,7 +113,7 @@ def migrate_work_location_tables():
                 """))
                 print("✅ Seeded default attendance settings")
 
-            # 6. Ensure all attendance tables have work_mode, client_site_id, client_site_name
+            # Backfill work-mode and punch-out correction columns on existing `attendance_*` tables
             new_cols = [
                 ("work_mode", "VARCHAR(50) DEFAULT 'OFFICE'"),
                 ("client_site_id", "INTEGER"),
@@ -118,6 +121,7 @@ def migrate_work_location_tables():
                 ("first_punch_out_time", "TIMESTAMP"),
                 ("correction_status", "VARCHAR(50) DEFAULT 'NONE'")
             ]
+            # SQLite lacks `ADD COLUMN IF NOT EXISTS`, so inspect PRAGMA table_info first
             if is_sqlite:
                 tables_res = conn.execute(text("SELECT name FROM sqlite_master WHERE type='table' AND name LIKE 'attendance_%'")).fetchall()
                 existing_tables = [r[0] for r in tables_res]
@@ -128,6 +132,7 @@ def migrate_work_location_tables():
                         if col_name not in col_names:
                             conn.execute(text(f"ALTER TABLE {tbl} ADD COLUMN {col_name} {col_type}"))
                             print(f"✅ Added {col_name} to {tbl}")
+            # PostgreSQL supports `ADD COLUMN IF NOT EXISTS` directly
             else:
                 tables_res = conn.execute(text("SELECT table_name FROM information_schema.tables WHERE table_schema='public' AND table_name LIKE 'attendance_%'")).fetchall()
                 existing_tables = [r[0] for r in tables_res]
@@ -139,8 +144,10 @@ def migrate_work_location_tables():
                             pass
 
         print("✅ Work location tables & attendance columns successfully verified/migrated.")
+    # Log migration errors without crashing app startup
     except Exception as exc:
         print(f"❌ Error migrating work location tables: {exc}")
 
+# Allow running this migration directly from the command line
 if __name__ == "__main__":
     migrate_work_location_tables()
