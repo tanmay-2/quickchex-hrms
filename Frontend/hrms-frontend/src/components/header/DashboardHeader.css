@@ -1,19 +1,7 @@
 /*
- * DashboardHeader.css
- * ─────────────────────────────────────────────────────────────────
- * Shared Admin Portal Header Styles — Premium Purple Reference Design
- *
- * Matching the reference image:
- *  • Rich purple gradient with soft decorative background bokeh
- *  • Floating rounded card banner (border-radius: 20px)
- *  • Circular white badge with LA ESFERA logo
- *  • White bold dynamic page title and clean subtitle
- *  • 3D Notification bell with bright orange unread badge
- *  • Floating decorative 3D document/alert card illustration
- *  • Dark translucent purple Date and Time pill
- *  • Dropdowns positioned with z-index: 9999 (never clipped)
- *  • Fluid responsive layout across all device viewports
- * ─────────────────────────────────────────────────────────────────
+ * File: Frontend/hrms-frontend/src/components/header/DashboardHeader.css
+ * Purpose: Styles for the shared top purple header banner, bokeh effects, notification/profile dropdowns, mobile navigation bar, and responsive breakpoints.
+ * Connected files: DashboardHeader.jsx
  */
 
 @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap");
@@ -1137,7 +1125,7 @@
   transform: rotate(180deg);
 }
 
-/* Responsive Styles for Single Purple Header */
+/* Mobile Navigation & Context Subbar Layout */
 .dh-mobile-nav-bar,
 .dh-mobile-subbar {
   display: none !important;
@@ -1585,6 +1573,7 @@
   overflow: hidden !important;
 }
 
+/* Hero Art Badge & Gradient Banner Variant */
 /* Decorative Art in Hero (Spheres + Slanted 3D Card) */
 .dh-hero-art {
   position: absolute;
