@@ -1,82 +1,62 @@
 # ==============================================================================
-# QUICKCHEX HRMS BACKEND - EMAIL_SERVICE.PY
-# Path: Attendance-portal/backend/app/services/email_service.py
-# Purpose: Core business logic service orchestrating database transactions and workflow rules for 'email_service'.
-# Primary Functions:
-#   • generate_otp()
-#   • send_otp_email()
+# Email & OTP Delivery Service (email_service.py)
+# ==============================================================================
+# Purpose: Generates 6-digit login OTPs and delivers verification emails using
+# Microsoft Graph API as the primary sender with optional SMTP fallback.
+# Connected modules/tables: app.services.graph_email_service (Graph API sender),
+# smtplib (SMTP fallback), and environment variables loaded via python-dotenv.
 # ==============================================================================
 
-# Import module secrets for system functionality
+# Standard library and environment loader imports
 import secrets
-# Import module os for system functionality
 import os
-# Import load_dotenv from dotenv for module operations
 from dotenv import load_dotenv
 
-# Invoke load_dotenv to perform operational action
+# Load environment variables from .env for email/SMTP settings
 load_dotenv()
 
-# Define generate_otp function to handle generate otp
+# Generates a cryptographically random 6-digit OTP string.
+# Inputs: none. Output: 6-character numeric string.
 def generate_otp():
-    # Return computed result or response payload to caller
     return f"{secrets.randbelow(900000) + 100000}"
 
 
-# Define send_otp_email function to handle send otp email
+# Sends an OTP verification email to the user, trying Microsoft Graph first and SMTP fallback second.
+# Inputs: to_email (recipient address), otp (6-digit code). Output: True if sent, False otherwise.
 def send_otp_email(to_email: str, otp: str):
-    # Invoke print to perform operational action
     print("Sending email to:", to_email)
     
-    # Try Microsoft Graph API first (Recommended for Corporate Outlook)
+    # Try Microsoft Graph API first (recommended for corporate Outlook)
     try:
-        # Import send_email_via_graph from app.services.graph_email_service for module operations
         from app.services.graph_email_service import send_email_via_graph
-        # Set graph_sent variable to store graph sent value
         graph_sent = send_email_via_graph(to_email, otp)
-        # Evaluate condition to control execution branch
         if graph_sent:
-            # Invoke print to perform operational action
             print("[GRAPH API] OTP email delivered successfully to:", to_email)
-            # Return computed result or response payload to caller
             return True
-    # Catch and handle specific exception if raised
     except Exception as ge:
-        # Invoke print to perform operational action
         print("[GRAPH API WARN]:", ge)
 
-    # Attempt SMTP fallback only if explicitly enabled or if using an alternative SMTP provider
+    # Read SMTP configuration for optional fallback delivery
     smtp_host = os.getenv("EMAIL_HOST")
-    # Set smtp_user variable to store smtp user value
     smtp_user = os.getenv("EMAIL_USER")
-    # Set smtp_pass variable to store smtp pass value
     smtp_pass = os.getenv("EMAIL_PASS")
-    # Set smtp_port variable to store smtp port value
     smtp_port = int(os.getenv("EMAIL_PORT", "587"))
-    # Set enable_smtp variable to store enable smtp value
     enable_smtp = os.getenv("ENABLE_SMTP_FALLBACK", "false").strip().lower() in ("true", "1")
 
-    # If alternative SMTP provider is specified or fallback is explicitly allowed
+    # Use SMTP only when fallback is enabled or a non-Office365 host is configured with full credentials
     if (enable_smtp or (smtp_host and "office365" not in smtp_host.lower())) and smtp_host and smtp_user and smtp_pass:
-        # Begin guarded execution block to trap exceptions
         try:
-            # Import module smtplib for system functionality
+            # Import SMTP and MIME helpers lazily only when fallback runs
             import smtplib
-            # Import MIMEText from email.mime.text for module operations
             from email.mime.text import MIMEText
-            # Import MIMEMultipart from email.mime.multipart for module operations
             from email.mime.multipart import MIMEMultipart
 
-            # Set msg variable to store msg value
+            # Build HTML MIME email message
             msg = MIMEMultipart("alternative")
-            # Execute statement to process data and maintain state
             msg["Subject"] = f"Your Quickchex HRMS Verification Code: {otp}"
-            # Execute statement to process data and maintain state
             msg["From"] = os.getenv("SENDER_EMAIL", smtp_user)
-            # Execute statement to process data and maintain state
             msg["To"] = to_email
 
-            # Set html_body variable to store html body value
             html_body = f"""
             <div style="font-family: Arial, sans-serif; max-width: 500px; padding: 20px; border: 1px solid #e2e8f0; border-radius: 8px;">
                 <h2 style="color: #4F46E5;">Quickchex HRMS Verification</h2>
@@ -85,27 +65,18 @@ def send_otp_email(to_email: str, otp: str):
                 <p style="color: #64748B; font-size: 13px;">This code will expire in 10 minutes. If you did not request this, please ignore this email.</p>
             </div>
             """
-            # Invoke msg.attach to perform operational action
             msg.attach(MIMEText(html_body, "html"))
 
-            # Acquire context manager resource for enclosed block
+            # Connect over TLS, authenticate, and send the message
             with smtplib.SMTP(smtp_host, smtp_port, timeout=10) as server:
-                # Invoke server.starttls to perform operational action
                 server.starttls()
-                # Invoke server.login to perform operational action
                 server.login(smtp_user, smtp_pass)
-                # Invoke server.send_message to perform operational action
                 server.send_message(msg)
-            # Invoke print to perform operational action
             print("[SMTP] OTP email delivered via fallback SMTP to:", to_email)
-            # Return computed result or response payload to caller
             return True
-        # Catch and handle specific exception if raised
         except Exception as se:
-            # Invoke print to perform operational action
             print("[SMTP FALLBACK ERROR]:", se)
 
-    # Invoke print to perform operational action
+    # Both Graph API and SMTP fallback failed or were unavailable
     print("[EMAIL] Graph delivery failed and no alternative SMTP fallback was available.", flush=True)
-    # Return computed result or response payload to caller
     return False
