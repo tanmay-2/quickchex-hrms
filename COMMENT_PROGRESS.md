@@ -1,6 +1,6 @@
 # Code Documentation Progress Tracker
 
-Branch: `add-comments` | Total scanned: 1164 | TODO: 266 | DONE: 242 | SKIPPED: 656
+Branch: `add-comments` | Total scanned: 1164 | TODO: 250 | DONE: 258 | SKIPPED: 656
 
 | Status | File | Notes |
 |---|---|---|
@@ -843,9 +843,9 @@ Branch: `add-comments` | Total scanned: 1164 | TODO: 266 | DONE: 242 | SKIPPED: 
 | TODO | Frontend/hrms-frontend/src/components/header/DashboardHeader.jsx |  |
 | DONE | Frontend/hrms-frontend/src/components/payroll/CustomDropdown.jsx | Added accessible dropdown header, hook/option comments, and JSX block notes; AST parity and vite build passed |
 | DONE | Frontend/hrms-frontend/src/components/payroll/PayrollUIFix.css | Documented connected component along existing dropdown/search/dark-mode sections; PostCSS parity passed |
-| TODO | Frontend/hrms-frontend/src/components/sidebar/Sidebar.jsx |  |
+| DONE | Frontend/hrms-frontend/src/components/sidebar/Sidebar.jsx |  |
 | DONE | Frontend/hrms-frontend/src/components/sidebar/Sidebar_emp.jsx | Replaced boilerplate header with re-export connection comment; AST parity passed |
-| TODO | Frontend/hrms-frontend/src/components/sidebar/sidebar.css |  |
+| DONE | Frontend/hrms-frontend/src/components/sidebar/sidebar.css |  |
 | DONE | Frontend/hrms-frontend/src/components/sidebar/sidebar_emp.css | Added legacy employee sidebar section comments; PostCSS parity passed |
 | DONE | Frontend/hrms-frontend/src/components/sidebar/sidebar_tl.jsx | Replaced boilerplate header with re-export connection comment; AST parity passed |
 | DONE | Frontend/hrms-frontend/src/components/ui/BentoGridDashboard.css | Added Bento Grid dashboard, status pill, and team snapshot CSS comments; PostCSS parity passed |
@@ -853,7 +853,7 @@ Branch: `add-comments` | Total scanned: 1164 | TODO: 266 | DONE: 242 | SKIPPED: 
 | DONE | Frontend/hrms-frontend/src/components/ui/CommandPalette.css | Added command palette CSS comments; PostCSS parity passed |
 | DONE | Frontend/hrms-frontend/src/components/ui/CommandPalette.jsx | Added global Ctrl+K/Cmd+K command palette comments; AST parity passed |
 | DONE | Frontend/hrms-frontend/src/components/ui/CustomDatePicker.css | Added popover calendar CSS comments; PostCSS parity passed |
-| TODO | Frontend/hrms-frontend/src/components/ui/CustomDatePicker.jsx |  |
+| DONE | Frontend/hrms-frontend/src/components/ui/CustomDatePicker.jsx |  |
 | DONE | Frontend/hrms-frontend/src/components/ui/CustomSelect.css | Added custom dropdown CSS comments; PostCSS parity passed |
 | DONE | Frontend/hrms-frontend/src/components/ui/CustomSelect.jsx | Added custom accessible select component comments; AST parity passed |
 | DONE | Frontend/hrms-frontend/src/components/ui/SearchInput.css | Added search input primitive CSS comments; PostCSS parity passed |
@@ -867,24 +867,24 @@ Branch: `add-comments` | Total scanned: 1164 | TODO: 266 | DONE: 242 | SKIPPED: 
 | DONE | Frontend/hrms-frontend/src/manager-portal/auth/ManagerAuthContext.jsx | Added unified session lookup, storage sync, and auth context comments; AST parity passed |
 | DONE | Frontend/hrms-frontend/src/manager-portal/auth/ManagerProtectedRoute.jsx | Added role-based route guard comments; AST parity passed |
 | DONE | Frontend/hrms-frontend/src/manager-portal/auth/managerAuthService.js | Added manager portal login/OTP/token service comments; AST parity passed |
-| TODO | Frontend/hrms-frontend/src/manager-portal/components/ManagerAttendanceDetailsCard.jsx |  |
+| DONE | Frontend/hrms-frontend/src/manager-portal/components/ManagerAttendanceDetailsCard.jsx |  |
 | DONE | Frontend/hrms-frontend/src/manager-portal/components/ManagerBadge.jsx | Added manager status pill badge component comments; AST parity passed |
 | TODO | Frontend/hrms-frontend/src/manager-portal/components/ManagerCalendarView.jsx |  |
 | DONE | Frontend/hrms-frontend/src/manager-portal/components/ManagerModal.jsx | Added manager modal dialog comments; AST parity passed |
-| TODO | Frontend/hrms-frontend/src/manager-portal/components/ManagerSelect.jsx |  |
+| DONE | Frontend/hrms-frontend/src/manager-portal/components/ManagerSelect.jsx |  |
 | DONE | Frontend/hrms-frontend/src/manager-portal/components/ManagerStatCard.css | Verified existing complete responsive desktop/mobile stat card CSS comments (251 nodes); PostCSS parse passed |
 | DONE | Frontend/hrms-frontend/src/manager-portal/components/ManagerStatCard.jsx | Added manager KPI stat card comments; AST parity passed |
-| TODO | Frontend/hrms-frontend/src/manager-portal/components/ManagerTable.jsx |  |
+| DONE | Frontend/hrms-frontend/src/manager-portal/components/ManagerTable.jsx |  |
 | DONE | Frontend/hrms-frontend/src/manager-portal/components/ManagerToast.css | Verified existing complete toast card and dark-mode CSS comments (141 nodes); PostCSS parse passed |
 | DONE | Frontend/hrms-frontend/src/manager-portal/components/ManagerToast.jsx | Added custom toast card, helper API, and Toaster comments; AST parity passed |
 | DONE | Frontend/hrms-frontend/src/manager-portal/layouts/ManagerBottomNav.css | Added mobile bottom navigation bar CSS comments; PostCSS parity passed |
 | DONE | Frontend/hrms-frontend/src/manager-portal/layouts/ManagerBottomNav.jsx | Added mobile bottom navigation tab and event-toggle comments; AST parity passed |
-| TODO | Frontend/hrms-frontend/src/manager-portal/layouts/ManagerHeader.jsx |  |
+| DONE | Frontend/hrms-frontend/src/manager-portal/layouts/ManagerHeader.jsx |  |
 | TODO | Frontend/hrms-frontend/src/manager-portal/layouts/ManagerLayout.css |  |
 | DONE | Frontend/hrms-frontend/src/manager-portal/layouts/ManagerLayout.jsx | Added Manager Portal shell and responsive drawer listener comments; AST parity passed |
 | DONE | Frontend/hrms-frontend/src/manager-portal/layouts/ManagerSidebar.jsx | Added accordion sidebar and unread notification polling comments; AST parity passed |
 | TODO | Frontend/hrms-frontend/src/manager-portal/pages/approvals/Approvals.css |  |
-| TODO | Frontend/hrms-frontend/src/manager-portal/pages/approvals/LeaveApprovals.jsx |  |
+| DONE | Frontend/hrms-frontend/src/manager-portal/pages/approvals/LeaveApprovals.jsx |  |
 | TODO | Frontend/hrms-frontend/src/manager-portal/pages/approvals/RegularizationApprovals.jsx |  |
 | TODO | Frontend/hrms-frontend/src/manager-portal/pages/attendance/AttendanceLogs.css |  |
 | TODO | Frontend/hrms-frontend/src/manager-portal/pages/attendance/AttendanceLogs.jsx |  |
@@ -893,25 +893,25 @@ Branch: `add-comments` | Total scanned: 1164 | TODO: 266 | DONE: 242 | SKIPPED: 
 | TODO | Frontend/hrms-frontend/src/manager-portal/pages/attendance/AttendanceRecords.jsx |  |
 | TODO | Frontend/hrms-frontend/src/manager-portal/pages/attendance/LiveAttendance.css |  |
 | TODO | Frontend/hrms-frontend/src/manager-portal/pages/attendance/TeamAttendance.jsx |  |
-| TODO | Frontend/hrms-frontend/src/manager-portal/pages/auth/ManagerAuth.css |  |
-| TODO | Frontend/hrms-frontend/src/manager-portal/pages/auth/ManagerLoginPage.css |  |
-| TODO | Frontend/hrms-frontend/src/manager-portal/pages/auth/ManagerLoginPage.jsx |  |
+| DONE | Frontend/hrms-frontend/src/manager-portal/pages/auth/ManagerAuth.css |  |
+| DONE | Frontend/hrms-frontend/src/manager-portal/pages/auth/ManagerLoginPage.css |  |
+| DONE | Frontend/hrms-frontend/src/manager-portal/pages/auth/ManagerLoginPage.jsx |  |
 | DONE | Frontend/hrms-frontend/src/manager-portal/pages/auth/ManagerOtpPage.jsx | Added 6-digit OTP box navigation, paste, submit, and resend timer comments; AST parity passed |
 | TODO | Frontend/hrms-frontend/src/manager-portal/pages/dashboard/ManagerDashboard.css |  |
 | TODO | Frontend/hrms-frontend/src/manager-portal/pages/dashboard/ManagerDashboard.jsx |  |
 | DONE | Frontend/hrms-frontend/src/manager-portal/pages/profile/ManagerChangePassword.jsx | Added password change validation and form field comments; AST parity passed |
-| TODO | Frontend/hrms-frontend/src/manager-portal/pages/profile/ManagerNotifications.jsx |  |
+| DONE | Frontend/hrms-frontend/src/manager-portal/pages/profile/ManagerNotifications.jsx |  |
 | DONE | Frontend/hrms-frontend/src/manager-portal/pages/profile/ManagerProfile.jsx | Added manager profile display and contact edit comments; AST parity passed |
 | DONE | Frontend/hrms-frontend/src/manager-portal/pages/profile/ManagerSettings.jsx | Added localStorage alert-preference toggle and save comments; AST parity passed |
-| TODO | Frontend/hrms-frontend/src/manager-portal/pages/profile/ProfilePages.css |  |
+| DONE | Frontend/hrms-frontend/src/manager-portal/pages/profile/ProfilePages.css |  |
 | TODO | Frontend/hrms-frontend/src/manager-portal/pages/reports/AttendanceReports.jsx |  |
 | TODO | Frontend/hrms-frontend/src/manager-portal/pages/reports/Reports.css |  |
 | DONE | Frontend/hrms-frontend/src/manager-portal/pages/schedule/Schedule.css | Added shift roster grid and mobile stack CSS comments; PostCSS parity passed |
-| TODO | Frontend/hrms-frontend/src/manager-portal/pages/schedule/ShiftManagement.jsx |  |
+| DONE | Frontend/hrms-frontend/src/manager-portal/pages/schedule/ShiftManagement.jsx |  |
 | TODO | Frontend/hrms-frontend/src/manager-portal/pages/schedule/TeamCalendar.css |  |
 | DONE | Frontend/hrms-frontend/src/manager-portal/pages/schedule/TeamCalendar.jsx | Added team leaves/holidays fetch and skeleton calendar comments; AST parity passed |
-| TODO | Frontend/hrms-frontend/src/manager-portal/pages/team/Team.css |  |
-| TODO | Frontend/hrms-frontend/src/manager-portal/pages/team/TeamMemberDetail.jsx |  |
+| DONE | Frontend/hrms-frontend/src/manager-portal/pages/team/Team.css |  |
+| DONE | Frontend/hrms-frontend/src/manager-portal/pages/team/TeamMemberDetail.jsx |  |
 | DONE | Frontend/hrms-frontend/src/manager-portal/pages/team/TeamMembers.jsx | Added managed team directory search, attendance merge, and card comments; AST parity passed |
 | DONE | Frontend/hrms-frontend/src/manager-portal/routes/ManagerRoutes.jsx | Added protected /manager/* React Router tree comments; AST parity passed |
 | DONE | Frontend/hrms-frontend/src/manager-portal/services/managerApiService.js | Verified existing complete API JSDoc endpoint comments (59 comments); AST parse passed |

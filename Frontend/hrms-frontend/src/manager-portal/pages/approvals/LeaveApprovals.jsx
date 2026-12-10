@@ -1,21 +1,5 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - LEAVEAPPROVALS.JSX
-// Path: Frontend/hrms-frontend/src/manager-portal/pages/approvals/LeaveApprovals.jsx
-// Purpose: Web portal page component managing 'LeaveApprovals' views, user interactions, and state.
-// UI Components:
-//   • <SkeletonLeaveCard />
-//   • <LeaveApprovals />
-// Key Functions & Handlers:
-//   • normalise()
-//   • getStatusDisplay()
-//   • isPendingMgr()
-//   • fmtDate()
-//   • getInitials()
-//   • onSync()
-//   • handleRefresh()
-//   • handleApprove()
-//   • ... and 1 more handlers
-// ==============================================================================
+// Purpose: Manager Leave Approvals page for reviewing, searching, approving, and rejecting team leave requests.
+// Connected files: ./Approvals.css, ../../services/managerApiService.js (getTeamLeaves, approveLeave, rejectLeave), ManagerModal.jsx, ManagerToast.jsx.
 
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import { Check, X, Clock, Search, AlertCircle, RotateCw } from "lucide-react";
@@ -33,8 +17,10 @@ import "./Approvals.css";
 
 /* ─── Helpers ─────────────────────────────────────────────────────────────── */
 
+// Normalize status string safely to lowercase and map DB flags to display labels.
 const normalise = (s) => (s || "").toLowerCase();
 
+// Purpose: Map overall_status and manager_status into human-readable leave badge text.
 const getStatusDisplay = (req) => {
   const raw = String(req.overall_status || req.status || "").toUpperCase();
   const mgr = String(req.manager_status || "").toUpperCase();
@@ -46,6 +32,7 @@ const getStatusDisplay = (req) => {
   return req.statusDisplay || req.status || "Pending";
 };
 
+// Purpose: Check whether a leave request is still waiting for manager-level approval.
 const isPendingMgr = (l) => {
   const raw = String(l.overall_status || l.status || "").toUpperCase();
   const mgr = String(l.manager_status || "").toUpperCase();
@@ -85,6 +72,7 @@ const getInitials = (name) => {
 };
 
 /* ─── Skeleton Card Component (Stable height, zero layout shift) ─────────── */
+// Purpose: Render Loading Skeleton card matching Leave Card height to prevent layout jump.
 const SkeletonLeaveCard = () => (
   <div className="mp-leave-skeleton-card">
     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
@@ -114,6 +102,8 @@ const SkeletonLeaveCard = () => (
 
 /* ─── Main Component ─────────────────────────────────────────────────────── */
 
+// Purpose: Manage pending & history leave tabs, search filter, optimistic approve/reject actions, and event sync.
+// Inputs: none (uses manager emp_code from ManagerAuthContext). Outputs: Leave Approvals page JSX.
 export const LeaveApprovals = () => {
   const { manager } = useManagerAuth();
   const [leaves, setLeaves] = useState([]);
