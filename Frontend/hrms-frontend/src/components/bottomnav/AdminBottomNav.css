@@ -1,13 +1,18 @@
-/* ==========================================================================
-   ADMIN MOBILE BOTTOM NAVIGATION
-   Fixed bar at bottom for mobile screens (<= 768px / <= 900px)
-   ========================================================================== */
+/*
+ * Fixed mobile bottom navigation bar styles for admin views (<= 900px).
+ * Connected component: AdminBottomNav.jsx
+ * Handles modal-open visibility suppression, active item highlights, and dark theme styles.
+ */
+
+/* Hidden on desktop viewports */
 
 .dash-mob-bottom-nav {
   display: none;
 }
 
+/* Mobile layout and visibility rules (<= 900px) */
 @media (max-width: 900px) {
+  /* Hide bottom navigation whenever any modal, drawer, or overlay is active */
   body:has(.la-modal-overlay) .dash-mob-bottom-nav,
   body:has(.tr-modal-overlay) .dash-mob-bottom-nav,
   body:has(.tsd-modal-overlay) .dash-mob-bottom-nav,
@@ -27,6 +32,7 @@
     display: none !important;
   }
 
+  /* Fixed bottom bar container with safe-area padding */
   .dash-mob-bottom-nav {
     position: fixed;
     bottom: 0;
@@ -42,6 +48,7 @@
     box-shadow: 0 -3px 16px rgba(15, 23, 42, 0.08);
   }
 
+  /* Navigation button item and active state styling */
   .dash-mob-nav-item {
     display: flex;
     flex-direction: column;
@@ -82,7 +89,7 @@
     transform: translateY(-1px);
   }
 
-  /* Dark mode support */
+  /* Dark theme color overrides */
   [data-theme="dark"] .dash-mob-bottom-nav,
   .dark .dash-mob-bottom-nav {
     background: #131b2e;
