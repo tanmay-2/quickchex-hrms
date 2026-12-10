@@ -1,7 +1,8 @@
-/* =========================================================
-   EMPLOYEE DIRECTORY — MODERN SAAS PURPLE DESIGN SYSTEM
-   Matches Daily Tasks (/dashboard/dailytask) visual benchmark
-   ========================================================= */
+/*
+ * File: Frontend/hrms-frontend/src/pages/Admin/EmployeeDirectory.css
+ * Purpose: Styles the Admin Employee Directory page including 4 KPI cards, search/filter toolbar, list/grid views, mobile cards, add/edit/import modals, and document repository modal.
+ * Connected files: Frontend/hrms-frontend/src/pages/Admin/EmployeeDirectory.jsx.
+ */
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
