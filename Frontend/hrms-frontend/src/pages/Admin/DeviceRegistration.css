@@ -1,8 +1,8 @@
-/* =========================================================
-   DEVICE REGISTRATION REQUEST PAGE
-   Scoped to .device-registration-page
-   Uses HRMS Purple Theme (#7c3aed / #6d28d9 / #5b21b6)
-   ========================================================= */
+/*
+ * File: Frontend/hrms-frontend/src/pages/Admin/DeviceRegistration.css
+ * Purpose: Styles the Admin Device Registration Requests page including header banner, status tabs, table view, mobile review cards, modals, and toast messages.
+ * Connected files: Frontend/hrms-frontend/src/pages/Admin/DeviceRegistration.jsx.
+ */
 
 .device-registration-page {
   --dr-purple: #7c3aed;
