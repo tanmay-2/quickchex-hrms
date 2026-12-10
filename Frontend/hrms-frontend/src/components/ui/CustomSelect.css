@@ -1,8 +1,16 @@
 /* ==========================================================================
    CustomSelect — Modern, High-End Dropdown Styling
+   Connected component: Frontend/hrms-frontend/src/components/ui/CustomSelect.jsx
+   Purpose: Provides sizing variants, trigger button, validation error states,
+            avatars/badges, searchable dropdown panel, dark mode, and mobile styles.
    Consistent with HRMS Purple Theme
    ========================================================================== */
 
+/* --------------------------------------------------------------------------
+   Root Container & Size Variants
+   Inputs: .c-select-container paired with .c-select-size-sm | md | lg.
+   Outputs: Relative wrapper and size-specific trigger dimensions.
+   -------------------------------------------------------------------------- */
 .c-select-container {
   position: relative;
   width: 100%;
@@ -36,6 +44,11 @@
   border-radius: 12px;
 }
 
+/* --------------------------------------------------------------------------
+   Trigger Button & Interactive / Validation States
+   Inputs: .c-select-trigger, .is-open, .is-disabled, and .has-error classes.
+   Outputs: Styled select button with focus ring, disabled fade, and error border.
+   -------------------------------------------------------------------------- */
 /* Trigger Button */
 .c-select-trigger {
   width: 100%;
@@ -82,6 +95,11 @@
   box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.14) !important;
 }
 
+/* --------------------------------------------------------------------------
+   Trigger Content, Avatars, Code Badges & Chevron
+   Inputs: Selected option label, prefix icon, optional avatar/code, chevron state.
+   Outputs: Ellipsis-truncated display layout and rotating dropdown indicator.
+   -------------------------------------------------------------------------- */
 /* Trigger Content */
 .c-select-trigger-content {
   display: flex;
@@ -169,6 +187,11 @@
   color: var(--brand-500, #7c3aed);
 }
 
+/* --------------------------------------------------------------------------
+   Floating Dropdown Panel & Entrance Animation
+   Inputs: .c-select-dropdown with optional .is-align-right edge alignment.
+   Outputs: Elevated listbox panel anchored below the trigger button.
+   -------------------------------------------------------------------------- */
 /* Floating Dropdown Panel */
 .c-select-dropdown {
   position: absolute;
@@ -203,6 +226,11 @@
   }
 }
 
+/* --------------------------------------------------------------------------
+   Dropdown Search Input Bar
+   Inputs: .c-select-search-wrap, .c-select-search-input, .c-select-search-clear.
+   Outputs: Sticky-top filter input with search icon and clear button.
+   -------------------------------------------------------------------------- */
 /* Search Box */
 .c-select-search-wrap {
   position: relative;
@@ -254,6 +282,12 @@
   color: var(--text, #1e293b);
 }
 
+/* --------------------------------------------------------------------------
+   Scrollable Options List & Option Rows
+   Inputs: .c-select-options-list, .c-select-empty, and .c-select-option states
+           (.is-active, .is-selected, .is-disabled).
+   Outputs: Scrollable option rows with icons, labels, sublabels, and checkmarks.
+   -------------------------------------------------------------------------- */
 /* Options List */
 .c-select-options-list {
   list-style: none;
@@ -359,6 +393,8 @@
 
 /* ==========================================================================
    Dark Mode Support (.dark or [data-theme='dark'])
+   Inputs: Ancestor .dark class or [data-theme='dark'] attribute.
+   Outputs: Dark surface backgrounds, borders, text contrast, and purple accents.
    ========================================================================== */
 
 .dark .c-select-trigger,
@@ -427,6 +463,11 @@
   color: #94a3b8;
 }
 
+/* --------------------------------------------------------------------------
+   Responsive Mobile Adjustments
+   Inputs: Viewport width <= 768px.
+   Outputs: Minimum 44px touch targets, viewport-safe dropdown width, wrapped labels.
+   -------------------------------------------------------------------------- */
 @media (max-width: 768px) {
   .c-select-trigger {
     min-height: 44px !important;
