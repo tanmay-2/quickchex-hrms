@@ -1,4 +1,8 @@
-/* SetupIssues.css */
+/*
+ * File: Frontend/hrms-frontend/src/pages/Admin/SetupIssues.css
+ * Purpose: Scoped styles for the admin SetupIssues page (.setup-issues-page).
+ * Connected files: SetupIssues.jsx.
+ */
 
 .setup-issues-page {
   padding: 0 4px 32px;
