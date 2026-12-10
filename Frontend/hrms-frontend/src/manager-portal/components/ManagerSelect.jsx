@@ -1,17 +1,7 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - MANAGERSELECT.JSX
-// Path: Frontend/hrms-frontend/src/manager-portal/components/ManagerSelect.jsx
-// Purpose: Reusable UI component 'ManagerSelect' rendering structured interface controls and visual layouts.
-// UI Components:
-//   • <ManagerSelect />
-// Key Functions & Handlers:
-//   • handleToggle()
-//   • handleClickOutside()
-//   • handleScrollOrResize()
-//   • handleTriggerKeyDown()
-//   • handleSearchKeyDown()
-//   • handleSelect()
-// ==============================================================================
+// Purpose: Accessible, viewport-flipping, optionally searchable custom select dropdown for the Manager Portal.
+// Connected files: ManagerTable.jsx, Manager Portal filter toolbars, ManagerLayout.css.
+
+// React hooks and Lucide UI icons.
 
 import React, { useState, useRef, useEffect, useCallback, useMemo, useId } from "react";
 import { ChevronDown, Check, Search, X, Loader2, AlertCircle } from "lucide-react";
@@ -102,6 +92,7 @@ export const ManagerSelect = ({
     }
   }, []);
 
+  // Toggle dropdown open/closed and recompute drop-up placement before opening.
   const handleToggle = () => {
     if (!open) {
       updatePosition();
@@ -236,6 +227,7 @@ export const ManagerSelect = ({
     }
   };
 
+  // Invoke onChange with chosen option value, close dropdown, and return focus to trigger.
   const handleSelect = (opt) => {
     onChange(opt.value);
     setOpen(false);
