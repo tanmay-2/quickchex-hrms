@@ -1,17 +1,6 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - ADMINEMPLOYEEATTENDANCECALENDAR.JSX
-// Path: Frontend/hrms-frontend/src/pages/Admin/AdminEmployeeAttendanceCalendar.jsx
-// Purpose: Web portal page component managing 'AdminEmployeeAttendanceCalendar' views, user interactions, and state.
-// UI Components:
-//   • <AdminEmployeeAttendanceCalendar />
-// Key Functions & Handlers:
-//   • formatLocation()
-//   • fetchCalendar()
-//   • handlePrevMonth()
-//   • handleNextMonth()
-//   • handleToday()
-//   • renderBadge()
-// ==============================================================================
+// File: Frontend/hrms-frontend/src/pages/Admin/AdminEmployeeAttendanceCalendar.jsx
+// Purpose: Admin view of an individual employee's monthly attendance calendar (grid or agenda list), KPI summary cards, and punch details modal.
+// Connected files: AttendanceDateDetailsModal.jsx, apiClient.js
 
 import React, { useState, useEffect, useMemo } from "react";
 import { useParams, useNavigate } from "react-router-dom";
@@ -30,6 +19,9 @@ import {
 import { getApiUrl } from "../../services/apiClient";
 import AttendanceDateDetailsModal from "./AttendanceDateDetailsModal";
 
+// Purpose: Render an individual employee's admin monthly attendance calendar with grid/list toggle and drilldown modal.
+// Inputs: none (reads :employeeId URL param).
+// Outputs: AdminEmployeeAttendanceCalendar JSX page.
 export default function AdminEmployeeAttendanceCalendar() {
   const { employeeId } = useParams();
   const navigate = useNavigate();
@@ -41,6 +33,9 @@ export default function AdminEmployeeAttendanceCalendar() {
   const [selectedDayDetail, setSelectedDayDetail] = useState(null);
   const [calViewMode, setCalViewMode] = useState("grid"); // "grid" | "list"
 
+  // Purpose: Deduplicate asterisk-delimited location parts into a readable comma-separated label.
+  // Inputs: loc (raw location string).
+  // Outputs: Cleaned location string.
   const formatLocation = (loc) => {
     if (!loc || typeof loc !== "string") return "Mumbai, India";
     if (loc.includes("*")) {
@@ -59,6 +54,9 @@ export default function AdminEmployeeAttendanceCalendar() {
     return loc.trim() || "Mumbai, India";
   };
 
+  // Purpose: Fetch monthly employee attendance calendar payload for a given year and month.
+  // Inputs: y (year number), m (month 1-12).
+  // Outputs: populates data state and clears loading flag.
   const fetchCalendar = (y, m) => {
     setLoading(true);
     fetch(getApiUrl(`/admin/employees/${employeeId}/attendance-calendar?year=${y}&month=${m}`), {
@@ -78,6 +76,9 @@ export default function AdminEmployeeAttendanceCalendar() {
     fetchCalendar(currentYear, currentMonth);
   }, [employeeId, currentYear, currentMonth]);
 
+  // Purpose: Navigate calendar to the previous month (wrapping year at January).
+  // Inputs: none.
+  // Outputs: updates currentMonth and currentYear.
   const handlePrevMonth = () => {
     if (currentMonth === 1) {
       setCurrentMonth(12);
@@ -87,6 +88,9 @@ export default function AdminEmployeeAttendanceCalendar() {
     }
   };
 
+  // Purpose: Navigate calendar to the next month (wrapping year at December).
+  // Inputs: none.
+  // Outputs: updates currentMonth and currentYear.
   const handleNextMonth = () => {
     if (currentMonth === 12) {
       setCurrentMonth(1);
@@ -96,6 +100,9 @@ export default function AdminEmployeeAttendanceCalendar() {
     }
   };
 
+  // Purpose: Jump calendar focus back to the current real-world month and year.
+  // Inputs: none.
+  // Outputs: resets currentYear and currentMonth.
   const handleToday = () => {
     const now = new Date();
     setCurrentYear(now.getFullYear());
@@ -122,6 +129,9 @@ export default function AdminEmployeeAttendanceCalendar() {
     return emp.emp_code || "Employee";
   }, [emp]);
 
+  // Purpose: Render color-coded badge chip for a daily attendance status code (P, A, HD, L, 1H, 2H, H, WO, MP).
+  // Inputs: code (string).
+  // Outputs: Badge span JSX.
   const renderBadge = (code) => {
     switch (code) {
       case "P":
