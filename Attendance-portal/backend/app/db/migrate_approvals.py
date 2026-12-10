@@ -1,16 +1,17 @@
 # ==============================================================================
-# QUICKCHEX HRMS BACKEND - MIGRATE_APPROVALS.PY
-# Path: Attendance-portal/backend/app/db/migrate_approvals.py
-# Purpose: Database management, migration, or lifecycle initialization module for 'migrate_approvals'.
-# Primary Functions:
-#   • migrate_all_approval_tables()
+# Migration script that adds two-level approval columns and backfills metadata
+# and normalized statuses on leave and regularization tables.
+# Connected modules/tables: app.db.session (engine), leave_requests,
+#   regularizations, leave_20*, regularization_20*, profile_master.
 # ==============================================================================
 
+# Standard library and SQLAlchemy database engine imports
 import sqlite3
 import datetime
 from sqlalchemy import text
 from app.db.session import engine
 
+# Columns and SQL definitions required for manager/admin approval workflow tracking
 APPROVAL_COLUMNS = [
     ("overall_status", "VARCHAR(50) DEFAULT 'PENDING_MANAGER'"),
     ("manager_status", "VARCHAR(50) DEFAULT 'PENDING'"),
@@ -30,11 +31,17 @@ APPROVAL_COLUMNS = [
     ("approval_level", "INTEGER DEFAULT 1"),
 ]
 
+# Purpose: Add missing approval columns and backfill employee/manager/status fields across all approval tables.
+# Inputs: None (uses the configured SQLAlchemy engine).
+# Outputs: None (updates database schema and existing rows in place).
 def migrate_all_approval_tables():
+    # Determine database dialect to pick the right schema-inspection syntax
     is_sqlite = str(engine.url).startswith("sqlite")
     print(f"Running approval columns migration on {'SQLite' if is_sqlite else 'PostgreSQL'}...")
     
+    # Run schema additions and data backfill inside one transaction
     with engine.begin() as conn:
+        # Query all table names and filter to leave/regularization and year-sharded tables
         if is_sqlite:
             tables_res = conn.execute(text("SELECT name FROM sqlite_master WHERE type='table'")).fetchall()
             all_tables = [r[0] for r in tables_res]
@@ -49,8 +56,10 @@ def migrate_all_approval_tables():
 
         print(f"Target tables found: {target_tables}")
 
+        # Add any missing approval columns to each discovered table
         for tbl in target_tables:
             if is_sqlite:
+                # SQLite lacks ADD COLUMN IF NOT EXISTS, so check PRAGMA table_info first
                 col_res = conn.execute(text(f"PRAGMA table_info({tbl})")).fetchall()
                 col_names = {c[1] for c in col_res}
                 for col_name, col_type in APPROVAL_COLUMNS:
@@ -61,6 +70,7 @@ def migrate_all_approval_tables():
                         except Exception as e:
                             print(f"  ! Error adding {col_name} to {tbl}: {e}")
             else:
+                # PostgreSQL supports ADD COLUMN IF NOT EXISTS directly
                 for col_name, col_type in APPROVAL_COLUMNS:
                     try:
                         conn.execute(text(f"ALTER TABLE {tbl} ADD COLUMN IF NOT EXISTS {col_name} {col_type}"))
@@ -68,10 +78,10 @@ def migrate_all_approval_tables():
                     except Exception as e:
                         print(f"  ! Error adding {col_name} to {tbl}: {e}")
 
-        # Ensure employee_name, manager_id, manager_name are populated for existing rows
+        # Backfill missing employee/manager info, timestamps, and normalized statuses on existing rows
         for tbl in target_tables:
             try:
-                # Update employee names from profile_master if missing
+                # Populate missing employee_name from profile_master, falling back to emp_code
                 conn.execute(text(f"""
                     UPDATE {tbl}
                     SET employee_name = (
@@ -81,7 +91,7 @@ def migrate_all_approval_tables():
                     WHERE employee_name IS NULL OR employee_name = '';
                 """))
 
-                # Update manager_id and manager_name from profile_master if missing
+                # Populate missing manager_id and manager_name from profile_master
                 conn.execute(text(f"""
                     UPDATE {tbl}
                     SET manager_id = (
@@ -98,7 +108,7 @@ def migrate_all_approval_tables():
                     WHERE manager_name IS NULL OR manager_name = '';
                 """))
 
-                # Backfill submitted_at
+                # Default missing submitted_at timestamps to the current timestamp
                 try:
                     conn.execute(text(f"""
                         UPDATE {tbl}
@@ -108,8 +118,8 @@ def migrate_all_approval_tables():
                 except Exception:
                     pass
 
-                # Normalize statuses
-                # 1. Approved -> APPROVED
+                # Normalize legacy status strings into overall_status, manager_status, and admin_status
+                # Map approved/completed rows to APPROVED at all levels
                 conn.execute(text(f"""
                     UPDATE {tbl}
                     SET overall_status = 'APPROVED',
@@ -119,7 +129,7 @@ def migrate_all_approval_tables():
                       AND (overall_status IS NULL OR overall_status = 'PENDING_MANAGER');
                 """))
 
-                # 2. Rejected -> REJECTED
+                # Map any rejected status string to REJECTED
                 conn.execute(text(f"""
                     UPDATE {tbl}
                     SET overall_status = 'REJECTED'
@@ -127,7 +137,7 @@ def migrate_all_approval_tables():
                       AND (overall_status IS NULL OR overall_status = 'PENDING_MANAGER');
                 """))
 
-                # 3. Pending admin
+                # Map manager-approved rows waiting on admin to PENDING_ADMIN
                 conn.execute(text(f"""
                     UPDATE {tbl}
                     SET overall_status = 'PENDING_ADMIN',
@@ -137,7 +147,7 @@ def migrate_all_approval_tables():
                       AND (overall_status IS NULL OR overall_status = 'PENDING_MANAGER');
                 """))
 
-                # 4. Default pending manager
+                # Set remaining rows without overall_status to PENDING_MANAGER
                 conn.execute(text(f"""
                     UPDATE {tbl}
                     SET overall_status = 'PENDING_MANAGER',
@@ -150,5 +160,6 @@ def migrate_all_approval_tables():
 
     print("Approval columns migration complete.")
 
+# Allow running the migration directly from the command line
 if __name__ == "__main__":
     migrate_all_approval_tables()
