@@ -1,20 +1,38 @@
+# ==============================================================================
+# File: .github/workflows/eas-update.yml
+# Purpose: GitHub Actions CI workflow that automatically publishes an Expo EAS
+#          Over-The-Air (OTA) update whenever mobile app code changes on main.
+# Connects to: mobile-app/package-lock.json, mobile-app/eas.json, and Expo EAS
+#              (authenticated via the EXPO_TOKEN GitHub Actions secret).
+# ==============================================================================
+
+# Workflow display name shown in the GitHub Actions UI
 name: EAS In-App OTA Update
 
+# Trigger conditions for starting this workflow
 on:
+  # Run only on pushes to the main branch that modify files inside mobile-app/
   push:
     branches:
       - main
     paths:
       - 'mobile-app/**'
 
+# CI jobs executed when the trigger matches
 jobs:
+  # Publishes the OTA JS bundle update to existing mobile app builds
   update:
+    # Job display name in GitHub Actions
     name: Publish In-App Update to Mobile Users
+    # Runs on a hosted Ubuntu Linux runner
     runs-on: ubuntu-latest
+    # Sequential steps performed inside the Ubuntu runner
     steps:
+      # Clone this repository onto the runner so it can access mobile-app/
       - name: 🏗 Checkout repository
         uses: actions/checkout@v4
 
+      # Install Node.js 20 and cache npm downloads keyed to mobile-app/package-lock.json
       - name: 🟢 Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -22,16 +40,19 @@ jobs:
           cache: npm
           cache-dependency-path: mobile-app/package-lock.json
 
+      # Install Expo CLI and EAS CLI and log in using the EXPO_TOKEN repository secret
       - name: 📦 Setup Expo and EAS
         uses: expo/expo-github-action@v8
         with:
           eas-version: latest
           token: ${{ secrets.EXPO_TOKEN }}
 
+      # Perform a clean, reproducible dependency install inside mobile-app/
       - name: 📥 Install dependencies
         working-directory: mobile-app
         run: npm ci --legacy-peer-deps
 
+      # Bundle and publish the updated React Native JS assets to Expo EAS without prompts
       - name: 🚀 Publish EAS In-App OTA Update
         working-directory: mobile-app
         run: eas update --auto --non-interactive
