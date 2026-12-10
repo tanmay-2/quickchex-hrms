@@ -1,18 +1,15 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - MANAGERTABLE.JSX
-// Path: Frontend/hrms-frontend/src/manager-portal/components/ManagerTable.jsx
-// Purpose: Reusable UI component 'ManagerTable' rendering structured interface controls and visual layouts.
-// UI Components:
-//   • <ManagerTable />
-// Key Functions & Handlers:
-//   • handleSort()
-//   • handleExportCSVInternal()
-// ==============================================================================
+// Purpose: Reusable data table for the Manager Portal supporting search, category filtering, sorting, CSV export, pagination, and mobile cards.
+// Connected files: ./ManagerSelect.jsx, Manager Portal pages (reports, approvals, attendance).
+
+// React hooks, Lucide icons, and custom filter select component.
 
 import React, { useState, useMemo } from "react";
 import { Search, ChevronLeft, ChevronRight, ArrowUpDown, Download, X } from "lucide-react";
 import { ManagerSelect } from "./ManagerSelect";
 
+// Purpose: Render responsive searchable/sortable table (desktop) and optional mobile card view with pagination and CSV export.
+// Inputs: { columns, data, searchable, searchPlaceholder, searchKeys, filterOptions, filterKey, actions, pageSize, emptyMessage, renderMobileCard, loading, renderSkeleton, skeletonCount, onExportCSV }.
+// Outputs: Responsive table/card wrapper JSX.
 export const ManagerTable = ({
   columns = [],
   data = [],
@@ -78,6 +75,7 @@ export const ManagerTable = ({
     return filteredData.slice(start, start + pageSize);
   }, [filteredData, currentPage, pageSize]);
 
+  // Toggle column sort direction (asc <-> desc) for a clicked column key.
   const handleSort = (key) => {
     setSortConfig((prev) => ({
       key,
@@ -85,6 +83,7 @@ export const ManagerTable = ({
     }));
   };
 
+  // Delegate CSV export to custom callback or serialize filteredData directly to a downloadable CSV file.
   const handleExportCSVInternal = () => {
     if (onExportCSV) {
       onExportCSV(filteredData);
