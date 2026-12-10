@@ -1,6 +1,6 @@
 # Code Documentation Progress Tracker
 
-Branch: `add-comments` | Total scanned: 1164 | TODO: 459 | DONE: 54 | SKIPPED: 651
+Branch: `add-comments` | Total scanned: 1164 | TODO: 429 | DONE: 80 | SKIPPED: 655
 
 | Status | File | Notes |
 |---|---|---|
@@ -94,41 +94,41 @@ Branch: `add-comments` | Total scanned: 1164 | TODO: 459 | DONE: 54 | SKIPPED: 6
 | DONE | Attendance-portal/backend/app/api/v1/__init__.py | Documented app.api.v1 package role; py_compile and token parity passed |
 | DONE | Attendance-portal/backend/app/api/v1/api.py | Enhanced file header connecting api_router to main.py and all 22 endpoint routers; py_compile and token parity passed |
 | DONE | Attendance-portal/backend/app/api/v1/endpoints/add_emp_api.py | Added simple-English file, schema, role check, serialization, and payroll sync comments; py_compile and token parity (487 tokens) passed |
-| TODO | Attendance-portal/backend/app/api/v1/endpoints/admin_api.py |  |
-| TODO | Attendance-portal/backend/app/api/v1/endpoints/attendance_api.py |  |
+| DONE | Attendance-portal/backend/app/api/v1/endpoints/admin_api.py | Added file header, function/route purpose comments, and block explanations across admin dashboard, department, payroll, leave, attendance calendar, and DB maintenance endpoints (Note: pre-existing undefined `logger` in vacuum/stats routes and `HD`/`H` badge code mismatch left untouched); py_compile and token parity (15821 tokens) passed |
+| DONE | Attendance-portal/backend/app/api/v1/endpoints/attendance_api.py | Added file header, helper/route purpose comments, and block explanations across punch, attendance query, monthly summary, regularization, Teams/AI Cogni alert, and audit log endpoints; py_compile and token parity (15407 tokens) passed |
 | DONE | Attendance-portal/backend/app/api/v1/endpoints/attendance_task.py | Added simple-English file, table resolution, week-off, daily/manual absent check comments; py_compile and token parity (573 tokens) passed |
 | DONE | Attendance-portal/backend/app/api/v1/endpoints/auth.py | Added simple-English file, password update, identity check, login/OTP/SSO, and token-exchange comments; py_compile and token parity (1199 tokens) passed |
 | DONE | Attendance-portal/backend/app/api/v1/endpoints/calendar_api.py | Added simple-English file, status/date helper, schema, and organization calendar CRUD comments; py_compile and token parity (1507 tokens) passed |
 | DONE | Attendance-portal/backend/app/api/v1/endpoints/chatbot_api.py | Replaced noisy boilerplate with simple-English guardrail, RAG, DB helper, multilingual router, and action comments; py_compile and token parity (7845 tokens) passed |
 | DONE | Attendance-portal/backend/app/api/v1/endpoints/compoff_api.py | Added simple-English file, table migration, serializer, date parser, and comp-off workflow comments; py_compile and token parity (1549 tokens) passed |
-| TODO | Attendance-portal/backend/app/api/v1/endpoints/contract_api.py |  |
-| TODO | Attendance-portal/backend/app/api/v1/endpoints/document_api.py |  |
-| TODO | Attendance-portal/backend/app/api/v1/endpoints/employee_api.py |  |
-| TODO | Attendance-portal/backend/app/api/v1/endpoints/hierarchy.py |  |
-| TODO | Attendance-portal/backend/app/api/v1/endpoints/leave_api.py |  |
-| TODO | Attendance-portal/backend/app/api/v1/endpoints/location.py |  |
-| TODO | Attendance-portal/backend/app/api/v1/endpoints/manager_api.py |  |
-| TODO | Attendance-portal/backend/app/api/v1/endpoints/monthly_routes.py |  |
-| TODO | Attendance-portal/backend/app/api/v1/endpoints/notification.py |  |
-| TODO | Attendance-portal/backend/app/api/v1/endpoints/otp_routes.py |  |
-| TODO | Attendance-portal/backend/app/api/v1/endpoints/payroll_api.py |  |
-| TODO | Attendance-portal/backend/app/api/v1/endpoints/policy_api.py |  |
-| TODO | Attendance-portal/backend/app/api/v1/endpoints/profile_api.py |  |
-| TODO | Attendance-portal/backend/app/api/v1/endpoints/regularization.py |  |
-| TODO | Attendance-portal/backend/app/api/v1/endpoints/regularization_api.py |  |
-| TODO | Attendance-portal/backend/app/api/v1/endpoints/resignation_api.py |  |
-| TODO | Attendance-portal/backend/app/api/v1/endpoints/tasks.py |  |
-| TODO | Attendance-portal/backend/app/api/v1/endpoints/tickets_api.py |  |
-| TODO | Attendance-portal/backend/app/api/v1/endpoints/users.py |  |
-| TODO | Attendance-portal/backend/app/api/v1/endpoints/work_location_api.py |  |
-| TODO | Attendance-portal/backend/app/assets/fonts/Poppins-Bold.ttf |  |
-| TODO | Attendance-portal/backend/app/assets/fonts/Poppins-Medium.ttf |  |
-| TODO | Attendance-portal/backend/app/assets/fonts/Poppins-Regular.ttf |  |
-| TODO | Attendance-portal/backend/app/assets/fonts/Poppins-SemiBold.ttf |  |
-| TODO | Attendance-portal/backend/app/core/config.py |  |
-| TODO | Attendance-portal/backend/app/core/constants.py |  |
-| TODO | Attendance-portal/backend/app/core/dependencies.py |  |
-| TODO | Attendance-portal/backend/app/core/exceptions.py |  |
+| DONE | Attendance-portal/backend/app/api/v1/endpoints/contract_api.py | Replaced noisy boilerplate with clear contract management header, schema/route comments, and DB query explanations; py_compile and token parity (1846 tokens) passed |
+| DONE | Attendance-portal/backend/app/api/v1/endpoints/document_api.py | Replaced noisy boilerplate with document upload/download header, role/path checks, and storage comments; py_compile and token parity (1871 tokens) passed |
+| DONE | Attendance-portal/backend/app/api/v1/endpoints/employee_api.py | Added clear module header and employee listing route/DB helper comments; py_compile and token parity (79 tokens) passed |
+| DONE | Attendance-portal/backend/app/api/v1/endpoints/hierarchy.py | Added clear module header and org hierarchy route comments; py_compile and token parity (98 tokens) passed |
+| DONE | Attendance-portal/backend/app/api/v1/endpoints/leave_api.py | Replaced noisy boilerplate with leave workflow header, approval guard, and balance comments; py_compile and token parity (869 tokens) passed |
+| DONE | Attendance-portal/backend/app/api/v1/endpoints/location.py | Added clear module header and live location tracking route/query comments; py_compile and token parity (171 tokens) passed |
+| DONE | Attendance-portal/backend/app/api/v1/endpoints/manager_api.py | Added manager portal header, team attendance/leave/task/regularization comments; py_compile and token parity (8500 tokens) passed |
+| DONE | Attendance-portal/backend/app/api/v1/endpoints/monthly_routes.py | Added monthly attendance sheet routes and summary query comments; py_compile and token parity (260 tokens) passed |
+| DONE | Attendance-portal/backend/app/api/v1/endpoints/notification.py | Added notification inbox, read-state, and broadcast alert comments; py_compile and token parity (3136 tokens) passed |
+| DONE | Attendance-portal/backend/app/api/v1/endpoints/otp_routes.py | Added OTP generation/verification endpoint and expiry check comments; py_compile and token parity (270 tokens) passed |
+| DONE | Attendance-portal/backend/app/api/v1/endpoints/payroll_api.py | Added payroll run, salary calculation, payslip generation, and disbursement comments; py_compile and token parity (4178 tokens) passed |
+| DONE | Attendance-portal/backend/app/api/v1/endpoints/policy_api.py | Added company policy upload, listing, acknowledgment, and version metadata comments; py_compile and token parity (1752 tokens) passed |
+| DONE | Attendance-portal/backend/app/api/v1/endpoints/profile_api.py | Added employee profile, onboarding, bank/ID details, and self/admin update comments; py_compile and token parity (3211 tokens) passed |
+| DONE | Attendance-portal/backend/app/api/v1/endpoints/regularization.py | Documented inactive/commented-out legacy regularization route file without altering code; py_compile and token parity (1 token) passed |
+| DONE | Attendance-portal/backend/app/api/v1/endpoints/regularization_api.py | Added attendance regularization request, manager approval, and monthly table sync comments; py_compile and token parity (1808 tokens) passed |
+| DONE | Attendance-portal/backend/app/api/v1/endpoints/resignation_api.py | Added resignation submission, notice period, exit clearance, and approval comments; py_compile and token parity (1891 tokens) passed |
+| DONE | Attendance-portal/backend/app/api/v1/endpoints/tasks.py | Added daily task submission and retrieval endpoint comments; py_compile and token parity (363 tokens) passed |
+| DONE | Attendance-portal/backend/app/api/v1/endpoints/tickets_api.py | Added helpdesk ticket CRUD, attachment upload/download, and status workflow comments; py_compile and token parity (1874 tokens) passed |
+| DONE | Attendance-portal/backend/app/api/v1/endpoints/users.py | Added user lookup and account management endpoint comments; py_compile and token parity (213 tokens) passed |
+| DONE | Attendance-portal/backend/app/api/v1/endpoints/work_location_api.py | Added client site/work location assignment, geofence, and bulk roster comments; py_compile and token parity (2889 tokens) passed |
+| SKIPPED | Attendance-portal/backend/app/assets/fonts/Poppins-Bold.ttf | binary font file |
+| SKIPPED | Attendance-portal/backend/app/assets/fonts/Poppins-Medium.ttf | binary font file |
+| SKIPPED | Attendance-portal/backend/app/assets/fonts/Poppins-Regular.ttf | binary font file |
+| SKIPPED | Attendance-portal/backend/app/assets/fonts/Poppins-SemiBold.ttf | binary font file |
+| DONE | Attendance-portal/backend/app/core/config.py | Added settings class, env var mapping, and app connection comments; py_compile and token parity (153 tokens) passed |
+| DONE | Attendance-portal/backend/app/core/constants.py | Added shared backend constant definitions comments; py_compile and token parity (13 tokens) passed |
+| DONE | Attendance-portal/backend/app/core/dependencies.py | Added FastAPI auth/user resolution dependencies and header/JWT helper comments; py_compile and token parity (665 tokens) passed |
+| DONE | Attendance-portal/backend/app/core/exceptions.py | Added custom exception classes and global FastAPI error handler comments; py_compile and token parity (959 tokens) passed |
 | TODO | Attendance-portal/backend/app/core/role_checker.py |  |
 | TODO | Attendance-portal/backend/app/core/security.py |  |
 | TODO | Attendance-portal/backend/app/core/storage.py |  |
