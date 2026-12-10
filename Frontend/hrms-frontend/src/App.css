@@ -1,8 +1,7 @@
-/* =========================================================
-   HRMS GLOBAL UTILITY & RESPONSIVE DESIGN STYLES
-   ========================================================= */
+/* Purpose: Global HRMS layout utility classes and responsive breakpoints shared across admin, employee, and modal views.
+   Connected modules: App.jsx, dashboard tables, stat summary grids, modal/drawer overlays, and AdminAttendanceRecords. */
 
-/* Responsive Card */
+/* Base container card for dashboard panels and sections */
 .hrms-card {
   background: var(--surface, #ffffff);
   border: 1px solid var(--border-color, #e2e8f0);
@@ -12,6 +11,7 @@
   transition: box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
+/* Tighten card padding and border radius on narrow mobile screens */
 @media (max-width: 640px) {
   .hrms-card {
     padding: 12px 14px;
@@ -19,7 +19,7 @@
   }
 }
 
-/* Stat Cards: 2 Columns on Mobile, 4 on Desktop */
+/* Responsive KPI stats grid: 4 columns on desktop, scaling down to 2 and 1 column on smaller screens */
 .hrms-stats-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -27,6 +27,7 @@
   margin-bottom: 18px;
 }
 
+/* Tablet breakpoint: switch stats grid to 2 columns */
 @media (max-width: 1024px) {
   .hrms-stats-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -34,6 +35,7 @@
   }
 }
 
+/* Mobile breakpoint: keep 2 columns with tighter spacing */
 @media (max-width: 640px) {
   .hrms-stats-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -41,6 +43,7 @@
   }
 }
 
+/* Extra-small screens: stack stat cards into a single column */
 @media (max-width: 360px) {
   .hrms-stats-grid {
     grid-template-columns: 1fr;
@@ -48,7 +51,7 @@
   }
 }
 
-/* Compact Responsive Stat Card */
+/* Individual KPI stat card with leading icon and text stack */
 .hrms-stat-card {
   background: var(--surface, #ffffff);
   border: 1px solid var(--border-color, #e2e8f0);
@@ -61,6 +64,7 @@
   min-height: 72px;
 }
 
+/* Square icon badge inside a stat card */
 .hrms-stat-icon {
   width: 38px;
   height: 38px;
@@ -73,12 +77,14 @@
   color: var(--primary, #7c3aed);
 }
 
+/* Text wrapper allowing ellipsis truncation inside flex layout */
 .hrms-stat-content {
   display: flex;
   flex-direction: column;
   min-width: 0;
 }
 
+/* Uppercase truncated label for stat card metric */
 .hrms-stat-label {
   font-size: 11px;
   font-weight: 600;
@@ -90,6 +96,7 @@
   text-overflow: ellipsis;
 }
 
+/* Primary numeric/metric value display inside stat card */
 .hrms-stat-value {
   font-size: 18px;
   font-weight: 700;
@@ -97,12 +104,13 @@
   line-height: 1.2;
 }
 
-/* Responsive Table / Card Switcher */
+/* Desktop-first table wrapper hidden below the 768px breakpoint */
 .hrms-desktop-table {
   display: block;
   width: 100%;
 }
 
+/* Mobile card list container shown only below 768px */
 .hrms-mobile-cards {
   display: none;
   flex-direction: column;
@@ -110,6 +118,7 @@
   width: 100%;
 }
 
+/* Swap desktop data tables for stacked mobile cards on tablets and phones */
 @media (max-width: 768px) {
   .hrms-desktop-table {
     display: none !important;
@@ -119,7 +128,7 @@
   }
 }
 
-/* Responsive Table Card Item for Mobile */
+/* Single record card rendered in mobile list views */
 .hrms-mobile-card {
   background: var(--surface, #ffffff);
   border: 1px solid var(--border-color, #e2e8f0);
@@ -131,6 +140,7 @@
   gap: 10px;
 }
 
+/* Top row of mobile card holding title/name and status badge */
 .hrms-mobile-card-header {
   display: flex;
   align-items: center;
@@ -140,12 +150,14 @@
   border-bottom: 1px solid var(--border-color, #f1f5f9);
 }
 
+/* Two-column key-value grid inside each mobile card */
 .hrms-mobile-card-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 8px 12px;
 }
 
+/* Label/value pair inside mobile card grid */
 .hrms-mobile-field {
   display: flex;
   flex-direction: column;
@@ -153,6 +165,7 @@
   min-width: 0;
 }
 
+/* Small uppercase field label inside mobile card */
 .hrms-mobile-label {
   font-size: 10px;
   font-weight: 600;
@@ -161,6 +174,7 @@
   color: var(--text-muted, #64748b);
 }
 
+/* Single-line truncated field value inside mobile card */
 .hrms-mobile-val {
   font-size: 12px;
   font-weight: 500;
@@ -170,7 +184,7 @@
   text-overflow: ellipsis;
 }
 
-/* Modal and Drawer Safeguards */
+/* Full-viewport backdrop overlay shared by modals and slide-over drawers */
 .modal-backdrop,
 .drawer-backdrop {
   position: fixed;
@@ -185,6 +199,7 @@
   overflow-y: auto;
 }
 
+/* Anchor modals and drawers toward the bottom on mobile viewports */
 @media (max-width: 640px) {
   .modal-backdrop,
   .drawer-backdrop {
@@ -193,11 +208,12 @@
   }
 }
 
-/* Admin Attendance Mobile Cards */
+/* Admin attendance mobile card list (hidden on desktop, enabled at <=768px) */
 .admin-att-mobile-cards {
   display: none;
 }
 
+/* Mobile layout rules and nested card styles for admin attendance records */
 @media (max-width: 768px) {
   .admin-att-mobile-cards {
     display: flex !important;
@@ -205,6 +221,7 @@
     gap: 12px;
     margin-top: 10px;
   }
+  /* Card container for an individual attendance record on mobile */
   .admin-att-rec-card {
     background: var(--surface, #ffffff);
     border: 1px solid var(--border-color, #e2e8f0);
@@ -215,6 +232,7 @@
     flex-direction: column;
     gap: 10px;
   }
+  /* Header row displaying employee name/date and status */
   .admin-att-rec-header {
     display: flex;
     align-items: center;
@@ -223,11 +241,13 @@
     padding-bottom: 8px;
     border-bottom: 1px solid var(--border-color, #f1f5f9);
   }
+  /* Two-column detail grid inside an admin attendance mobile card */
   .admin-att-rec-body {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 8px 12px;
   }
+  /* Field stack and typography for mobile attendance card cells */
   .admin-att-field {
     display: flex;
     flex-direction: column;
