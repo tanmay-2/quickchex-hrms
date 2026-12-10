@@ -1,9 +1,8 @@
-/* =========================================================
-   LEAVE APPLICATION — page styles
-   Same purple theme as Leave Balances (white header text),
-   content structure matches the reference: tabs, table with
-   approve/reject actions, load more, footer, help button.
-   ========================================================= */
+/*
+ * File: Frontend/hrms-frontend/src/pages/Admin/Leaveapplication.css
+ * Purpose: Scoped styles for the admin Leaveapplication page (.la-page), including tabs, action buttons, and table.
+ * Connected files: Leaveapplication.jsx.
+ */
 
 .la-page {
   display: flex;
