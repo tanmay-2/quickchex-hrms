@@ -1,6 +1,6 @@
 # Code Documentation Progress Tracker
 
-Branch: `add-comments` | Total scanned: 1164 | TODO: 465 | DONE: 48 | SKIPPED: 651
+Branch: `add-comments` | Total scanned: 1164 | TODO: 459 | DONE: 54 | SKIPPED: 651
 
 | Status | File | Notes |
 |---|---|---|
@@ -93,14 +93,14 @@ Branch: `add-comments` | Total scanned: 1164 | TODO: 465 | DONE: 48 | SKIPPED: 6
 | DONE | Attendance-portal/backend/app/api/__init__.py | Documented app.api package role; py_compile and token parity passed |
 | DONE | Attendance-portal/backend/app/api/v1/__init__.py | Documented app.api.v1 package role; py_compile and token parity passed |
 | DONE | Attendance-portal/backend/app/api/v1/api.py | Enhanced file header connecting api_router to main.py and all 22 endpoint routers; py_compile and token parity passed |
-| TODO | Attendance-portal/backend/app/api/v1/endpoints/add_emp_api.py |  |
+| DONE | Attendance-portal/backend/app/api/v1/endpoints/add_emp_api.py | Added simple-English file, schema, role check, serialization, and payroll sync comments; py_compile and token parity (487 tokens) passed |
 | TODO | Attendance-portal/backend/app/api/v1/endpoints/admin_api.py |  |
 | TODO | Attendance-portal/backend/app/api/v1/endpoints/attendance_api.py |  |
-| TODO | Attendance-portal/backend/app/api/v1/endpoints/attendance_task.py |  |
-| TODO | Attendance-portal/backend/app/api/v1/endpoints/auth.py |  |
-| TODO | Attendance-portal/backend/app/api/v1/endpoints/calendar_api.py |  |
-| TODO | Attendance-portal/backend/app/api/v1/endpoints/chatbot_api.py |  |
-| TODO | Attendance-portal/backend/app/api/v1/endpoints/compoff_api.py |  |
+| DONE | Attendance-portal/backend/app/api/v1/endpoints/attendance_task.py | Added simple-English file, table resolution, week-off, daily/manual absent check comments; py_compile and token parity (573 tokens) passed |
+| DONE | Attendance-portal/backend/app/api/v1/endpoints/auth.py | Added simple-English file, password update, identity check, login/OTP/SSO, and token-exchange comments; py_compile and token parity (1199 tokens) passed |
+| DONE | Attendance-portal/backend/app/api/v1/endpoints/calendar_api.py | Added simple-English file, status/date helper, schema, and organization calendar CRUD comments; py_compile and token parity (1507 tokens) passed |
+| DONE | Attendance-portal/backend/app/api/v1/endpoints/chatbot_api.py | Replaced noisy boilerplate with simple-English guardrail, RAG, DB helper, multilingual router, and action comments; py_compile and token parity (7845 tokens) passed |
+| DONE | Attendance-portal/backend/app/api/v1/endpoints/compoff_api.py | Added simple-English file, table migration, serializer, date parser, and comp-off workflow comments; py_compile and token parity (1549 tokens) passed |
 | TODO | Attendance-portal/backend/app/api/v1/endpoints/contract_api.py |  |
 | TODO | Attendance-portal/backend/app/api/v1/endpoints/document_api.py |  |
 | TODO | Attendance-portal/backend/app/api/v1/endpoints/employee_api.py |  |
