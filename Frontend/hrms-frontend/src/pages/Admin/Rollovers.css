@@ -1,8 +1,8 @@
-/* ==========================================================================
-   ROLLOVERS — RESPONSIVE UNIFIED ROLLOVER DASHBOARD
-   Scoped to .rollovers-page with seamless mobile adaptation (320px - 430px),
-   tablet (768px), and desktop (1024px - 1440px).
-   ========================================================================== */
+/*
+ * File: Frontend/hrms-frontend/src/pages/Admin/Rollovers.css
+ * Purpose: Scoped styles for the admin Rollovers page (.rollovers-page).
+ * Connected files: Rollovers.jsx.
+ */
 
 /* Outer container padding and safe bottom spacing */
 .dash-shell:has(.rollovers-page) .dash-inner,
