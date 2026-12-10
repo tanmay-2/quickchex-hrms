@@ -1,6 +1,6 @@
 # Code Documentation Progress Tracker
 
-Branch: `add-comments` | Total scanned: 1164 | TODO: 188 | DONE: 320 | SKIPPED: 656
+Branch: `add-comments` | Total scanned: 1164 | TODO: 180 | DONE: 328 | SKIPPED: 656
 
 | Status | File | Notes |
 |---|---|---|
@@ -960,14 +960,14 @@ Branch: `add-comments` | Total scanned: 1164 | TODO: 188 | DONE: 320 | SKIPPED: 
 | DONE | Frontend/hrms-frontend/src/pages/Admin/FaqPage.css |  |
 | DONE | Frontend/hrms-frontend/src/pages/Admin/FaqPage.jsx |  |
 | DONE | Frontend/hrms-frontend/src/pages/Admin/GeoLocationMaster.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/GeoLocationMaster.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/Investments.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/Investments.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/LeaveBalances.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/LeaveBalances.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/LeaveManagementSettings.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/LeaveManagementSettings.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/Leaveapplication.css |  |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/GeoLocationMaster.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/Investments.css |  |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/Investments.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/LeaveBalances.css |  |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/LeaveBalances.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/LeaveManagementSettings.css |  |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/LeaveManagementSettings.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/Leaveapplication.css |  |
 | TODO | Frontend/hrms-frontend/src/pages/Admin/Leaveapplication.jsx |  |
 | TODO | Frontend/hrms-frontend/src/pages/Admin/OrganizationTree.css |  |
 | TODO | Frontend/hrms-frontend/src/pages/Admin/OrganizationTree.jsx |  |

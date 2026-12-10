@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - GEOLOCATIONMASTER.JSX
-// Path: Frontend/hrms-frontend/src/pages/Admin/GeoLocationMaster.jsx
-// Purpose: Web portal page component managing 'GeoLocationMaster' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/Admin/GeoLocationMaster.jsx
+ * Purpose: Admin page for configuring geofenced client/office locations, coordinates, and punch-in radius rules.
+ * Connected files: GeoLocationMaster.css, Dashboard.jsx, Sidebar.jsx, config/api.js.
+ */
 // UI Components:
 //   • <SEED_LOCATIONS />
 //   • <EMPTY_FORM />
