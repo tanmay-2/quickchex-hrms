@@ -1,7 +1,8 @@
-/* ==========================================================================
-   AdminManagersList.css — LA ESFERA Premium Managers & Teams Module
-   Professional Responsive Cards & Directory System
-   ========================================================================== */
+/*
+ * File: Frontend/hrms-frontend/src/pages/Admin/AdminManagersList.css
+ * Purpose: Styles the Admin Managers & Teams directory, KPI strip, filters toolbar, manager cards grid, table view, and responsive layouts.
+ * Connected files: Frontend/hrms-frontend/src/pages/Admin/AdminManagersList.jsx.
+ */
 
 :root {
   --mgr-purple: #7c3aed;
