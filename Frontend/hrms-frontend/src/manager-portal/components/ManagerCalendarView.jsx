@@ -1,23 +1,6 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - MANAGERCALENDARVIEW.JSX
-// Path: Frontend/hrms-frontend/src/manager-portal/components/ManagerCalendarView.jsx
-// Purpose: Reusable UI component 'ManagerCalendarView' rendering structured interface controls and visual layouts.
-// UI Components:
-//   • <MONTH_NAMES />
-//   • <SHORT_MONTH_NAMES />
-//   • <WEEKDAY_NAMES />
-//   • <DAYS_OF_WEEK />
-//   • <BASELINE_HOLIDAYS />
-//   • <ManagerCalendarView />
-// Key Functions & Handlers:
-//   • handlePrevMonth()
-//   • handleNextMonth()
-//   • handleToday()
-//   • getCellIndicators()
-//   • handleCellClick()
-//   • getInitials()
-//   • toIsoDate()
-// ==============================================================================
+// File: Frontend/hrms-frontend/src/manager-portal/components/ManagerCalendarView.jsx
+// Purpose: Interactive month calendar grid with day indicators, holiday/leave schedule side panel, and mobile/desktop event detail modal.
+// Connected files: ../pages/schedule/TeamCalendar.css, TeamCalendar.jsx
 
 import React, { useState, useMemo, useRef } from "react";
 import { useNavigate } from "react-router-dom";
@@ -37,6 +20,7 @@ import {
 } from "lucide-react";
 import "../pages/schedule/TeamCalendar.css";
 
+// Calendar display label lookup arrays (Monday-first grid headers).
 const MONTH_NAMES = [
   "January", "February", "March", "April", "May", "June",
   "July", "August", "September", "October", "November", "December"
@@ -53,7 +37,9 @@ const WEEKDAY_NAMES = [
 
 const DAYS_OF_WEEK = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
-/** Helper to generate employee initials dynamically */
+// Purpose: Build two-letter uppercase initials for an employee avatar.
+// Inputs: name (string).
+// Outputs: 2-character initials string (defaults to "EM").
 function getInitials(name) {
   if (!name || typeof name !== "string") return "EM";
   const parts = name.trim().split(/\s+/).filter(Boolean);
@@ -63,13 +49,16 @@ function getInitials(name) {
   return parts[0].slice(0, 2).toUpperCase();
 }
 
-/** Helper to format ISO date string to YYYY-MM-DD */
+// Purpose: Convert a 0-indexed year, month, and day into YYYY-MM-DD format.
+// Inputs: year (number), month (0-based number), day (number).
+// Outputs: ISO date string.
 function toIsoDate(year, month, day) {
   const m = String(month + 1).padStart(2, "0");
   const d = String(day).padStart(2, "0");
   return `${year}-${m}-${d}`;
 }
 
+// Built-in baseline public holiday calendar so holiday dots always populate even if backend data omits them.
 const BASELINE_HOLIDAYS = [
   // 2026 Schedule
   { id: 1, name: "Republic Day", date: "26 Jan 2026", isoDate: "2026-01-26", day: "Monday", type: "National" },
@@ -97,6 +86,9 @@ const BASELINE_HOLIDAYS = [
   { id: 112, name: "Christmas", date: "25 Dec 2027", isoDate: "2027-12-25", day: "Saturday", type: "Gazetted" },
 ];
 
+// Purpose: Render a 42-cell calendar grid paired with a selected-day schedule panel and event details modal.
+// Inputs: events, holidays, leaves, shifts arrays, optional onSelectDate callback, and optional initialDate.
+// Outputs: Responsive calendar and schedule JSX layout.
 export const ManagerCalendarView = ({
   events = [],
   holidays = [],
@@ -144,7 +136,9 @@ export const ManagerCalendarView = ({
   const isCurrentMonthActual =
     systemToday.getFullYear() === year && systemToday.getMonth() === month;
 
-  // Month Navigation Handlers
+  // Purpose: Step back one month and clamp selectedDate to the shorter month's length.
+  // Inputs: none (updates React state).
+  // Outputs: updates currentDate and selectedDate.
   const handlePrevMonth = () => {
     setCurrentDate((prev) => {
       const prevDate = new Date(prev.getFullYear(), prev.getMonth() - 1, 1);
@@ -154,6 +148,9 @@ export const ManagerCalendarView = ({
     });
   };
 
+  // Purpose: Advance forward one month and clamp selectedDate to the new month's day count.
+  // Inputs: none (updates React state).
+  // Outputs: updates currentDate and selectedDate.
   const handleNextMonth = () => {
     setCurrentDate((prev) => {
       const nextDate = new Date(prev.getFullYear(), prev.getMonth() + 1, 1);
@@ -163,6 +160,9 @@ export const ManagerCalendarView = ({
     });
   };
 
+  // Purpose: Jump calendar focus back to the current month and today's date.
+  // Inputs: none.
+  // Outputs: resets month/day state and invokes onSelectDate if provided.
   const handleToday = () => {
     const now = new Date();
     setCurrentDate(new Date(now.getFullYear(), now.getMonth(), 1));
@@ -323,7 +323,9 @@ export const ManagerCalendarView = ({
     return map;
   }, [holidays, leaves, year, month]);
 
-  // Compute indicators (colored dots) for a cell
+  // Purpose: Derive unique CSS dot class names (holiday, leave, half-day, shift, present, off) for a calendar cell.
+  // Inputs: cell object with iso date, weekend flag, year, month, dayNum.
+  // Outputs: Deduplicated array of indicator CSS modifier classes.
   const getCellIndicators = (cell) => {
     const list = eventsByDate[cell.iso] || [];
     const dots = [];
@@ -477,7 +479,9 @@ export const ManagerCalendarView = ({
     return items;
   }, [eventsByDate, selectedDateIso, year, month, selectedDate]);
 
-  // Click handler for day cells
+  // Purpose: Select a day cell, switching months when an adjacent muted cell is clicked and scrolling on mobile.
+  // Inputs: cell object from gridCells.
+  // Outputs: updates selectedDate, navigates month if needed, and scrolls schedule into view on small screens.
   const handleCellClick = (cell) => {
     if (cell.isCurrentMonth) {
       setSelectedDate(cell.dayNum);
