@@ -1,7 +1,8 @@
-/* ==========================================================================
-   ATTENDANCE RECORDS MATRIX CSS — OPTION B FAITHFUL IMPLEMENTATION
-   Matches Option B (Employee Attendance Cards) on Mobile & Protects Desktop
-   ========================================================================== */
+/*
+ * File: Frontend/hrms-frontend/src/manager-portal/pages/attendance/AttendanceRecords.css
+ * Purpose: Responsive matrix table (desktop), swipeable card-track browser (mobile), day legend, and full-month modal styles.
+ * Connected files: AttendanceRecords.jsx, AttendancePages.css
+ */
 
 .mp-attendance-records {
   display: flex;
@@ -361,6 +362,7 @@
   box-shadow: 2px 0 6px rgba(0, 0, 0, 0.04);
 }
 
+/* Sticky Employee Column Cells and Hover Highlights */
 .mp-records-table tbody tr {
   transition: background 120ms ease;
 }
