@@ -1,24 +1,6 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - ATTENDANCERECORDS.JSX
-// Path: Frontend/hrms-frontend/src/manager-portal/pages/attendance/AttendanceRecords.jsx
-// Purpose: Web portal page component managing 'AttendanceRecords' views, user interactions, and state.
-// UI Components:
-//   • <MONTH_OPTIONS />
-//   • <DEFAULT_OPTION_INDEX />
-//   • <BADGE_CONFIG />
-//   • <CellPopover />
-//   • <FullMonthModal />
-//   • <AttendanceRecords />
-//   • <PAGE_SIZE />
-// Key Functions & Handlers:
-//   • getInitials()
-//   • generateMonthOptions()
-//   • getBadgeCfg()
-//   • resolveBadge()
-//   • onSync()
-//   • handleExport()
-//   • handleNavigateTeam()
-// ==============================================================================
+// File: Frontend/hrms-frontend/src/manager-portal/pages/attendance/AttendanceRecords.jsx
+// Purpose: Monthly team attendance matrix table (desktop) and card-track browser (mobile) with CSV export, cell details modal, and full-month view.
+// Connected files: ManagerSelect, managerToast, managerApiService.js, AttendancePages.css, AttendanceRecords.css
 
 import React, { useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
@@ -40,7 +22,9 @@ import { getAttendanceMatrix } from "../../services/managerApiService";
 import "./AttendancePages.css";
 import "./AttendanceRecords.css";
 
-/* ─── Initials Avatar Helper ─────────────────────────────────────────────── */
+// Purpose: Extract two-letter uppercase initials for employee avatar badges.
+// Inputs: name (string).
+// Outputs: 2-character initials string or "??".
 const getInitials = (name) => {
   if (!name || typeof name !== "string") return "??";
   const parts = name.trim().split(/\s+/).filter(Boolean);
@@ -50,7 +34,9 @@ const getInitials = (name) => {
   return parts[0].slice(0, 2).toUpperCase();
 };
 
-/* ─── Month helpers ──────────────────────────────────────────────────────── */
+// Purpose: Build selectable month options spanning 8 months back through 3 months ahead.
+// Inputs: none.
+// Outputs: Array of { label, month, year } objects.
 const generateMonthOptions = () => {
   const options = [];
   const now = new Date();
@@ -75,7 +61,7 @@ const DEFAULT_OPTION_INDEX = Math.max(
   )
 );
 
-/* ─── Badge Config & Status Colors ───────────────────────────────────────── */
+// Visual badge styling lookup map for each daily attendance code.
 const BADGE_CONFIG = {
   P:   { label: "P",   title: "Present",     color: "#059669", bg: "#DCFCE7" },
   HD:  { label: "HD",  title: "Half Day",    color: "#D97706", bg: "#FEF3C7" },
@@ -88,9 +74,14 @@ const BADGE_CONFIG = {
   "—": { label: "—",  title: "Future / Off", color: "#9CA3AF", bg: "transparent" },
 };
 
+// Purpose: Return badge color/label configuration for a badge code with neutral fallback.
+// Inputs: badge (string code).
+// Outputs: BADGE_CONFIG entry object.
 const getBadgeCfg = (badge) => BADGE_CONFIG[badge] || BADGE_CONFIG["—"];
 
-/** Resolves the accurate badge code and config based on status and badge string */
+// Purpose: Determine normalized badge code and styling from a day's attendance status and badge fields.
+// Inputs: day (attendance record object).
+// Outputs: Object with { code, cfg }.
 const resolveBadge = (day) => {
   if (!day) return { code: "—", cfg: BADGE_CONFIG["—"] };
   const rawStatus = (day.status || "").toLowerCase();
@@ -120,7 +111,9 @@ const resolveBadge = (day) => {
   return { code: rawBadge, cfg: getBadgeCfg(rawBadge) };
 };
 
-/* ─── Cell popover (Single Day Details) ─────────────────────────────────── */
+// Purpose: Modal popover displaying single-day check-in, check-out, working hours, and leave details.
+// Inputs: day, emp, resolvedBadge, onClose.
+// Outputs: Modal JSX or null.
 const CellPopover = ({ day, emp, resolvedBadge, onClose }) => {
   if (!day) return null;
   const cfg = resolvedBadge ? resolvedBadge.cfg : resolveBadge(day).cfg;
@@ -265,7 +258,9 @@ const CellPopover = ({ day, emp, resolvedBadge, onClose }) => {
   );
 };
 
-/* ─── Full Month Attendance Modal (Option B Action) ──────────────────────── */
+// Purpose: Full-month day-by-day summary modal used mainly from mobile employee cards.
+// Inputs: emp, monthOption, days array, onClose, onNavigateTeam callbacks.
+// Outputs: Full-month modal JSX or null.
 const FullMonthModal = ({ emp, monthOption, days, onClose, onNavigateTeam }) => {
   if (!emp) return null;
   const initials = getInitials(emp.name);
@@ -410,7 +405,9 @@ const FullMonthModal = ({ emp, monthOption, days, onClose, onNavigateTeam }) => 
   );
 };
 
-/* ─── Main Component ─────────────────────────────────────────────────────── */
+// Purpose: Render monthly attendance matrix page with month picker, search filter, pagination, and CSV download.
+// Inputs: none.
+// Outputs: AttendanceRecords page JSX.
 export const AttendanceRecords = () => {
   const navigate = useNavigate();
   const [selectedOption, setSelectedOption] = useState(
@@ -425,6 +422,9 @@ export const AttendanceRecords = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const PAGE_SIZE = 7;
 
+  // Purpose: Fetch team monthly attendance matrix data for the selected month and year.
+  // Inputs: month (1-12), year (number).
+  // Outputs: updates matrixData, loading, and error state.
   const fetchMatrix = useCallback(async (month, year) => {
     setLoading(true);
     setError(null);
@@ -475,6 +475,9 @@ export const AttendanceRecords = () => {
   const startIndex = (currentPage - 1) * PAGE_SIZE;
   const paginatedTeam = team.slice(startIndex, startIndex + PAGE_SIZE);
 
+  // Purpose: Download filtered team attendance matrix for the selected month as a CSV file.
+  // Inputs: none (reads matrixData, team, days, selectedOption).
+  // Outputs: triggers browser CSV download and success/info toast.
   const handleExport = () => {
     if (!matrixData || !team.length) {
       managerToast.info("No data to export.");
@@ -505,6 +508,9 @@ export const AttendanceRecords = () => {
     managerToast.success(`Exported ${team.length} member records for ${label}`);
   };
 
+  // Purpose: Navigate to the selected team member's manager detail page.
+  // Inputs: empCode (string).
+  // Outputs: calls React Router navigate.
   const handleNavigateTeam = (empCode) => {
     navigate(`/manager/team/${empCode}`);
   };
