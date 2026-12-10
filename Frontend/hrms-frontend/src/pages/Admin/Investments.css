@@ -1,7 +1,8 @@
-/* ==========================================================================
-   INVESTMENTS MODULE STYLES — HRMS NEW PURPLE THEME
-   Scoped to .investments-page with 3-Column Reference Layout
-   ========================================================================== */
+/*
+ * File: Frontend/hrms-frontend/src/pages/Admin/Investments.css
+ * Purpose: Scoped styles for the admin Investments declaration & tax-saving settings page (.investments-page).
+ * Connected files: Investments.jsx.
+ */
 
 /* Shell host overrides to use full viewport width */
 .dash-shell:has(.investments-page) .dash-inner,
