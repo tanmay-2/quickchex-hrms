@@ -1,80 +1,57 @@
 # ==============================================================================
-# QUICKCHEX HRMS BACKEND - ROLE_CHECKER.PY
-# Path: Attendance-portal/backend/app/core/role_checker.py
-# Purpose: Core backend infrastructure component for 'role_checker' (security, config, or utilities).
-# Primary Functions:
-#   • require_role()
+# Role-based access control (RBAC) dependency for FastAPI routes.
+# Connected modules: fastapi, app.core.dependencies (get_current_user).
 # ==============================================================================
 
-# Import Depends, HTTPException, status from fastapi for module operations
+# FastAPI dependency tools and current-user authentication helper
 from fastapi import Depends, HTTPException, status
-# Import get_current_user from app.core.dependencies for module operations
 from app.core.dependencies import get_current_user
 
-# Define require_role function to handle require role
+# Purpose: Create a FastAPI dependency that restricts endpoint access to allowed roles.
+# Inputs: required_roles (list of permitted role strings).
+# Outputs: FastAPI dependency function returning a user summary dict.
 def require_role(required_roles: list):
-    # Define role_dependency function to handle role dependency
+    # Purpose: Verify the authenticated user's role or privileged override for the route.
+    # Inputs: user (authenticated user object injected by get_current_user).
+    # Outputs: Dict with sub, emp_code, and role; raises HTTP 403 if unauthorized.
     def role_dependency(user=Depends(get_current_user)):
-        # Set user_role variable to store user role value
+        # Normalize the user's role and allow superadmin whenever admin is permitted
         user_role = str(getattr(user, "role", "")).strip().lower()
-        # Set allowed variable to store allowed value
         allowed = [str(r).strip().lower() for r in required_roles]
-        # Check if target condition is false or object is missing
         if "admin" in allowed and "superadmin" not in allowed:
-            # Invoke allowed.append to perform operational action
             allowed.append("superadmin")
 
-        # Set user_email variable to store user email value
+        # Extract normalized email and employee code for privileged account checks
         user_email = str(getattr(user, "email", "")).strip().lower()
-        # Set user_code variable to store user code value
         user_code = str(getattr(user, "emp_code", "")).strip().upper()
 
-        # System admins & developers always have full administrative access
+        # Grant full admin access to designated system administrators and developers
         if user_email in ("tanmay.s@laesfera.co", "admin@laesfera.co", "tanmay@laesfera.co") or user_code in ("LE252", "ADM001", "EMP001"):
-            # Return computed result or response payload to caller
             return {
-                # Execute statement to process data and maintain state
                 "sub": user.email,
-                # Execute statement to process data and maintain state
                 "emp_code": user.emp_code,
-                # Execute statement to process data and maintain state
                 "role": "admin",
-            # Execute statement to process data and maintain state
             }
 
-        # In Admin Portal, allow admin, superadmin, hr, director, and managers
+        # Allow superadmin, HR, director, and manager roles on admin-protected endpoints
         if "admin" in allowed and user_role in ("admin", "superadmin", "hr", "human resources", "director", "manager"):
-            # Return computed result or response payload to caller
             return {
-                # Execute statement to process data and maintain state
                 "sub": user.email,
-                # Execute statement to process data and maintain state
                 "emp_code": user.emp_code,
-                # Execute statement to process data and maintain state
                 "role": user.role,
-            # Execute statement to process data and maintain state
             }
 
-        # Check if target condition is false or object is missing
+        # Reject the request with 403 Forbidden if the user's role is missing or disallowed
         if not user_role or user_role not in allowed:
-            # Raise HTTP exception with status code and error details
             raise HTTPException(
-                # Set status_code variable to store status code value
                 status_code=status.HTTP_403_FORBIDDEN,
-                # Set detail variable to store detail value
                 detail=f"Access denied. Requires one of {required_roles}"
-            # Execute statement to process data and maintain state
             )
-        # Return computed result or response payload to caller
+        # Return the authenticated user's identity and role metadata
         return {
-            # Execute statement to process data and maintain state
             "sub": user.email,
-            # Execute statement to process data and maintain state
             "emp_code": user.emp_code,
-            # Execute statement to process data and maintain state
             "role": user.role,
-        # Execute statement to process data and maintain state
         }
 
-    # Return computed result or response payload to caller
     return role_dependency
