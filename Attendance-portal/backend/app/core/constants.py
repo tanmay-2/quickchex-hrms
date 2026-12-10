@@ -1,14 +1,17 @@
 # ==============================================================================
 # QUICKCHEX HRMS BACKEND - CONSTANTS.PY
 # Path: Attendance-portal/backend/app/core/constants.py
-# Purpose: Core backend infrastructure component for 'constants' (security, config, or utilities).
+# Purpose: Defines canonical role name constants used across authentication and
+#          role-based access control checks.
+# Connects to: Imported by auth/permission modules and API endpoints.
 # ==============================================================================
 
-# System constant representing Administrator role with full access permissions
+# Standard role label strings used for user authorization checks
+# Administrator role with full system access
 ADMIN = "Admin"
-# System constant representing Manager role for department and team approvals
+# Manager role for department and team approvals
 MANAGER = "Manager"
-# System constant representing Team Lead role for shift oversight and initial approvals
+# Team Lead role for shift oversight and first-level approvals
 TL = "TL"
-# System constant representing standard Employee role for daily clocking and self-service
+# Standard employee role for daily attendance and self-service
 EMPLOYEE = "Employee"
