@@ -1,6 +1,6 @@
 # Code Documentation Progress Tracker
 
-Branch: `add-comments` | Total scanned: 1164 | TODO: 505 | DONE: 8 | SKIPPED: 651
+Branch: `add-comments` | Total scanned: 1164 | TODO: 497 | DONE: 16 | SKIPPED: 651
 
 | Status | File | Notes |
 |---|---|---|
@@ -46,18 +46,18 @@ Branch: `add-comments` | Total scanned: 1164 | TODO: 505 | DONE: 8 | SKIPPED: 65
 | SKIPPED | .agents/skills/gravitas/scripts/verify.sh | assistant skill/reference file |
 | DONE | .github/workflows/eas-update.yml |  |
 | DONE | Attendance-portal/backend/.env | Commented locally; gitignored so not committed |
-| TODO | Attendance-portal/backend/.env.example |  |
-| TODO | Attendance-portal/backend/.gitignore |  |
+| DONE | Attendance-portal/backend/.env.example |  |
+| DONE | Attendance-portal/backend/.gitignore |  |
 | SKIPPED | Attendance-portal/backend/README.md | markdown/license documentation |
 | SKIPPED | Attendance-portal/backend/active_tunnel_url.txt | generated runtime log or output text |
 | SKIPPED | Attendance-portal/backend/all_routes.txt | generated runtime log or output text |
-| TODO | Attendance-portal/backend/apply_fixes.py |  |
-| TODO | Attendance-portal/backend/attendance_db_backup.sql |  |
+| DONE | Attendance-portal/backend/apply_fixes.py |  |
+| DONE | Attendance-portal/backend/attendance_db_backup.sql |  |
 | SKIPPED | Attendance-portal/backend/cloudflared.exe | binary or database file |
-| TODO | Attendance-portal/backend/inspect_and_migrate_db.py |  |
-| TODO | Attendance-portal/backend/inspect_profiles.py |  |
-| TODO | Attendance-portal/backend/load_remaining_dump_data.py |  |
-| TODO | Attendance-portal/backend/migrate_data.py |  |
+| DONE | Attendance-portal/backend/inspect_and_migrate_db.py |  |
+| DONE | Attendance-portal/backend/inspect_profiles.py |  |
+| DONE | Attendance-portal/backend/load_remaining_dump_data.py |  |
+| DONE | Attendance-portal/backend/migrate_data.py |  |
 | TODO | Attendance-portal/backend/migrate_default_passwords.py |  |
 | TODO | Attendance-portal/backend/migrate_missing_pg_data.py |  |
 | TODO | Attendance-portal/backend/migrate_payroll_tables.py |  |
