@@ -1,8 +1,8 @@
-/* =========================================================
-   EMPLOYEE REFERRAL PAGE
-   Scoped to .employee-referral-page
-   Theme: HRMS Purple (#7c3aed / #6d28d9 / #5b21b6)
-   ========================================================= */
+/*
+ * File: Frontend/hrms-frontend/src/pages/Admin/EmployeeReferral.css
+ * Purpose: Styles the split-screen Employee Referral page including left promo hero panel, right referral form, success/T&C modals, and mobile responsiveness.
+ * Connected files: Frontend/hrms-frontend/src/pages/Admin/EmployeeReferral.jsx.
+ */
 
 .employee-referral-page {
   --er-purple: #7c3aed;
