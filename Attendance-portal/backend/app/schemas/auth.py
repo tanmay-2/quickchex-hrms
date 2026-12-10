@@ -1,7 +1,8 @@
 # ==============================================================================
 # QUICKCHEX HRMS BACKEND - AUTH.PY
 # Path: Attendance-portal/backend/app/schemas/auth.py
-# Purpose: Pydantic data validation and serialization schema definitions for 'auth'.
+# Purpose: Pydantic request and response schemas for password login, 2FA OTP verification, password reset, and Microsoft SSO flows.
+# Connects to: app/api/v1/endpoints/auth.py (/login, /verify-otp, /recover-password, /set-first-password, /sso/send-otp, /sso/direct, /token-exchange, /sso/microsoft/callback).
 # Classes / Data Models:
 #   • LoginRequest
 #   • ResetPasswordSchema
@@ -11,48 +12,61 @@
 #   • SSOCallbackRequest
 # ==============================================================================
 
+# Import typing helper and Pydantic base classes for request/response validation.
 from typing import Optional
-# Import BaseModel, EmailStr from pydantic for module operations
 from pydantic import BaseModel, EmailStr
 
-# Define class LoginRequest inheriting from BaseModel
+# Class: LoginRequest
+# Purpose: Validate email and password credentials submitted to the login endpoint.
+# Inputs: email (str), password (str).
+# Outputs: Validated LoginRequest instance.
 class LoginRequest(BaseModel):
-    # Define email schema field with type str
+    # User email and plaintext password for credential verification.
     email: str
-    # Placeholder statement performing no operation
     password: str
 
-# Define class ResetPasswordSchema inheriting from BaseModel
+# Class: ResetPasswordSchema
+# Purpose: Validate the payload for setting a first-time password or recovering/resetting a password.
+# Inputs: email (str), new_password (str).
+# Outputs: Validated ResetPasswordSchema instance.
 class ResetPasswordSchema(BaseModel):
-    # Define email schema field with type str
+    # Target account email and the new password to save.
     email: str
-    # Define new_password schema field with type str
     new_password: str
 
-# Define class OTPVerifyRequest inheriting from BaseModel
+# Class: OTPVerifyRequest
+# Purpose: Validate the email and 2FA one-time passcode submitted for OTP verification.
+# Inputs: email (str), otp (str).
+# Outputs: Validated OTPVerifyRequest instance.
 class OTPVerifyRequest(BaseModel):
-    # Define email schema field with type str
+    # Account email and the OTP code entered by the user.
     email: str
-    # Define otp schema field with type str
     otp: str
 
-# Define class TokenResponse inheriting from BaseModel
+# Class: TokenResponse
+# Purpose: Define the standard bearer token response shape returned after authentication.
+# Inputs: access_token (str), token_type (str, defaults to 'bearer').
+# Outputs: Serialized TokenResponse payload.
 class TokenResponse(BaseModel):
-    # Define access_token schema field with type str
+    # Signed JWT access token and OAuth2 token type label.
     access_token: str
-    # Define token_type schema field with type str and default value
     token_type: str = "bearer"
 
-# Define class SSORequest inheriting from BaseModel
+# Class: SSORequest
+# Purpose: Validate requests for SSO OTP dispatch, direct SSO login, or Teams bot token exchange.
+# Inputs: email (str), entra_oid (Optional[str]), bot_secret (Optional[str]).
+# Outputs: Validated SSORequest instance.
 class SSORequest(BaseModel):
-    # Define email schema field with type str
+    # User email plus optional Microsoft Entra object ID and shared bot secret.
     email: str
     entra_oid: Optional[str] = None
     bot_secret: Optional[str] = None
 
-# Define class SSOCallbackRequest inheriting from BaseModel
+# Class: SSOCallbackRequest
+# Purpose: Validate the OAuth authorization code and redirect URI sent from the Microsoft SSO callback.
+# Inputs: code (str), redirect_uri (str).
+# Outputs: Validated SSOCallbackRequest instance.
 class SSOCallbackRequest(BaseModel):
-    # Define code schema field with type str
+    # Authorization code from Microsoft and the matching OAuth redirect URI.
     code: str
-    # Define redirect_uri schema field with type str
     redirect_uri: str
