@@ -1,7 +1,8 @@
-/* ==========================================================================
-   ADMIN NOTIFICATIONS PAGE — LA ESFERA MODERN PURPLE SAAS DESIGN SYSTEM
-   Professional Responsive UI for Desktop, Tablet, and Mobile
-   ========================================================================== */
+/*
+ * File: Frontend/hrms-frontend/src/pages/Admin/AdminNotificationsPage.css
+ * Purpose: Styles the Admin Notification Center page, KPI summary grid, category filter tabs, notification cards, detail drawer, and responsive layouts.
+ * Connected files: Frontend/hrms-frontend/src/pages/Admin/AdminNotificationsPage.jsx.
+ */
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
