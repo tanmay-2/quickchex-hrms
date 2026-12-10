@@ -1,19 +1,10 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - MANAGERAUTHSERVICE.JS
-// Path: Frontend/hrms-frontend/src/manager-portal/auth/managerAuthService.js
-// Purpose: UI / application module.
-// UI Components:
-//   • <STORAGE_KEYS />
-// ==============================================================================
-
-/* ==========================================================================
-   MANAGER AUTH SERVICE
-   Handles manager login, OTP verification, demo accounts & session persistence
-   Keys used: manager_token, manager_user (Isolated from admin/employee auth)
-   ========================================================================== */
+// Manager authentication service handling login, two-step OTP verification,
+// session persistence in localStorage, and profile updates.
+// Connected endpoints: /api/v1/auth/login, /api/v1/auth/verify-otp via getApiUrl (../../services/apiClient).
 
 import { getApiUrl } from "../../services/apiClient";
 
+// LocalStorage keys isolating manager session data from other portals
 const STORAGE_KEYS = {
   TOKEN: "manager_token",
   USER: "manager_user",
@@ -21,12 +12,16 @@ const STORAGE_KEYS = {
 };
 
 export const managerAuthService = {
+  // Purpose: Authenticates manager credentials and initiates email OTP verification.
+  // Inputs: email (string), password (string), rememberMe (boolean, optional).
+  // Output: Promise resolving to { success, requiresOtp, email, emp_code, message }; throws on invalid input or API error.
   login: async (email, password, rememberMe = false) => {
     const cleanEmail = email.trim().toLowerCase();
     if (!cleanEmail || !password) {
       throw new Error("Email and password are required.");
     }
 
+    // Persist or clear remembered email based on user preference
     if (rememberMe) {
       localStorage.setItem(STORAGE_KEYS.REMEMBER, cleanEmail);
     } else {
@@ -44,6 +39,7 @@ export const managerAuthService = {
       throw new Error(data.detail || "Authentication failed. Please check your credentials.");
     }
 
+    // Store pending email so OTP verification can recover it across page state
     localStorage.setItem("pending_otp_email", cleanEmail);
     return {
       success: true,
@@ -54,6 +50,9 @@ export const managerAuthService = {
     };
   },
 
+  // Purpose: Verifies the 6-digit OTP code and persists the authenticated manager session.
+  // Inputs: email (string, optional fallback to pending_otp_email), otp (string).
+  // Output: Promise resolving to { success, token, user }; throws on validation or verification failure.
   verifyOtp: async (email, otp) => {
     const cleanOtp = otp.trim();
     if (cleanOtp.length !== 6 || !/^\d{6}$/.test(cleanOtp)) {
@@ -85,6 +84,7 @@ export const managerAuthService = {
       designation: data.designation,
     };
 
+    // Write both manager-scoped and shared auth storage keys for API client compatibility
     localStorage.setItem(STORAGE_KEYS.TOKEN, token);
     localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(user));
     localStorage.setItem("token", token);
@@ -96,6 +96,9 @@ export const managerAuthService = {
     return { success: true, token, user };
   },
 
+  // Purpose: Reads the stored manager token and user profile from localStorage.
+  // Inputs: none.
+  // Output: { token, user } object, or { token: null, user: null } if missing/corrupt.
   getStoredSession: () => {
     try {
       const token = localStorage.getItem(STORAGE_KEYS.TOKEN);
@@ -104,11 +107,14 @@ export const managerAuthService = {
         return { token, user: JSON.parse(userRaw) };
       }
     } catch {
-      // ignore
+      // Ignore storage or JSON parse errors and fall back to logged-out state
     }
     return { token: null, user: null };
   },
 
+  // Purpose: Retrieves the previously remembered login email if set.
+  // Inputs: none.
+  // Output: Email string, or empty string on absence/error.
   getRememberedEmail: () => {
     try {
       return localStorage.getItem(STORAGE_KEYS.REMEMBER) || "";
@@ -117,6 +123,9 @@ export const managerAuthService = {
     }
   },
 
+  // Purpose: Merges partial profile fields into the cached manager user object in localStorage.
+  // Inputs: updatedData (object) with fields to merge.
+  // Output: Updated user object, or updatedData if storage read/write fails.
   updateProfile: (updatedData) => {
     try {
       const current = JSON.parse(localStorage.getItem(STORAGE_KEYS.USER) || "{}");
@@ -128,6 +137,9 @@ export const managerAuthService = {
     }
   },
 
+  // Purpose: Clears manager-scoped token and user entries from localStorage.
+  // Inputs: none.
+  // Output: void.
   logout: () => {
     localStorage.removeItem(STORAGE_KEYS.TOKEN);
     localStorage.removeItem(STORAGE_KEYS.USER);
