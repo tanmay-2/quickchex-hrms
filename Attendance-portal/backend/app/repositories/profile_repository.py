@@ -1,64 +1,63 @@
 # ==============================================================================
 # QUICKCHEX HRMS BACKEND - PROFILE_REPOSITORY.PY
 # Path: Attendance-portal/backend/app/repositories/profile_repository.py
-# Purpose: Data access repository encapsulating queries and mutations for 'profile_repository'.
-# Primary Functions:
-#   • get_profile_by_email()
-#   • get_profile_by_id()
-#   • get_by_emp_code()
-#   • create_profile()
-#   • update_profile()
+# Purpose: Data access repository for looking up, creating, and updating employee
+#          profile records.
+# Connected Modules / Tables:
+#   - app.models.profile_model.Profile (ORM model)
+#   - profile_master (database table mapped by Profile)
 # ==============================================================================
 
-# Import Session from sqlalchemy.orm for module operations
+# Import SQLAlchemy session and the Profile ORM model
 from sqlalchemy.orm import Session
-# Import Profile from app.models.profile_model for module operations
 from app.models.profile_model import Profile
 
 
-# Define get_profile_by_email function to handle get profile by email
+# Look up a single employee profile by email address.
+# Inputs: db (SQLAlchemy Session), email (str).
+# Outputs: Matching Profile instance, or None if not found.
 def get_profile_by_email(db: Session, email: str):
-    # Initiate database query on specified model
+    # Query profile_master filtering by email
     return db.query(Profile).filter(Profile.email == email).first()
 
 
-# Define get_profile_by_id function to handle get profile by id
+# Look up a single employee profile by its numeric primary key ID.
+# Inputs: db (SQLAlchemy Session), user_id (int).
+# Outputs: Matching Profile instance, or None if not found.
 def get_profile_by_id(db: Session, user_id: int):
-    # Initiate database query on specified model
+    # Query profile_master filtering by id
     return db.query(Profile).filter(Profile.id == user_id).first()
 
-# Define get_by_emp_code function to handle get by emp code
+# Look up a single employee profile by employee code.
+# Inputs: db (SQLAlchemy Session), emp_code (str).
+# Outputs: Matching Profile instance, or None if not found.
 def get_by_emp_code(db: Session, emp_code: str):
-    # Initiate database query on specified model
+    # Query profile_master filtering by emp_code
     return db.query(Profile).filter(Profile.emp_code == emp_code).first()
 
 
-# Define create_profile function to handle create profile
+# Create and persist a new employee profile record from field data.
+# Inputs: db (SQLAlchemy Session), data (dict of Profile column values).
+# Outputs: Newly created and refreshed Profile model instance.
 def create_profile(db: Session, data):
-    # Set profile variable to store profile value
+    # Instantiate, add, commit, and refresh the new Profile row
     profile = Profile(**data)
-    # Stage new entity instance into database session
     db.add(profile)
-    # Commit transaction to persist changes in database
     db.commit()
-    # Refresh instance state with updated database values
     db.refresh(profile)
-    # Return computed result or response payload to caller
     return profile
 
 
-# Define update_profile function to handle update profile
+# Update an existing employee profile with non-None fields from a dictionary.
+# Inputs: db (SQLAlchemy Session), profile (Profile instance), data (dict of fields to update).
+# Outputs: Updated and refreshed Profile model instance.
 def update_profile(db: Session, profile: Profile, data: dict):
-    # Iterate through items in sequence loop
+    # Apply only non-None values so omitted/null fields do not overwrite existing data
     for key, value in data.items():
-        # Check if target condition is false or object is missing
         if value is not None:
-            # Invoke setattr to perform operational action
             setattr(profile, key, value)
 
-    # Commit transaction to persist changes in database
+    # Persist changes and reload updated attributes from the database
     db.commit()
-    # Refresh instance state with updated database values
     db.refresh(profile)
-    # Return computed result or response payload to caller
     return profile
