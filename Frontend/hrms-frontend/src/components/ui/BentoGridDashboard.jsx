@@ -1,8 +1,7 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - BENTOGRIDDASHBOARD.JSX
-// Path: Frontend/hrms-frontend/src/components/ui/BentoGridDashboard.jsx
-// Purpose: 12-Column Modular Bento Grid Dashboard (Hero Card, Team Snapshot, Quick Dock)
-// ==============================================================================
+// Purpose: Modular 12-column Bento grid summary widget (Hero Clock/Punch Card, Team Snapshot, Quick Actions).
+// Connected styles: ./BentoGridDashboard.css. Used by dashboard overview screens.
+
+// React hooks, Phosphor icons, and component styles.
 
 import React, { useState, useEffect } from "react";
 import {
@@ -17,6 +16,9 @@ import {
 } from "react-icons/pi";
 import "./BentoGridDashboard.css";
 
+// Purpose: Render SVG circular progress ring showing worked hours against target shift goal.
+// Inputs: { hours, target, size, strokeWidth }.
+// Outputs: Circular SVG ring with centered duration and goal status text.
 export function WorkHourCircularRing({ hours = 0, target = 9, size = 110, strokeWidth = 9 }) {
   const radius = (size - strokeWidth) / 2;
   const circumference = 2 * Math.PI * radius;
@@ -63,6 +65,9 @@ export function WorkHourCircularRing({ hours = 0, target = 9, size = 110, stroke
   );
 }
 
+// Purpose: Render 3-card Bento dashboard summary with live clock, team attendance counts, and quick action buttons.
+// Inputs: punch state flags, check-in/out times, logged hours, team counts, { onPunchClick, onActionClick, isPunching }.
+// Outputs: 12-column Bento grid dashboard container.
 export default function BentoGridDashboard({
   alreadyPunchedIn = false,
   alreadyPunchedOut = false,
@@ -78,6 +83,7 @@ export default function BentoGridDashboard({
   onActionClick,
   isPunching = false,
 }) {
+  // Update live wall-clock readout once per second while mounted.
   const [liveTime, setLiveTime] = useState(new Date());
 
   useEffect(() => {
@@ -85,6 +91,7 @@ export default function BentoGridDashboard({
     return () => clearInterval(timer);
   }, []);
 
+  // Compute rounded attendance percentages for the segmented team bar.
   const total = headcount || 1;
   const presentPct = Math.round((presentCount / total) * 100);
   const latePct = Math.round((lateCount / total) * 100);
