@@ -1,19 +1,34 @@
 # ==============================================================================
 # QUICKCHEX HRMS BACKEND - ATTENDANCE_API.PY
 # Path: Attendance-portal/backend/app/api/v1/endpoints/attendance_api.py
-# Purpose: FastAPI route controller handling 'attendance_api' HTTP endpoints, authorization, and data processing.
+# Purpose: FastAPI route controller for employee attendance punching (in/out/
+#          recovery/correction), selfie & GPS resolution, daily/monthly views,
+#          admin attendance logs, regularizations, Teams/AI Cogni alerts, and
+#          attendance audit logs.
+# Connects to:
+#   - app.models.work_location (ClientSite, AttendanceSettings, EmployeeWorkModeAssignment)
+#   - app.models.profile_model (Profile) -> profile_master table
+#   - app.models.leave (LeaveRequest) -> leave_requests table
+#   - app.db.session (get_db) & app.db.table_manager (create_monthly_tables)
+#   - Dynamic monthly tables: attendance_YYYY_MM, organization_calendar, regularizations
+#   - app.services.attendance_service, geo_service, regularization_service,
+#     teams_notifier, aicogni_service
+#   - app.api.v1.endpoints.admin_api (_get_attendance_status_for_date)
+#   - app.core.dependencies (SECRET_KEY, ALGORITHM, get_current_user) & app.core.storage (UPLOAD_ROOT)
 # API Routes / Endpoints:
-#   • router.post('/punch') -> punch_unified_api()
-#   • router.post('/punch-in') -> punch_unified_api()
-#   • router.post('/check-in') -> punch_unified_api()
-#   • router.post('/punch-out') -> punch_unified_api()
-#   • router.post('/check-out') -> punch_unified_api()
-#   • router.get('/today') -> get_today_attendance_record()
-#   • router.get('/records') -> get_attendance_records_api()
-#   • router.get('/me') -> get_my_attendance()
-#   • ... and 13 more endpoints
+#   - GET /attendance/reverse-geocode -> reverse_geocode_coords()
+#   - POST /attendance/punch, /punch-in, /check-in, /punch-out, /check-out -> punch_unified_api()
+#   - GET /attendance/today -> get_today_attendance_record()
+#   - GET /attendance/records, /me -> get_attendance_records_api(), get_my_attendance()
+#   - GET /attendance/employee/{emp_code}, /summary/{emp_code}, /{emp_code}/logs, /{emp_code}/monthly
+#   - POST /attendance/reset-today -> reset_today_attendance()
+#   - GET /attendance/monthly-summary, /admin/monthly, /admin/logs, /admin/today, /admin/audit-logs
+#   - POST/PUT /attendance/admin/logs/{record_id}/reject -> reject_admin_punch_log()
+#   - GET/POST /attendance/regularization -> get_regularizations_endpoint(), submit_regularization_endpoint()
+#   - POST /attendance/teams-alert/*, /aicogni-alert/* -> alert triggers
 # ==============================================================================
 
+# Standard library utilities for filesystem, base64 selfies, logging, and timestamps
 import os
 import shutil
 import base64
@@ -23,11 +38,13 @@ import traceback
 from datetime import datetime, time, date, timedelta
 from typing import List, Optional , Any
 
+# FastAPI, SQLAlchemy, and JWT dependencies
 from fastapi import APIRouter, Depends, UploadFile, File, Form, HTTPException, Request, Query
 from sqlalchemy.orm import Session
 from sqlalchemy import text
 from jose import jwt
 
+# App models, DB session/table manager, attendance helpers, and storage configuration
 import math
 import json
 from app.models.work_location import ClientSite, AttendanceSettings, EmployeeWorkModeAssignment
@@ -52,6 +69,7 @@ from app.services.attendance_service import (
 from pathlib import Path
 from app.core.storage import UPLOAD_ROOT
 
+# Module logger, router mounted under /attendance, and local upload directory setup
 logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/attendance", tags=["Attendance"])
@@ -59,11 +77,17 @@ UPLOAD_ROOT.mkdir(parents=True, exist_ok=True)
 UPLOAD_DIR = str(UPLOAD_ROOT)
 
 
+# Purpose: Builds the dynamic monthly attendance table name (e.g. 'attendance_2026_12') for a given date.
+# Inputs: date_obj (date).
+# Output: Table name string formatted as attendance_YYYY_MM.
 def get_monthly_table_name(date_obj: date):
     """Generates the dynamic table name based on the current year and month."""
     return f"attendance_{date_obj.year}_{date_obj.month:02d}"
 
 
+# Purpose: Resolves an employee Profile record from an emp_code, numeric ID, or email address.
+# Inputs: db (DB session), identifier (emp_code, numeric string/int ID, or email).
+# Output: Matching Profile ORM object, or None if not found or invalid input.
 def _lookup_profile(db: Session, identifier: Any) -> Optional[Profile]:
     """Resolves a Profile record from emp_code, numeric ID, or email."""
     if identifier is None:
@@ -88,6 +112,9 @@ def _lookup_profile(db: Session, identifier: Any) -> Optional[Profile]:
     return None
 
 
+# Purpose: Securely identifies the acting employee code from JWT token, headers, or verified payload.
+# Inputs: request (Request), db (DB session), fallback_data (optional dict), require_auth (bool).
+# Output: Canonical emp_code string; raises HTTP 401 if no valid employee can be resolved.
 def _resolve_emp_code(request: Request, db: Session, fallback_data: dict = None, require_auth: bool = False) -> str:
     """
     Safely and securely extracts the employee code.
@@ -190,6 +217,9 @@ def _resolve_emp_code(request: Request, db: Session, fallback_data: dict = None,
 
 
 
+# Purpose: Pass-through placeholder kept for compatibility; returns original image bytes without downsampling.
+# Inputs: raw_bytes (bytes), max_dim (optional int), quality (int).
+# Output: Unmodified image bytes.
 def _compress_image_bytes(raw_bytes: bytes, max_dim: int = None, quality: int = 95) -> bytes:
     """
     Preserves original HD image quality and resolution.
@@ -198,6 +228,9 @@ def _compress_image_bytes(raw_bytes: bytes, max_dim: int = None, quality: int = 
     return raw_bytes
 
 
+# Purpose: Persists a punch selfie from either an UploadFile or a base64 string to disk and returns a data URL.
+# Inputs: emp_code (str), selfie_data (str or None), file_upload (optional UploadFile).
+# Output: Base64 data URL (or trimmed string) for DB storage, or None if no selfie was provided.
 def _save_selfie(emp_code: str, selfie_data, file_upload: UploadFile = None) -> Optional[str]:
     """
     Saves punch selfie photo with persistent cloud/database resilience.
@@ -205,11 +238,13 @@ def _save_selfie(emp_code: str, selfie_data, file_upload: UploadFile = None) -> 
     persist reliably in PostgreSQL (Neon) without causing storage bloat across Render restarts.
     Also writes compressed thumbnail to local static upload directory if possible.
     """
+    # Ensure upload directory exists and generate an IST timestamped filename
     try:
         dest_dir = Path(UPLOAD_ROOT)
         dest_dir.mkdir(parents=True, exist_ok=True)
         timestamp_str = get_ist_now().strftime("%Y%m%d_%H%M%S_%f")
 
+        # Handle multipart file upload: encode as data URL and also save a copy to disk
         if file_upload and file_upload.filename:
             file_bytes = file_upload.file.read()
             b64_str = base64.b64encode(file_bytes).decode("utf-8")
@@ -223,6 +258,7 @@ def _save_selfie(emp_code: str, selfie_data, file_upload: UploadFile = None) -> 
                 logger.warning(f"Failed writing upload file to disk: {e}")
             return data_url
 
+        # Handle base64 data URL string: decode and save copy to disk, then return data URL
         if isinstance(selfie_data, str) and "base64," in selfie_data:
             clean_data = selfie_data.strip()
             try:
@@ -240,6 +276,7 @@ def _save_selfie(emp_code: str, selfie_data, file_upload: UploadFile = None) -> 
                 logger.warning(f"Failed saving base64 selfie to disk: {e}")
                 return clean_data
 
+        # Pass through non-empty plain path/URL strings
         if isinstance(selfie_data, str) and selfie_data.strip():
             return selfie_data.strip()
 
@@ -249,6 +286,9 @@ def _save_selfie(emp_code: str, selfie_data, file_upload: UploadFile = None) -> 
     return None
 
 
+# Purpose: Normalizes a stored selfie value into an inline data URL or HTTP URL for frontend display.
+# Inputs: val (optional stored image string: data URL, HTTP URL, or legacy local path).
+# Output: Resolved data/HTTP URL string, or None if empty/placeholder.
 def resolve_punch_photo(val: Optional[str]) -> Optional[str]:
     """
     Resolves punch photo value into a persistent, accessible format.
@@ -261,6 +301,7 @@ def resolve_punch_photo(val: Optional[str]) -> Optional[str]:
     if val.startswith("data:") or val.startswith("http://") or val.startswith("https://"):
         return val
 
+    # Attempt to read legacy file paths from disk and convert them to inline base64 data URLs
     try:
         clean = val.replace("\\", "/").lstrip("/")
         no_prefix = clean
@@ -285,6 +326,9 @@ def resolve_punch_photo(val: Optional[str]) -> Optional[str]:
     return val
 
 
+# Purpose: Delegates formatting of a raw location input into a readable address string via geo_service.
+# Inputs: raw_loc (str, dict, or coordinates).
+# Output: Formatted location string.
 def _format_location(raw_loc) -> str:
     """Formats location into standard string representation using reverse geocoding."""
     from app.services.geo_service import format_punch_location
@@ -298,6 +342,9 @@ def _format_location(raw_loc) -> str:
 # (lat1, lon1) and (lat2, lon2) on the spherical model of the Earth.
 # Used for geofencing validation (Head Office HQ, Client Sites).
 # ==============================================================================
+# Purpose: Computes the great-circle distance in meters between two GPS coordinates.
+# Inputs: lat1, lon1, lat2, lon2 (floats in decimal degrees).
+# Output: Distance in meters (float).
 def calculate_haversine_distance(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
     """Haversine formula calculating distance in meters between two GPS coordinates."""
     # Mean radius of the Earth in meters
@@ -315,6 +362,9 @@ def calculate_haversine_distance(lat1: float, lon1: float, lat2: float, lon2: fl
     return R * c
 
 
+# Purpose: Core punch processor handling punch-in, recovery punch-in, punch-out, and 15-minute punch-out correction.
+# Inputs: db (DB session), emp_code (str), punch_type (in/recovery/out), location/GPS/selfie/work-mode inputs.
+# Output: Normalized dict with punch status, formatted times, worked hours, correction timer, and employee info.
 def _process_punch(
     db: Session,
     emp_code: str,
@@ -330,6 +380,7 @@ def _process_punch(
     client_site_name_input: Optional[str] = None
 ) -> dict:
     """Core punch handler ensuring record persistence, work mode validation, and duplicate punch protection."""
+    # Use IST clock for today's date, monthly table name, and naive DB timestamp
     now = get_ist_now()
     today = now.date()
     now_db = now.replace(tzinfo=None)
@@ -343,6 +394,7 @@ def _process_punch(
     # Ensure this month's dynamic tables exist
     create_monthly_tables(for_next_month=False)
 
+    # Extract GPS coordinates and accuracy from location_input if not passed explicitly
     from app.services.geo_service import parse_coordinates, resolve_location_name
     if latitude is None or longitude is None:
         p_lat, p_lon = parse_coordinates(location_input)
@@ -362,7 +414,7 @@ def _process_punch(
     cutoff = time(10, 30)
     punch_remark = "On Time" if now.time() <= cutoff else "Late"
 
-    # Fetch employee assignment
+    # Fetch employee work-mode assignment and active client sites
     assignment = db.query(EmployeeWorkModeAssignment).filter(
         EmployeeWorkModeAssignment.emp_code == emp_code
     ).first()
@@ -371,6 +423,7 @@ def _process_punch(
     all_site_map = {s.id: s for s in all_active_sites}
     all_site_ids = list(all_site_map.keys())
 
+    # Determine allowed work modes from employee assignment or global defaults
     if assignment:
         allow_office = bool(assignment.allow_office)
         allow_wfh = bool(assignment.allow_wfh) and bool(settings.wfh_enabled)
@@ -441,6 +494,7 @@ def _process_punch(
         {"code": emp_code, "today": today}
     ).mappings().first()
 
+    # Classify incoming punch_type into punch-in, recovery-in, or punch-out
     clean_type = str(punch_type or "").strip().lower().replace("-", "_").replace(" ", "_")
     is_in = clean_type in ["in", "check_in", "checkin", "punch_in", "punchin"]
     is_recovery = clean_type in ["recovery", "recovery_in", "recoveryin"]
@@ -449,6 +503,7 @@ def _process_punch(
     resolved_site_id = None
     resolved_site_name = None
 
+    # Validate work mode permissions and resolve client site details on punch-in/recovery
     if is_in or is_recovery:
         if norm_mode == "WFH":
             if not settings.wfh_enabled or not allow_wfh:
@@ -509,7 +564,7 @@ def _process_punch(
     is_correction = False
     row_id = None
 
-    # 1. PUNCH IN
+    # 1. PUNCH IN: insert today's row or update an incomplete row (rejecting if already punched out)
     if is_in:
         if existing and existing.get("punch_out_time"):
             raise HTTPException(
@@ -591,7 +646,7 @@ def _process_punch(
             logger.error(f"Database error during punch in: {e}", exc_info=True)
             raise HTTPException(status_code=500, detail="Database error occurred while recording punch in.")
 
-    # 2. RECOVERY PUNCH IN
+    # 2. RECOVERY PUNCH IN: resets punch_out_time/hours so employee can resume an active shift
     elif is_recovery:
         try:
             if existing:
@@ -663,7 +718,7 @@ def _process_punch(
             logger.error(f"Database error during recovery punch in: {e}", exc_info=True)
             raise HTTPException(status_code=500, detail="Database error occurred while recording recovery punch in.")
 
-    # 3. PUNCH OUT
+    # 3. PUNCH OUT: handles initial punch-out or single correction punch-out after 15-minute cooldown
     else:
         if not existing or not existing["punch_in_time"]:
             raise HTTPException(
@@ -696,6 +751,7 @@ def _process_punch(
             if not first_out:
                 first_out = safe_parse_datetime(existing.get("punch_out_time"))
 
+            # Enforce 15-minute cooldown before allowing a single punch-out correction
             elapsed_seconds = (now - first_out).total_seconds()
             BUFFER_SECONDS = 15 * 60  # 15 minutes = 900 seconds
 
@@ -763,7 +819,7 @@ def _process_punch(
                 raise HTTPException(status_code=500, detail="Database error occurred while recording correction punch out.")
 
         else:
-            # First punch out of the day
+            # First punch out of the day: record punch-out and open 15-min pending correction window
             first_out = now
             status_info = calculate_attendance_status(
                 punch_in_time=in_time,
@@ -810,11 +866,13 @@ def _process_punch(
                 logger.error(f"Database error during punch out update: {e}", exc_info=True)
                 raise HTTPException(status_code=500, detail="Database error occurred while recording punch out.")
 
+    # Fetch employee profile details to enrich the punch response
     prof = db.query(Profile).filter(Profile.emp_code == emp_code).first()
     emp_name = f"{prof.first_name or ''} {prof.last_name or ''}".strip() if prof else emp_code
     emp_email = prof.email if prof else ""
     emp_contact = prof.mobile_no if prof else ""
 
+    # Prepare formatted display timestamps, GPS fields, and correction countdown
     display_t = now.strftime("%I:%M %p")
     in_display = display_t if (is_in or is_recovery) else safe_format_time(existing["punch_in_time"] if existing else None, "—")
     out_display = display_t if is_out else "—"
@@ -900,6 +958,9 @@ def _process_punch(
 # PUNCH ROUTES (Accepts JSON & Form Data Seamlessly)
 # ==============================================================================
 
+# Purpose: Converts raw latitude and longitude coordinates into a street address via geo_service.
+# Inputs: lat (float), lon (float), current_user (authenticated user).
+# Output: Dict with resolved location string and original coordinates.
 @router.get("/reverse-geocode")
 def reverse_geocode_coords(
     lat: float,
@@ -913,11 +974,6 @@ def reverse_geocode_coords(
     return {"location": addr, "lat": lat, "lon": lon}
 
 
-@router.post("/punch")
-@router.post("/punch-in")
-@router.post("/check-in")
-@router.post("/punch-out")
-@router.post("/check-out")
 # ==============================================================================
 # UNIFIED ATTENDANCE PUNCH ENDPOINT (Web & Mobile API)
 # ==============================================================================
@@ -928,12 +984,21 @@ def reverse_geocode_coords(
 # 4. Saves compressed selfie photo to server storage disk.
 # 5. Forwards validated parameters to `_process_punch` for DB transaction.
 # ==============================================================================
+# Purpose: Unified punch endpoint handling check-in, check-out, and recovery punches from JSON or form-data requests.
+# Inputs: request (FastAPI Request), db (DB session).
+# Output: Normalized punch confirmation payload from _process_punch.
+@router.post("/punch")
+@router.post("/punch-in")
+@router.post("/check-in")
+@router.post("/punch-out")
+@router.post("/check-out")
 async def punch_unified_api(request: Request, db: Session = Depends(get_db)):
     """Primary punch endpoint called by Employee Portal frontend."""
     body = {}
     content_type = request.headers.get("content-type", "").lower()
     file_upload = None
 
+    # Parse incoming payload as JSON or multipart/URL-encoded form data
     if "application/json" in content_type:
         try:
             body = await request.json()
@@ -949,6 +1014,7 @@ async def punch_unified_api(request: Request, db: Session = Depends(get_db)):
 
     emp_code = _resolve_emp_code(request, db, body, require_auth=True)
 
+    # Infer default punch direction from the route path if punchType is omitted
     path = request.url.path.lower().rstrip("/")
     is_checkout_route = path.endswith("check-out") or path.endswith("punch-out")
     default_type = "out" if is_checkout_route else "in"
@@ -960,6 +1026,7 @@ async def punch_unified_api(request: Request, db: Session = Depends(get_db)):
         or default_type
     ).lower()
 
+    # Extract GPS coordinates and accuracy from top-level fields or nested location object
     raw_loc = body.get("location")
     lat = body.get("latitude")
     lon = body.get("longitude")
@@ -972,6 +1039,7 @@ async def punch_unified_api(request: Request, db: Session = Depends(get_db)):
 
     selfie_path = _save_selfie(emp_code, body.get("selfie") or body.get("image"), file_upload)
 
+    # Extract optional work mode and client site identifiers (supports snake_case and camelCase)
     work_mode_in = body.get("work_mode") or body.get("workMode") or body.get("mode")
     client_site_id_in = (
         body.get("client_site_id")
@@ -981,6 +1049,7 @@ async def punch_unified_api(request: Request, db: Session = Depends(get_db)):
     )
     client_site_name_in = body.get("client_site_name") or body.get("clientSiteName")
 
+    # Delegate DB transaction to _process_punch and roll back on any failure
     try:
         return _process_punch(
             db=db,
@@ -1018,6 +1087,9 @@ async def punch_unified_api(request: Request, db: Session = Depends(get_db)):
 # 3. Checks if 15-minute correction window is currently active or available.
 # 4. Returns formatted timestamp strings, hours completed, and status badge.
 # ==============================================================================
+# Purpose: Returns today's live punch status, locations, selfies, hours, and correction window state for the current employee.
+# Inputs: request (FastAPI Request), db (DB session).
+# Output: Dict describing today's punch record (or "Not started" skeleton if no punch exists yet).
 @router.get("/today")
 def get_today_attendance_record(request: Request, db: Session = Depends(get_db)):
     """Returns today's punch record for the authenticated employee."""
@@ -1026,11 +1098,13 @@ def get_today_attendance_record(request: Request, db: Session = Depends(get_db))
     record_date = today
     table_name = get_monthly_table_name(today)
 
+    # Fetch employee profile metadata for response payload
     prof = db.query(Profile).filter(Profile.emp_code == emp_code).first() if emp_code else None
     emp_name = f"{prof.first_name or ''} {prof.last_name or ''}".strip() if prof else (emp_code or "Employee")
     email = prof.email if prof else ""
     contact = prof.mobile_no if prof else ""
 
+    # Query today's attendance row from the current monthly partition table
     try:
         query = text(f"""
             SELECT 
@@ -1050,6 +1124,7 @@ def get_today_attendance_record(request: Request, db: Session = Depends(get_db))
 
 
 
+        # Return default unpunched payload if employee has not punched in today
         if not r:
             return {
                 "punched": False,
@@ -1079,6 +1154,7 @@ def get_today_attendance_record(request: Request, db: Session = Depends(get_db))
                 }
             }
 
+        # Parse/repair punch timestamps and recalculate hours if missing or stale
         in_dt = safe_parse_datetime(r["punch_in_time"])
         out_dt = repair_utc_punch_out(in_dt, r["punch_out_time"], record_date)
         in_t = safe_format_time(in_dt, None)
@@ -1091,6 +1167,7 @@ def get_today_attendance_record(request: Request, db: Session = Depends(get_db))
         elif h_val == 0 and in_dt:
             h_val = safe_calc_hours(in_dt, out_dt, record_date)
 
+        # Compute attendance status badge and correction cooldown timer
         status_info = calculate_attendance_status(
             punch_in_time=in_dt,
             punch_out_time=out_dt,
@@ -1189,6 +1266,9 @@ def get_today_attendance_record(request: Request, db: Session = Depends(get_db))
 # ATTENDANCE DATA & SUMMARY ROUTES
 # ==============================================================================
 
+# Purpose: Fetches normalized attendance punch records for the authenticated employee in the current month.
+# Inputs: request (FastAPI Request), limit (optional int, 1-500), offset (optional int >= 0), db (DB session).
+# Output: List of formatted attendance record dicts ordered newest first.
 @router.get("/records")
 def get_attendance_records_api(
     request: Request,
@@ -1208,6 +1288,7 @@ def get_attendance_records_api(
     email = prof.email if prof else ""
     contact = prof.mobile_no if prof else ""
 
+    # Build optional pagination parameters and query the current monthly attendance table
     params = {"code": emp_code} if emp_code else {}
     limit_clause = ""
     if limit is not None:
@@ -1230,6 +1311,7 @@ def get_attendance_records_api(
         ORDER BY date DESC, punch_in_time DESC
         {limit_clause}
     """)
+    # Format each attendance row with repaired timestamps, computed hours, status, and selfie URLs
     try:
         results = db.execute(query, params).mappings().all()
         formatted = []
@@ -1340,18 +1422,25 @@ def get_attendance_records_api(
         return []
 
 
+# Purpose: Alias endpoint returning the authenticated user's attendance records.
+# Inputs: request (FastAPI Request), db (DB session).
+# Output: Same formatted record list as /records.
 @router.get("/me")
 def get_my_attendance(request: Request, db: Session = Depends(get_db)):
     """Fetch attendance for current authenticated user."""
     return get_attendance_records_api(request, db)
 
 
+# Purpose: Returns one attendance row per date for a specific employee in the current month.
+# Inputs: emp_code (str), db (DB session).
+# Output: List of raw mapping rows from the monthly attendance table.
 @router.get("/employee/{emp_code}")
 def get_employee_attendance(emp_code: str, db: Session = Depends(get_db)):
     today = get_ist_today()
     table_name = get_monthly_table_name(today)
     create_monthly_tables(for_next_month=False)
 
+    # Use PostgreSQL DISTINCT ON when available, falling back to GROUP BY for SQLite
     is_pg = False
     try:
         is_pg = (db.bind.dialect.name == "postgresql")
@@ -1388,6 +1477,9 @@ def get_employee_attendance(emp_code: str, db: Session = Depends(get_db)):
         return []
 
 
+# Purpose: Computes monthly counts of present, absent, late, and approved leave days for an employee.
+# Inputs: emp_code (str), db (DB session).
+# Output: Dict containing availability flag and counts for present, absent, late, leave, and total_days.
 @router.get("/summary/{emp_code}")
 def get_employee_attendance_summary(emp_code: str, db: Session = Depends(get_db)):
     """Provides dynamic attendance summary (Present, Absent, Late, Leave) for an employee."""
@@ -1400,6 +1492,7 @@ def get_employee_attendance_summary(emp_code: str, db: Session = Depends(get_db)
     late = 0
     leave = 0
 
+    # Tally attendance status counts from this month's table plus approved LeaveRequest entries
     try:
         q = text(f"SELECT status, remark, punch_in_time FROM {table_name} WHERE emp_code = :code")
         rows = db.execute(q, {"code": emp_code}).mappings().all()
@@ -1447,6 +1540,9 @@ def get_employee_attendance_summary(emp_code: str, db: Session = Depends(get_db)
         }
 
 
+# Purpose: Deletes today's punch record for the authenticated employee (for re-testing punch flows).
+# Inputs: request (FastAPI Request), db (DB session).
+# Output: Dict confirming today's attendance record was reset.
 @router.post("/reset-today")
 def reset_today_attendance(request: Request, db: Session = Depends(get_db)):
     """Resets today's punch record for current employee (useful for re-testing)."""
@@ -1463,6 +1559,9 @@ def reset_today_attendance(request: Request, db: Session = Depends(get_db)):
     return {"status": "success", "message": "Today attendance reset"}
 
 
+# Purpose: Builds a full-month day-by-day attendance overview, summary totals, and multi-month chart data.
+# Inputs: request (Request), year (optional int), month (optional int), emp_code (optional str), range_months (int), db (DB session).
+# Output: Dict with monthLabel, summary card counts, daily records list, and multi-month overview counts.
 @router.get("/monthly-summary")
 def get_monthly_attendance_summary(
     request: Request,
@@ -1494,6 +1593,7 @@ def get_monthly_attendance_summary(
     holidays_count = 0.0
     approved_leaves_count = 0.0
 
+    # Evaluate every day in the target month using admin_api's unified status resolver
     try:
         from app.api.v1.endpoints.admin_api import _get_attendance_status_for_date
         days_in_month = calendar.monthrange(t_year, t_month)[1]
@@ -1561,7 +1661,7 @@ def get_monthly_attendance_summary(
         print(f"Error computing monthly attendance summary: {e}")
         db.rollback()
 
-    # Calculate range-month overview for chart
+    # Calculate range-month overview for chart across the past `range_months` months
     overview = []
     for offset in range(range_months - 1, -1, -1):
         m = t_month - offset
@@ -1613,6 +1713,9 @@ def get_monthly_attendance_summary(
 
 
 
+# Purpose: Computes monthly attendance summary totals for every employee in the organization for admin views.
+# Inputs: month (optional int), year (optional int), db (DB session).
+# Output: List of employee monthly summary dicts with present/absent/leave counts and attendance percentage.
 @router.get("/admin/monthly")
 def get_admin_attendance_monthly(
     month: Optional[int] = None,
@@ -1625,6 +1728,7 @@ def get_admin_attendance_monthly(
     t_year = int(year) if year else now.year
     table_name = f"attendance_{t_year}_{t_month:02d}"
 
+    # Load all employee profiles and group monthly punch rows by emp_code
     try:
         profiles = db.execute(text("SELECT emp_code, first_name, last_name, department, profile_image FROM profile_master ORDER BY emp_code")).mappings().all()
         punches = []
@@ -1640,6 +1744,7 @@ def get_admin_attendance_monthly(
             c = p["emp_code"]
             emp_punches.setdefault(c, []).append(p)
 
+        # Tally each employee's present, half-day, absent, and leave days
         results = []
         for emp in profiles:
             p_list = emp_punches.get(emp["emp_code"], [])
@@ -1694,6 +1799,9 @@ def get_admin_attendance_monthly(
         return []
 
 
+# Purpose: Parses a datetime, date, or timestamp string into a Python datetime object.
+# Inputs: v (datetime, date, str, or None).
+# Output: Parsed datetime or None.
 def _safe_parse_datetime(v):
     if not v:
         return None
@@ -1715,6 +1823,9 @@ def _safe_parse_datetime(v):
     return None
 
 
+# Purpose: Formats a timestamp value as 12-hour "HH:MM AM/PM" or falls back to "—".
+# Inputs: v (datetime, date, str, or None).
+# Output: Formatted time string.
 def _safe_format_time(v):
     dt = _safe_parse_datetime(v)
     if dt:
@@ -1722,6 +1833,9 @@ def _safe_format_time(v):
     return str(v) if v else "—"
 
 
+# Purpose: Formats a date or timestamp value as "DD-MM-YYYY".
+# Inputs: v (datetime, date, str, or None).
+# Output: Formatted date string or empty string.
 def _safe_format_date(v):
     if not v:
         return ""
@@ -1735,6 +1849,9 @@ def _safe_format_date(v):
     return str(v)
 
 
+# Purpose: Formats a timestamp as "DD-MM-YYYY HH:MM AM/PM" with an optional fallback date prefix.
+# Inputs: v (datetime, str, or None), fallback_date (str).
+# Output: Formatted datetime string or "—".
 def _safe_format_datetime(v, fallback_date=""):
     dt = _safe_parse_datetime(v)
     if dt:
@@ -1742,6 +1859,9 @@ def _safe_format_datetime(v, fallback_date=""):
     return f"{fallback_date} —" if fallback_date else "—"
 
 
+# Purpose: Fetches all punch logs across all employees for a month/year for the admin attendance logs page.
+# Inputs: month (optional int), year (optional int), limit (optional int 1-500), offset (optional int >= 0), db (DB session).
+# Output: List of formatted punch log dicts with employee info, GPS coordinates, selfies, and work mode.
 @router.get("/admin/logs")
 def get_admin_attendance_all_logs(
     month: Optional[int] = None,
@@ -1756,6 +1876,7 @@ def get_admin_attendance_all_logs(
     t_year = int(year) if year else now.year
     table_name = f"attendance_{t_year}_{t_month:02d}"
 
+    # Verify the target monthly partition table exists before querying
     try:
         from sqlalchemy import inspect
         inspector = inspect(db.bind)
@@ -1784,6 +1905,8 @@ def get_admin_attendance_all_logs(
             {limit_clause}
         """)
         rows = db.execute(q, params).mappings().all()
+
+        # Transform each punch row into UI-ready log entries
         logs = []
         for r in rows:
             name = f"{r['first_name'] or ''} {r['last_name'] or ''}".strip() or r["emp_code"]
@@ -1862,6 +1985,9 @@ def get_admin_attendance_all_logs(
         return []
 
 
+# Purpose: Marks a specific punch record as 'Rejected' in the given month's attendance table.
+# Inputs: record_id (int), month (optional int), year (optional int), db (DB session).
+# Output: Dict confirming rejection of the punch record.
 @router.post("/admin/logs/{record_id}/reject")
 @router.put("/admin/logs/{record_id}/reject")
 def reject_admin_punch_log(
@@ -1889,6 +2015,9 @@ def reject_admin_punch_log(
         raise HTTPException(status_code=500, detail=str(e))
 
 
+# Purpose: Retrieves formatted daily punch logs and photo paths for a single employee for a given month/year.
+# Inputs: emp_code (str), month (optional int), year (optional int), db (DB session).
+# Output: List of punch log dicts ordered newest first.
 @router.get("/{emp_code}/logs")
 def get_employee_attendance_logs(
     emp_code: str,
@@ -1902,6 +2031,7 @@ def get_employee_attendance_logs(
     t_year = int(year) if year else now.year
     table_name = f"attendance_{t_year}_{t_month:02d}"
 
+    # Query monthly table and normalize punch times, hours worked, and photo URLs
     try:
         query = text(f"""
             SELECT 
@@ -1957,6 +2087,9 @@ def get_employee_attendance_logs(
         return []
 
 
+# Purpose: Builds a compact day-by-day calendar status list (P/L/A/W/H) for an employee in a given month/year.
+# Inputs: emp_code (str), month (optional int), year (optional int), db (DB session).
+# Output: List of dicts with day number, ISO date, and single-letter status code.
 @router.get("/{emp_code}/monthly")
 def get_employee_monthly_calendar(
     emp_code: str,
@@ -1973,6 +2106,7 @@ def get_employee_monthly_calendar(
 
     _, num_days = calendar.monthrange(t_year, t_month)
 
+    # Seed baseline status for each calendar day (weekends/future as W, past weekdays as A)
     day_map = {}
     for d in range(1, num_days + 1):
         dt = date(t_year, t_month, d)
@@ -2008,6 +2142,7 @@ def get_employee_monthly_calendar(
     except Exception:
         db.rollback()
 
+    # Overlay actual attendance punches from the monthly table onto day_map
     try:
 
         q = text(f"SELECT date, status, remark, punch_in_time, punch_out_time, hours_completed FROM {table_name} WHERE emp_code = :code")
@@ -2043,6 +2178,9 @@ def get_employee_monthly_calendar(
     return list(day_map.values())
 
 
+# Purpose: Returns today's live attendance summary across all employees for the admin dashboard.
+# Inputs: db (DB session).
+# Output: List of employee today-status dicts including punch times, GPS, selfies, and hours worked.
 @router.get("/admin/today")
 def get_admin_attendance_today(db: Session = Depends(get_db)):
     """Returns today's attendance summary across all employees for the admin portal."""
@@ -2051,6 +2189,7 @@ def get_admin_attendance_today(db: Session = Depends(get_db)):
         today = get_ist_today()
         create_monthly_tables(for_next_month=False)
 
+        # Evaluate today's attendance status for every employee profile
         profiles = db.query(Profile).order_by(Profile.id.asc()).all()
         response = []
         for f in profiles:
@@ -2105,6 +2244,9 @@ def get_admin_attendance_today(db: Session = Depends(get_db)):
         raise HTTPException(status_code=500, detail=str(e))
 
 
+# Purpose: Parses a time or datetime string (12-hour, 24-hour, or ISO) and combines it with target_date.
+# Inputs: time_val (datetime, time, str, or None), target_date (date).
+# Output: Combined datetime object, or None if empty/unparseable.
 def _parse_time_to_datetime(time_val, target_date: date) -> Optional[datetime]:
     """Helper to parse time inputs (e.g. '09:30 AM', '18:30:00', ISO strings) into a datetime."""
     if not time_val:
@@ -2123,6 +2265,7 @@ def _parse_time_to_datetime(time_val, target_date: date) -> Optional[datetime]:
     except Exception:
         pass
     
+    # Try common 12-hour, 24-hour, and date-time formats sequentially
     formats = [
         "%I:%M %p",
         "%I:%M%p",
@@ -2143,6 +2286,9 @@ def _parse_time_to_datetime(time_val, target_date: date) -> Optional[datetime]:
     return None
 
 
+# Purpose: Lists attendance regularization requests submitted by the currently authenticated employee.
+# Inputs: request (FastAPI Request), db (DB session).
+# Output: List of regularization request dicts filtered to the current employee.
 @router.get("/regularization")
 def get_regularizations_endpoint(request: Request, db: Session = Depends(get_db)):
     """Returns attendance regularization requests for current employee with multi-level approval status."""
@@ -2154,6 +2300,9 @@ def get_regularizations_endpoint(request: Request, db: Session = Depends(get_db)
     return all_regs
 
 
+# Purpose: Submits a new attendance regularization request (starting at manager approval level).
+# Inputs: request (FastAPI Request with JSON date, issue/reason, checkIn, checkOut), db (DB session).
+# Output: Dict confirming submission with generated regularization ID and approval status.
 @router.post("/regularization")
 async def submit_regularization_endpoint(request: Request, db: Session = Depends(get_db)):
     """Creates a new attendance regularization request (Level 1: PENDING_MANAGER)."""
@@ -2161,6 +2310,7 @@ async def submit_regularization_endpoint(request: Request, db: Session = Depends
     payload = await request.json()
     today = get_ist_today()
     
+    # Parse target attendance date, defaulting to today on missing or malformed input
     att_date_str = payload.get("date") or payload.get("attendanceDate") or today.isoformat()
     try:
         att_date = date.fromisoformat(att_date_str) if isinstance(att_date_str, str) and "-" in att_date_str else today
@@ -2171,6 +2321,7 @@ async def submit_regularization_endpoint(request: Request, db: Session = Depends
     reason = payload.get("reason") or ""
     comment = f"{issue}: {reason}".strip(": ") if issue else reason
 
+    # Parse requested in/out times, defaulting to standard 09:30 AM - 06:30 PM shift window
     raw_in = (
         payload.get("checkIn")
         or payload.get("check_in")
@@ -2210,6 +2361,9 @@ async def submit_regularization_endpoint(request: Request, db: Session = Depends
 # ==============================================================================
 # TEAMS ATTENDANCE ALERT ENDPOINTS (Automated & Manual Triggers)
 # ==============================================================================
+# Purpose: Sends a test 1-on-1 Teams bot Adaptive Card and webhook card to verify Teams alert delivery.
+# Inputs: email (optional str, defaults to tanmay.s@laesfera.co).
+# Output: Dict reporting bot_direct_sent, webhook_sent, recipient, and resolved Azure AD ID.
 @router.post("/teams-alert/test")
 def trigger_teams_test_alert(email: Optional[str] = None):
     """
@@ -2252,6 +2406,9 @@ def trigger_teams_test_alert(email: Optional[str] = None):
     }
 
 
+# Purpose: Manually triggers the Teams morning missing punch-in alert job.
+# Inputs: None.
+# Output: Result summary from teams_notifier.run_morning_missing_punch_check().
 @router.post("/teams-alert/morning-check")
 def trigger_teams_morning_check():
     """Manually triggers the 11:00 AM missing punch-in check."""
@@ -2259,6 +2416,9 @@ def trigger_teams_morning_check():
     return run_morning_missing_punch_check()
 
 
+# Purpose: Manually triggers the Teams night missing punch-out alert job.
+# Inputs: None.
+# Output: Result summary from teams_notifier.run_night_missing_punchout_check().
 @router.post("/teams-alert/night-check")
 def trigger_teams_night_check():
     """Manually triggers the 8:00 PM missing punch-out check."""
@@ -2269,6 +2429,9 @@ def trigger_teams_night_check():
 # ==============================================================================
 # AI COGNI DIRECT 1-ON-1 TEAMS ALERTS (11:00 AM & 8:00 PM IST)
 # ==============================================================================
+# Purpose: Sends a test 1-on-1 HTML Teams reminder from AI Cogni to the specified email.
+# Inputs: email (optional str).
+# Output: Dict with send status and recipient email.
 @router.post("/aicogni-alert/test")
 def trigger_aicogni_test(email: Optional[str] = None):
     """Sends a 1-on-1 test message directly from AI Cogni to the employee."""
@@ -2286,6 +2449,9 @@ def trigger_aicogni_test(email: Optional[str] = None):
     return {"success": sent, "recipient": target_email}
 
 
+# Purpose: Sends the ERA Welcome Greeting Card to an employee's 1-on-1 Teams chat via AI Cogni.
+# Inputs: email (optional str).
+# Output: Dict with send status and recipient email.
 @router.post("/aicogni-alert/send-welcome")
 def trigger_aicogni_welcome(email: Optional[str] = None):
     """Sends the official ERA Welcome Greeting Card directly to the employee's 1-on-1 Teams chat."""
@@ -2295,6 +2461,9 @@ def trigger_aicogni_welcome(email: Optional[str] = None):
     return {"success": sent, "recipient": target_email}
 
 
+# Purpose: Manually runs the AI Cogni morning missing punch-in notification batch.
+# Inputs: None.
+# Output: Result summary from aicogni_service.run_aicogni_morning_punch_check().
 @router.post("/aicogni-alert/morning-check")
 def trigger_aicogni_morning_check():
     """Manually triggers the 11:00 AM AI Cogni missing punch-in check."""
@@ -2302,6 +2471,9 @@ def trigger_aicogni_morning_check():
     return run_aicogni_morning_punch_check()
 
 
+# Purpose: Manually runs the AI Cogni night missing punch-out notification batch.
+# Inputs: None.
+# Output: Result summary from aicogni_service.run_aicogni_night_punchout_check().
 @router.post("/aicogni-alert/night-check")
 def trigger_aicogni_night_check():
     """Manually triggers the 8:00 PM AI Cogni missing punch-out check."""
@@ -2312,89 +2484,56 @@ def trigger_aicogni_night_check():
 # ATTENDANCE AUDIT LOGS ENDPOINT (DYNAMIC AUDIT TRAIL)
 # ==============================================================================
 
-
-# Define HTTP GET route endpoint handler
+# Purpose: Builds a combined, filterable monthly audit trail from regularization requests and attendance corrections.
+# Inputs: request (Request), month (optional 'Month-Year' str), action_type (optional str), search (optional str), limit/offset, db (DB session).
+# Output: Dict with available months, selected_month, summary counts (total, approvals, manual_edits, rejections), and sorted records.
 @router.get("/admin/audit-logs")
-# Define get_attendance_audit_logs function to handle get attendance audit logs
 def get_attendance_audit_logs(
-    # Define request schema field with type Request
     request: Request,
-    # Define month schema field with type Optional[str] and default value None
     month: Optional[str] = Query(None, description="Month in format Month-Year e.g. November-2026"),
-    # Define action_type schema field with type Optional[str] and default value None
     action_type: Optional[str] = Query(None),
-    # Define search schema field with type Optional[str] and default value None
     search: Optional[str] = Query(None),
-    # Define limit schema field with type Optional[int] and default value
     limit: Optional[int] = Query(500, ge=1, le=1000),
-    # Define offset schema field with type Optional[int] and default value
     offset: Optional[int] = Query(0, ge=0),
-    # Define db schema field with type Session and default value
     db: Session = Depends(get_db),
-# Execute statement to process data and maintain state
 ):
     """Returns dynamic audit log records from regularizations and attendance corrections."""
-    # Import inspect from sqlalchemy for schema inspection
+    # Discover all existing monthly attendance/regularization tables to populate the month selector
     from sqlalchemy import inspect
-    # Set inspector variable to inspect database tables
     inspector = inspect(db.bind)
-    # Set all_tables variable to store table names list
     all_tables = inspector.get_table_names()
 
-    # Set month_names list storing calendar month names
     month_names = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
-    # Set found_ym set to collect year and month tuples
     found_ym = set()
-    # Iterate through each table name in database
     for t in all_tables:
-        # Check if table name starts with attendance or regularization prefix
         if t.startswith("attendance_20") or t.startswith("regularization_20"):
-            # Split table name string by underscore separator
             parts = t.split("_")
-            # Verify parts format contains year and month digits
             if len(parts) >= 3 and parts[1].isdigit() and parts[2].isdigit():
-                # Extract year and month integers from table name
                 y, m = int(parts[1]), int(parts[2])
-                # Validate month number is between 1 and 12
                 if 1 <= m <= 12:
-                    # Add valid year month tuple to set
                     found_ym.add((y, m))
 
-    # Sort year month tuples in descending chronological order
     sorted_ym = sorted(list(found_ym), reverse=True)
-    # Format available months list as Month-Year strings
     available_months = [f"{month_names[m - 1]}-{y}" for y, m in sorted_ym]
-    # Check if available months list is empty and assign fallback
     if not available_months:
-        # Set default fallback available months list
         available_months = ["November-2026", "October-2026", "September-2026", "August-2026"]
 
-    # Select target month string from parameter or latest available
+    # Resolve selected Month-Year into date/datetime range boundaries
     selected_month = month if month and month in available_months else available_months[0]
-    # Split selected month string by hyphen separator
     p = selected_month.split("-")
-    # Extract month name string from parsed parts
     target_month_name = p[0]
-    # Extract target year integer from parsed parts
     target_year = int(p[1]) if len(p) > 1 and p[1].isdigit() else 2026
-    # Determine target month integer 1 to 12 from month name
     target_month = month_names.index(target_month_name) + 1 if target_month_name in month_names else 11
 
-    # Compute start date of target month
     start_date = date(target_year, target_month, 1)
-    # Compute end date boundary for target month
     end_date = date(target_year + 1, 1, 1) if target_month == 12 else date(target_year, target_month + 1, 1)
-    # Compute start datetime timestamp boundary
     start_dt = datetime.combine(start_date, time.min)
-    # Compute end datetime timestamp boundary
     end_dt = datetime.combine(end_date, time.min)
 
-    # Initialize records list to store combined audit entries
     records = []
 
-    # Begin guarded execution block to trap exceptions
+    # 1. Collect audit entries from the regularizations table for the selected month
     try:
-        # Construct regularizations query text
         reg_query = text("""
             SELECT r.id, r.emp_code, r.employee_name, r.target_date, r.issued_for_in_time, r.issued_for_out_time,
                    r.comment, r.status, r.overall_status, r.manager_action, r.manager_reviewed_by, r.manager_reviewed_at,
@@ -2407,174 +2546,98 @@ def get_attendance_audit_logs(
                OR (r.target_date IS NULL AND r.created_at >= :start_dt AND r.created_at < :end_dt)
             ORDER BY r.id DESC
         """)
-        # Execute regularization query with target date boundaries
         reg_rows = db.execute(reg_query, {
-            # Execute statement to process data and maintain state
             "start_date": start_date,
-            # Execute statement to process data and maintain state
             "end_date": end_date,
-            # Execute statement to process data and maintain state
             "start_dt": start_dt,
-            # Execute statement to process data and maintain state
             "end_dt": end_dt,
-        # Execute statement to process data and maintain state
         }).mappings().all()
 
-        # Iterate through regularization query result rows
+        # Format each regularization row into a standardized audit record
         for r in reg_rows:
-            # Set reg_id variable to store regularization identifier
             reg_id = r["id"]
-            # Set raw_status variable to normalized uppercase status string
             raw_status = (r["status"] or r["overall_status"] or "").upper()
-            # Set mgr_action variable to normalized uppercase manager action
             mgr_action = (r["manager_action"] or "").upper()
-            # Set adm_action variable to normalized uppercase admin action
             adm_action = (r["admin_action"] or "").upper()
 
-            # Set first_n variable to profile first name string
             first_n = r["first_name"] or ""
-            # Set last_n variable to profile last name string
             last_n = r["last_name"] or ""
-            # Set emp_name variable to combined employee full name
             emp_name = f"{first_n} {last_n}".strip() or r["employee_name"] or r["emp_code"] or "Employee"
-            # Set emp_code variable to employee identification code
             emp_code = r["emp_code"] or "EMP"
 
-            # Compute initials from employee name tokens
             initials = "".join([w[0] for w in emp_name.split() if w][:2]).upper() or "EM"
-            # Compute avatar color style class from identifier modulo
             avatar_class = f"aa-av-{['a', 'b', 'c', 'd', 'e', 'f'][reg_id % 6]}"
 
-            # Parse in time datetime from raw value
             raw_in = r["issued_for_in_time"]
-            # Convert raw in time string to datetime if needed
             dt_in = safe_parse_datetime(raw_in) if isinstance(raw_in, str) else raw_in
-            # Format punch in time string
             in_t = dt_in.strftime("%H:%M") if dt_in and hasattr(dt_in, "strftime") else "09:30"
 
-            # Parse out time datetime from raw value
             raw_out = r["issued_for_out_time"]
-            # Convert raw out time string to datetime if needed
             dt_out = safe_parse_datetime(raw_out) if isinstance(raw_out, str) else raw_out
-            # Format punch out time string
             out_t = dt_out.strftime("%H:%M") if dt_out and hasattr(dt_out, "strftime") else "18:30"
 
-            # Check if regularization is approved
+            # Classify action label, badge tone, old/new values, and reviewer based on approval state
             if "APPROV" in raw_status or "APPROV" in adm_action or "APPROV" in mgr_action:
-                # Set action string for approved regularization
                 act = "Regularization approved"
-                # Set tone identifier to green for approvals
                 tone = "green"
-                # Set field label modified by regularization
                 field = "Check-out time" if "check-out" in (r["comment"] or "").lower() else "Punch In / Out"
-                # Set old value string representing state before change
                 old_val = "Missing punch"
-                # Set new value string showing regularized punch interval
                 new_val = f"{in_t} - {out_t}" if field == "Punch In / Out" else out_t
-                # Set performer name from admin or manager reviewer
                 perf = r["admin_reviewed_by"] or r["manager_reviewed_by"] or "Tanmay Salgaonkar"
-                # Append role title if not already present in string
                 if not any(role in perf for role in ["Admin", "Manager"]):
-                    # Format performer name with appropriate admin or manager tag
                     perf = f"{perf} (Admin)" if r["admin_reviewed_by"] else f"{perf} (Manager)"
-            # Check if regularization is rejected
             elif "REJECT" in raw_status or "REJECT" in adm_action or "REJECT" in mgr_action:
-                # Set action string for rejected regularization
                 act = "Regularization rejected"
-                # Set tone identifier to danger for rejections
                 tone = "danger"
-                # Set field label modified to attendance status
                 field = "Attendance status"
-                # Set old value string representing state before change
                 old_val = "Absent"
-                # Set new value string showing rejection reason
                 new_val = r["admin_rejection_reason"] or r["manager_rejection_reason"] or "Rejected"
-                # Set performer name from admin or manager reviewer
                 perf = r["admin_reviewed_by"] or r["manager_reviewed_by"] or "Manager"
-                # Append role title if not already present in string
                 if not any(role in perf for role in ["Admin", "Manager"]):
-                    # Format performer name with manager tag
                     perf = f"{perf} (Manager)"
-            # Handle pending regularization requests
             else:
-                # Set action string for pending request submission
                 act = "Regularization approved" if "APPROV" in raw_status else "Attendance edited"
-                # Set tone identifier to amber for pending items
                 tone = "amber"
-                # Set field label modified to regularization request
                 field = "Regularization request"
-                # Set old value string representing pending state
                 old_val = "Pending review"
-                # Set new value string showing submission comment
                 new_val = (r["comment"] or "Regularization submitted")[:40]
-                # Set performer name showing employee self-submission
                 perf = f"{emp_name} (Self)"
 
-            # Determine best timestamp value from review dates
+            # Pick the most recent review/update timestamp for display and chronological sorting
             raw_ts = r["admin_reviewed_at"] or r["manager_reviewed_at"] or r["updated_at"] or r["created_at"]
-            # Convert raw timestamp to datetime object
             ts_obj = safe_parse_datetime(raw_ts) if isinstance(raw_ts, str) else raw_ts
-            # Verify and construct timestamp from target date if missing
             if not ts_obj and r["target_date"]:
-                # Convert raw target date to date object
                 t_date = safe_parse_date(r["target_date"]) if isinstance(r["target_date"], str) else r["target_date"]
-                # Construct datetime object from target date
                 ts_obj = datetime.combine(t_date, time(hour=10, minute=30)) if t_date else None
-            # Format display timestamp string with AM PM
             ts_str = ts_obj.strftime("%d-%m-%Y %I:%M %p") if ts_obj and hasattr(ts_obj, "strftime") else f"01-{target_month:02d}-{target_year} 10:00 AM"
-            # Format log date string
             log_date = ts_obj.strftime("%d-%m-%Y") if ts_obj and hasattr(ts_obj, "strftime") else f"01-{target_month:02d}-{target_year}"
 
-            # Append formatted regularization audit dictionary
             records.append({
-                # Execute statement to process data and maintain state
                 "id": f"reg-{reg_id}",
-                # Execute statement to process data and maintain state
                 "ref": f"AUD-{target_year}-{9100 + reg_id}",
-                # Execute statement to process data and maintain state
                 "name": emp_name,
-                # Execute statement to process data and maintain state
                 "code": emp_code,
-                # Execute statement to process data and maintain state
                 "initials": initials,
-                # Execute statement to process data and maintain state
                 "avatarClass": avatar_class,
-                # Execute statement to process data and maintain state
                 "action": act,
-                # Execute statement to process data and maintain state
                 "tone": tone,
-                # Execute statement to process data and maintain state
                 "logDate": log_date,
-                # Execute statement to process data and maintain state
                 "timestamp": ts_str,
-                # Execute statement to process data and maintain state
                 "field": field,
-                # Execute statement to process data and maintain state
                 "oldValue": old_val,
-                # Execute statement to process data and maintain state
                 "newValue": new_val,
-                # Execute statement to process data and maintain state
                 "performedBy": perf,
-                # Execute statement to process data and maintain state
                 "source": "Web app",
-                # Execute statement to process data and maintain state
                 "ip": f"10.4.{(reg_id * 3) % 12 + 1}.{(reg_id * 17) % 200 + 10}",
-                # Execute statement to process data and maintain state
                 "_sort_ts": ts_obj or datetime.min,
-            # Execute statement to process data and maintain state
             })
-    # Catch and log potential exceptions during regularization query
     except Exception as reg_err:
-        # Log warning on regularization processing failure
         logger.warning(f"Error reading regularizations for audit logs: {reg_err}")
 
-    # Set monthly attendance table name for target month
+    # 2. Collect audit entries from monthly attendance table corrections, biometric syncs, and manual edits
     att_table = f"attendance_{target_year}_{target_month:02d}"
-    # Verify monthly attendance table exists in database
     if att_table in all_tables:
-        # Begin guarded execution block to trap exceptions
         try:
-            # Construct attendance table audit query text
             att_query = text(f"""
                 SELECT a.id, a.emp_code, a.date, a.punch_in_time, a.punch_out_time,
                        a.hours_completed, a.status, a.remark, a.correction_status,
@@ -2588,250 +2651,137 @@ def get_attendance_audit_logs(
                    OR LOWER(COALESCE(a.remark, '')) LIKE '%manual%'
                 ORDER BY a.date DESC, a.id DESC
             """)
-            # Execute attendance query mapping records
             att_rows = db.execute(att_query).mappings().all()
 
-            # Iterate through attendance correction query result rows
+            # Map each modified attendance row to an audit entry based on its remark/correction type
             for a in att_rows:
-                # Set att_id variable to store attendance record identifier
                 att_id = a["id"]
-                # Set first_n variable to profile first name string
                 first_n = a["first_name"] or ""
-                # Set last_n variable to profile last name string
                 last_n = a["last_name"] or ""
-                # Set emp_name variable to combined employee full name
                 emp_name = f"{first_n} {last_n}".strip() or a["emp_code"] or "Employee"
-                # Set emp_code variable to employee identification code
                 emp_code = a["emp_code"] or "EMP"
-                # Compute initials from employee name tokens
                 initials = "".join([w[0] for w in emp_name.split() if w][:2]).upper() or "EM"
-                # Compute avatar color style class from identifier modulo
                 avatar_class = f"aa-av-{['a', 'b', 'c', 'd', 'e', 'f'][att_id % 6]}"
 
-                # Set remark string cleaned of leading and trailing whitespace
                 rem = (a["remark"] or "").strip()
-                # Set correction status string cleaned of whitespace
                 corr = (a["correction_status"] or "").strip()
 
-                # Parse in time datetime from raw attendance record
                 raw_att_in = a["punch_in_time"]
-                # Convert raw in time string to datetime if needed
                 dt_att_in = safe_parse_datetime(raw_att_in) if isinstance(raw_att_in, str) else raw_att_in
-                # Format punch in time string representation
                 in_str = dt_att_in.strftime("%I:%M %p") if dt_att_in and hasattr(dt_att_in, "strftime") else (str(raw_att_in)[:5] if raw_att_in else "—")
 
-                # Parse out time datetime from raw attendance record
                 raw_att_out = a["punch_out_time"]
-                # Convert raw out time string to datetime if needed
                 dt_att_out = safe_parse_datetime(raw_att_out) if isinstance(raw_att_out, str) else raw_att_out
-                # Format punch out time string representation
                 out_str = dt_att_out.strftime("%I:%M %p") if dt_att_out and hasattr(dt_att_out, "strftime") else (str(raw_att_out)[:5] if raw_att_out else "—")
 
-                # Format completed hours string representation
                 hrs = f"{a['hours_completed']:.2f}h" if a["hours_completed"] is not None else "—"
 
-                # Check if remark denotes regularized attendance
                 if "Regularized" in rem:
-                    # Set action string for regularized attendance
                     act = "Regularization approved"
-                    # Set tone identifier to green
                     tone = "green"
-                    # Set field label modified to attendance status
                     field = "Attendance status"
-                    # Set old value string representing state before change
                     old_val = "Absent"
-                    # Set new value string showing approved presence
                     new_val = "Present"
-                    # Set performer name to administrative approver
                     perf = "Tanmay Salgaonkar (Admin)"
-                    # Set source channel to web application
                     source = "Web app"
-                # Check if remark denotes biometric synchronization
                 elif "Biometric" in rem:
-                    # Set action string for biometric sync
                     act = "Attendance edited"
-                    # Set tone identifier to blue
                     tone = "blue"
-                    # Set field label modified to check in and out times
                     field = "Check-in/out time"
-                    # Set old value string representing unsynced state
                     old_val = "Unsynced"
-                    # Set new value string showing synchronized punch interval
                     new_val = f"{in_str} - {out_str}"
-                    # Set performer name to automated system
                     perf = "System (auto)"
-                    # Set source channel to biometric hardware device
                     source = "BioStar device"
-                # Check if remark denotes punch out time correction
                 elif "Punch Out" in rem:
-                    # Set action string for punch out correction
                     act = "Attendance edited"
-                    # Set tone identifier to blue
                     tone = "blue"
-                    # Set field label modified to check out time
                     field = "Check-out time"
-                    # Set old value string representing missing punch
                     old_val = "Missing punch"
-                    # Set new value string showing corrected punch out time
                     new_val = out_str
-                    # Set performer name to operations administrator
                     perf = "Admin (Ops)"
-                    # Set source channel to web application
                     source = "Web app"
-                # Check if remark denotes general attendance correction
                 elif "Attendance Correction" in rem:
-                    # Set action string for attendance correction
                     act = "Attendance edited"
-                    # Set tone identifier to blue
                     tone = "blue"
-                    # Set field label modified to work hours
                     field = "Work hours"
-                    # Set old value string representing baseline zero hours
                     old_val = "0h 00m"
-                    # Set new value string showing updated hours
                     new_val = hrs
-                    # Set performer name to operations administrator
                     perf = "Admin (Ops)"
-                    # Set source channel to web application
                     source = "Web app"
-                # Fallback for remaining pending correction records
                 else:
-                    # Set action string for attendance edit
                     act = "Attendance edited"
-                    # Set tone identifier to blue
                     tone = "blue"
-                    # Set field label based on whether hours exist
                     field = "Work hours" if a["hours_completed"] else "Attendance status"
-                    # Set old value string representing state before change
                     old_val = "Pending audit"
-                    # Set new value string showing recorded hours or status
                     new_val = hrs if a["hours_completed"] else (a["status"] or "Present")
-                    # Set performer name to automated system
                     perf = "System (auto)"
-                    # Set source channel to mobile application
                     source = "Mobile app"
 
-                # Extract date value from attendance row
                 raw_d = a["date"]
-                # Convert raw date string to date object
                 d_val = safe_parse_date(raw_d) if isinstance(raw_d, str) else raw_d
-                # Verify date value is valid date object
                 if d_val:
-                    # Construct timestamp assuming evening calculation time
                     ts_obj = datetime.combine(d_val, time(hour=18, minute=30))
-                    # Format timestamp string with AM PM
                     ts_str = ts_obj.strftime("%d-%m-%Y 06:30 PM")
-                    # Format log date string
                     log_date = d_val.strftime("%d-%m-%Y")
-                # Fallback timestamp when date value is missing
                 else:
-                    # Assign minimum fallback datetime object
                     ts_obj = datetime.min
-                    # Assign fallback formatted timestamp string
                     ts_str = f"01-{target_month:02d}-{target_year} 10:00 AM"
-                    # Assign fallback formatted log date string
                     log_date = f"01-{target_month:02d}-{target_year}"
 
-                # Append formatted attendance correction audit dictionary
                 records.append({
-                    # Execute statement to process data and maintain state
                     "id": f"att-{att_id}",
-                    # Execute statement to process data and maintain state
                     "ref": f"AUD-{target_year}-{8000 + (att_id % 1900)}",
-                    # Execute statement to process data and maintain state
                     "name": emp_name,
-                    # Execute statement to process data and maintain state
                     "code": emp_code,
-                    # Execute statement to process data and maintain state
                     "initials": initials,
-                    # Execute statement to process data and maintain state
                     "avatarClass": avatar_class,
-                    # Execute statement to process data and maintain state
                     "action": act,
-                    # Execute statement to process data and maintain state
                     "tone": tone,
-                    # Execute statement to process data and maintain state
                     "logDate": log_date,
-                    # Execute statement to process data and maintain state
                     "timestamp": ts_str,
-                    # Execute statement to process data and maintain state
                     "field": field,
-                    # Execute statement to process data and maintain state
                     "oldValue": old_val,
-                    # Execute statement to process data and maintain state
                     "newValue": new_val,
-                    # Execute statement to process data and maintain state
                     "performedBy": perf,
-                    # Execute statement to process data and maintain state
                     "source": source,
-                    # Execute statement to process data and maintain state
                     "ip": f"10.4.{(att_id * 2) % 12 + 1}.{(att_id * 13) % 200 + 10}",
-                    # Execute statement to process data and maintain state
                     "_sort_ts": ts_obj,
-                # Execute statement to process data and maintain state
                 })
-        # Catch and log potential exceptions during attendance query
         except Exception as att_err:
-            # Log warning on attendance processing failure
             logger.warning(f"Error reading attendance corrections for audit logs: {att_err}")
 
-    # Sort combined audit records descending by timestamp
+    # Sort combined audit records newest-first and strip the internal _sort_ts helper key
     records.sort(key=lambda x: x.get("_sort_ts") or datetime.min, reverse=True)
-    # Remove internal sorting timestamp field from all records
     for item in records:
-        # Check if internal sorting field exists in dictionary
         if "_sort_ts" in item:
-            # Remove internal sorting field
             del item["_sort_ts"]
 
-    # Filter records by action type if provided
+    # Apply optional action_type and text search filters
     if action_type and action_type != "All Actions":
-        # Retain only records matching target action type
         records = [r for r in records if r["action"] == action_type]
 
-    # Filter records by search query string if provided
     if search:
-        # Normalize search query string to lowercase
         q = search.strip().lower()
-        # Retain records matching name code ref action or performer
         records = [
-            # Execute statement to process data and maintain state
             r for r in records
-            # Evaluate condition to control execution branch
             if q in r["name"].lower()
-            # Execute statement to process data and maintain state
             or q in r["code"].lower()
-            # Execute statement to process data and maintain state
             or q in r["ref"].lower()
-            # Execute statement to process data and maintain state
             or q in r["action"].lower()
-            # Execute statement to process data and maintain state
             or q in r["performedBy"].lower()
-        # Execute statement to process data and maintain state
         ]
 
-    # Count approvals with green tone
+    # Compute summary counts by badge tone for the audit dashboard cards
     approvals_cnt = len([r for r in records if r["tone"] == "green"])
-    # Count manual edits with blue tone
     manual_cnt = len([r for r in records if r["tone"] == "blue"])
-    # Count rejections or reverts with danger or amber tone
     rejections_cnt = len([r for r in records if r["tone"] in ("danger", "amber")])
 
-    # Return response payload dictionary
     return {
-        # Execute statement to process data and maintain state
         "months": available_months,
-        # Execute statement to process data and maintain state
         "selected_month": selected_month,
-        # Execute statement to process data and maintain state
         "total": len(records),
-        # Execute statement to process data and maintain state
         "approvals": approvals_cnt,
-        # Execute statement to process data and maintain state
         "manual_edits": manual_cnt,
-        # Execute statement to process data and maintain state
         "rejections": rejections_cnt,
-        # Execute statement to process data and maintain state
         "records": records,
-    # Execute statement to process data and maintain state
     }
