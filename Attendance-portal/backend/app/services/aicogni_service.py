@@ -1,380 +1,276 @@
 # ==============================================================================
 # QUICKCHEX HRMS BACKEND - AI COGNI TEAMS NOTIFICATION SERVICE
 # Path: Attendance-portal/backend/app/services/aicogni_service.py
-# Purpose: Direct 1-on-1 Teams messaging from AI Cogni (aicogni@laesfera.co):
-#          • 11:00 AM IST: Missing punch-in personal reminder.
-#          • 8:00 PM IST: Missing punch-out personal reminder.
-#          • Excludes: Sundays, 4th Saturday, official holidays, and approved leaves.
+# Purpose: Sends 1-on-1 Microsoft Teams messages and scheduled attendance reminders
+#          via Microsoft Graph as AI Cogni / ERA (morning missing punch-in and
+#          9h 10m shift-completion punch-out reminders, excluding non-working days).
+# Connected modules: app.main (scheduler), app.api.v1.endpoints.attendance_api,
+#                    app.services.leave_service, app.db.session.SessionLocal,
+#                    app.models.profile_model.Profile, app.models.leave (Holiday, LeaveRequest).
 # ==============================================================================
 
-# Import module os for system functionality
+# Standard library imports for environment variables, throttling, logging, dates, and type hints
 import os
-# Import module time for system functionality
 import time
-# Import module logging for system functionality
 import logging
-# Import date, datetime, timedelta from datetime for module operations
 from datetime import date, datetime, timedelta
-# Import Dict, Any, Optional, List from typing for module operations
 from typing import Dict, Any, Optional, List
-# Import module requests for system functionality
+# Third-party HTTP client and SQLAlchemy database utilities
 import requests
-# Import Session from sqlalchemy.orm for module operations
 from sqlalchemy.orm import Session
-# Import text from sqlalchemy for module operations
 from sqlalchemy import text
 
-# Import SessionLocal from app.db.session for module operations
+# Application database session factory and ORM models
 from app.db.session import SessionLocal
-# Import Profile from app.models.profile_model for module operations
 from app.models.profile_model import Profile
-# Import Holiday, LeaveRequest from app.models.leave for module operations
 from app.models.leave import Holiday, LeaveRequest
 
-# Set logger variable to store logger value
+# Service logger and fallback HRMS portal URL used in Teams message links
 logger = logging.getLogger("aicogni_teams")
 
-# Set DEFAULT_HRMS_URL variable to store DEFAULT HRMS URL value
 DEFAULT_HRMS_URL = "https://lahrms.laesfera.co:8200/login"
 
-# In-memory token cache
+# In-memory cache for the delegated Graph access token, expiry timestamp, and bot user ID
 _token_cache = {
-    # Execute statement to process data and maintain state
     "access_token": None,
-    # Execute statement to process data and maintain state
     "expires_at": datetime.min,
-    # Execute statement to process data and maintain state
     "my_user_id": None
-# Execute statement to process data and maintain state
 }
 
-# Cache of email -> AAD Object ID & email -> chat_id
+# In-memory caches mapping corporate email to Azure AD user ID and 1-on-1 Teams chat ID
 _user_aad_cache: Dict[str, str] = {}
 _user_chat_cache: Dict[str, str] = {}
-# Deduplication set so employees receive exactly one 9-hour completion reminder per day
+# Daily deduplication set so each employee receives at most one 9h 10m reminder per day
 _sent_9hr_reminders: set = set()
 
 
-# Define get_credentials function to handle get credentials
+# Purpose: Reads Azure AD and AI Cogni OAuth credentials from environment variables.
+# Inputs: None (reads AICOGNI_* and TEAMS_* environment variables).
+# Outputs: Dict with tenant_id, client_id, client_secret, and refresh_token strings.
 def get_credentials() -> Dict[str, str]:
-    # Return computed result or response payload to caller
+    # Return credential values with TEAMS_* fallbacks for shared Azure app settings
     return {
-        # Execute statement to process data and maintain state
         "tenant_id": os.getenv("AICOGNI_TENANT_ID") or os.getenv("TEAMS_TENANT_ID", "").strip(),
-        # Execute statement to process data and maintain state
         "client_id": os.getenv("AICOGNI_CLIENT_ID") or os.getenv("TEAMS_CLIENT_ID", "").strip(),
-        # Execute statement to process data and maintain state
         "client_secret": os.getenv("AICOGNI_CLIENT_SECRET") or os.getenv("TEAMS_CLIENT_SECRET", "").strip(),
-        # Execute statement to process data and maintain state
         "refresh_token": os.getenv("AICOGNI_REFRESH_TOKEN", "").strip()
-    # Execute statement to process data and maintain state
     }
 
 
-# Define get_aicogni_access_token function to handle get aicogni access token
+# Purpose: Returns a valid Microsoft Graph delegated access token, refreshing it if expired.
+# Inputs: None (uses _token_cache and get_credentials).
+# Outputs: Bearer access token string, or None if credentials are missing or refresh fails.
 def get_aicogni_access_token() -> Optional[str]:
     """Redeems a valid Microsoft Graph delegated access token using the refresh token."""
     global _token_cache
 
-    # Evaluate condition to control execution branch
+    # Return cached token if it is still valid
     if _token_cache["access_token"] and datetime.utcnow() < _token_cache["expires_at"]:
-        # Return computed result or response payload to caller
         return _token_cache["access_token"]
 
-    # Set creds variable to store creds value
+    # Load OAuth credentials and abort if no refresh token is configured
     creds = get_credentials()
-    # Check if target condition is false or object is missing
     if not creds["refresh_token"]:
-        # Log error message with failure diagnostic details
         logger.error("[AI Cogni] Missing AICOGNI_REFRESH_TOKEN in .env")
-        # Return computed result or response payload to caller
         return None
 
-    # Set token_url variable to store token url value
+    # Build Azure AD token endpoint URL and OAuth refresh_token request payload
     token_url = f"https://login.microsoftonline.com/{creds['tenant_id']}/oauth2/v2.0/token"
-    # Set payload variable to store payload value
     payload = {
-        # Execute statement to process data and maintain state
         "client_id": creds["client_id"],
-        # Execute statement to process data and maintain state
         "client_secret": creds["client_secret"],
-        # Execute statement to process data and maintain state
         "grant_type": "refresh_token",
-        # Execute statement to process data and maintain state
         "refresh_token": creds["refresh_token"],
-        # Execute statement to process data and maintain state
         "scope": "https://graph.microsoft.com/.default offline_access"
-    # Execute statement to process data and maintain state
     }
 
-    # Begin guarded execution block to trap exceptions
+    # Request a fresh access token from Microsoft Identity Platform
     try:
-        # Set resp variable to store resp value
         resp = requests.post(token_url, data=payload, timeout=12)
-        # Evaluate condition to control execution branch
         if resp.status_code == 200:
-            # Set data variable to store data value
             data = resp.json()
-            # Execute statement to process data and maintain state
             _token_cache["access_token"] = data["access_token"]
-            # Execute statement to process data and maintain state
             _token_cache["expires_at"] = datetime.utcnow() + timedelta(minutes=50)
 
-            # If a new refresh token is returned, update it
+            # Store rotated refresh token in the local dict if provided
             if data.get("refresh_token"):
-                # Execute statement to process data and maintain state
                 creds["refresh_token"] = data["refresh_token"]
 
-            # Log informational message for system observability
             logger.info("[AI Cogni] Access token refreshed successfully.")
-            # Return computed result or response payload to caller
             return _token_cache["access_token"]
-        # Execute fallback branch when conditions are not met
         else:
-            # Log error message with failure diagnostic details
             logger.error(f"[AI Cogni] Failed to refresh token: {resp.status_code} {resp.text}")
-            # Return computed result or response payload to caller
             return None
-    # Catch and handle specific exception if raised
     except Exception as e:
-        # Log error message with failure diagnostic details
         logger.error(f"[AI Cogni] Exception during token refresh: {e}")
-        # Return computed result or response payload to caller
         return None
 
 
-# Define get_aicogni_user_id function to handle get aicogni user id
+# Purpose: Fetches and caches the Microsoft Graph user ID of the AI Cogni sender account.
+# Inputs: None.
+# Outputs: Sender Azure AD user ID string, or None on failure.
 def get_aicogni_user_id() -> Optional[str]:
     """Retrieves AI Cogni's own user ID."""
     global _token_cache
-    # Evaluate condition to control execution branch
+    # Return cached sender user ID when available
     if _token_cache["my_user_id"]:
-        # Return computed result or response payload to caller
         return _token_cache["my_user_id"]
 
-    # Set token variable to store token value
+    # Obtain access token before querying Graph /me
     token = get_aicogni_access_token()
-    # Check if target condition is false or object is missing
     if not token:
-        # Return computed result or response payload to caller
         return None
 
-    # Begin guarded execution block to trap exceptions
+    # Query Microsoft Graph /me endpoint for the signed-in account ID
     try:
-        # Set resp variable to store resp value
         resp = requests.get(
-            # Specify parameter value for "https://graph.microsoft.com/v1.0/me?$select
             "https://graph.microsoft.com/v1.0/me?$select=id",
-            # Set headers variable to store headers value
             headers={"Authorization": f"Bearer {token}"},
-            # Set timeout variable to store timeout value
             timeout=10
-        # Execute statement to process data and maintain state
         )
-        # Evaluate condition to control execution branch
         if resp.status_code == 200:
-            # Set uid variable to store uid value
             uid = resp.json().get("id")
-            # Execute statement to process data and maintain state
             _token_cache["my_user_id"] = uid
-            # Return computed result or response payload to caller
             return uid
-    # Catch and handle specific exception if raised
     except Exception as e:
-        # Log error message with failure diagnostic details
         logger.error(f"[AI Cogni] Exception getting own user ID: {e}")
-    # Return computed result or response payload to caller
     return None
 
 
-# Define resolve_employee_aad_id function to handle resolve employee aad id
+# Purpose: Looks up and caches an employee's Azure AD Object ID using their corporate email.
+# Inputs: email (employee corporate email string).
+# Outputs: Azure AD Object ID string, or None if not found or on error.
 def resolve_employee_aad_id(email: str) -> Optional[str]:
     """Looks up employee's Azure AD Object ID by corporate email."""
     if not email:
-        # Return computed result or response payload to caller
         return None
 
-    # Set clean variable to store clean value
+    # Normalize email and check the in-memory AAD cache first
     clean = email.strip().lower()
-    # Evaluate condition to control execution branch
     if clean in _user_aad_cache:
-        # Return computed result or response payload to caller
         return _user_aad_cache[clean]
 
-    # Set token variable to store token value
+    # Obtain Graph access token
     token = get_aicogni_access_token()
-    # Check if target condition is false or object is missing
     if not token:
-        # Return computed result or response payload to caller
         return None
 
-    # Begin guarded execution block to trap exceptions
+    # Query Microsoft Graph users endpoint for the employee's AAD ID
     try:
-        # Set url variable to store url value
         url = f"https://graph.microsoft.com/v1.0/users/{clean}?$select=id,mail,displayName"
-        # Set resp variable to store resp value
         resp = requests.get(url, headers={"Authorization": f"Bearer {token}"}, timeout=10)
-        # Evaluate condition to control execution branch
         if resp.status_code == 200:
-            # Set aad_id variable to store aad id value
             aad_id = resp.json().get("id")
-            # Evaluate condition to control execution branch
             if aad_id:
-                # Execute statement to process data and maintain state
                 _user_aad_cache[clean] = aad_id
-                # Return computed result or response payload to caller
                 return aad_id
-        # Execute fallback branch when conditions are not met
         else:
-            # Log warning message for non-fatal unexpected condition
             logger.warning(f"[AI Cogni] Employee {clean} not found in Azure AD: {resp.status_code}")
-    # Catch and handle specific exception if raised
     except Exception as e:
-        # Log error message with failure diagnostic details
         logger.error(f"[AI Cogni] Exception resolving employee {clean}: {e}")
-    # Return computed result or response payload to caller
     return None
 
 
-# Define get_or_create_1on1_chat function to handle get or create 1on1 chat
+# Purpose: Gets or creates a 1-on-1 Microsoft Teams chat between AI Cogni and an employee.
+# Inputs: employee_email (recipient corporate email string).
+# Outputs: Teams chat ID string, or None if user resolution or chat creation fails.
 def get_or_create_1on1_chat(employee_email: str) -> Optional[str]:
     """Gets or creates the 1-on-1 Teams chat between AI Cogni and the employee."""
+    # Check cached chat ID for this email first
     clean = employee_email.strip().lower()
-    # Evaluate condition to control execution branch
     if clean in _user_chat_cache:
-        # Return computed result or response payload to caller
         return _user_chat_cache[clean]
 
-    # Set my_id variable to store my id value
+    # Resolve both the AI Cogni sender ID and employee Azure AD ID
     my_id = get_aicogni_user_id()
-    # Set emp_aad_id variable to store emp aad id value
     emp_aad_id = resolve_employee_aad_id(clean)
 
-    # Check if target condition is false or object is missing
     if not my_id or not emp_aad_id:
-        # Return computed result or response payload to caller
         return None
 
-    # Set token variable to store token value
+    # Prepare Graph request headers and oneOnOne chat membership payload
     token = get_aicogni_access_token()
-    # Set headers variable to store headers value
     headers = {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
 
-    # Set chat_payload variable to store chat payload value
     chat_payload = {
-        # Execute statement to process data and maintain state
         "chatType": "oneOnOne",
-        # Execute statement to process data and maintain state
         "members": [
-            # Execute statement to process data and maintain state
             {
-                # Execute statement to process data and maintain state
                 "@odata.type": "#microsoft.graph.aadUserConversationMember",
-                # Execute statement to process data and maintain state
                 "roles": ["owner"],
-                # Execute statement to process data and maintain state
                 "user@odata.bind": f"https://graph.microsoft.com/v1.0/users('{my_id}')"
-            # Execute statement to process data and maintain state
             },
-            # Execute statement to process data and maintain state
             {
-                # Execute statement to process data and maintain state
                 "@odata.type": "#microsoft.graph.aadUserConversationMember",
-                # Execute statement to process data and maintain state
                 "roles": ["owner"],
-                # Execute statement to process data and maintain state
                 "user@odata.bind": f"https://graph.microsoft.com/v1.0/users('{emp_aad_id}')"
-            # Execute statement to process data and maintain state
             }
-        # Execute statement to process data and maintain state
         ]
-    # Execute statement to process data and maintain state
     }
 
-    # Begin guarded execution block to trap exceptions
+    # Call Graph /chats to retrieve or create the 1-on-1 chat and cache its ID
     try:
-        # Set resp variable to store resp value
         resp = requests.post("https://graph.microsoft.com/v1.0/chats", headers=headers, json=chat_payload, timeout=12)
-        # Evaluate condition to control execution branch
         if resp.status_code in [200, 201]:
-            # Set chat_id variable to store chat id value
             chat_id = resp.json().get("id")
-            # Execute statement to process data and maintain state
             _user_chat_cache[clean] = chat_id
-            # Return computed result or response payload to caller
             return chat_id
-        # Execute fallback branch when conditions are not met
         else:
-            # Log error message with failure diagnostic details
             logger.error(f"[AI Cogni] Failed to create chat with {clean}: {resp.status_code} {resp.text}")
-    # Catch and handle specific exception if raised
     except Exception as e:
-        # Log error message with failure diagnostic details
         logger.error(f"[AI Cogni] Exception creating chat with {clean}: {e}")
-    # Return computed result or response payload to caller
     return None
 
 
-# Define send_aicogni_message function to handle send aicogni message
+# Purpose: Sends an HTML message to an employee's 1-on-1 Microsoft Teams chat.
+# Inputs: employee_email (recipient email), html_content (HTML body string).
+# Outputs: True if sent successfully, False otherwise.
 def send_aicogni_message(employee_email: str, html_content: str) -> bool:
     """Sends a rich HTML message to the employee's personal 1-on-1 Teams chat from AI Cogni."""
+    # Ensure a 1-on-1 chat exists for the recipient
     chat_id = get_or_create_1on1_chat(employee_email)
-    # Check if target condition is false or object is missing
     if not chat_id:
-        # Return computed result or response payload to caller
         return False
 
-    # Set token variable to store token value
+    # Prepare Graph API authorization headers and HTML message body
     token = get_aicogni_access_token()
-    # Set headers variable to store headers value
     headers = {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
 
-    # Set msg_payload variable to store msg payload value
     msg_payload = {
-        # Execute statement to process data and maintain state
         "body": {
-            # Execute statement to process data and maintain state
             "contentType": "html",
-            # Execute statement to process data and maintain state
             "content": html_content
-        # Execute statement to process data and maintain state
         }
-    # Execute statement to process data and maintain state
     }
 
-    # Begin guarded execution block to trap exceptions
+    # Post the message to the employee's Teams chat
     try:
-        # Set url variable to store url value
         url = f"https://graph.microsoft.com/v1.0/chats/{chat_id}/messages"
-        # Set resp variable to store resp value
         resp = requests.post(url, headers=headers, json=msg_payload, timeout=12)
-        # Evaluate condition to control execution branch
         if resp.status_code in [200, 201]:
-            # Log informational message for system observability
             logger.info(f"[AI Cogni] Sent direct message to {employee_email}")
-            # Return computed result or response payload to caller
             return True
-        # Execute fallback branch when conditions are not met
         else:
-            # Log error message with failure diagnostic details
             logger.error(f"[AI Cogni] Failed to send message to {employee_email}: {resp.status_code} {resp.text}")
-            # Return computed result or response payload to caller
             return False
-    # Catch and handle specific exception if raised
     except Exception as e:
-        # Log error message with failure diagnostic details
         logger.error(f"[AI Cogni] Exception sending message to {employee_email}: {e}")
-        # Return computed result or response payload to caller
         return False
 
 
+# Purpose: Sends the ERA HR AI Assistant welcome card to an employee via 1-on-1 Teams chat.
+# Inputs: employee_email (corporate email), employee_name (optional display name).
+# Outputs: True if the welcome message was sent, False otherwise.
 def send_era_welcome_card(employee_email: str, employee_name: Optional[str] = None) -> bool:
     """
     Sends the official ERA welcome greeting card directly to the employee's 1-on-1 Teams chat.
     Includes quick action chips for leaves, attendance, and manager lookups.
     """
+    # Normalize email and derive fallback greeting name from email prefix if omitted
     clean_email = employee_email.strip().lower()
     name = employee_name or clean_email.split("@")[0].capitalize()
+
+    # Build HTML welcome card with sample prompt chips and portal link
 
     html = f"""
     <div style="font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif; max-width: 480px; padding: 20px; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
@@ -412,24 +308,31 @@ def send_era_welcome_card(employee_email: str, employee_name: Optional[str] = No
         </div>
     </div>
     """
+    # Send the formatted welcome card via 1-on-1 Teams chat
     return send_aicogni_message(clean_email, html)
 
 
 # ── Calendar & Exclusion Rules ──────────────────────────────────────────────
 
-# Define is_fourth_saturday function to handle is fourth saturday
+# Purpose: Checks whether a date falls on the 4th Saturday of its month.
+# Inputs: d (date object).
+# Outputs: True if d is a Saturday between day 22 and 28, False otherwise.
 def is_fourth_saturday(d: date) -> bool:
     """Checks if date is the 4th Saturday of the month (always day 22 through 28)."""
     return d.weekday() == 5 and 22 <= d.day <= 28
 
 
-# Define is_sunday function to handle is sunday
+# Purpose: Checks whether a date is a Sunday.
+# Inputs: d (date object).
+# Outputs: True if weekday is Sunday (6), False otherwise.
 def is_sunday(d: date) -> bool:
     """Checks if date is Sunday (weekday 6)."""
     return d.weekday() == 6
 
 
-# Define is_skip_day function to handle is skip day
+# Purpose: Checks whether automated attendance reminders should be skipped for the given date.
+# Inputs: today (date object), db (SQLAlchemy Session).
+# Outputs: Tuple of (should_skip: bool, reason: str).
 def is_skip_day(today: date, db: Session) -> tuple[bool, str]:
     """
     Evaluates all corporate exclusion rules:
@@ -437,64 +340,50 @@ def is_skip_day(today: date, db: Session) -> tuple[bool, str]:
     - 4th Saturday
     - Official company holidays
     """
+    # Skip weekly off on Sunday and company-off 4th Saturday
     if is_sunday(today):
-        # Return computed result or response payload to caller
         return True, "Sunday (Weekly Off)"
 
-    # Evaluate condition to control execution branch
     if is_fourth_saturday(today):
-        # Return computed result or response payload to caller
         return True, "4th Saturday (Company Holiday)"
 
-    # Begin guarded execution block to trap exceptions
+    # Query official company holidays table for today's date
     try:
-        # Initiate database query on specified model
         holiday = db.query(Holiday).filter(Holiday.holiday_date == today).first()
-        # Evaluate condition to control execution branch
         if holiday:
-            # Set h_name variable to store h name value
             h_name = holiday.name or getattr(holiday, "title", "Company Holiday")
-            # Return computed result or response payload to caller
             return True, f"Official Holiday: {h_name}"
-    # Catch and handle specific exception if raised
     except Exception as e:
-        # Log warning message for non-fatal unexpected condition
         logger.warning(f"[AI Cogni] Could not check holidays: {e}")
         db.rollback()
 
-    # Return computed result or response payload to caller
     return False, ""
 
 
-# Define normalize_code_set function to handle normalize code set
+# Purpose: Normalizes employee codes into uppercase variants with and without the 'LE' prefix.
+# Inputs: codes (iterable of employee code strings).
+# Outputs: Set of normalized uppercase employee code variants.
 def normalize_code_set(codes) -> set:
     """Returns a set containing both with/without 'LE' prefix, space-free, and trimmed representations."""
     res = set()
-    # Iterate through items in sequence loop
+    # Normalize each non-empty code and store both LE-prefixed and bare variants
     for c in codes:
-        # Check if target condition is false or object is missing
         if not c:
-            # Skip to next iteration of active loop
             continue
-        # Set cleaned variable to store cleaned value
         cleaned = str(c).strip().upper().replace(" ", "")
-        # Invoke res.add to perform operational action
         res.add(cleaned)
-        # Evaluate condition to control execution branch
         if cleaned.startswith("LE"):
-            # Invoke res.add to perform operational action
             res.add(cleaned[2:])
-        # Execute fallback branch when conditions are not met
         else:
-            # Invoke res.add to perform operational action
             res.add(f"LE{cleaned}")
-    # Return computed result or response payload to caller
     return res
 
 
 # ── Scheduled Checks ────────────────────────────────────────────────────────
 
-# Define run_aicogni_morning_punch_check function to handle run aicogni morning punch check
+# Purpose: Runs the 11:00 AM missing punch-in check and sends Teams reminders to missing employees.
+# Inputs: None (opens its own database session).
+# Outputs: Summary dictionary with status, counts, and notified employee names.
 def run_aicogni_morning_punch_check() -> Dict[str, Any]:
     """
     Runs daily at 11:00 AM IST:
@@ -503,23 +392,18 @@ def run_aicogni_morning_punch_check() -> Dict[str, Any]:
     3. AI Cogni personally direct-messages each missing employee on Teams.
     """
     today = date.today()
-    # Log informational message for system observability
     logger.info(f"[AI Cogni] Running 11:00 AM Missing Punch-In Check for {today}...")
 
-    # Define db schema field with type Session and default value
+    # Open database session for attendance, leave, and profile queries
     db: Session = SessionLocal()
-    # Begin guarded execution block to trap exceptions
     try:
-        # Execute statement to process data and maintain state
+        # Stop early on Sundays, 4th Saturdays, and official holidays
         skip, reason = is_skip_day(today, db)
-        # Evaluate condition to control execution branch
         if skip:
-            # Log informational message for system observability
             logger.info(f"[AI Cogni] Skipping morning alert: {reason}")
-            # Return computed result or response payload to caller
             return {"status": "skipped", "reason": reason}
 
-        # 1. Approved leave exclusion
+        # Query employees on approved leave today so they are excluded from alerts
         on_leave_codes = set()
         try:
             approved_leaves = db.execute(text("""
@@ -533,7 +417,7 @@ def run_aicogni_morning_punch_check() -> Dict[str, Any]:
             logger.warning(f"[AI Cogni] Leave query error: {leave_err}")
             db.rollback()
 
-        # 2. Punched in today check
+        # Query monthly attendance table for employees who already punched in or are marked WFH/present
         tname = f"attendance_{today.year}_{today.month:02d}"
         punched_in_codes = set()
         try:
@@ -557,7 +441,7 @@ def run_aicogni_morning_punch_check() -> Dict[str, Any]:
             logger.warning(f"[AI Cogni] Attendance table error {tname}: {tbl_err}")
             db.rollback()
 
-        # Check approved regularizations for today
+        # Query approved regularizations for today (fallback if overall_status/date columns differ)
         reg_tname = f"regularization_{today.year}_{today.month:02d}"
         try:
             reg_rows = db.execute(text(f"""
@@ -579,76 +463,49 @@ def run_aicogni_morning_punch_check() -> Dict[str, Any]:
             except Exception:
                 db.rollback()
 
-        # 3. Active employees (exclude inactive, resigned, terminated)
+        # Load profiles and filter out inactive, terminated, resigned, or suspended employees
         all_profiles = db.query(Profile).filter(Profile.emp_code.isnot(None)).all()
-        # Set active_employees variable to store active employees value
         active_employees = [
-            # Execute statement to process data and maintain state
             emp for emp in all_profiles
-            # Check if target condition is false or object is missing
             if not emp.employment_status or emp.employment_status.strip().lower() not in (
-                # Execute statement to process data and maintain state
                 "inactive", "terminated", "resigned", "archived", "disabled", "suspended", "relieved", "left"
-            # Execute statement to process data and maintain state
             )
-        # Execute statement to process data and maintain state
         ]
 
-        # Set missing_employees variable to store missing employees value
+        # Collect active employees with corporate email who are neither punched in nor on leave
         missing_employees = []
-        # Iterate through items in sequence loop
         for emp in active_employees:
-            # Set raw_code variable to store raw code value
             raw_code = (emp.emp_code or "").strip().upper()
-            # Set code variable to store code value
             code = raw_code.replace(" ", "")
-            # Set clean_num variable to store clean num value
             clean_num = code[2:] if code.startswith("LE") else code
-            # Check if target condition is false or object is missing
             if not code or code in on_leave_codes or clean_num in on_leave_codes or code in punched_in_codes or clean_num in punched_in_codes:
-                # Skip to next iteration of active loop
                 continue
 
-            # Set full_name variable to store full name value
             full_name = f"{emp.first_name or ''} {emp.last_name or ''}".strip() or code
-            # Set first_name variable to store first name value
             first_name = emp.first_name or full_name
-            # Set email variable to store email value
             email = (emp.email or "").strip().lower()
 
-            # Evaluate condition to control execution branch
             if email:
-                # Execute statement to process data and maintain state
                 missing_employees.append({
-                    # Execute statement to process data and maintain state
                     "code": code,
-                    # Execute statement to process data and maintain state
                     "first_name": first_name,
-                    # Execute statement to process data and maintain state
                     "name": full_name,
-                    # Execute statement to process data and maintain state
                     "email": email
-                # Execute statement to process data and maintain state
                 })
 
-        # Log informational message for system observability
         logger.info(f"[AI Cogni] Found {len(missing_employees)} employees missing punch-in at 11:00 AM.")
 
-        # Check if target condition is false or object is missing
+        # Return early when everyone is accounted for
         if not missing_employees:
-            # Return computed result or response payload to caller
             return {"status": "success", "message": "All employees punched in or on leave.", "missing_count": 0}
 
-        # Set date_str variable to store date str value
+        # Send a 1-on-1 Teams reminder to each missing employee with rate-limit throttling
         date_str = today.strftime("%d %b %Y (%A)")
-        # Set sent_count variable to store sent count value
         sent_count = 0
-        # Set failed_count variable to store failed count value
         failed_count = 0
 
-        # Iterate through items in sequence loop
         for emp in missing_employees:
-            # Set html variable to store html value
+            # Build HTML reminder card for missing punch-in
             html = f"""
             <div style="font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif; max-width: 480px; padding: 18px; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
                 <div style="margin-bottom: 12px;">
@@ -678,46 +535,33 @@ def run_aicogni_morning_punch_check() -> Dict[str, Any]:
             </div>
             """
 
-            # Evaluate condition to control execution branch
+            # Send message and pause briefly to stay within Graph API rate limits
             if send_aicogni_message(emp["email"], html):
-                # Execute statement to process data and maintain state
                 sent_count += 1
-            # Execute fallback branch when conditions are not met
             else:
-                # Execute statement to process data and maintain state
                 failed_count += 1
             time.sleep(1.0)  # Throttling to respect Azure Graph API rate limits (avoid 429 quota error)
 
-        # Return computed result or response payload to caller
         return {
-            # Execute statement to process data and maintain state
             "status": "completed",
-            # Execute statement to process data and maintain state
             "date": str(today),
-            # Execute statement to process data and maintain state
             "missing_count": len(missing_employees),
-            # Execute statement to process data and maintain state
             "sent_count": sent_count,
-            # Execute statement to process data and maintain state
             "failed_count": failed_count,
-            # Execute statement to process data and maintain state
             "employees": [m["name"] for m in missing_employees]
-        # Execute statement to process data and maintain state
         }
 
-    # Catch and handle specific exception if raised
     except Exception as e:
-        # Log error message with failure diagnostic details
         logger.error(f"[AI Cogni] Error in morning punch check: {e}")
-        # Return computed result or response payload to caller
         return {"status": "error", "error": str(e)}
-    # Execute cleanup actions regardless of exceptions
     finally:
-        # Invoke db.close to perform operational action
+        # Always close the database session
         db.close()
 
 
-# Define run_aicogni_night_punchout_check function to handle dynamic 9-hour 10-minute punchout check
+# Purpose: Checks for employees who completed 9h 10m since punch-in without punching out and sends one Teams reminder per day.
+# Inputs: None (opens its own database session and updates _sent_9hr_reminders).
+# Outputs: Summary dictionary with status, counts, and notified employee names.
 def run_aicogni_night_punchout_check() -> Dict[str, Any]:
     """
     Dynamic 9-Hour 10-Minute Work Completion Check (runs periodically, e.g. every 10 mins):
@@ -729,21 +573,24 @@ def run_aicogni_night_punchout_check() -> Dict[str, Any]:
     global _sent_9hr_reminders
     today = date.today()
     now = datetime.now()
-    # 9 Hours and 10 Minutes completion threshold
+    # Calculate cutoff timestamp for 9 hours and 10 minutes of shift duration
     completion_cutoff = now - timedelta(hours=9, minutes=10)
     today_prefix = str(today)
 
-    # Prune previous days from the deduplication set
+    # Prune previous days from the daily deduplication set
     _sent_9hr_reminders = {k for k in _sent_9hr_reminders if k.startswith(today_prefix)}
 
     logger.info(f"[ERA] Running Dynamic 9h 10m Punch-Out Check for {today} at {now.strftime('%I:%M %p')}...")
 
+    # Open database session for skip-day and attendance queries
     db: Session = SessionLocal()
     try:
+        # Stop early on Sundays, 4th Saturdays, and official holidays
         skip, reason = is_skip_day(today, db)
         if skip:
             return {"status": "skipped", "reason": reason}
 
+        # Query today's open punches past the 9h 10m cutoff joined with active employee profiles
         tname = f"attendance_{today.year}_{today.month:02d}"
         missing_punchouts = []
         try:
@@ -763,6 +610,7 @@ def run_aicogni_night_punchout_check() -> Dict[str, Any]:
                 ORDER BY a.punch_in_time ASC
             """), {"today": today, "cutoff": completion_cutoff}).mappings().all()
 
+            # Filter out employees already notified today and format punch-in display time
             for r in rows:
                 code = (r.get("emp_code") or "").strip().upper()
                 cache_key = f"{today_prefix}:{code}"
@@ -793,13 +641,16 @@ def run_aicogni_night_punchout_check() -> Dict[str, Any]:
 
         logger.info(f"[ERA] Found {len(missing_punchouts)} employees ready for 9h 10m punch-out reminder.")
 
+        # Return early if no new employees have crossed the 9h 10m threshold
         if not missing_punchouts:
             return {"status": "success", "message": "No new employees completed 9 hours 10 minutes without punch-out.", "count": 0}
 
         sent_count = 0
         failed_count = 0
 
+        # Send one shift-completion Teams reminder per eligible employee and throttle API calls
         for emp in missing_punchouts:
+            # Build HTML card for 9h 10m shift completion reminder
             html = f"""
             <div style="font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif; max-width: 480px; padding: 18px; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
                 <div style="margin-bottom: 12px;">
@@ -829,6 +680,7 @@ def run_aicogni_night_punchout_check() -> Dict[str, Any]:
             </div>
             """
 
+            # Send reminder, record in daily dedup set on success, and throttle API calls
             if send_aicogni_message(emp["email"], html):
                 _sent_9hr_reminders.add(emp["cache_key"])
                 sent_count += 1
@@ -849,8 +701,9 @@ def run_aicogni_night_punchout_check() -> Dict[str, Any]:
         logger.error(f"[ERA] Error in 9h 10m punchout check: {e}")
         return {"status": "error", "error": str(e)}
     finally:
+        # Always close the database session
         db.close()
 
 
-# Backward-compatibility alias
+# Backward-compatibility alias for older callers
 run_aicogni_9hr_punchout_check = run_aicogni_night_punchout_check
