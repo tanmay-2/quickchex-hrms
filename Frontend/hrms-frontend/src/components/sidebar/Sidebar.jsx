@@ -1,19 +1,7 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - SIDEBAR.JSX
-// Path: Frontend/hrms-frontend/src/components/sidebar/Sidebar.jsx
-// Purpose: Reusable UI component 'Sidebar' rendering structured interface controls and visual layouts.
-// UI Components:
-//   • <MENU_ITEMS />
-//   • <PIN_KEY />
-//   • <Sidebar />
-// Key Functions & Handlers:
-//   • handleToggle()
-//   • handleResize()
-//   • handleLogout()
-//   • toggleSection()
-//   • handleParentClick()
-//   • handleClose()
-// ==============================================================================
+// Purpose: Unified collapsible/mobile-drawer navigation sidebar supporting Admin, Team Leader, and Employee roles.
+// Connected files: ./sidebar.css, ../bottomnav/AdminBottomNav.jsx, utils/authUtils.js, App.jsx.
+
+// React hooks, Router helpers, Phosphor/Lucide navigation icons, and logout utility.
 
 import React, { useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
@@ -163,6 +151,7 @@ export const MENU_ITEMS = [
   },
 ];
 
+// Employee portal navigation items shown when role === "employee".
 export const EMPLOYEE_MENU_ITEMS = [
   {
     id: "dashboard",
@@ -213,6 +202,7 @@ export const EMPLOYEE_MENU_ITEMS = [
   },
 ];
 
+// Team leader portal navigation items shown when role === "teamleader".
 export const TL_MENU_ITEMS = [
   {
     id: "dashboard",
@@ -266,12 +256,16 @@ export const TL_MENU_ITEMS = [
   },
 ];
 
+// LocalStorage key persisting desktop sidebar pin state across refreshes.
 const PIN_KEY = "laesfera-sidebar-pinned";
 
+// Purpose: Render responsive left sidebar with role-based menus, pin toggle, hover expand, and mobile drawer.
+// Inputs: { expanded, setExpanded }. Outputs: Sidebar <aside> + <AdminBottomNav />.
 function Sidebar({ expanded, setExpanded }) {
   const navigate = useNavigate();
   const location = useLocation();
 
+  // Select menu config, logo destination route, and portal badge from stored role.
   const userRole = (localStorage.getItem("role") || "admin").toLowerCase().trim();
   const currentMenuItems =
     userRole === "teamleader"
@@ -380,13 +374,16 @@ function Sidebar({ expanded, setExpanded }) {
     });
   }, [location.pathname, currentMenuItems]);
 
+  // Determine mobile vs desktop open state and define logout/accordion/navigation handlers.
   const isMobile = typeof window !== "undefined" && window.innerWidth <= 900;
   const open = isMobile ? mobileOpen : (expanded || pinned);
 
+  // Sign out via unified auth utility and redirect to login.
   const handleLogout = () => {
     handleGlobalLogout({ navigate });
   };
 
+  // Toggle open/closed accordion state for a parent navigation group.
   const toggleSection = (id) => {
     setOpenSections((prev) => ({
       ...prev,
@@ -394,6 +391,7 @@ function Sidebar({ expanded, setExpanded }) {
     }));
   };
 
+  // Handle parent menu click: expand/toggle submenu or navigate directly and close mobile drawer.
   const handleParentClick = (item) => {
     if (item.children) {
       toggleSection(item.id);
@@ -408,6 +406,7 @@ function Sidebar({ expanded, setExpanded }) {
     }
   };
 
+  // Close mobile drawer overlay (and collapse sidebar on narrow screens).
   const handleClose = () => {
     setMobileOpen(false);
     if (typeof window !== "undefined" && window.innerWidth <= 900) {
