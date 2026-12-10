@@ -1,7 +1,8 @@
 # ==============================================================================
 # QUICKCHEX HRMS BACKEND - DAILY_TASK_SCHEMA.PY
 # Path: Attendance-portal/backend/app/schemas/daily_task_schema.py
-# Purpose: Pydantic data validation and serialization schema definitions for 'daily_task_schema'.
+# Purpose: Pydantic request and response schemas for monthly task sheets and daily task entries.
+# Connects to: pydantic (BaseModel), app/models/monthly_sheet_model.py (MonthlySheet), and app/models/task_model.py (DailyTask).
 # Classes / Data Models:
 #   • MonthlySheetCreate
 #   • MonthlySheetResponse
@@ -9,72 +10,75 @@
 #   • DailyTaskResponse
 # ==============================================================================
 
-# Import BaseModel from pydantic for module operations
+# Import Pydantic BaseModel, date type, and Optional typing helper.
 from pydantic import BaseModel
-# Import date from datetime for module operations
 from datetime import date
-# Import Optional from typing for module operations
 from typing import Optional
 
-# --- MONTHLY SHEET SCHEMAS ---
+# --- Monthly sheet request and response schemas ---
+
+# Class: MonthlySheetCreate
+# Purpose: Validate the input payload when creating a monthly task sheet for an employee.
+# Inputs: emp_code (str), month (int), year (int).
+# Outputs: Validated MonthlySheetCreate instance.
 class MonthlySheetCreate(BaseModel):
-    emp_code: str  # 🔥 Strictly string
-    # Define month schema field with type int
+    emp_code: str  # Employee code stored strictly as a string
     month: int
-    # Define year schema field with type int
     year: int
 
-# Define class MonthlySheetResponse inheriting from BaseModel
+# Class: MonthlySheetResponse
+# Purpose: Serialize a MonthlySheet database record for API responses.
+# Inputs: MonthlySheet ORM model or matching dictionary.
+# Outputs: Validated MonthlySheetResponse instance.
 class MonthlySheetResponse(BaseModel):
-    # Define id schema field with type int
+    # Sheet identifier, owner employee code, period, working day count, and status.
     id: int
-    # Define emp_code schema field with type str
     emp_code: str
-    # Define month schema field with type int
     month: int
-    # Define year schema field with type int
     year: int
-    # Define total_working_days schema field with type int
     total_working_days: int
-    # Define status schema field with type str
     status: str
 
-    # Define class Config to encapsulate data and behavior
+    # Class: Config
+    # Purpose: Enable ORM attribute reading for MonthlySheetResponse.
+    # Inputs: None.
+    # Outputs: Pydantic configuration with from_attributes enabled.
     class Config:
-        # Set from_attributes variable to store from attributes value
+        # Allow Pydantic to read fields directly from SQLAlchemy model attributes.
         from_attributes = True
 
-# --- DAILY TASK SCHEMAS ---
+# --- Daily task request and response schemas ---
+
+# Class: DailyTaskCreate
+# Purpose: Validate the input payload when adding a daily task entry to a monthly sheet.
+# Inputs: monthly_sheet_id (int), task_date (date), task_title (str), description (Optional[str]), status (str).
+# Outputs: Validated DailyTaskCreate instance.
 class DailyTaskCreate(BaseModel):
-    # Define monthly_sheet_id schema field with type int
+    # Parent sheet link, task date, title, optional description, and default completion status.
     monthly_sheet_id: int
-    # Define task_date schema field with type date
     task_date: date
-    # Define task_title schema field with type str
     task_title: str
-    # Define description schema field with type Optional[str] and default value
     description: Optional[str] = None
-    # Define status schema field with type str and default value
     status: str = "COMPLETED"
 
-# Define class DailyTaskResponse inheriting from BaseModel
+# Class: DailyTaskResponse
+# Purpose: Serialize a DailyTask database record for API responses.
+# Inputs: DailyTask ORM model or matching dictionary.
+# Outputs: Validated DailyTaskResponse instance.
 class DailyTaskResponse(BaseModel):
-    # Define id schema field with type int
+    # Task fields including parent sheet reference, date, title, description, status, and optional designation.
     id: int
-    # Define monthly_sheet_id schema field with type int
     monthly_sheet_id: int
-    # Define task_date schema field with type date
     task_date: date
-    # Define task_title schema field with type str
     task_title: str
-    # Define description schema field with type Optional[str]
     description: Optional[str]
-    # Define status schema field with type str
     status: str
-    # Define designation schema field with type Optional[str] and default value
     designation: Optional[str] = None
 
-    # Define class Config to encapsulate data and behavior
+    # Class: Config
+    # Purpose: Enable ORM attribute reading for DailyTaskResponse.
+    # Inputs: None.
+    # Outputs: Pydantic configuration with from_attributes enabled.
     class Config:
-        # Set from_attributes variable to store from attributes value
+        # Allow Pydantic to read fields directly from SQLAlchemy model attributes.
         from_attributes = True
