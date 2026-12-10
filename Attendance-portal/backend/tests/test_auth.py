@@ -1,46 +1,42 @@
 # ==============================================================================
-# QUICKCHEX HRMS BACKEND - TEST_AUTH.PY
-# Path: Attendance-portal/backend/tests/test_auth.py
-# Purpose: Backend module.
-# Primary Functions:
-#   • test_login_unauthorized()
-#   • test_login_success()
+# File: test_auth.py
+# Purpose: Integration tests for the authentication login endpoint, checking
+#          both unauthorized and valid username login responses.
+# Connected modules: fastapi.testclient.TestClient, app.main.app,
+#                    /api/v1/auth/login endpoint, and user records in the DB.
 # ==============================================================================
 
-# Import TestClient from fastapi.testclient for module operations
+# Import FastAPI test client and main application instance
 from fastapi.testclient import TestClient
-# Import app from app.main for module operations
 from app.main import app
 
-# Set client variable to store client value
+# Create a reusable test client for making HTTP requests against the FastAPI app
 client = TestClient(app)
 
 
-# Define test_login_unauthorized function to handle test login unauthorized
+# Purpose: Verify login rejects an unknown username with HTTP 401.
+# Inputs: None (uses the module-level TestClient).
+# Outputs: None (raises AssertionError if status code or detail mismatches).
 def test_login_unauthorized():
-    # Set response variable to store response value
+    # Send login request with a username that does not exist
     response = client.post("/api/v1/auth/login", json={
-        # Execute statement to process data and maintain state
         "username": "unknown_user"
-    # Execute statement to process data and maintain state
     })
 
-    # Execute statement to process data and maintain state
+    # Confirm the API denies access with 401 and the expected error message
     assert response.status_code == 401
-    # Execute statement to process data and maintain state
     assert response.json()["detail"] == "Unauthorized User"
 
 
-# Define test_login_success function to handle test login success
+# Purpose: Verify login succeeds with HTTP 200 for a valid existing user.
+# Inputs: None (uses the module-level TestClient).
+# Outputs: None (raises AssertionError if status code or response body mismatches).
 def test_login_success():
-    # make sure user exists in DB
+    # Send login request for a user expected to exist in the database
     response = client.post("/api/v1/auth/login", json={
-        # Execute statement to process data and maintain state
         "username": "abhishek"
-    # Execute statement to process data and maintain state
     })
 
-    # Execute statement to process data and maintain state
+    # Confirm login succeeds and returns a message in the JSON payload
     assert response.status_code == 200
-    # Execute statement to process data and maintain state
     assert "message" in response.json()
