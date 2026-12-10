@@ -1,7 +1,13 @@
 // ==============================================================================
 // QUICKCHEX HRMS WEB FRONTEND - CHANGEPASSWORDMODAL.JSX
 // Path: Frontend/hrms-frontend/src/components/ChangePasswordModal.jsx
-// Purpose: Reusable UI component 'ChangePasswordModal' rendering structured interface controls and visual layouts.
+// Purpose: Non-dismissible modal forcing authenticated/recovering users to set
+//          a new password before accessing the dashboard.
+// Connected Components, Styles & Endpoints:
+//   • Styles: ./ChangePasswordModal.css
+//   • API Helper: getApiUrl from ../services/apiClient
+//   • Endpoint: POST /api/v1/auth/recover-password
+//   • Consumers: App.jsx, pages/Login/OtpPage.jsx
 // UI Components:
 //   • <ChangePasswordModal />
 // Key Functions & Handlers:
@@ -26,6 +32,9 @@ import "./ChangePasswordModal.css";
 
 import { getApiUrl } from "../services/apiClient";
 
+// Helper: sends a JSON POST request to the API endpoint with auth and user identity headers from localStorage.
+// Inputs: endpointPath (string), payload (object).
+// Outputs: Promise<Response> from fetch().
 const fetchWithFallback = async (endpointPath, payload) => {
   const url = getApiUrl(endpointPath);
   const token = localStorage.getItem("token") || localStorage.getItem("authToken") || "";
@@ -45,6 +54,12 @@ const fetchWithFallback = async (endpointPath, payload) => {
   });
 };
 
+// Component: ChangePasswordModal
+// Purpose: Renders a mandatory password-change dialog that validates the new password,
+//          submits it to the password recovery endpoint, clears the must_change_password
+//          flag, and invokes onSuccess or redirects to the role-specific dashboard.
+// Props: isOpen (boolean, default true), targetIdentifier (string), onSuccess (function|null).
+// Outputs: Full-screen modal JSX when isOpen is true, or null when closed.
 const ChangePasswordModal = ({
   isOpen = true,
   targetIdentifier = "",
@@ -67,6 +82,7 @@ const ChangePasswordModal = ({
     localStorage.getItem("emp_code") ||
     "";
 
+  // Form inputs, password visibility toggles, and request/error UI state.
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showNewPassword, setShowNewPassword] = useState(false);
@@ -90,12 +106,15 @@ const ChangePasswordModal = ({
     return () => window.removeEventListener("keydown", handleKeyDown, true);
   }, [isOpen]);
 
+  // Do not render modal markup while closed.
   if (!isOpen) return null;
 
+  // Validates inputs, calls POST /api/v1/auth/recover-password, and updates session state on success.
   const handleSubmit = async (e) => {
     e?.preventDefault();
     setErrorMessage("");
 
+    // Resolve the user identifier again at submit time in case storage updated while open.
     const resolvedId =
       identifier ||
       targetIdentifier ||
@@ -111,6 +130,7 @@ const ChangePasswordModal = ({
       localStorage.getItem("emp_code") ||
       "";
 
+    // Client-side password validation checks before hitting the backend API.
     if (!resolvedId) {
       const msg = "Account email not found. Please log in again.";
       setErrorMessage(msg);
@@ -155,6 +175,7 @@ const ChangePasswordModal = ({
 
     setLoading(true);
 
+    // Submit the new password to the recovery endpoint and handle API/network responses.
     try {
       const response = await fetchWithFallback("/api/v1/auth/recover-password", {
         email: resolvedId,
@@ -215,11 +236,13 @@ const ChangePasswordModal = ({
       className="cpm-overlay"
       onClick={(e) => e.stopPropagation()}
     >
+      {/* Toast notification portal layered above the modal */}
       <Toaster
         position="top-center"
         reverseOrder={false}
         containerStyle={{ zIndex: 1000000 }}
       />
+      {/* Modal card container (clicks do not bubble to overlay) */}
       <div
         className="cpm-card"
         onClick={(e) => e.stopPropagation()}
@@ -249,6 +272,7 @@ const ChangePasswordModal = ({
               <span className="cpm-input-icon">
                 <Lock size={17} />
               </span>
+              {/* Toggle button to show/hide new password characters */}
               <button
                 type="button"
                 className="cpm-toggle-btn"
@@ -282,6 +306,7 @@ const ChangePasswordModal = ({
               <span className="cpm-input-icon">
                 <KeyRound size={17} />
               </span>
+              {/* Toggle button to show/hide confirm password characters */}
               <button
                 type="button"
                 className="cpm-toggle-btn"
