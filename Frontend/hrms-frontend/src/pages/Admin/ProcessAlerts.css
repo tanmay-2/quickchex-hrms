@@ -1,4 +1,8 @@
-/* ProcessAlerts.css */
+/*
+ * File: Frontend/hrms-frontend/src/pages/Admin/ProcessAlerts.css
+ * Purpose: Scoped styles for the admin ProcessAlerts page (.process-alerts-page).
+ * Connected files: ProcessAlerts.jsx.
+ */
 
 .process-alerts-page {
   padding: 0 4px 32px;
