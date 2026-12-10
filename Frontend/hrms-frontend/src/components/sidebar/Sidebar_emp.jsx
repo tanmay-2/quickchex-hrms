@@ -1,8 +1,6 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - SIDEBAR_EMP.JSX
-// Path: Frontend/hrms-frontend/src/components/sidebar/Sidebar_emp.jsx
-// Purpose: Reusable employee sidebar mapped directly to unified modern <Sidebar />.
-// ==============================================================================
+// Purpose: Re-export the unified Sidebar component for legacy employee-portal imports.
+// Connected module: Frontend/hrms-frontend/src/components/sidebar/Sidebar.jsx.
 
+// Import unified role-aware Sidebar and export it unchanged.
 import Sidebar from "./Sidebar";
 export default Sidebar;
