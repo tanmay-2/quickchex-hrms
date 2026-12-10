@@ -1,1 +1,3 @@
+# Netlify SPA redirect rules for the HRMS frontend; connects all client-side routes to /index.html.
+# Rewrite every unmatched path with HTTP 200 so the React router handles navigation on page reload.
 /*    /index.html   200
