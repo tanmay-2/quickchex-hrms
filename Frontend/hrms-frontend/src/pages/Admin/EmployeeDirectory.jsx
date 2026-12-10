@@ -1,27 +1,6 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - EMPLOYEEDIRECTORY.JSX
-// Path: Frontend/hrms-frontend/src/pages/Admin/EmployeeDirectory.jsx
-// Purpose: Web portal page component managing 'EmployeeDirectory' views, user interactions, and state.
-// UI Components:
-//   • <EmployeeAvatar />
-//   • <DEPARTMENTS />
-//   • <TONES />
-//   • <PAGE_SIZE />
-//   • <API_BASE />
-//   • <DOC_CATEGORIES />
-//   • <INITIAL_EMPLOYEES />
-//   • <EMPTY_FORM />
-// Key Functions & Handlers:
-//   • handleClickOutside()
-//   • handleKeyDown()
-//   • parseErrorMessage()
-//   • loadDocuments()
-//   • uploadFiles()
-//   • deleteDocument()
-//   • handleCancelImport()
-//   • loadEmployeesFromDb()
-//   • ... and 14 more handlers
-// ==============================================================================
+// File: Frontend/hrms-frontend/src/pages/Admin/EmployeeDirectory.jsx
+// Purpose: Manages the Admin Employee Directory with KPI cards, list/grid views, Add/Edit/Delete employee CRUD, Excel/CSV mastersheet import, and employee documents repository modal.
+// Connected files: EmployeeDirectory.css, DashboardHeader.jsx, CustomSelect, CustomDatePicker, employeeDisplay.js, employeeStore.js, apiClient.js.
 
 import { useState, useEffect, useMemo, useRef, useContext } from 'react';
 import { createPortal } from 'react-dom';
@@ -47,6 +26,9 @@ import { getApiBaseUrl, getApiUrl, authHeaders } from "../../services/apiClient"
 
 /* ---------- constants & mock data ---------- */
 
+// Purpose: Returns background, text, and border colors for a department badge pill.
+// Inputs: dept (string) - Department name.
+// Outputs: Style object with bg, color, and border hex/rgba values.
 export function getDeptBadgeStyle(dept) {
   const d = (dept || '').trim().toLowerCase();
   if (d === 'design') {
@@ -68,6 +50,9 @@ export function getDeptBadgeStyle(dept) {
   return { bg: '#f5f3ff', color: '#7c3aed', border: 'rgba(124, 58, 237, 0.2)' };
 }
 
+// Purpose: Resolves an employee's avatar or profile photo into a normalized relative or absolute URL.
+// Inputs: emp (object) - Employee record.
+// Outputs: Normalized image URL string or null.
 export function getEmployeeAvatarUrl(emp) {
   if (!emp) return null;
   const raw = emp.profile_image || emp.profileImage || emp.avatar || emp.avatar_url || emp.photo || emp.image_url;
@@ -83,6 +68,9 @@ export function getEmployeeAvatarUrl(emp) {
   return `/${normalized.replace(/^\/+/, '')}`;
 }
 
+// Purpose: Renders a circular initials avatar colored deterministically by the employee's department.
+// Inputs: employee (object), size (number), className (string).
+// Outputs: JSX avatar element.
 function EmployeeAvatar({ employee, size = 44, className = "" }) {
   const displayName = getEmployeeDisplayName(employee);
   const initials = getInitials(displayName, employee?.email);
@@ -137,11 +125,17 @@ const DOC_CATEGORIES = [
   { key: 'other_documents', label: 'Other Documents', color: '#64748b', bg: '#f1f5f9' },
 ];
 
+// Purpose: Checks whether a filename has a supported raster image extension.
+// Inputs: fileName (string).
+// Outputs: Boolean.
 function isImageFile(fileName = '') {
   const ext = String(fileName || '').split('.').pop()?.toLowerCase();
   return ['jpg', 'jpeg', 'png', 'gif', 'webp'].includes(ext);
 }
 
+// Purpose: Returns a Lucide file icon matching PDF, spreadsheet, image, or generic document extensions.
+// Inputs: fileName (string).
+// Outputs: JSX icon element.
 function fileTypeIcon(fileName = '') {
   const ext = fileName.split('.').pop()?.toLowerCase();
   if (ext === 'pdf') return <FileText size={18} />;
@@ -150,6 +144,9 @@ function fileTypeIcon(fileName = '') {
   return <FileText size={18} />;
 }
 
+// Purpose: Formats a byte count into a human-readable B, KB, or MB string.
+// Inputs: bytes (number|string).
+// Outputs: Formatted size string or "—".
 function formatFileSize(bytes) {
   const n = Number(bytes || 0);
   if (!n) return '—';
@@ -158,6 +155,9 @@ function formatFileSize(bytes) {
   return `${(n / (1024 * 1024)).toFixed(1)} MB`;
 }
 
+// Purpose: Builds a full download/view URL for a stored employee document path.
+// Inputs: fileUrl (string).
+// Outputs: Full URL string or "#".
 function docUrl(fileUrl) {
   if (!fileUrl) return '#';
   if (/^https?:\/\//i.test(fileUrl)) return fileUrl;
@@ -174,11 +174,17 @@ const EMPTY_FORM = {
 
 /* ---------- helpers ---------- */
 
+// Purpose: Maps a department name to a deterministic CSS color tone class ("a".."f").
+// Inputs: department (string).
+// Outputs: Tone suffix string.
 function toneFor(department) {
   const idx = DEPARTMENTS.indexOf(department);
   return TONES[idx >= 0 ? idx % TONES.length : 0];
 }
 
+// Purpose: Parses YYYY-MM-DD or DD-MM-YYYY strings into a local Date instance.
+// Inputs: str (string).
+// Outputs: Date object (epoch 0 on invalid input).
 function parseISODate(str) {
   if (!str) return new Date(0);
   const s = String(str).trim();
@@ -196,17 +202,26 @@ function parseISODate(str) {
   return new Date(y, (m || 1) - 1, d || 1);
 }
 
+// Purpose: Formats a raw date string as "Mon D, YYYY" (en-US) or "—".
+// Inputs: str (string).
+// Outputs: Formatted date string.
 function formatDate(str) {
   if (!str) return '—';
   const date = parseISODate(str);
   return isNaN(date.getTime()) || date.getTime() === 0 ? '—' : date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 }
 
+// Purpose: Returns today's local date formatted as YYYY-MM-DD.
+// Inputs: None.
+// Outputs: ISO date string.
 function todayISO() {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
+// Purpose: Splits, cleans, and deduplicates delimited location strings (e.g., '*' or ',') for UI display.
+// Inputs: loc (string).
+// Outputs: Clean comma-separated location string (defaults to "Mumbai, IN").
 export function formatLocation(loc) {
   if (!loc || typeof loc !== 'string') return 'Mumbai, IN';
   const clean = loc.trim();
@@ -233,6 +248,9 @@ export function formatLocation(loc) {
   return unique.join(', ');
 }
 
+// Purpose: Normalizes raw department values and filters out placeholder/location-only tokens.
+// Inputs: rawDept (string).
+// Outputs: Clean department string or "Unassigned".
 export function cleanDepartment(rawDept) {
   if (!rawDept || typeof rawDept !== 'string') return 'Unassigned';
   const clean = rawDept.trim();
@@ -250,11 +268,17 @@ export function cleanDepartment(rawDept) {
   return clean;
 }
 
+// Purpose: Escapes quotes, commas, and newlines in a single CSV cell value.
+// Inputs: field (any).
+// Outputs: CSV-safe string.
 function csvEscape(field) {
   const str = String(field == null ? '' : field);
   return /[",\n\r]/.test(str) ? `"${str.replace(/"/g, '""')}"` : str;
 }
 
+// Purpose: Builds a compact pagination sequence with ellipses around the active page.
+// Inputs: current (number), total (number).
+// Outputs: Array of page numbers and "..." strings.
 function getPageNumbers(current, total) {
   const pages = [];
   for (let i = 1; i <= total; i++) {
@@ -269,6 +293,9 @@ function getPageNumbers(current, total) {
 
 /* ---------- professional select dropdown ---------- */
 
+// Purpose: Wraps CustomSelect for directory toolbar dropdowns (department and sort controls).
+// Inputs: value, onChange, options, ariaLabel.
+// Outputs: JSX select wrapper.
 function ProfessionalDropdown({ value, onChange, options, ariaLabel }) {
   return (
     <div style={{ minWidth: 165 }}>
@@ -284,6 +311,9 @@ function ProfessionalDropdown({ value, onChange, options, ariaLabel }) {
 
 /* ---------- Premium Category Select Component (Mobile & Desktop) ---------- */
 
+// Purpose: Renders a custom searchable-style category selector dropdown with per-category file count badges.
+// Inputs: categories (Array), activeCategory (string), onSelect (function), documents (object).
+// Outputs: JSX dropdown control.
 function PremiumCategorySelect({ categories, activeCategory, onSelect, documents = {} }) {
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef(null);
@@ -386,6 +416,9 @@ function PremiumCategorySelect({ categories, activeCategory, onSelect, documents
 
 /* ---------- Repository Modal (Documents) ---------- */
 
+// Purpose: Portal modal managing an employee's categorized document repository (view, upload, replace, delete).
+// Inputs: employee (object), onClose (function), darkMode (boolean).
+// Outputs: Portal dialog JSX.
 function RepositoryModal({ employee, onClose, darkMode }) {
   const [documents, setDocuments] = useState({});
   const [activeCategory, setActiveCategory] = useState(DOC_CATEGORIES[0].key);
@@ -939,6 +972,9 @@ function RepositoryModal({ employee, onClose, darkMode }) {
 
 /* ---------- Main Component Wrapper ---------- */
 
+  // Purpose: Top-level EmployeeDirectory wrapper ensuring DashboardShell is applied when mounted standalone.
+// Inputs: props (object).
+// Outputs: JSX element rendering EmployeeDirectoryContent.
 export default function EmployeeDirectory(props) {
   const isInsideShell = useContext(DashboardShellContext);
 
@@ -955,6 +991,9 @@ export default function EmployeeDirectory(props) {
 
 /* ---------- Employee Directory Content ---------- */
 
+// Purpose: Main directory controller managing employee listing, filters, pagination, CRUD modal, mastersheet import, and document modal.
+// Inputs: None.
+// Outputs: JSX element rendering the employee directory page.
 function EmployeeDirectoryContent() {
   const { theme } = useTheme();
   const navigate = useNavigate();
@@ -1419,7 +1458,10 @@ function EmployeeDirectoryContent() {
     }
   }
 
-  function formatFileSize(bytes) {
+  // Purpose: Formats a byte count into a human-readable B, KB, or MB string.
+// Inputs: bytes (number|string).
+// Outputs: Formatted size string or "—".
+function formatFileSize(bytes) {
     if (bytes === 0) return '0 Bytes';
     const k = 1024;
     const sizes = ['Bytes', 'KB', 'MB', 'GB'];
@@ -1491,6 +1533,9 @@ function EmployeeDirectoryContent() {
     setImportFiles((prev) => prev.filter((_, i) => i !== index));
   }
 
+  // Purpose: Parses heterogeneous Excel/CSV employee mastersheet rows into normalized employee payload objects.
+  // Inputs: rowObj (object), rowArray (Array).
+  // Outputs: Normalized employee object or null for header/empty rows.
 function parseUniversalEmployeeRow(rowObj, rowArray = []) {
   const entries = [];
   if (rowObj && typeof rowObj === 'object') {
