@@ -1,17 +1,6 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - MANAGERDASHBOARD.JSX
-// Path: Frontend/hrms-frontend/src/manager-portal/pages/dashboard/ManagerDashboard.jsx
-// Purpose: Web portal page component managing 'ManagerDashboard' views, user interactions, and state.
-// UI Components:
-//   • <ManagerDashboard />
-// Key Functions & Handlers:
-//   • getInitials()
-//   • cleanDepartment()
-//   • handleSync()
-//   • handleVisibilityChange()
-//   • handleApprove()
-//   • handleReject()
-// ==============================================================================
+// File: Frontend/hrms-frontend/src/manager-portal/pages/dashboard/ManagerDashboard.jsx
+// Purpose: Manager Portal landing dashboard showing personal punch widget, team KPI cards, pending approvals, today's roster, weekly attendance chart, and review modal.
+// Connected files: AttendancePunch, ManagerAttendanceDetailsCard, ManagerStatCard, ManagerBadge, ManagerModal, ManagerAuthContext, managerApiService.js, ManagerDashboard.css
 
 import React, { useState, useEffect, useCallback, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
@@ -66,7 +55,9 @@ import {
 } from "../../services/managerApiService";
 import "./ManagerDashboard.css";
 
-/** Helper: Generate initials from full name */
+// Purpose: Extract two-letter uppercase initials for avatar placeholders.
+// Inputs: name (string).
+// Outputs: 1-2 character uppercase initials.
 const getInitials = (name) => {
   if (!name || typeof name !== "string") return "?";
   const parts = name.trim().split(/\s+/);
@@ -76,7 +67,9 @@ const getInitials = (name) => {
   return parts[0].slice(0, 2).toUpperCase();
 };
 
-/** Helper: Format cleaner department label */
+// Purpose: Clean multi-part department strings (stripping "*" suffixes if present).
+// Inputs: raw (string).
+// Outputs: Clean department label string.
 const cleanDepartment = (raw) => {
   if (!raw || typeof raw !== "string") return "Operations";
   if (raw.includes("*")) {
@@ -86,6 +79,9 @@ const cleanDepartment = (raw) => {
   return raw;
 };
 
+// Purpose: Render the Manager Portal dashboard with live team KPIs, personal punch/attendance, approvals, and weekly chart.
+// Inputs: none.
+// Outputs: ManagerDashboard page JSX.
 export const ManagerDashboard = () => {
   const navigate = useNavigate();
   const { manager } = useManagerAuth();
@@ -108,7 +104,9 @@ export const ManagerDashboard = () => {
   const [rejectRemarks, setRejectRemarks] = useState("");
   const [actionSubmitting, setActionSubmitting] = useState(false);
 
-  // ── Fetch all data ─────────────────────────────────────────────────────────
+  // Purpose: Load dashboard stats, today's punches, team roster, pending approvals, and 7-day trend in parallel.
+  // Inputs: silent (boolean, avoids resetting spinner during polling).
+  // Outputs: populates dashboard state and weeklyTrendData.
   const fetchData = useCallback(async (silent = false) => {
     if (!silent) {
       setLoading(true);
@@ -423,7 +421,9 @@ export const ManagerDashboard = () => {
       });
   }, [todayPunches, teamMap]);
 
-  // ── Handlers: Approve & Reject ─────────────────────────────────────────────
+  // Purpose: Approve a pending leave or regularization request from the review modal and broadcast sync events.
+  // Inputs: item (pending approval object).
+  // Outputs: calls leave/regularization approval API and refreshes dashboard.
   const handleApprove = async (item) => {
     if (!item) return;
     setActionSubmitting(true);
@@ -452,6 +452,9 @@ export const ManagerDashboard = () => {
     }
   };
 
+  // Purpose: Reject a pending leave or regularization request with mandatory remarks and refresh dashboard.
+  // Inputs: item (pending approval object).
+  // Outputs: validates remarks, calls rejection API, and closes review modal.
   const handleReject = async (item) => {
     if (!item) return;
     if (!rejectRemarks.trim()) {
