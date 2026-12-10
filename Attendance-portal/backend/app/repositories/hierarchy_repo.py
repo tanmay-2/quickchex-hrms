@@ -1,6 +1,7 @@
 # ==============================================================================
 # QUICKCHEX HRMS BACKEND - HIERARCHY_REPO.PY
 # Path: Attendance-portal/backend/app/repositories/hierarchy_repo.py
-# Purpose: Data access repository encapsulating queries and mutations for 'hierarchy_repo'.
+# Purpose: Empty placeholder repository reserved for future reporting/organization
+#          hierarchy database queries and mutations.
+# Connected Modules / Tables: None currently implemented.
 # ==============================================================================
-
