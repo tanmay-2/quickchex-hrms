@@ -1,7 +1,9 @@
 # ==============================================================================
-# QUICKCHEX HRMS BACKEND - EXCEL_UTILS.PY
-# Path: Attendance-portal/backend/app/utils/excel_utils.py
-# Purpose: Backend module.
+# File: excel_utils.py
+# Purpose: Helper utility to export tabular dictionary data as a downloadable
+#          Excel (.xlsx) HTTP streaming response (currently commented out/inactive).
+# Connected modules: io, pandas, xlsxwriter (via pandas.ExcelWriter),
+#                    fastapi.responses.StreamingResponse.
 # ==============================================================================
 
 # import io
