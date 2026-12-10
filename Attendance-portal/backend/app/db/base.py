@@ -1,16 +1,12 @@
 # ==============================================================================
-# QUICKCHEX HRMS BACKEND - BASE.PY
-# Path: Attendance-portal/backend/app/db/base.py
-# Purpose: Database management, migration, or lifecycle initialization module for 'base'.
+# Defines the shared SQLAlchemy declarative Base class for all ORM models.
+# Connected modules: sqlalchemy.orm, app.models.*, app.db.init_db.
 # ==============================================================================
 
-# app/db/base.py
-
-# Import declarative_base factory from SQLAlchemy to generate the declarative base model
+# SQLAlchemy declarative base factory
 from sqlalchemy.orm import declarative_base
 
-# Create the Base class that all your models will inherit from
+# Base class inherited by every SQLAlchemy model in app/models/
 Base = declarative_base()
 
-# 🛑 DO NOT IMPORT YOUR MODELS HERE! 
-# (Leave all your model imports inside your init_db.py file to prevent circular import loops)
+# Do not import ORM models here; keep model imports in init_db.py to prevent circular imports.
