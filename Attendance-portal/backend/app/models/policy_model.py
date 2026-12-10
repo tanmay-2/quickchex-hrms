@@ -1,88 +1,73 @@
 # ==============================================================================
-# QUICKCHEX HRMS BACKEND - POLICY_MODEL.PY
-# Path: Attendance-portal/backend/app/models/policy_model.py
-# Purpose: SQLAlchemy ORM database model defining table schema and relationships for 'policy_model'.
-# Classes / Data Models:
-#   • Policy
-#   • PolicyCreate
-#   • PolicyResponse
+# File: Attendance-portal/backend/app/models/policy_model.py
+# Purpose: Defines the SQLAlchemy ORM model and Pydantic request/response schemas
+#          for managing company and HR policy documents.
+# Connected modules/tables:
+#   - Inherits Base from app.db.base
+#   - Maps to table: policies
 # ==============================================================================
 
-# Import Column, Integer, String, Date from sqlalchemy for module operations
+# Import SQLAlchemy column types, date helpers, Pydantic BaseModel, and shared ORM Base
 from sqlalchemy import Column, Integer, String, Date
-# Import date from datetime for module operations
 from datetime import date
-# Import Optional from typing for module operations
 from typing import Optional
-# Import BaseModel from pydantic for module operations
 from pydantic import BaseModel
-from app.db.base import Base # Assuming your engine/base is in db/database.py
+from app.db.base import Base  # Shared SQLAlchemy declarative base
 
-# ================= DATABASE MODEL =================
+# Purpose: Represent a company policy record stored in the database.
+# Inputs: Policy metadata, file path, versioning, and publication status columns.
+# Outputs: Policy ORM instance mapped to the 'policies' table.
 class Policy(Base):
-    # Set __tablename__ variable to store   tablename   value
+    # Target database table name
     __tablename__ = "policies"
 
-    # Define database column schema mapping for id
+    # Primary key, policy title, target department, description, and document path
     id = Column(Integer, primary_key=True, index=True)
-    # Define database column schema mapping for name
     name = Column(String, index=True)
-    # Define database column schema mapping for department
     department = Column(String)
-    # Define database column schema mapping for description
     description = Column(String)
-    # Define database column schema mapping for created date
     created_date = Column(Date, default=date.today)
-    # Define database column schema mapping for file path
     file_path = Column(String)
-    # Define database column schema mapping for category
+
+    # Policy category, publication/update dates, version number, and status
     category = Column(String(100), nullable=False, default="General")
-    # Define database column schema mapping for publish date
     publish_date = Column(String(20), nullable=True)
-    # Define database column schema mapping for updated date
     updated_date = Column(String(20), nullable=True)
-    # Define database column schema mapping for version number
     version_number = Column(String(30), nullable=False, default="1.0")
-    # Define database column schema mapping for status
     status = Column(String(30), nullable=False, default="Published")
 
-# ================= PYDANTIC SCHEMAS =================
-# Used for data coming IN (POST request)
+# Purpose: Validate incoming JSON fields when creating a policy record.
+# Inputs: Policy name, department, and optional description (file_path is uploaded separately).
+# Outputs: Validated PolicyCreate Pydantic model.
 class PolicyCreate(BaseModel):
-    # Define name schema field with type str
+    # Required policy metadata and optional summary description
     name: str
-    # Define department schema field with type str
     department: str
-    # Define description schema field with type Optional[str] and default value
     description: Optional[str] = None
     # file_path is usually handled separately during upload
 
-# Used for data going OUT (API Response)
+# Purpose: Serialize policy records returned by API endpoints.
+# Inputs: Policy ORM attributes or dictionary values.
+# Outputs: PolicyResponse Pydantic model for JSON API responses.
 class PolicyResponse(BaseModel):
-    # Define id schema field with type int
+    # Core policy fields and file reference
     id: int
-    # Define name schema field with type str
     name: str
-    # Define department schema field with type str
     department: str
-    # Define description schema field with type Optional[str]
     description: Optional[str]
-    # Define created_date schema field with type date
     created_date: date
-    # Define file_path schema field with type Optional[str]
     file_path: Optional[str]
-    # Define category schema field with type str and default value
+
+    # Versioning and publication metadata
     category: str = "General"
-    # Define publish_date schema field with type Optional[str] and default value
     publish_date: Optional[str] = None
-    # Define updated_date schema field with type Optional[str] and default value
     updated_date: Optional[str] = None
-    # Define version_number schema field with type str and default value
     version_number: str = "1.0"
-    # Define status schema field with type str and default value
     status: str = "Published"
 
-    # Define class Config to encapsulate data and behavior
+    # Purpose: Configure Pydantic to read values directly from ORM model attributes.
+    # Inputs: None (class-level configuration).
+    # Outputs: Enables attribute-based model conversion.
     class Config:
-        # Set from_attributes variable to store from attributes value
+        # Allow loading directly from SQLAlchemy model instances
         from_attributes = True
