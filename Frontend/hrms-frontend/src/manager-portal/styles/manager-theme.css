@@ -1,8 +1,8 @@
-/* ==========================================================================
-   MANAGER PORTAL - DEDICATED THEME & SCOPED TOKENS
-   All styles scoped under .manager-portal-shell or manager auth pages.
-   Zero conflict with Admin or Employee styles.
-   ========================================================================== */
+/*
+ * File: Frontend/hrms-frontend/src/manager-portal/styles/manager-theme.css
+ * Purpose: Scoped Manager Portal CSS design tokens (light & dark mode), shared selects, export/action buttons, status badges, tab bars, and hero banner overrides.
+ * Connected files: ManagerLayout.css, ManagerBadge.jsx, ManagerSelect.jsx, ManagerDashboard.jsx, Approvals pages
+ */
 
 .manager-portal-shell {
   --mp-brand-50: #F3EEFF;
