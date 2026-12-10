@@ -1,23 +1,20 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - MANAGERCHANGEPASSWORD.JSX
-// Path: Frontend/hrms-frontend/src/manager-portal/pages/profile/ManagerChangePassword.jsx
-// Purpose: Web portal page component managing 'ManagerChangePassword' views, user interactions, and state.
-// UI Components:
-//   • <ManagerChangePassword />
-// Key Functions & Handlers:
-//   • handleSubmit()
-// ==============================================================================
+// Purpose: Manager Portal account password update form with client-side validation and toast feedback.
+// Connected files: ../../components/ManagerToast.jsx, ManagerRoutes.jsx.
 
 import React, { useState } from "react";
 import { Lock, KeyRound, Eye, EyeOff, CheckCircle2, Shield } from "lucide-react";
 import { managerToast } from "../../components/ManagerToast";
 
+// Purpose: Render password update form with show/hide toggle and minimum-length/match validation.
+// Inputs: none. Outputs: Security & password settings page JSX.
 export const ManagerChangePassword = () => {
+  // Form field state and password masking toggle.
   const [currentPass, setCurrentPass] = useState("");
   const [newPass, setNewPass] = useState("");
   const [confirmPass, setConfirmPass] = useState("");
   const [showPass, setShowPass] = useState(false);
 
+  // Validate required fields, confirmation match, and minimum length on submit.
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!currentPass || !newPass || !confirmPass) {
@@ -61,6 +58,7 @@ export const ManagerChangePassword = () => {
         }}
       >
         <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
+          {/* Current password field */}
           <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
             <label style={{ fontSize: "13px", fontWeight: 600 }}>Current Password</label>
             <input
@@ -121,6 +119,7 @@ export const ManagerChangePassword = () => {
             />
           </div>
 
+          {/* Password visibility checkbox and submit button */}
           <div style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "13px" }}>
             <input
               type="checkbox"
