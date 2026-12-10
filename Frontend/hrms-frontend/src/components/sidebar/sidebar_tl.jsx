@@ -1,8 +1,6 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - SIDEBAR_TL.JSX
-// Path: Frontend/hrms-frontend/src/components/sidebar/sidebar_tl.jsx
-// Purpose: Reusable team leader sidebar mapped directly to unified modern <Sidebar />.
-// ==============================================================================
+// Purpose: Re-export the unified Sidebar component for legacy team-leader portal imports.
+// Connected module: Frontend/hrms-frontend/src/components/sidebar/Sidebar.jsx.
 
+// Import unified role-aware Sidebar and export it unchanged.
 import Sidebar from "./Sidebar";
 export default Sidebar;
