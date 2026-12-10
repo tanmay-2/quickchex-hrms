@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - EVENTSPAGE.JSX
-// Path: Frontend/hrms-frontend/src/pages/Admin/EventsPage.jsx
-// Purpose: Web portal page component managing 'EventsPage' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/Admin/EventsPage.jsx
+ * Purpose: Admin page for viewing, filtering, and creating company events and holidays.
+ * Connected files: EventsPage.css, Dashboard.jsx, Sidebar.jsx, config/api.js.
+ */
 // UI Components:
 //   • <INITIAL_UPCOMING_EVENTS />
 //   • <EVENT_CATEGORIES />
