@@ -1,7 +1,8 @@
-/* ==========================================================================
-   DAILY ATTENDANCE — MODERN SAAS PURPLE DESIGN SYSTEM
-   Matches Daily Tasks (/dashboard/dailytask) & EmployeeDirectory benchmark
-   ========================================================================== */
+/*
+ * File: Frontend/hrms-frontend/src/pages/Admin/AllEmpAttendance.css
+ * Purpose: Styles the Admin daily all-employee attendance monitor including 5 KPI summary cards, desktop logs table, and mobile KPI donuts/employee cards.
+ * Connected files: Frontend/hrms-frontend/src/pages/Admin/AllEmpAttendance.jsx.
+ */
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
