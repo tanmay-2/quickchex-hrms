@@ -1,61 +1,53 @@
 # ==============================================================================
-# QUICKCHEX HRMS BACKEND - TASK_MODEL.PY
-# Path: Attendance-portal/backend/app/models/task_model.py
-# Purpose: SQLAlchemy ORM database model defining table schema and relationships for 'task_model'.
-# Classes / Data Models:
-#   • DailyTask
+# File: Attendance-portal/backend/app/models/task_model.py
+# Purpose: Defines the SQLAlchemy ORM model for daily employee task records
+#          attached to monthly attendance sheets.
+# Connected modules/tables:
+#   - Inherits Base from app.db.base
+#   - Maps to table: daily_tasks
+#   - Foreign key to: monthly_sheets.id (cascade delete)
+#   - Relationship: MonthlySheet (back_populates="tasks")
 # ==============================================================================
 
-# Import Column, Integer, String, Date, ForeignKey from sqlalchemy for module operations
+# Import SQLAlchemy column/relationship types, date helper, and shared ORM Base
 from sqlalchemy import Column, Integer, String, Date, ForeignKey
-# Import relationship from sqlalchemy.orm for module operations
 from sqlalchemy.orm import relationship
-# Import date from datetime for module operations
 from datetime import date
-# Import Base from app.db.base for module operations
 from app.db.base import Base
  
  
-# Define class DailyTask inheriting from Base
+# Purpose: Represent a daily task log entry linked to an employee's monthly sheet.
+# Inputs: Monthly sheet foreign key, task date, title, description, status, and designation.
+# Outputs: DailyTask ORM instance mapped to the 'daily_tasks' table.
 class DailyTask(Base):
-    # Set __tablename__ variable to store   tablename   value
+    # Target database table name
     __tablename__ = "daily_tasks"
  
-    # Define database column schema mapping for id
+    # Primary key identifier
     id = Column(Integer, primary_key=True, index=True)
  
-    # 🔗 Foreign Key
+    # Foreign key linking each task to its parent monthly sheet (deletes on parent removal)
     monthly_sheet_id = Column(
-        # Execute statement to process data and maintain state
         Integer,
-        # Invoke ForeignKey to perform operational action
         ForeignKey("monthly_sheets.id", ondelete="CASCADE"),
-        # Set nullable variable to store nullable value
         nullable=False
-    # Execute statement to process data and maintain state
     )
  
-    # 📅 Task Date (default = today)
+    # Task date, title, description, legacy DB-only status, and optional designation
     task_date = Column(Date, nullable=False, default=date.today)
  
-    # 🧑 Employee Name (or Title)
     task_title = Column(String(255), nullable=False)
  
-    # 📝 Task Description
     description = Column(String(1000), nullable=True)
  
-    # ❗ Keep for DB but DO NOT use in UI
+    # Kept in database schema for compatibility; unused in UI
     status = Column(String(50), default="COMPLETED", nullable=True)
  
-    # 👤 Optional extra field
     designation = Column(String(100), nullable=True)
  
-    # 🔗 Relationship
+    # Bidirectional ORM relationship back to the parent MonthlySheet
     monthly_sheet = relationship(
-        # Execute statement to process data and maintain state
         "MonthlySheet",
-        # Set back_populates variable to store back populates value
         back_populates="tasks"
-    # Execute statement to process data and maintain state
     )
  
