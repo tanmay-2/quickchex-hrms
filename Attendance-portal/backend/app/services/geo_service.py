@@ -1,35 +1,26 @@
 # ==============================================================================
-# QUICKCHEX HRMS BACKEND - GEO_SERVICE.PY
-# Path: Attendance-portal/backend/app/services/geo_service.py
-# Purpose: Core business logic service orchestrating database transactions and workflow rules for 'geo_service'.
-# Primary Functions:
-#   • calculate_haversine_distance()
-#   • parse_coordinates()
-#   • reverse_geocode()
-#   • resolve_location_name()
-#   • format_punch_location()
+# Geolocation & Reverse Geocoding Service (geo_service.py)
+# ==============================================================================
+# Purpose: Calculates GPS distances (Haversine), parses raw coordinates, and
+# resolves lat/lon coordinates into readable street/area names via MapmyIndia
+# (Mappls) with OpenStreetMap Nominatim fallback and in-memory caching.
+# Connected modules/tables: Uses .env credentials and external Mappls /
+# Nominatim HTTP APIs; called by attendance punch and location endpoints.
 # ==============================================================================
 
-# Import module urllib.request for system functionality
+# Standard library imports for HTTP requests, math, parsing, and paths
 import urllib.request
 import urllib.parse
-# Import module json for system functionality
 import json
-# Import module logging for system functionality
 import logging
-# Import module math for system functionality
 import math
-# Import module os for system functionality
 import os
-# Import module time for system functionality
 import time
-# Import module re for system functionality
 import re
-# Import Tuple, Optional from typing for module operations
 from typing import Tuple, Optional
 from pathlib import Path
 
-# Ensure .env is loaded so MapmyIndia credentials are always present in os.environ
+# Load .env so MapmyIndia API credentials are available in os.environ
 try:
     from dotenv import load_dotenv
     load_dotenv()
@@ -39,7 +30,7 @@ try:
 except Exception:
     pass
 
-# Foolproof fallback: parse .env directly into os.environ if dotenv was missing
+# Manually parse .env if python-dotenv did not load MAPMYINDIA_CLIENT_ID
 if not os.getenv("MAPMYINDIA_CLIENT_ID"):
     try:
         _backend_env = Path(__file__).resolve().parent.parent.parent / ".env"
@@ -58,83 +49,66 @@ if not os.getenv("MAPMYINDIA_CLIENT_ID"):
     except Exception:
         pass
 
-# Set logger variable to store logger value
+# Module logger and in-memory geocode / OAuth token caches
 logger = logging.getLogger(__name__)
 
-# Cache resolved coordinates (rounded to 3 decimal places ~110m) to avoid redundant network calls
+# Cache resolved coordinates (rounded to 3 decimal places, ~110m) to reduce API calls
 _GEO_CACHE = {}
 _MAPPLS_TOKEN_CACHE = {"token": None, "expires_at": 0}
-# Disabled for now so punches always resolve to actual street address instead of snapping to "LA ESFERA Head Office"
+# Disabled so punches resolve to street addresses instead of snapping to "LA ESFERA Head Office"
 OFFICE_GEOFENCE_SNAP_ENABLED = False
 
 
-# Define calculate_haversine_distance function to handle calculate haversine distance
+# Computes the great-circle distance in meters between two GPS coordinates.
+# Inputs: lat1, lon1, lat2, lon2 (floats). Output: distance in meters (large sentinel if missing).
 def calculate_haversine_distance(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
     """Haversine formula calculating distance in meters between two GPS coordinates."""
     if lat1 is None or lon1 is None or lat2 is None or lon2 is None:
-        # Return computed result or response payload to caller
         return 999999999.0
+    # Convert degrees to radians and apply the Haversine formula
     R = 6371000.0  # Earth radius in meters
-    # Set phi1 variable to store phi1 value
     phi1 = math.radians(lat1)
-    # Set phi2 variable to store phi2 value
     phi2 = math.radians(lat2)
-    # Set delta_phi variable to store delta phi value
     delta_phi = math.radians(lat2 - lat1)
-    # Set delta_lambda variable to store delta lambda value
     delta_lambda = math.radians(lon2 - lon1)
-    # Set a variable to store a value
     a = math.sin(delta_phi / 2.0) ** 2 + math.cos(phi1) * math.cos(phi2) * math.sin(delta_lambda / 2.0) ** 2
-    # Set c variable to store c value
     c = 2.0 * math.atan2(math.sqrt(a), math.sqrt(1.0 - a))
-    # Return computed result or response payload to caller
     return R * c
 
 
-# Define parse_coordinates function to handle parse coordinates
+# Extracts latitude and longitude floats from a dict or comma-separated coordinate string.
+# Inputs: loc_input (dict, str, or other). Output: (lat, lon) tuple or (None, None).
 def parse_coordinates(loc_input) -> Tuple[Optional[float], Optional[float]]:
     """Extracts latitude and longitude from dict, string or tuple."""
     if not loc_input:
-        # Return computed result or response payload to caller
         return None, None
-    # Evaluate condition to control execution branch
+    # Handle dictionary payloads containing latitude and longitude keys
     if isinstance(loc_input, dict):
-        # Begin guarded execution block to trap exceptions
         try:
-            # Set lat variable to store lat value
             lat = loc_input.get("latitude")
-            # Set lon variable to store lon value
             lon = loc_input.get("longitude")
-            # Check if target condition is false or object is missing
             if lat is not None and lon is not None:
-                # Return computed result or response payload to caller
                 return float(lat), float(lon)
-        # Catch and handle specific exception if raised
         except Exception:
-            # Return computed result or response payload to caller
             return None, None
-    # Set s variable to store s value
+    # Search string representation for a "lat, lon" decimal pair
     s = str(loc_input).strip()
-    # Set match variable to store match value
     match = re.search(r"(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)", s)
-    # Evaluate condition to control execution branch
     if match:
-        # Begin guarded execution block to trap exceptions
         try:
-            # Return computed result or response payload to caller
             return float(match.group(1)), float(match.group(2))
-        # Catch and handle specific exception if raised
         except Exception:
-            # Placeholder statement performing no operation
             pass
-    # Return computed result or response payload to caller
     return None, None
 
 
+# Fetches or returns a cached OAuth 2.0 client-credentials token for MapmyIndia (Mappls).
+# Inputs: none (reads MAPMYINDIA_CLIENT_ID/SECRET from env). Output: token string or None.
 def _get_mappls_token() -> Optional[str]:
     """Retrieves or refreshes OAuth 2.0 access token for MapmyIndia (Mappls) APIs."""
     global _MAPPLS_TOKEN_CACHE
     now = time.time()
+    # Reuse cached token if it has not expired
     if _MAPPLS_TOKEN_CACHE.get("token") and now < _MAPPLS_TOKEN_CACHE.get("expires_at", 0):
         return _MAPPLS_TOKEN_CACHE["token"]
 
@@ -143,6 +117,7 @@ def _get_mappls_token() -> Optional[str]:
     if not client_id or not client_secret:
         return None
 
+    # Request a new client-credentials token from Mappls OAuth endpoint
     try:
         url = "https://outpost.mappls.com/api/security/oauth/token"
         data = urllib.parse.urlencode({
@@ -171,9 +146,11 @@ def _get_mappls_token() -> Optional[str]:
     return None
 
 
+# Calls MapmyIndia reverse geocoding via static REST key first, then OAuth token.
+# Inputs: lat, lon (floats). Output: cleaned address string or None.
 def _reverse_geocode_mappls(lat: float, lon: float) -> Optional[str]:
     """Calls MapmyIndia (Mappls) Reverse Geocoding API via Static REST Key or OAuth Token."""
-    # 1. Primary: Use Static Key via search.mappls.com (Active allocation)
+    # 1. Primary: use static REST key via search.mappls.com
     rest_key = os.getenv("MAPMYINDIA_REST_KEY") or os.getenv("MAPMYINDIA_STATIC_KEY")
     if rest_key and rest_key.strip():
         try:
@@ -188,10 +165,12 @@ def _reverse_geocode_mappls(lat: float, lon: float) -> Optional[str]:
                     first = results[0]
                     formatted = first.get("formatted_address", "")
                     if formatted:
+                        # Strip trailing "(India)" and normalize pin code formatting
                         clean = re.sub(r"\s*\(India\)$", "", formatted.strip())
                         clean = re.sub(r"\.\s*Pin-(\d{6})", r" - \1", clean)
                         return clean
 
+                    # Assemble address from component fields if formatted_address is empty
                     parts = []
                     for field in ["poi", "street", "subLocality", "locality", "city", "pincode"]:
                         val = (first.get(field) or "").strip()
@@ -202,7 +181,7 @@ def _reverse_geocode_mappls(lat: float, lon: float) -> Optional[str]:
         except Exception as e:
             logger.warning(f"MapmyIndia static key rev_geocode note for ({lat}, {lon}): {e}")
 
-    # 2. Secondary: OAuth 2.0 token via apis.mappls.com
+    # 2. Secondary: use OAuth 2.0 token via apis.mappls.com
     token = _get_mappls_token()
     if token:
         try:
@@ -234,152 +213,97 @@ def _reverse_geocode_mappls(lat: float, lon: float) -> Optional[str]:
     return None
 
 
-# Define reverse_geocode function to handle reverse geocode
+# Resolves GPS coordinates to a human-readable address with caching and Nominatim fallback.
+# Inputs: lat, lon (floats). Output: address string or "GPS (lat, lon)" fallback.
 def reverse_geocode(lat: float, lon: float) -> str:
     """
     Reverse geocodes (lat, lon) to a human-readable location address (e.g. 'Andheri East, Mumbai')
     using MapmyIndia (Mappls) with fallback to OpenStreetMap Nominatim and free tier caching.
     """
     if lat is None or lon is None:
-        # Return computed result or response payload to caller
         return ""
 
-    # Set cache_key variable to store cache key value
+    # Check in-memory cache keyed by ~110m rounded coordinates
     cache_key = (round(lat, 3), round(lon, 3))
-    # Evaluate condition to control execution branch
     if cache_key in _GEO_CACHE:
-        # Return computed result or response payload to caller
         return _GEO_CACHE[cache_key]
 
-    # 1. Primary: Try MapmyIndia (Mappls) reverse geocoding
+    # 1. Primary: try MapmyIndia (Mappls) reverse geocoding
     mappls_addr = _reverse_geocode_mappls(lat, lon)
     if mappls_addr:
         _GEO_CACHE[cache_key] = mappls_addr
         return mappls_addr
 
-    # 2. Secondary Fallback: OpenStreetMap Nominatim
-
-    # Begin guarded execution block to trap exceptions
+    # 2. Secondary fallback: OpenStreetMap Nominatim API
     try:
-        # Set url variable to store url value
         url = f"https://nominatim.openstreetmap.org/reverse?format=json&lat={lat}&lon={lon}&zoom=18&addressdetails=1"
-        # Set req variable to store req value
         req = urllib.request.Request(
-            # Execute statement to process data and maintain state
             url,
-            # Set headers variable to store headers value
             headers={
-                # Execute statement to process data and maintain state
                 "User-Agent": "Quickchex-HRMS-Attendance/2.0 (contact: admin@laesfera.co)",
-                # Execute statement to process data and maintain state
                 "Accept-Language": "en-US,en;q=0.9"
-            # Execute statement to process data and maintain state
             }
-        # Execute statement to process data and maintain state
         )
-        # Acquire context manager resource for enclosed block
         with urllib.request.urlopen(req, timeout=3.5) as response:
-            # Set data variable to store data value
             data = json.loads(response.read().decode("utf-8"))
-            # Set addr_data variable to store addr data value
             addr_data = data.get("address", {})
 
-            # Set road variable to store road value
+            # Pick street, suburb/neighbourhood, and city fields from Nominatim response
             road = addr_data.get("road") or addr_data.get("pedestrian") or ""
-            # Set suburb variable to store suburb value
             suburb = (
-                # Invoke addr_data.get to perform operational action
                 addr_data.get("suburb")
-                # Execute statement to process data and maintain state
                 or addr_data.get("neighbourhood")
-                # Execute statement to process data and maintain state
                 or addr_data.get("residential")
-                # Execute statement to process data and maintain state
                 or addr_data.get("city_district")
-                # Execute statement to process data and maintain state
                 or ""
-            # Execute statement to process data and maintain state
             )
-            # Set city variable to store city value
             city = (
-                # Invoke addr_data.get to perform operational action
                 addr_data.get("city")
-                # Execute statement to process data and maintain state
                 or addr_data.get("town")
-                # Execute statement to process data and maintain state
                 or addr_data.get("county")
-                # Execute statement to process data and maintain state
                 or addr_data.get("state_district")
-                # Execute statement to process data and maintain state
                 or ""
-            # Execute statement to process data and maintain state
             )
 
-            # Evaluate condition to control execution branch
+            # Build the cleanest short label from available address components
             if suburb and city and suburb.lower() != city.lower():
-                # Set resolved variable to store resolved value
                 resolved = f"{suburb}, {city}"
-            # Evaluate alternate branch condition
             elif road and (suburb or city):
-                # Set resolved variable to store resolved value
                 resolved = f"{road}, {suburb or city}"
-            # Evaluate alternate branch condition
             elif suburb or city:
-                # Set resolved variable to store resolved value
                 resolved = suburb or city
-            # Execute fallback branch when conditions are not met
             else:
-                # Set disp variable to store disp value
                 disp = data.get("display_name", "")
-                # Evaluate condition to control execution branch
                 if disp:
-                    # Set parts variable to store parts value
                     parts = [p.strip() for p in disp.split(",") if p.strip()]
-                    # Set resolved variable to store resolved value
                     resolved = ", ".join(parts[:2])
-                # Execute fallback branch when conditions are not met
                 else:
-                    # Set resolved variable to store resolved value
                     resolved = f"GPS ({lat:.4f}, {lon:.4f})"
 
-            # Evaluate condition to control execution branch
+            # Cache successful Nominatim resolution
             if resolved:
-                # Execute statement to process data and maintain state
                 _GEO_CACHE[cache_key] = resolved
-                # Return computed result or response payload to caller
                 return resolved
-    # Catch and handle specific exception if raised
     except Exception as e:
-        # Log warning message for non-fatal unexpected condition
         logger.warning(f"Reverse geocode lookup note for ({lat}, {lon}): {e}")
 
-    # Set fallback variable to store fallback value
+    # Return raw GPS coordinates without caching so future attempts can retry
     fallback = f"GPS ({lat:.4f}, {lon:.4f})"
-    # Do not cache failed lookups so subsequent punches can retry reverse geocoding
     return fallback
 
 
-# Define resolve_location_name function to handle resolve location name
+# Resolves the display location name for a punch using GPS, work mode, and optional geofence snap.
+# Inputs: lat, lon, office settings, work_mode, client_site_name, default_name. Output: location string.
 def resolve_location_name(
-    # Define lat schema field with type Optional[float],
     lat: Optional[float],
-    # Define lon schema field with type Optional[float],
     lon: Optional[float],
-    # Define office_name schema field with type Optional[str] and default value
     office_name: Optional[str] = "LA ESFERA Head Office",
-    # Define office_lat schema field with type Optional[float] and default value
     office_lat: Optional[float] = 19.1365,
-    # Define office_lon schema field with type Optional[float] and default value
     office_lon: Optional[float] = 72.8595,
-    # Define office_radius schema field with type float and default value
     office_radius: float = 1000.0,
-    # Define work_mode schema field with type str and default value
     work_mode: str = "OFFICE",
-    # Define client_site_name schema field with type Optional[str] and default value
     client_site_name: Optional[str] = None,
-    # Define default_name schema field with type Optional[str] and default value
     default_name: Optional[str] = None,
-# Execute statement to process data and maintain state
 ) -> str:
     """
     Determines real human-readable location using:
@@ -390,74 +314,61 @@ def resolve_location_name(
     """
     w_mode = str(work_mode or "OFFICE").strip().upper()
 
-    # If GPS coordinates are available
+    # Resolve GPS coordinates when valid non-zero lat/lon are provided
     if lat is not None and lon is not None and abs(lat) > 0.0001 and abs(lon) > 0.0001:
-        # Office geofence snap temporarily inactive (OFFICE_GEOFENCE_SNAP_ENABLED = False)
+        # Optional office geofence snap (currently disabled via OFFICE_GEOFENCE_SNAP_ENABLED)
         if OFFICE_GEOFENCE_SNAP_ENABLED and office_lat is not None and office_lon is not None:
             dist = calculate_haversine_distance(lat, lon, office_lat, office_lon)
             if dist <= (office_radius or 1000.0):
                 return office_name or "LA ESFERA Head Office"
 
-        # Reverse geocode to real address (e.g. "Andheri East, Mumbai")
+        # Reverse geocode coordinates to a street/area address
         real_addr = reverse_geocode(lat, lon)
-        # Check if target condition is false or object is missing
         if real_addr and not real_addr.startswith("GPS ("):
-            # Evaluate condition to control execution branch
             if w_mode == "CLIENT_SITE" and client_site_name:
-                # Return computed result or response payload to caller
                 return f"{client_site_name} ({real_addr})"
-            # Return computed result or response payload to caller
             return real_addr
-        # Evaluate alternate branch condition
         elif real_addr:
-            # Evaluate condition to control execution branch
             if OFFICE_GEOFENCE_SNAP_ENABLED and w_mode == "OFFICE":
-                # Return computed result or response payload to caller
                 return office_name or default_name or real_addr
-            # Evaluate condition to control execution branch
             if w_mode == "CLIENT_SITE" and client_site_name:
-                # Return computed result or response payload to caller
                 return client_site_name if OFFICE_GEOFENCE_SNAP_ENABLED else f"{client_site_name} ({real_addr})"
-            # Return computed result or response payload to caller
             return real_addr
 
-    # If GPS coordinates unavailable
+    # Work-mode fallbacks when GPS coordinates are unavailable
     if w_mode == "OFFICE":
         return (office_name or default_name or "Office HQ") if OFFICE_GEOFENCE_SNAP_ENABLED else "Office (GPS Unavailable)"
-    # Evaluate alternate branch condition
     elif w_mode == "CLIENT_SITE":
         return (client_site_name or "Client Site") if OFFICE_GEOFENCE_SNAP_ENABLED else (
             f"{client_site_name} (GPS Unavailable)" if client_site_name else "Client Site (GPS Unavailable)"
         )
-    # Evaluate alternate branch condition
     elif w_mode in ("WFH", "WORK_FROM_HOME"):
         return (default_name or "Remote / Home") if OFFICE_GEOFENCE_SNAP_ENABLED else "Remote / Home (GPS Unavailable)"
 
-    # Return computed result or response payload to caller
     return (default_name or office_name or "Office HQ") if OFFICE_GEOFENCE_SNAP_ENABLED else "GPS Unavailable"
 
 
-# Define format_punch_location function to handle format punch location
+# Normalizes a raw punch location (coords dict, coordinate string, or address text) into a display address.
+# Inputs: loc_input, optional lat/lon, optional default_loc. Output: formatted location string.
 def format_punch_location(loc_input, lat: Optional[float] = None, lon: Optional[float] = None, default_loc: Optional[str] = None) -> str:
     """Converts raw location input (coordinates dict/string) into a resolved dynamic address using MapmyIndia."""
     if not loc_input and lat is None and lon is None:
-        # Return computed result or response payload to caller
         return default_loc or ""
 
-    # 1. Prioritize explicit GPS coordinates with MapmyIndia
+    # 1. Prioritize explicit GPS coordinates with MapmyIndia reverse geocoding
     if lat is not None and lon is not None and abs(lat) > 0.0001 and abs(lon) > 0.0001:
         addr = reverse_geocode(lat, lon)
         if addr and not addr.startswith("GPS ("):
             return addr
 
-    # 2. Check if loc_input contains raw coordinates (e.g. "19.1104, 72.8878" or dict)
+    # 2. Extract coordinates if loc_input is a coordinate dict or "lat, lon" string
     p_lat, p_lon = parse_coordinates(loc_input)
     if p_lat is not None and p_lon is not None and abs(p_lat) > 0.0001 and abs(p_lon) > 0.0001:
         addr = reverse_geocode(p_lat, p_lon)
         if addr and not addr.startswith("GPS ("):
             return addr
 
-    # 3. If already a human-readable address string
+    # 3. Return loc_input directly if it is already a meaningful text address
     s = str(loc_input or "").strip()
     if s and s.lower() not in ("location detected", "none", "null", "—", "-"):
         return s
