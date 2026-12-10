@@ -1,29 +1,12 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - MANAGERBADGE.JSX
-// Path: Frontend/hrms-frontend/src/manager-portal/components/ManagerBadge.jsx
-// Purpose: Reusable UI component 'ManagerBadge' rendering structured interface controls and visual layouts.
-// UI Components:
-//   • <ManagerBadge />
-// Key Functions & Handlers:
-//   • formatText()
-// ==============================================================================
+// Reusable status pill badge for the Manager Portal.
+// Connected styles: relies on .mp-badge, .mp-badge-<type>, .mp-badge-<size>, .mp-badge-dot, and .mp-badge-text CSS classes.
 
 import React from "react";
 
-/**
- * ManagerBadge — Premium status badge for the Manager Portal.
- *
- * Supported variants:
- *  - 'pending': Warm amber pill with pulsing status dot
- *  - 'present' | 'approved' | 'success': Emerald green pill with success dot
- *  - 'late' | 'warning': Warm orange pill with warning dot
- *  - 'absent' | 'rejected' | 'danger': Crimson red pill with danger dot
- *  - 'leave' | 'info': Sky blue pill with info dot
- *  - 'brand' | 'purple': Royal purple pill with brand dot
- *  - 'default' | 'neutral': Slate grey pill
- *
- * Sizes: 'sm' (22px) | 'md' (26px) | 'lg' (30px)
- */
+// Purpose: Renders a color-coded status badge pill with optional status dot and capitalized text.
+// Props: variant ("pending"|"present"|"approved"|"success"|"late"|"warning"|"absent"|"rejected"|"danger"|"leave"|"info"|"brand"|"purple"|"default"),
+//        children (node|string), dot (boolean), size ("sm"|"md"|"lg"), className (string), style (object).
+// Output: JSX span badge element.
 export const ManagerBadge = ({
   variant = "default",
   children,
@@ -34,7 +17,7 @@ export const ManagerBadge = ({
 }) => {
   const norm = (variant || "default").toString().trim().toLowerCase();
 
-  // Normalize variants to CSS suffix
+  // Map incoming variant aliases to standard badge CSS suffixes
   let badgeType = "default";
   if (norm.includes("pend")) {
     badgeType = "pending";
@@ -52,7 +35,9 @@ export const ManagerBadge = ({
     badgeType = "default";
   }
 
-  // Capitalize text if it's a simple string
+  // Purpose: Capitalizes the first letter of plain string badge labels.
+  // Inputs: text (any).
+  // Output: Capitalized string when text is a string, otherwise returns text unchanged.
   const formatText = (text) => {
     if (typeof text !== "string") return text;
     if (!text) return "";
@@ -64,6 +49,7 @@ export const ManagerBadge = ({
       className={`mp-badge mp-badge-${badgeType} mp-badge-${size} ${className}`.trim()}
       style={style}
     >
+      {/* Optional leading status dot */}
       {dot && <span className="mp-badge-dot" />}
       {typeof children === "string" ? (
         <span className="mp-badge-text">{formatText(children)}</span>
