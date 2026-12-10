@@ -1,4 +1,9 @@
-/* Bento Grid Dashboard Layout */
+/*
+ * Responsive 12-column Bento Grid layout, status pills, clock ring, team progress bar, and action pills.
+ * Connected component: Frontend/hrms-frontend/src/components/ui/BentoGridDashboard.jsx.
+ */
+
+/* Base desktop 3-card Bento grid (5fr / 4fr / 3fr) with tablet & mobile column stacking */
 .bento-grid-container {
   display: grid;
   grid-template-columns: 5fr 4fr 3fr;
@@ -126,6 +131,7 @@
   font-weight: 500;
 }
 
+/* Status pills (Active On Duty, Completed, Idle) and attendance hero body alignment */
 .bento-status-pill {
   font-size: 11px;
   font-weight: 700;
@@ -222,6 +228,7 @@
   background: #e2e8f0;
 }
 
+/* Punch in / punch out primary action button styles */
 .bento-hero-footer {
   margin-top: auto;
 }
@@ -282,6 +289,7 @@
 .seg-late    { background: #f59e0b; }
 .seg-absent  { background: #ef4444; }
 
+/* 4-tile attendance breakdown grid (Present, Late, WFH, Absent) */
 .bento-metrics-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
