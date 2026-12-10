@@ -1,6 +1,6 @@
 # Code Documentation Progress Tracker
 
-Branch: `add-comments` | Total scanned: 1164 | TODO: 196 | DONE: 312 | SKIPPED: 656
+Branch: `add-comments` | Total scanned: 1164 | TODO: 188 | DONE: 320 | SKIPPED: 656
 
 | Status | File | Notes |
 |---|---|---|
@@ -952,14 +952,14 @@ Branch: `add-comments` | Total scanned: 1164 | TODO: 196 | DONE: 312 | SKIPPED: 
 | DONE | Frontend/hrms-frontend/src/pages/Admin/EmployeeProfileDetails.jsx | Commented header, functions, handlers |
 | DONE | Frontend/hrms-frontend/src/pages/Admin/EmployeeReferral.css | Commented file header |
 | DONE | Frontend/hrms-frontend/src/pages/Admin/EmployeeReferral.jsx | Commented header, functions, handlers |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/EmployeeTimesheetDetail.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/EmployeeTimesheetDetail.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/EmploymentContracts.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/EventsPage.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/EventsPage.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/FaqPage.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/FaqPage.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/GeoLocationMaster.css |  |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/EmployeeTimesheetDetail.css |  |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/EmployeeTimesheetDetail.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/EmploymentContracts.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/EventsPage.css |  |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/EventsPage.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/FaqPage.css |  |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/FaqPage.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/GeoLocationMaster.css |  |
 | TODO | Frontend/hrms-frontend/src/pages/Admin/GeoLocationMaster.jsx |  |
 | TODO | Frontend/hrms-frontend/src/pages/Admin/Investments.css |  |
 | TODO | Frontend/hrms-frontend/src/pages/Admin/Investments.jsx |  |

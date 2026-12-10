@@ -1,8 +1,8 @@
-/* =========================================================
-   EMPLOYEE INNER TIMESHEET DETAIL PAGE
-   Scoped to .employee-timesheet-page
-   Theme: HRMS Purple (#7c3aed / #6d28d9 / #5b21b6)
-   ========================================================= */
+/*
+ * File: Frontend/hrms-frontend/src/pages/Admin/EmployeeTimesheetDetail.css
+ * Purpose: Scoped styles for the admin EmployeeTimesheetDetail page (.employee-timesheet-page).
+ * Connected files: EmployeeTimesheetDetail.jsx.
+ */
 
 .employee-timesheet-page {
   --tsd-purple: #7c3aed;
