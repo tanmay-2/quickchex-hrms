@@ -1,20 +1,6 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - ADMINMANAGERTEAMVIEW.JSX
-// Path: Frontend/hrms-frontend/src/pages/Admin/AdminManagerTeamView.jsx
-// Purpose: Web portal page component managing 'AdminManagerTeamView' views, user interactions, and state.
-// UI Components:
-//   • <AdminManagerTeamView />
-// Key Functions & Handlers:
-//   • getInitials()
-//   • fetchTeamData()
-//   • fetchMonthlyGrid()
-//   • loadSystemMetadata()
-//   • handleScrollResize()
-//   • handleOutsideClick()
-//   • handleKeyDown()
-//   • handlePrevDay()
-//   • ... and 11 more handlers
-// ==============================================================================
+// File: Frontend/hrms-frontend/src/pages/Admin/AdminManagerTeamView.jsx
+// Purpose: Renders the Admin view for a specific manager's team roster, daily/monthly attendance views, and the Add New Team Member modal.
+// Connected files: apiClient, employeeStore, CustomSelect, CustomDatePicker, AdminManagerTeamView.css, AdminManagersList.
 
 import React, { useState, useEffect, useMemo, useRef, useCallback } from "react";
 import { createPortal } from "react-dom";
@@ -52,10 +38,16 @@ import CustomSelect from "../../components/ui/CustomSelect";
 import CustomDatePicker from "../../components/ui/CustomDatePicker";
 import "./AdminManagerTeamView.css";
 
+// Purpose: Main component managing a manager's team roster, daily/monthly attendance views, and team member onboarding modal.
+// Inputs: None (reads managerId route param and fetches team/metadata from backend APIs).
+// Outputs: JSX element rendering the Admin Manager Team View page.
 export default function AdminManagerTeamView() {
   const { managerId } = useParams();
   const navigate = useNavigate();
 
+  // Purpose: Generates up to two uppercase initials from an employee or manager name.
+  // Inputs: name (string) - Full name string.
+  // Outputs: Uppercase initials string (defaults to "M").
   const getInitials = (name) => {
     if (!name || typeof name !== "string") return "M";
     const parts = name.trim().split(/\s+/).filter(Boolean);
@@ -123,6 +115,9 @@ export default function AdminManagerTeamView() {
   const [actionAlert, setActionAlert] = useState(null); // { type: "success" | "error", message: string }
 
   // Fetch Team Data
+  // Purpose: Fetches the manager's team profile, attendance summary, and member list for a specific date.
+  // Inputs: dateStr (string) - Target ISO date (YYYY-MM-DD).
+  // Outputs: None (updates teamData and loading states).
   const fetchTeamData = (dateStr) => {
     setLoading(true);
     fetch(getApiUrl(`/admin/managers/${managerId}/team?date_str=${dateStr}`), {
@@ -141,6 +136,9 @@ export default function AdminManagerTeamView() {
       .finally(() => setLoading(false));
   };
 
+  // Purpose: Fetches the monthly team attendance matrix for the month of the currently selected date.
+  // Inputs: None.
+  // Outputs: None (updates monthlyGrid state).
   const fetchMonthlyGrid = () => {
     const d = new Date(currentDate);
     fetch(getApiUrl(`/admin/managers/${managerId}/monthly-grid?year=${d.getFullYear()}&month=${d.getMonth() + 1}`), {
@@ -170,6 +168,9 @@ export default function AdminManagerTeamView() {
   }, [viewMode, currentDate]);
 
   // Load available system employees, managers, and metadata
+  // Purpose: Loads employees, managers, departments, designations, and locations for the Add Member modal selectors.
+  // Inputs: None.
+  // Outputs: Promise<void>.
   const loadSystemMetadata = async () => {
     try {
       const emps = await loadUnifiedEmployees();
@@ -229,6 +230,9 @@ export default function AdminManagerTeamView() {
   }, []);
 
   // Viewport positioning calculation for Select Employee portaled dropdown
+  // Purpose: Computes and updates fixed portal coordinates for the searchable employee dropdown.
+  // Inputs: None.
+  // Outputs: None (updates empDropdownCoords state).
   const updateEmpDropdownPos = useCallback(() => {
     if (!empDropdownRef.current) return;
     const rect = empDropdownRef.current.getBoundingClientRect();
@@ -300,6 +304,9 @@ export default function AdminManagerTeamView() {
     }
   }, [isAddModalOpen]);
 
+  // Purpose: Shifts the selected attendance date one day backward and resets pagination to page 1.
+  // Inputs: None.
+  // Outputs: None (updates currentDate and currentPage).
   const handlePrevDay = () => {
     const d = new Date(currentDate);
     d.setDate(d.getDate() - 1);
@@ -307,6 +314,9 @@ export default function AdminManagerTeamView() {
     setCurrentPage(1);
   };
 
+  // Purpose: Shifts the selected attendance date one day forward and resets pagination to page 1.
+  // Inputs: None.
+  // Outputs: None (updates currentDate and currentPage).
   const handleNextDay = () => {
     const d = new Date(currentDate);
     d.setDate(d.getDate() + 1);
@@ -314,6 +324,9 @@ export default function AdminManagerTeamView() {
     setCurrentPage(1);
   };
 
+  // Purpose: Resets the selected attendance date to today's ISO date and resets pagination to page 1.
+  // Inputs: None.
+  // Outputs: None (updates currentDate and currentPage).
   const handleToday = () => {
     setCurrentDate(new Date().toISOString().split("T")[0]);
     setCurrentPage(1);
@@ -324,6 +337,9 @@ export default function AdminManagerTeamView() {
   const members = teamData?.members || [];
 
   // Generate next unique employee code helper
+  // Purpose: Computes the next sequential employee code (e.g., LE042) based on existing employee codes.
+  // Inputs: employees (Array) - List of existing employee objects.
+  // Outputs: Formatted employee code string.
   const generateNextEmployeeCode = (employees) => {
     let maxLeNum = 0;
     let maxEmpNum = 0;
@@ -347,6 +363,9 @@ export default function AdminManagerTeamView() {
   };
 
   // Open modal and initialize form values
+  // Purpose: Resets form state and opens the Add New Team Member modal pre-linked to the current manager.
+  // Inputs: None.
+  // Outputs: None (updates modal form states and opens dialog).
   const handleOpenAddModal = () => {
     const currentMgrCode = manager.emp_code || managerId || "";
     const currentMgrName = manager.name || "Manager";
@@ -390,7 +409,9 @@ export default function AdminManagerTeamView() {
     setIsAddModalOpen(true);
   };
 
-  // Close modal
+  // Purpose: Closes the Add New Team Member modal when not currently submitting and clears validation errors.
+  // Inputs: None.
+  // Outputs: None (resets modal visibility and error state).
   const handleCloseAddModal = () => {
     if (isSubmitting) return;
     setIsAddModalOpen(false);
@@ -398,7 +419,9 @@ export default function AdminManagerTeamView() {
     setIsEmpDropdownOpen(false);
   };
 
-  // Quick fetch employee attendance preview
+  // Purpose: Fetches a quick attendance preview for an existing employee to show in the Add Member modal.
+  // Inputs: empCode (string) - Employee code identifier.
+  // Outputs: Promise<void>.
   const fetchEmployeeAttendanceQuick = async (empCode) => {
     if (!empCode) return;
     try {
@@ -436,7 +459,9 @@ export default function AdminManagerTeamView() {
     });
   };
 
-  // Handle existing employee selected
+  // Purpose: Populates modal fields and triggers quick attendance preview when an existing employee is chosen.
+  // Inputs: emp (object) - Selected employee object from directory dropdown.
+  // Outputs: None (updates formData and selection states).
   const handleSelectExistingEmployee = (emp) => {
     setSelectedEmp(emp);
     setEmpSelectionMode("existing");
@@ -469,7 +494,9 @@ export default function AdminManagerTeamView() {
     fetchEmployeeAttendanceQuick(emp.emp_code || emp.id);
   };
 
-  // Switch to creating new employee profile
+  // Purpose: Switches the modal into new-employee creation mode with an auto-generated code and default values.
+  // Inputs: None.
+  // Outputs: None (updates formData and resets selection mode).
   const handleSwitchToCreateNew = () => {
     setSelectedEmp(null);
     setEmpSelectionMode("new");
@@ -523,6 +550,9 @@ export default function AdminManagerTeamView() {
   }, [allEmployees, empSearchQuery]);
 
   // Form Validation
+  // Purpose: Validates required fields and duplicate codes/emails before adding or creating a team member.
+  // Inputs: None (reads formData, empSelectionMode, and directory state).
+  // Outputs: Boolean indicating whether form validation succeeded.
   const validateForm = () => {
     const errors = {};
     if (!formData.full_name.trim()) {
@@ -582,6 +612,9 @@ export default function AdminManagerTeamView() {
   };
 
   // Submit Handler
+  // Purpose: Submits the Add Team Member form to either assign an existing employee or create a new profile under this manager.
+  // Inputs: e (Event) - Form submit event.
+  // Outputs: Promise<void>.
   const handleSubmitAddMember = async (e) => {
     if (e) e.preventDefault();
     if (!validateForm()) return;
@@ -691,6 +724,9 @@ export default function AdminManagerTeamView() {
   const endIndex = Math.min(startIndex + pageSize, totalMembers);
   const paginatedMembers = members.slice(startIndex, endIndex);
 
+  // Purpose: Renders a color-coded attendance status pill badge based on status code or label.
+  // Inputs: status (string) - Status description, code (string) - Short attendance code (P, HD, 1H, 2H, L, MP, WO, A).
+  // Outputs: JSX span element representing the status badge.
   const getStatusBadge = (status, code) => {
     if (code === "P" || status === "Present") {
       return <span style={{ padding: "4px 10px", borderRadius: "12px", background: "rgba(34,197,94,0.12)", color: "#16a34a", fontWeight: 700, fontSize: "11px" }}>Present</span>;
