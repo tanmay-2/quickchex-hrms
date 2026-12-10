@@ -1,7 +1,8 @@
 # ==============================================================================
 # QUICKCHEX HRMS BACKEND - API.PY
 # Path: Attendance-portal/backend/app/api/v1/api.py
-# Purpose: Backend module.
+# Purpose: Aggregates all v1 feature endpoint routers into the unified `api_router` mounted by app/main.py under `/api/v1` and `/api`.
+# Connects to: app/main.py and all 22 router modules inside app/api/v1/endpoints/.
 # ==============================================================================
 
 # Import APIRouter class from FastAPI to group and organize API routes

@@ -1,6 +1,6 @@
 # Code Documentation Progress Tracker
 
-Branch: `add-comments` | Total scanned: 1164 | TODO: 473 | DONE: 40 | SKIPPED: 651
+Branch: `add-comments` | Total scanned: 1164 | TODO: 465 | DONE: 48 | SKIPPED: 651
 
 | Status | File | Notes |
 |---|---|---|
@@ -83,16 +83,16 @@ Branch: `add-comments` | Total scanned: 1164 | TODO: 473 | DONE: 40 | SKIPPED: 6
 | DONE | Attendance-portal/backend/test_all_scenarios_ist.py | Replaced boilerplate comments with simple-English comments for 10 IST attendance test scenarios; py_compile, token parity, and 10/10 tests passed |
 | DONE | Attendance-portal/backend/test_auth_flow.py | Replaced boilerplate comments with simple-English comments for login, OTP, and password reset authorization tests; py_compile and token parity passed |
 | DONE | Attendance-portal/backend/test_auth_hierarchy.py | Replaced boilerplate comments with simple-English comments for health/ready and RBAC boundary tests; py_compile and token parity passed |
-| TODO | Attendance-portal/backend/test_ist_timings.py |  |
+| DONE | Attendance-portal/backend/test_ist_timings.py | Replaced noisy boilerplate comments with simple-English comments for 4 IST punch-in/out and UTC drift healing scenarios; py_compile, token parity, and script run passed |
 | SKIPPED | Attendance-portal/backend/tunnel_service.log | generated runtime log or output text |
-| TODO | Attendance-portal/backend/update_email.py |  |
-| TODO | Attendance-portal/backend/verify_routes.py |  |
-| TODO | Attendance-portal/backend/app/__init__.py |  |
+| DONE | Attendance-portal/backend/update_email.py | Replaced noisy comments with simple-English comments for SQLite email check, conflict guard, and update; py_compile and token parity passed |
+| DONE | Attendance-portal/backend/verify_routes.py | Replaced noisy comments with simple-English comments for FastAPI route listing; py_compile and token parity passed |
+| DONE | Attendance-portal/backend/app/__init__.py | Documented app package purpose and connected subpackages; py_compile and token parity passed |
 | SKIPPED | Attendance-portal/backend/app/attendance.db | binary or database file |
-| TODO | Attendance-portal/backend/app/main.py |  |
-| TODO | Attendance-portal/backend/app/api/__init__.py |  |
-| TODO | Attendance-portal/backend/app/api/v1/__init__.py |  |
-| TODO | Attendance-portal/backend/app/api/v1/api.py |  |
+| DONE | Attendance-portal/backend/app/main.py | Replaced 1600+ lines of noisy boilerplate with concise simple-English comments for lifespan, APScheduler, CORS, uploads, health/ready, routers, and compat aliases; py_compile, 6590-token parity, and FastAPI app import passed |
+| DONE | Attendance-portal/backend/app/api/__init__.py | Documented app.api package role; py_compile and token parity passed |
+| DONE | Attendance-portal/backend/app/api/v1/__init__.py | Documented app.api.v1 package role; py_compile and token parity passed |
+| DONE | Attendance-portal/backend/app/api/v1/api.py | Enhanced file header connecting api_router to main.py and all 22 endpoint routers; py_compile and token parity passed |
 | TODO | Attendance-portal/backend/app/api/v1/endpoints/add_emp_api.py |  |
 | TODO | Attendance-portal/backend/app/api/v1/endpoints/admin_api.py |  |
 | TODO | Attendance-portal/backend/app/api/v1/endpoints/attendance_api.py |  |
