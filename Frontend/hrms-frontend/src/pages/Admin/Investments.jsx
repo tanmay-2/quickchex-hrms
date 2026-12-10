@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - INVESTMENTS.JSX
-// Path: Frontend/hrms-frontend/src/pages/Admin/Investments.jsx
-// Purpose: Web portal page component managing 'Investments' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/Admin/Investments.jsx
+ * Purpose: Admin page for configuring investment declaration templates, sections, and approval workflows.
+ * Connected files: Investments.css, Dashboard.jsx, Sidebar.jsx, config/api.js.
+ */
 // UI Components:
 //   • <INITIAL_GENERAL_SETTINGS />
 //   • <APPROVER_OPTIONS />
