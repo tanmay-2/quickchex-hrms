@@ -1,18 +1,6 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - EMPLOYEEREFERRAL.JSX
-// Path: Frontend/hrms-frontend/src/pages/Admin/EmployeeReferral.jsx
-// Purpose: Web portal page component managing 'EmployeeReferral' views, user interactions, and state.
-// UI Components:
-//   • <SOURCES />
-//   • <PROCESS_STEPS />
-//   • <EmployeeReferral />
-// Key Functions & Handlers:
-//   • profileName()
-//   • showToast()
-//   • handleChange()
-//   • validate()
-//   • handleSubmit()
-// ==============================================================================
+// File: Frontend/hrms-frontend/src/pages/Admin/EmployeeReferral.jsx
+// Purpose: Renders the Refer and Earn page with candidate referral form validation, Terms & Conditions modal, and submission confirmation dialog.
+// Connected files: EmployeeReferral.css, DashboardHeader.jsx, ReferralRecords.jsx, react-router-dom.
 
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -61,6 +49,9 @@ const PROCESS_STEPS = [
   },
 ];
 
+// Purpose: Manages employee referral submission workflow, client-side validation, and promotional info modals.
+// Inputs: None.
+// Outputs: JSX element rendering the referral split view.
 function EmployeeReferral() {
   const navigate = useNavigate();
 
@@ -92,11 +83,17 @@ function EmployeeReferral() {
   const [tncModal, setTncModal] = useState(false);
   const [toast, setToast] = useState("");
 
+  // Purpose: Displays a transient toast notification for 3 seconds.
+  // Inputs: msg (string) - Toast text.
+  // Outputs: None.
   const showToast = (msg) => {
     setToast(msg);
     setTimeout(() => setToast(""), 3000);
   };
 
+  // Purpose: Updates referral form field value and clears its validation error if present.
+  // Inputs: field (string), value (string).
+  // Outputs: None.
   const handleChange = (field, value) => {
     setForm((prev) => ({ ...prev, [field]: value }));
     if (errors[field]) {
@@ -104,6 +101,9 @@ function EmployeeReferral() {
     }
   };
 
+  // Purpose: Validates required referral contact fields including phone and email formats.
+  // Inputs: None (reads form state).
+  // Outputs: Dictionary mapping invalid field names to error messages.
   const validate = () => {
     const newErrors = {};
     if (!form.name.trim()) newErrors.name = "Name is required";
@@ -121,6 +121,9 @@ function EmployeeReferral() {
     return newErrors;
   };
 
+  // Purpose: Validates and submits the referral form, opening the confirmation modal and resetting fields.
+  // Inputs: e (Event) - Form submit event.
+  // Outputs: None.
   const handleSubmit = (e) => {
     e.preventDefault();
     const validation = validate();

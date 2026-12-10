@@ -1,6 +1,6 @@
 # Code Documentation Progress Tracker
 
-Branch: `add-comments` | Total scanned: 1164 | TODO: 204 | DONE: 304 | SKIPPED: 656
+Branch: `add-comments` | Total scanned: 1164 | TODO: 196 | DONE: 312 | SKIPPED: 656
 
 | Status | File | Notes |
 |---|---|---|
@@ -944,14 +944,14 @@ Branch: `add-comments` | Total scanned: 1164 | TODO: 204 | DONE: 304 | SKIPPED: 
 | DONE | Frontend/hrms-frontend/src/pages/Admin/DashboardInfoPage.jsx | Commented header, component |
 | DONE | Frontend/hrms-frontend/src/pages/Admin/DeviceRegistration.css | Commented file header |
 | DONE | Frontend/hrms-frontend/src/pages/Admin/DeviceRegistration.jsx | Commented header, functions, handlers |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/EmployeeDirectory.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/EmployeeDirectory.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/EmployeeProfile.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/EmployeeProfile.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/EmployeeProfileDetails.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/EmployeeProfileDetails.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/EmployeeReferral.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/EmployeeReferral.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/EmployeeDirectory.css | Commented file header |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/EmployeeDirectory.jsx | Commented header, functions, handlers |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/EmployeeProfile.css | Commented file header |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/EmployeeProfile.jsx | Commented header, functions, handlers |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/EmployeeProfileDetails.css | Commented file header |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/EmployeeProfileDetails.jsx | Commented header, functions, handlers |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/EmployeeReferral.css | Commented file header |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/EmployeeReferral.jsx | Commented header, functions, handlers |
 | TODO | Frontend/hrms-frontend/src/pages/Admin/EmployeeTimesheetDetail.css |  |
 | TODO | Frontend/hrms-frontend/src/pages/Admin/EmployeeTimesheetDetail.jsx |  |
 | TODO | Frontend/hrms-frontend/src/pages/Admin/EmploymentContracts.jsx |  |
