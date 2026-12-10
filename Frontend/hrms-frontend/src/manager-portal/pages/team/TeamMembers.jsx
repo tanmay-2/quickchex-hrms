@@ -1,12 +1,5 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - TEAMMEMBERS.JSX
-// Path: Frontend/hrms-frontend/src/manager-portal/pages/team/TeamMembers.jsx
-// Purpose: Web portal page component managing 'TeamMembers' views, user interactions, and state.
-// UI Components:
-//   • <TeamMembers />
-// Key Functions & Handlers:
-//   • getInitials()
-// ==============================================================================
+// Purpose: Managed Team Directory page listing direct reports with live today attendance badges and search.
+// Connected files: ./Team.css, ../../services/managerApiService.js (getTeam, getTodayAttendance), TeamMemberDetail.jsx.
 
 import React, { useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
@@ -15,6 +8,8 @@ import { getTeam, getTodayAttendance } from "../../services/managerApiService";
 import "./Team.css";
 
 /* ─── Initials Avatar Helper ─────────────────────────────────────────────── */
+// Purpose: Derive 2-character uppercase initials for an employee avatar circle.
+// Inputs: name string. Outputs: 2-character uppercase string (or "??").
 const getInitials = (name) => {
   if (!name || typeof name !== "string") return "??";
   const parts = name.trim().split(/\s+/).filter(Boolean);
@@ -24,6 +19,8 @@ const getInitials = (name) => {
   return parts[0].slice(0, 2).toUpperCase();
 };
 
+// Purpose: Fetch team directory merged with today's attendance statuses, filter by search text, and link to detail view.
+// Inputs: none. Outputs: Managed team directory JSX.
 export const TeamMembers = () => {
   const navigate = useNavigate();
   const [searchTerm, setSearchTerm] = useState("");
@@ -31,6 +28,7 @@ export const TeamMembers = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
+  // Fetch team members and today's attendance together, mapping status labels per emp_code.
   const fetchMembers = useCallback(async () => {
     setLoading(true);
     setError(null);
@@ -94,10 +92,12 @@ export const TeamMembers = () => {
     }
   }, []);
 
+  // Load team members once on component mount.
   useEffect(() => {
     fetchMembers();
   }, [fetchMembers]);
 
+  // Filter team list case-insensitively by name, designation, employee code, or department.
   const filteredMembers = members.filter((m) => {
     const term = searchTerm.toLowerCase();
     const name = (m.name || `${m.first_name || ""} ${m.last_name || ""}`).toLowerCase();
