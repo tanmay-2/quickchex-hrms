@@ -1,11 +1,30 @@
+# ==============================================================================
+# BACKEND GIT IGNORE CONFIGURATION
+# File: Attendance-portal/backend/.gitignore
+# Purpose: Keeps backend secrets, virtualenvs, local databases, uploads, and
+#          logs out of Git version control.
+# Connects to: Root .gitignore and Git operations inside Attendance-portal/backend.
+# ==============================================================================
+
+# Local environment file containing real passwords, keys, and tokens
 .env
+# Local Python virtual environment directory (dotted variant)
 .venv/
+# Local Python virtual environment directory (standard variant)
 venv/
+# Python bytecode cache directories
 __pycache__/
+# Compiled Python files (.pyc, .pyo, .pyd)
 *.py[cod]
+# SQLite database files (.db)
 *.db
+# SQLite database files (.sqlite)
 *.sqlite
+# SQLite database files (.sqlite3)
 *.sqlite3
+# User-uploaded documents, selfies, avatars, and ticket attachments
 uploads/
+# Rotating server and error log folder
 logs/
+# Individual log files anywhere in backend
 *.log
