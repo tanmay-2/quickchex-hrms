@@ -1,4 +1,8 @@
-/* PendingRequests.css */
+/*
+ * File: Frontend/hrms-frontend/src/pages/Admin/PendingRequests.css
+ * Purpose: Scoped styles for the admin PendingRequests approval queue page (.pending-requests-page).
+ * Connected files: PendingRequests.jsx.
+ */
 
 .pending-requests-page {
   padding: 0 4px 32px;
