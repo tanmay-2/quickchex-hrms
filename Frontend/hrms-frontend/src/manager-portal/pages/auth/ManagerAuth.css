@@ -1,7 +1,9 @@
 /* ==========================================================================
    MANAGER AUTH PAGES CSS (Login & OTP)
-   Scoped for Manager Portal
+   Connected components: ManagerLoginPage.jsx, ManagerOtpPage.jsx.
    ========================================================================== */
+
+/* Full-screen gradient auth background wrapper and light/dark card container */
 
 .mp-auth-wrapper {
   min-height: 100vh;
@@ -38,6 +40,7 @@
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
 }
 
+/* Stacked brand icon, badge pill, heading, and subtitle alignment */
 .mp-auth-header {
   display: flex;
   flex-direction: column;
@@ -102,6 +105,7 @@
   color: #A78BFA;
 }
 
+/* Auth form input fields, icons, password eye toggle, remember-me row, and submit gradient button */
 .mp-auth-form {
   display: flex;
   flex-direction: column;
