@@ -1,47 +1,44 @@
 # ==============================================================================
 # QUICKCHEX HRMS BACKEND - USER.PY
 # Path: Attendance-portal/backend/app/models/user.py
-# Purpose: SQLAlchemy ORM database model defining table schema and relationships for 'user'.
-# Classes / Data Models:
-#   • User
+# Purpose: Defines the SQLAlchemy ORM model for application user login accounts.
+# Connected Modules / Tables:
+#   - app.db.base.Base (ORM base class)
+#   - users (database table mapped by User)
 # ==============================================================================
 
-# Import Column, Integer, String from sqlalchemy for module operations
+# Import SQLAlchemy column types and the shared ORM Base
 from sqlalchemy import Column, Integer, String
-# Import Base from app.db.base for module operations
 from app.db.base import Base
 
 
-# Define class User inheriting from Base
+# SQLAlchemy ORM model representing a user account in the 'users' table.
+# Inputs/Outputs: Maps user identity, credentials, role, and designation columns to Python attributes.
 class User(Base):
-    # Set __tablename__ variable to store   tablename   value
+    # Target database table name
     __tablename__ = "users"
 
-    # Define database column schema mapping for id
+    # Unique identity and login credential columns
     id = Column(Integer, primary_key=True, index=True)
-    # Define database column schema mapping for empcode
     empcode = Column(String, unique=True, nullable=False)
-    # Define database column schema mapping for username
     username = Column(String, nullable=False)
-    # Define database column schema mapping for email
     email = Column(String, unique=True, index=True, nullable=False)
-    # Placeholder statement performing no operation
     password = Column(String, nullable=False)
-    # Define database column schema mapping for role
+
+    # Authorization role and job designation columns
     role = Column(String, nullable=False)
-    # Define database column schema mapping for designation
     designation = Column(String)
 
-    # Transparent alias: allows both user.emp_code and user.empcode to work
+    # Getter alias so callers can read user.emp_code interchangeably with user.empcode.
+    # Inputs: self (User instance). Outputs: Employee code string.
     @property
-    # Define emp_code function to handle emp code
     def emp_code(self):
-        # Return computed result or response payload to caller
+        # Return the underlying empcode column value
         return self.empcode
 
-    # Apply decorator to wrap function behavior
+    # Setter alias so callers can assign user.emp_code interchangeably with user.empcode.
+    # Inputs: self (User instance), value (employee code string). Outputs: None.
     @emp_code.setter
-    # Define emp_code function to handle emp code
     def emp_code(self, value):
-        # Execute statement to process data and maintain state
+        # Update the underlying empcode column value
         self.empcode = value
