@@ -1,11 +1,7 @@
-// ==============================================================================
-// LA ESFERA HRMS - AI ASSISTANT CHATBOT (HRMSChatbot.jsx)
-// Path: Frontend/hrms-frontend/src/components/Chatbot/HRMSChatbot.jsx
-// Features:
-//   1. Real-time HR DB answers (Leave balances, Today's attendance, Manager, Profile).
-//   2. Action-Oriented AI: Interactive Leave Application cards (Draft -> 1-Click Submit).
-//   3. Voice-to-Text (Web Speech API) & Multilingual Support (English, Hindi, Marathi).
-// ==============================================================================
+// Floating HR AI Assistant chatbot widget ("ERA").
+// Connected styles: ./HRMSChatbot.css
+// Connected endpoints: POST /api/v1/chatbot/query, POST /api/v1/chatbot/execute-action (via getApiUrl)
+// Supports real-time HR queries, interactive leave application draft cards, voice-to-text, and EN/HI/MR languages.
 
 import React, { useState, useRef, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
@@ -29,12 +25,18 @@ import {
 import { getApiUrl } from '../../services/apiClient';
 import './HRMSChatbot.css';
 
+// Supported chat and Web Speech API recognition languages
 const LANGUAGES = [
   { code: 'en', label: 'EN', fullLabel: 'English', speechCode: 'en-IN' },
   { code: 'hi', label: 'HI', fullLabel: 'हिन्दी', speechCode: 'hi-IN' },
   { code: 'mr', label: 'MR', fullLabel: 'मराठी', speechCode: 'mr-IN' }
 ];
 
+/**
+ * Floating HR AI Assistant widget rendered across authenticated pages.
+ * Props: none (reads auth token and user info from localStorage and route from useLocation).
+ * Output: Floating trigger button and chat dialog, or null on public auth pages / when unauthenticated.
+ */
 export default function HRMSChatbot() {
   const location = useLocation();
   const [isOpen, setIsOpen] = useState(false);
@@ -48,7 +50,7 @@ export default function HRMSChatbot() {
   const messagesEndRef = useRef(null);
   const recognitionRef = useRef(null);
 
-  // Read current user
+  // Read auth token and current user's first name from localStorage
   const token = localStorage.getItem('token') || localStorage.getItem('authToken');
   const user = (() => {
     try {
@@ -59,7 +61,8 @@ export default function HRMSChatbot() {
   })();
   const firstName = user.first_name || user.firstName || (user.name ? user.name.split(' ')[0] : 'there');
 
-  // Greeting based on language
+  // Returns the localized welcome message and starter suggestion chips for a language code ('en', 'hi', 'mr').
+  // Input: lang string. Output: { text, suggestions } object.
   const getInitialGreeting = (lang) => {
     if (lang === 'hi') {
       return {
@@ -106,7 +109,7 @@ export default function HRMSChatbot() {
     ];
   });
 
-  // Setup Web Speech API
+  // Initialize browser Web Speech API recognition instance once on mount and abort it on unmount
   useEffect(() => {
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SpeechRecognition) {
@@ -153,13 +156,13 @@ export default function HRMSChatbot() {
         try {
           recognitionRef.current.abort();
         } catch {
-          // ignore
+          // Ignore abort errors during cleanup
         }
       }
     };
   }, []);
 
-  // Update speech recognition language when selectedLang changes
+  // Sync speech recognition locale whenever the user switches language
   useEffect(() => {
     if (recognitionRef.current) {
       const found = LANGUAGES.find(l => l.code === selectedLang);
@@ -167,11 +170,12 @@ export default function HRMSChatbot() {
     }
   }, [selectedLang]);
 
-  // Don't render on public auth screens
+  // Skip rendering the chatbot on public authentication routes
   const isAuthPage = ['/login', '/forgot-password', '/set-password', '/reset-password'].some(p =>
     location.pathname.startsWith(p)
   );
 
+  // Auto-scroll to the newest message when messages change or the chat opens
   useEffect(() => {
     if (isOpen) {
       messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -182,7 +186,8 @@ export default function HRMSChatbot() {
     return null;
   }
 
-  // Toggle Voice Input
+  // Start or stop Web Speech API voice dictation.
+  // Inputs: none (uses speechSupported, isListening, selectedLang). Output: updates recognition state.
   const toggleListening = () => {
     if (!speechSupported || !recognitionRef.current) {
       alert('Speech recognition is not supported in this browser. Please use Chrome or Edge.');
@@ -193,7 +198,7 @@ export default function HRMSChatbot() {
       try {
         recognitionRef.current.stop();
       } catch {
-        // ignore
+        // Ignore stop errors if recognition already ended
       }
       setIsListening(false);
     } else {
@@ -209,7 +214,8 @@ export default function HRMSChatbot() {
     }
   };
 
-  // Switch Language
+  // Switch active language and append a localized greeting with starter suggestions.
+  // Input: langCode string. Output: updates selectedLang and messages state.
   const handleLanguageChange = (langCode) => {
     setSelectedLang(langCode);
     const greeting = getInitialGreeting(langCode);
@@ -224,7 +230,8 @@ export default function HRMSChatbot() {
     ]);
   };
 
-  // Send Chat Message
+  // Send a user query to the chatbot API and append the AI response (and optional action draft).
+  // Input: textToSend optional string (falls back to current input state). Output: updates messages and loading state.
   const handleSendMessage = async (textToSend) => {
     const query = (textToSend || input).trim();
     if (!query) return;
@@ -233,7 +240,7 @@ export default function HRMSChatbot() {
       try {
         recognitionRef.current.stop();
       } catch {
-        // ignore
+        // Ignore stop errors when stopping active dictation before sending
       }
       setIsListening(false);
     }
@@ -292,7 +299,8 @@ export default function HRMSChatbot() {
     }
   };
 
-  // Execute Leave Confirmation Action
+  // Submit a confirmed leave application draft to the backend execute-action endpoint.
+  // Inputs: msgId (message identifier), draft (leave payload). Output: updates draft status and appends confirmation.
   const handleConfirmLeave = async (msgId, draft) => {
     setActionLoadingId(msgId);
     try {
@@ -339,7 +347,8 @@ export default function HRMSChatbot() {
     }
   };
 
-  // Cancel Leave Draft
+  // Mark a leave application draft as cancelled and notify the user in chat.
+  // Input: msgId (message identifier). Output: updates message status and appends cancellation reply.
   const handleCancelLeave = (msgId) => {
     setMessages(prev =>
       prev.map(m =>
@@ -357,7 +366,8 @@ export default function HRMSChatbot() {
     ]);
   };
 
-  // Quick markdown bold & bullet formatter
+  // Parse simple markdown syntax (**bold**, `code`, bullet prefixes, ### headings) into JSX lines.
+  // Input: txt message string. Output: array of React elements or null.
   const renderFormattedText = (txt) => {
     if (!txt) return null;
     return txt.split('\n').map((line, idx) => {
@@ -383,7 +393,7 @@ export default function HRMSChatbot() {
 
   return (
     <div className="hrms-chatbot-container">
-      {/* Floating Action Button */}
+      {/* Floating trigger button shown while chat window is closed */}
       {!isOpen && (
         <button
           type="button"
@@ -397,10 +407,10 @@ export default function HRMSChatbot() {
         </button>
       )}
 
-      {/* Floating Chat Modal */}
+      {/* Floating chat dialog shown when open */}
       {isOpen && (
         <div className="hrms-chatbot-window" role="dialog" aria-label="HR AI Chat Assistant">
-          {/* Header */}
+          {/* Chat header with ERA title and live status */}
           <div className="hrms-chatbot-header">
             <div className="chatbot-header-left">
               <div className="chatbot-avatar-badge">
@@ -414,7 +424,7 @@ export default function HRMSChatbot() {
               </div>
             </div>
 
-            {/* Language Switcher & Close Button */}
+            {/* Language switcher pills and close button */}
             <div className="chatbot-header-actions">
               <div className="chatbot-lang-pills" role="group" aria-label="Select Language" title="Select Chat Language">
                 <Languages size={13} className="chatbot-lang-icon" />
@@ -442,7 +452,7 @@ export default function HRMSChatbot() {
             </div>
           </div>
 
-          {/* Messages Body */}
+          {/* Scrollable message history and typing indicator */}
           <div className="hrms-chatbot-messages">
             {messages.map((m) => (
               <div key={m.id} className={`chatbot-msg-row chatbot-msg-${m.sender}`}>
@@ -454,7 +464,7 @@ export default function HRMSChatbot() {
                 <div className="chatbot-bubble">
                   {renderFormattedText(m.text)}
 
-                  {/* ACTION CARD: Leave Application Confirmation */}
+                  {/* Interactive leave application confirmation card */}
                   {m.action === 'confirm_leave_application' && m.draft && (
                     <div className="chatbot-action-card">
                       <div className="chatbot-card-header">
@@ -487,7 +497,7 @@ export default function HRMSChatbot() {
                         </div>
                       </div>
 
-                      {/* Card Actions */}
+                      {/* Draft submit/cancel buttons or final submission status */}
                       {m.status === 'draft' && (
                         <div className="chatbot-card-actions">
                           <button
@@ -529,7 +539,7 @@ export default function HRMSChatbot() {
                     </div>
                   )}
 
-                  {/* Suggestions Chips */}
+                  {/* Clickable quick-reply suggestion chips */}
                   {m.suggestions && m.suggestions.length > 0 && (
                     <div className="chatbot-suggestions-wrapper">
                       {m.suggestions.map((s, sIdx) => (
@@ -549,6 +559,7 @@ export default function HRMSChatbot() {
               </div>
             ))}
 
+            {/* Animated typing indicator shown while waiting for backend reply */}
             {loading && (
               <div className="chatbot-msg-row chatbot-msg-bot">
                 <div className="chatbot-bot-avatar">
@@ -565,7 +576,7 @@ export default function HRMSChatbot() {
             <div ref={messagesEndRef} />
           </div>
 
-          {/* Voice Listening Banner */}
+          {/* Active voice dictation status banner */}
           {isListening && (
             <div className="chatbot-listening-banner">
               <span className="chatbot-mic-pulse" />
@@ -575,7 +586,7 @@ export default function HRMSChatbot() {
             </div>
           )}
 
-          {/* Input Bar */}
+          {/* Message input form with voice mic and send buttons */}
           <form
             className="hrms-chatbot-footer"
             onSubmit={(e) => {
@@ -600,7 +611,7 @@ export default function HRMSChatbot() {
               disabled={loading}
             />
 
-            {/* Microphone Voice Button */}
+            {/* Voice dictation toggle button (shown when Web Speech API is supported) */}
             {speechSupported && (
               <button
                 type="button"
