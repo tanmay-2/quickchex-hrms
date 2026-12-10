@@ -1,17 +1,6 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - ATTENDANCEDATEDETAILSMODAL.JSX
-// Path: Frontend/hrms-frontend/src/pages/Admin/AttendanceDateDetailsModal.jsx
-// Purpose: Web portal page component managing 'AttendanceDateDetailsModal' views, user interactions, and state.
-// UI Components:
-//   • <AttendanceDateDetailsModal />
-// Key Functions & Handlers:
-//   • handleKeyDown()
-//   • handleOpenMap()
-//   • modalContent()
-//   • getInitials()
-//   • resolveBadge()
-//   • formatLocation()
-// ==============================================================================
+// File: Frontend/hrms-frontend/src/pages/Admin/AttendanceDateDetailsModal.jsx
+// Purpose: Renders a portal modal showing detailed attendance punches, location map links, and punch-in/out photos with lightbox zoom for an employee date record.
+// Connected files: AttendanceDateDetailsModal.css, apiClient, AdminAttendanceRecords, EmployeeAttendanceCalendar.
 
 import React, { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
@@ -33,7 +22,9 @@ import {
 import { getApiBaseUrl } from "../../services/apiClient";
 import "./AttendanceDateDetailsModal.css";
 
-/** Helper to resolve profile or punch images into a fully loadable URL / base64 */
+// Purpose: Resolves profile or punch image paths, data URIs, or relative paths into a full loadable URL.
+// Inputs: src (string) - Image path or URL from backend record.
+// Outputs: Normalized image URL string or null.
 export function resolveImageUrl(src) {
   if (!src || typeof src !== "string") return null;
   const s = src.trim();
@@ -60,7 +51,9 @@ export function resolveImageUrl(src) {
   return base ? `${base.replace(/\/$/, "")}${clean}` : clean;
 }
 
-/** Generates 2-letter uppercase initials */
+// Purpose: Generates up to two uppercase initials from an employee name string.
+// Inputs: name (string) - Full employee name.
+// Outputs: Two-letter uppercase initials string (or "??").
 function getInitials(name) {
   if (!name || typeof name !== "string") return "??";
   const parts = name.trim().split(/\s+/).filter(Boolean);
@@ -70,7 +63,9 @@ function getInitials(name) {
   return parts[0].slice(0, 2).toUpperCase();
 }
 
-/** Resolves status badge class & label */
+// Purpose: Maps an attendance status string or badge code into a display label and CSS modifier class.
+// Inputs: status (string), code (string) - Attendance status text and short code.
+// Outputs: Object containing display label and CSS className.
 function resolveBadge(status, code) {
   const s = (status || "").toLowerCase();
   const c = (code || "").toUpperCase();
@@ -99,7 +94,9 @@ function resolveBadge(status, code) {
   return { label: status || "—", className: "default" };
 }
 
-/** Cleans multi-token location strings e.g. "loc1 * loc2" */
+// Purpose: Cleans raw location strings by deduplicating '*'-separated location tokens.
+// Inputs: loc (string) - Raw punch or profile location string.
+// Outputs: Comma-separated unique location string or "—".
 function formatLocation(loc) {
   if (!loc || typeof loc !== "string") return "—";
   if (loc.includes("*")) {
@@ -118,6 +115,9 @@ function formatLocation(loc) {
   return loc.trim() || "—";
 }
 
+// Purpose: Displays the attendance date details modal with employee info, timestamps, map links, punch photos, and fullscreen lightbox.
+// Inputs: isOpen (boolean), onClose (function), record (object), employee (object).
+// Outputs: Portal modal JSX or null when closed.
 export default function AttendanceDateDetailsModal({
   isOpen,
   onClose,
@@ -228,6 +228,9 @@ export default function AttendanceDateDetailsModal({
   const punchInImageUrl = resolveImageUrl(record.punch_in_image || record.punch_in_photo);
   const punchOutImageUrl = resolveImageUrl(record.punch_out_image || record.punch_out_photo);
 
+  // Purpose: Opens Google Maps in a new tab using coordinates or fallback address query.
+  // Inputs: lat (number|string), lng (number|string), locStr (string).
+  // Outputs: None (opens browser window/tab).
   const handleOpenMap = (lat, lng, locStr) => {
     if (lat && lng) {
       window.open(

@@ -1,6 +1,6 @@
 # Code Documentation Progress Tracker
 
-Branch: `add-comments` | Total scanned: 1164 | TODO: 220 | DONE: 288 | SKIPPED: 656
+Branch: `add-comments` | Total scanned: 1164 | TODO: 212 | DONE: 296 | SKIPPED: 656
 
 | Status | File | Notes |
 |---|---|---|
@@ -928,14 +928,14 @@ Branch: `add-comments` | Total scanned: 1164 | TODO: 220 | DONE: 288 | SKIPPED: 
 | DONE | Frontend/hrms-frontend/src/pages/Admin/AdminManagersList.jsx | Commented header, functions, handlers |
 | DONE | Frontend/hrms-frontend/src/pages/Admin/AdminNotificationsPage.css | Commented file header |
 | DONE | Frontend/hrms-frontend/src/pages/Admin/AdminNotificationsPage.jsx | Commented header, functions, handlers |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/AlertPage.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/AlertPage.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/AllEmpAttendance.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/AllEmpAttendance.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/AllTickets.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/AllTickets.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/AttendanceDateDetailsModal.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/AttendanceDateDetailsModal.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/AlertPage.css | Commented file header |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/AlertPage.jsx | Commented header, functions, handlers |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/AllEmpAttendance.css | Commented file header |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/AllEmpAttendance.jsx | Commented header, functions, handlers |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/AllTickets.css | Commented file header |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/AllTickets.jsx | Commented header, functions, handlers |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/AttendanceDateDetailsModal.css | Commented file header |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/AttendanceDateDetailsModal.jsx | Commented header, functions, handlers |
 | TODO | Frontend/hrms-frontend/src/pages/Admin/CompOffs.css |  |
 | TODO | Frontend/hrms-frontend/src/pages/Admin/CompOffs.jsx |  |
 | TODO | Frontend/hrms-frontend/src/pages/Admin/Dashboard.css |  |
