@@ -1,12 +1,6 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - DASHBOARDINFOPAGE.JSX
-// Path: Frontend/hrms-frontend/src/pages/Admin/DashboardInfoPage.jsx
-// Purpose: Web portal page component managing 'DashboardInfoPage' views, user interactions, and state.
-// UI Components:
-//   • <INFO />
-//   • <DashboardInfoPage />
-//   • <Icon />
-// ==============================================================================
+// File: Frontend/hrms-frontend/src/pages/Admin/DashboardInfoPage.jsx
+// Purpose: Renders drill-down information views for Dashboard stat cards, notifications, and announcements based on URL route parameters.
+// Connected files: DashboardInfoPage.css, Dashboard.jsx, react-router-dom.
 
 import React from "react";
 import { useNavigate, useParams } from "react-router-dom";
@@ -217,6 +211,9 @@ const fallback = {
   ],
 };
 
+// Purpose: Resolves route section/id params to static drilldown metric cards and displays an overview summary.
+// Inputs: None (reads section and id params from react-router-dom).
+// Outputs: JSX element rendering the info overview page.
 export default function DashboardInfoPage() {
   const navigate = useNavigate();
   const { section, id } = useParams();
