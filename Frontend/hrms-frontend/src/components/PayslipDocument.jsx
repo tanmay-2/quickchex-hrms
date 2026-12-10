@@ -1,30 +1,43 @@
 // ==============================================================================
 // QUICKCHEX HRMS WEB FRONTEND - PAYSLIPDOCUMENT.JSX
 // Path: Frontend/hrms-frontend/src/components/PayslipDocument.jsx
-// Purpose: Reusable UI component 'PayslipDocument' rendering structured interface controls and visual layouts.
+// Purpose: Printable/viewable monthly salary payslip sheet showing company details,
+//          employee metadata, attendance days, earnings vs. deductions, net pay,
+//          and net amount spelled out in Indian Rupees.
+// Connected Styles & Consumers:
+//   • Styles: ./PayslipDocument.css
+//   • Consumers: pages/Dashboard/Salary.jsx, pages/EmployeePortal/pages/General.jsx,
+//                pages/EmployeePortal/components/PayslipDocument.jsx (wraps/re-exports or mirrors)
 // UI Components:
 //   • <PayslipDocument />
 // Key Functions & Handlers:
 //   • money()
-//   • u100()
-//   • u1000()
-//   • numberToWords()
+//   • numberToWords() (with inner helpers u100(), u1000())
 // ==============================================================================
 
 import React from 'react';
 import './PayslipDocument.css';
 
+// Helper: formats a numeric value as Indian Rupee currency with 2 decimal places.
+// Inputs: v (number | string | null | undefined).
+// Outputs: formatted string such as "₹ 12,345.00".
 const money = (v) =>
   `₹ ${Number(v || 0).toLocaleString('en-IN', {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   })}`;
 
+// Component: PayslipDocument
+// Purpose: Renders a structured salary slip document for screen preview or PDF/print export.
+// Props: slip (object with month, employee, payroll, netSalary), employee (optional override object),
+//        documentId (DOM id string, default 'payslip-document').
+// Outputs: JSX payslip sheet element.
 export default function PayslipDocument({
   slip = {},
   employee: employeeProp,
   documentId = 'payslip-document',
 }) {
+  // Normalize employee/payroll sections and compute gross deductions and net salary totals.
   const e = employeeProp || slip.employee || {};
   const p = slip.payroll || {};
   const gross = Number(p.grossEarnings || 0);
@@ -133,6 +146,7 @@ export default function PayslipDocument({
             <span className="payslip-th-label">Earning Head</span>
             <strong className="payslip-th-amount">Total Amount</strong>
           </div>
+          {/* Render each earning line item */}
           {(p.earnings || []).map((x, idx) => (
             <div className="payslip-line" key={x.label || idx}>
               <span>{x.label}</span>
@@ -151,6 +165,7 @@ export default function PayslipDocument({
             <span className="payslip-th-label">Deduction Head</span>
             <strong className="payslip-th-amount">Total Amount</strong>
           </div>
+          {/* Render deduction line items or a zeroed empty-state row */}
           {p.deductions && p.deductions.length ? (
             p.deductions.map((x, idx) => (
               <div className="payslip-line" key={x.label || idx}>
@@ -191,6 +206,9 @@ export default function PayslipDocument({
   );
 }
 
+// Helper: converts a non-negative rupee amount into English words using Indian numbering (Thousand, Lakh).
+// Inputs: n (number | string).
+// Outputs: English words representation (or locale-formatted digits for >= 1 Crore).
 function numberToWords(n) {
   const o = [
     'Zero',
@@ -226,12 +244,15 @@ function numberToWords(n) {
     'Eighty',
     'Ninety',
   ];
+  // Converts numbers 0..99 into words.
   const u100 = (x) =>
     x < 20 ? o[x] : `${t[Math.floor(x / 10)]}${x % 10 ? ` ${o[x % 10]}` : ''}`;
+  // Converts numbers 0..999 into words.
   const u1000 = (x) =>
     x < 100
       ? u100(x)
       : `${o[Math.floor(x / 100)]} Hundred${x % 100 ? ` ${u100(x % 100)}` : ''}`;
+  // Truncate decimals to whole rupees before converting by magnitude.
   const w = Math.floor(Number(n) || 0);
   if (w < 1000) return u100(w);
   if (w < 100000)
