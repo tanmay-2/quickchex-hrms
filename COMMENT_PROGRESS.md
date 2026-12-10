@@ -1,6 +1,6 @@
 # Code Documentation Progress Tracker
 
-Branch: `add-comments` | Total scanned: 1164 | TODO: 231 | DONE: 277 | SKIPPED: 656
+Branch: `add-comments` | Total scanned: 1164 | TODO: 220 | DONE: 288 | SKIPPED: 656
 
 | Status | File | Notes |
 |---|---|---|
@@ -917,17 +917,17 @@ Branch: `add-comments` | Total scanned: 1164 | TODO: 231 | DONE: 277 | SKIPPED: 
 | DONE | Frontend/hrms-frontend/src/manager-portal/services/managerApiService.js | Verified existing complete API JSDoc endpoint comments (59 comments); AST parse passed |
 | DONE | Frontend/hrms-frontend/src/manager-portal/styles/manager-theme.css |  |
 | SKIPPED | Frontend/hrms-frontend/src/pages/Login.zip | binary or database file |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/AdminAttendanceRecords.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/AdminAttendanceRecords.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/AdminEmployeeAttendanceCalendar.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/AdminLogin.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/AdminLogin.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/AdminManagerTeamView.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/AdminManagerTeamView.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/AdminManagersList.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/AdminManagersList.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/AdminNotificationsPage.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/AdminNotificationsPage.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/AdminAttendanceRecords.css | Commented file header |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/AdminAttendanceRecords.jsx | Commented header, functions, handlers |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/AdminEmployeeAttendanceCalendar.jsx | Commented header, functions, handlers |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/AdminLogin.css | Commented file header |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/AdminLogin.jsx | Commented header, functions, handlers |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/AdminManagerTeamView.css | Commented file header |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/AdminManagerTeamView.jsx | Commented header, functions, handlers |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/AdminManagersList.css | Commented file header |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/AdminManagersList.jsx | Commented header, functions, handlers |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/AdminNotificationsPage.css | Commented file header |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/AdminNotificationsPage.jsx | Commented header, functions, handlers |
 | TODO | Frontend/hrms-frontend/src/pages/Admin/AlertPage.css |  |
 | TODO | Frontend/hrms-frontend/src/pages/Admin/AlertPage.jsx |  |
 | TODO | Frontend/hrms-frontend/src/pages/Admin/AllEmpAttendance.css |  |

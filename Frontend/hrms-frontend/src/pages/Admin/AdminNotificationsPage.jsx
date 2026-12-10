@@ -1,22 +1,6 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - ADMINNOTIFICATIONSPAGE.JSX
-// Path: Frontend/hrms-frontend/src/pages/Admin/AdminNotificationsPage.jsx
-// Purpose: Web portal page component managing 'AdminNotificationsPage' views, user interactions, and state.
-// UI Components:
-//   • <FALLBACK_SEED />
-//   • <AdminNotificationsPage />
-//   • <Icon />
-// Key Functions & Handlers:
-//   • showToast()
-//   • handleMarkRead()
-//   • handleToggleRead()
-//   • handleMarkAllRead()
-//   • handleNotificationAction()
-//   • handleCardClick()
-//   • handleKeyDown()
-//   • formatTime()
-//   • ... and 2 more handlers
-// ==============================================================================
+// File: Frontend/hrms-frontend/src/pages/Admin/AdminNotificationsPage.jsx
+// Purpose: Renders the Admin Notification Center page with category filters, search, read/unread state actions, and a slide-over details drawer.
+// Connected files: AdminNotificationsPage.css, apiClient, react-router-dom.
 
 import React, { useMemo, useState, useEffect, useCallback } from "react";
 import { createPortal } from "react-dom";
@@ -92,6 +76,9 @@ const FALLBACK_SEED = [
   }
 ];
 
+// Purpose: Formats raw timestamps or relative date strings into a readable en-IN date label.
+// Inputs: val (string | Date) - Timestamp or relative string like 'Yesterday'.
+// Outputs: Formatted date string or fallback label.
 function formatTime(val) {
   if (!val) return "Recent";
   if (typeof val === "string" && (val.includes("ago") || val === "Yesterday" || val === "Recent")) {
@@ -106,6 +93,9 @@ function formatTime(val) {
   });
 }
 
+// Purpose: Maps a notification category string to a CSS tone class name for badge styling.
+// Inputs: category (string) - Notification category label.
+// Outputs: CSS tone class name string.
 function getCategoryTone(category) {
   const c = String(category || "").toLowerCase();
   if (c.includes("regulariz") || c.includes("attendance")) return "tone-emerald";
@@ -115,6 +105,9 @@ function getCategoryTone(category) {
   return "tone-purple";
 }
 
+// Purpose: Selects the Lucide icon component corresponding to a notification category and status type.
+// Inputs: category (string), type (string) - Category label and severity/status type.
+// Outputs: Lucide React icon component.
 function getCategoryIcon(category, type) {
   const c = String(category || "").toLowerCase();
   if (c.includes("regulariz")) return CalendarCheck;
@@ -124,6 +117,9 @@ function getCategoryIcon(category, type) {
   return type === "success" ? CheckCircle2 : Bell;
 }
 
+// Purpose: Main Notification Center component displaying KPI summary cards, filtered notifications, and a details drawer.
+// Inputs: None (reads URL search params and fetches notifications from API).
+// Outputs: JSX element rendering the Admin Notification Center page.
 export default function AdminNotificationsPage() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -136,7 +132,9 @@ export default function AdminNotificationsPage() {
   const [selectedNotif, setSelectedNotif] = useState(null);
   const [toastMessage, setToastMessage] = useState(null);
 
-  // Show transient toast notification
+  // Purpose: Displays a transient toast notification banner that automatically clears after 3.5 seconds.
+  // Inputs: msg (string) - Message text to display.
+  // Outputs: None (updates toastMessage state).
   const showToast = (msg) => {
     setToastMessage(msg);
     setTimeout(() => {
@@ -144,7 +142,9 @@ export default function AdminNotificationsPage() {
     }, 3500);
   };
 
-  // Fetch notifications from live backend
+  // Purpose: Fetches user notifications from live API endpoints with fallback seed data if unavailable.
+  // Inputs: isSilent (boolean) - When true, uses subtle refreshing spinner instead of full-page loader.
+  // Outputs: Promise<void>.
   const fetchNotifications = useCallback(async (isSilent = false) => {
     if (!isSilent) setLoading(true);
     else setRefreshing(true);
@@ -230,7 +230,9 @@ export default function AdminNotificationsPage() {
     }
   }, [paramId, items]);
 
-  // Mark a single notification as read
+  // Purpose: Optimistically marks a single notification as read and syncs the status to the backend.
+  // Inputs: id (string) - Notification identifier, e (Event) - Optional click event to stop propagation.
+  // Outputs: Promise<void>.
   const handleMarkRead = async (id, e) => {
     if (e) e.stopPropagation();
 
@@ -263,7 +265,9 @@ export default function AdminNotificationsPage() {
     }
   };
 
-  // Toggle read/unread state locally and update server
+  // Purpose: Toggles the read/unread state of a notification item locally and via API when marking read.
+  // Inputs: item (object) - Notification object, e (Event) - Click event.
+  // Outputs: Promise<void>.
   const handleToggleRead = async (item, e) => {
     if (e) e.stopPropagation();
     if (item.unread) {
@@ -281,7 +285,9 @@ export default function AdminNotificationsPage() {
     }
   };
 
-  // Mark all notifications as read
+  // Purpose: Marks all currently unread notifications as read optimistically and persists via backend endpoints.
+  // Inputs: None.
+  // Outputs: Promise<void>.
   const handleMarkAllRead = async () => {
     const unreadCount = items.filter((n) => n.unread).length;
     if (unreadCount === 0) {
@@ -317,7 +323,9 @@ export default function AdminNotificationsPage() {
     }
   };
 
-  // Navigate to contextual target action based on notification type
+  // Purpose: Navigates to the relevant HRMS module route based on the selected notification type or category.
+  // Inputs: item (object) - Selected notification record.
+  // Outputs: None (triggers router navigation).
   const handleNotificationAction = (item) => {
     const type = String(item.notification_type || "").toUpperCase();
     const cat = String(item.category || "").toUpperCase();
@@ -337,7 +345,9 @@ export default function AdminNotificationsPage() {
     }
   };
 
-  // Handle clicking a notification card to view its full professional drawer
+  // Purpose: Opens the notification details drawer for a clicked card and marks it as read if unread.
+  // Inputs: item (object) - Clicked notification record.
+  // Outputs: None (updates selectedNotif state).
   const handleCardClick = (item) => {
     setSelectedNotif(item);
     if (item.unread) {
