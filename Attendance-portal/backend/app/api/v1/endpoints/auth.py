@@ -1,68 +1,58 @@
 # ==============================================================================
-# USER LOGIN AND PASSWORD SYSTEM (auth.py)
-# ==============================================================================
-# This file handles everything about logging into the system:
-# 1. Typing your email and password to log in.
-# 2. Typing the 6-digit OTP code sent to your phone or email.
-# 3. Changing or resetting your password.
-# 4. Logging in with your company Microsoft work account.
+# QUICKCHEX HRMS BACKEND - AUTH.PY
+# Path: Attendance-portal/backend/app/api/v1/endpoints/auth.py
+# Purpose: FastAPI authentication router handling password login, 2FA OTP verification/resend, password reset, Microsoft Azure SSO, and bot token-exchange.
+# Connects to: app/services/auth_service.py, app/services/otp_service.py, app/core/{dependencies,security}.py, app/models/{profile_model,user}.py, and app/schemas/{auth,otp_schema}.py.
+# API Routes / Endpoints:
+#   • POST /recover-password -> recover_password()
+#   • POST /set-first-password -> set_first_password()
+#   • POST /login -> login()
+#   • POST /verify-otp -> verify_otp()
+#   • POST /resend-otp -> resend_otp()
+#   • POST /sso/send-otp -> sso_send_otp_route()
+#   • POST /sso/direct, /token-exchange -> sso_direct_route()
+#   • GET/POST /sso/microsoft/* -> OAuth URL, callback, logout URL
 # ==============================================================================
 
-# Import APIRouter, Depends, HTTPException, status from fastapi for module operations
+# Import FastAPI core types, constant-time secret comparison (hmac), os, and SQLAlchemy Session.
 from fastapi import APIRouter, Depends, HTTPException, status, Request
 import hmac
 import os
-# Import Session from sqlalchemy.orm for module operations
 from sqlalchemy.orm import Session
-# Import Profile from app.models.profile_model for module operations
+# Import Profile ORM model, DB dependency, and Pydantic auth request schemas.
 from app.models.profile_model import Profile
-# Import get_db from app.db.session for module operations
 from app.db.session import get_db
-# Import  from app.schemas.auth for module operations
 from app.schemas.auth import (
-    # Execute statement to process data and maintain state
     LoginRequest,
-    # Execute statement to process data and maintain state
     OTPVerifyRequest,
-    # Execute statement to process data and maintain state
     ResetPasswordSchema,
-    # Execute statement to process data and maintain state
     SSORequest,
-    # Execute statement to process data and maintain state
     SSOCallbackRequest
-# Execute statement to process data and maintain state
 )
-# Import  from app.services.auth_service for module operations
+# Import authentication and Microsoft SSO service functions.
 from app.services.auth_service import (
-    # Execute statement to process data and maintain state
     login_user,
-    # Execute statement to process data and maintain state
     verify_user_otp,
-    # Execute statement to process data and maintain state
     reset_user_password,
-    # Execute statement to process data and maintain state
     sso_send_otp,
-    # Execute statement to process data and maintain state
     get_microsoft_sso_url,
-    # Execute statement to process data and maintain state
     handle_microsoft_sso_callback
-# Execute statement to process data and maintain state
 )
-# Import get_current_user from app.core.dependencies for module operations
+# Import current-user JWT dependency, password hasher, and OTP resend service/schema.
 from app.core.dependencies import get_current_user
-# Import hash_password from app.core.security for module operations
 from app.core.security import hash_password
-# Import resend_user_otp from app.services.otp_service for module operations
 from app.services.otp_service import resend_user_otp
-# Import ResendOTPRequest from app.schemas.otp_schema for module operations
 from app.schemas.otp_schema import ResendOTPRequest
 
-# Set router variable to store router value
+# Instantiate auth router mounted by api.py under /api/v1/auth.
 router = APIRouter()
 
 
 # ==============================================================================
-# HELPER: Update Password for Authenticated User
+# HELPER: _update_authenticated_password
+# Purpose: Validate password length/policy, hash new password, sync across Profile and User tables, and clear must_change_password.
+# Inputs: db (Session), user (Profile), new_password (str).
+# Outputs: Success confirmation dictionary with email, emp_code, and must_change_password=False.
 # ==============================================================================
 def _update_authenticated_password(db: Session, user: Profile, new_password: str):
     """
@@ -72,141 +62,107 @@ def _update_authenticated_password(db: Session, user: Profile, new_password: str
     3. Scrambles and locks the password so nobody can see it in plain text.
     4. Saves it into the database.
     """
-    # Step 1: Make sure the new password is at least 6 characters long
+    # Step 1: Reject blank passwords or passwords shorter than 6 characters.
     new_pwd = new_password.strip()
-    # Check if target condition is false or object is missing
     if not new_pwd or len(new_pwd) < 6:
-        # Raise HTTP exception with status code and error details
         raise HTTPException(
-            # Set status_code variable to store status code value
             status_code=status.HTTP_400_BAD_REQUEST,
-            # Set detail variable to store detail value
             detail="New password must be at least 6 characters long."
-        # Execute statement to process data and maintain state
         )
 
-    # Step 2: Stop them from using the default starting password 'Welcome@123'
+    # Step 2: Disallow keeping the default onboarding password 'Welcome@123'.
     if new_pwd in ["Welcome@123"]:
-        # Raise HTTP exception with status code and error details
         raise HTTPException(
-            # Set status_code variable to store status code value
             status_code=status.HTTP_400_BAD_REQUEST,
-            # Set detail variable to store detail value
             detail="New password cannot be the default password 'Welcome@123'. Please choose a unique password."
-        # Execute statement to process data and maintain state
         )
 
-    # Step 3: Scramble the password so it is safely locked in the database
+    # Step 3: Hash new password and update profile_master fields.
     hashed_new_pwd = hash_password(new_pwd)
-    # Execute statement to process data and maintain state
     user.password_hash = hashed_new_pwd
-    # Execute statement to process data and maintain state
     user.must_change_password = False
 
-    # Step 4: Update the password in the user accounts table as well
+    # Step 4: Mirror the updated password hash into the legacy users table if matching rows exist.
     from app.models.user import User
-    # Initiate database query on specified model
     user_records = db.query(User).filter(
-        # Execute statement to process data and maintain state
         (User.empcode.ilike(user.emp_code)) | (User.email.ilike(user.email))
-    # Execute statement to process data and maintain state
     ).all()
-    # Iterate through items in sequence loop
     for user_record in user_records:
-        # Execute statement to process data and maintain state
         user_record.password = hashed_new_pwd
 
-    # Step 5: Save all changes to the database
+    # Step 5: Commit changes and refresh the Profile ORM instance.
     db.commit()
-    # Refresh instance state with updated database values
     db.refresh(user)
-    # Return computed result or response payload to caller
     return {
-        # Execute statement to process data and maintain state
         "message": "Password updated successfully",
-        # Execute statement to process data and maintain state
         "email": user.email,
-        # Execute statement to process data and maintain state
         "emp_code": user.emp_code,
-        # Execute statement to process data and maintain state
         "must_change_password": False
-    # Execute statement to process data and maintain state
     }
 
 
 # ==============================================================================
-# HELPER: Identity Ownership Guard
+# HELPER: _require_matching_user
+# Purpose: Ensure the authenticated user only modifies their own account (by email or emp_code).
+# Inputs: user (Profile), identifier (str email or emp_code from request).
+# Outputs: None (raises HTTP 403 Forbidden if identifier belongs to another user).
 # ==============================================================================
 def _require_matching_user(user: Profile, identifier: str):
     """Makes sure a user can only change their own password, not anyone else's account."""
     clean_identifier = identifier.strip().casefold()
-    # Set allowed_identifiers variable to store allowed identifiers value
     allowed_identifiers = {
-        # Invoke value.casefold to perform operational action
         value.casefold()
-        # Iterate through items in sequence loop
         for value in (user.email, user.emp_code)
-        # Evaluate condition to control execution branch
         if value
-    # Execute statement to process data and maintain state
     }
-    # Check if target condition is false or object is missing
     if clean_identifier not in allowed_identifiers:
-        # Raise HTTP exception with status code and error details
         raise HTTPException(
-            # Set status_code variable to store status code value
             status_code=status.HTTP_403_FORBIDDEN,
-            # Set detail variable to store detail value
             detail="You can only change the password for your own account."
-        # Execute statement to process data and maintain state
         )
 
 
 # ==============================================================================
-# 🔑 ENDPOINT: Recover Forgotten Password
+# ENDPOINT: recover_password
+# Purpose: Allow an authenticated user to change/recover their own password.
+# Inputs: request (ResetPasswordSchema), current_user (Profile), db (Session).
+# Outputs: Updated password confirmation JSON.
 # ==============================================================================
 @router.post("/recover-password")
-# Define recover_password function to handle recover password
 def recover_password(
-    # Define request schema field with type ResetPasswordSchema,
     request: ResetPasswordSchema,
-    # Define current_user schema field with type Profile and default value
     current_user: Profile = Depends(get_current_user),
-    # Define db schema field with type Session and default value
     db: Session = Depends(get_db),
-# Execute statement to process data and maintain state
 ):
     """Allows an authenticated user to reset their password after verifying identity."""
     _require_matching_user(current_user, request.email)
-    # Return computed result or response payload to caller
     return _update_authenticated_password(db, current_user, request.new_password)
 
 
 # ==============================================================================
-# 🔑 ENDPOINT: First-Time Login Password Change
+# ENDPOINT: set_first_password
+# Purpose: Force first-time users to replace Welcome@123 before normal portal usage.
+# Inputs: request (ResetPasswordSchema), current_user (Profile), db (Session).
+# Outputs: Updated password confirmation JSON.
 # ==============================================================================
 @router.post("/set-first-password")
-# Define set_first_password function to handle set first password
 def set_first_password(
-    # Define request schema field with type ResetPasswordSchema,
     request: ResetPasswordSchema,
-    # Define current_user schema field with type Profile and default value
     current_user: Profile = Depends(get_current_user),
-    # Define db schema field with type Session and default value
     db: Session = Depends(get_db),
-# Execute statement to process data and maintain state
 ):
     """Forces employees to change their temporary 'Welcome@123' password on initial login."""
     _require_matching_user(current_user, request.email)
-    # Return computed result or response payload to caller
     return _update_authenticated_password(db, current_user, request.new_password)
 
 
 # ==============================================================================
-# 🚪 ENDPOINT: User Login (Step 1: Credentials Verification)
+# ENDPOINT: login (Step 1: Credentials Verification + OTP Dispatch)
+# Purpose: Verify email/emp_code and password, then trigger 6-digit OTP email.
+# Inputs: data (LoginRequest), db (Session).
+# Outputs: OTP challenge response dictionary from login_user.
 # ==============================================================================
 @router.post("/login")
-# Define login function to handle login
 def login(data: LoginRequest, db: Session = Depends(get_db)):
     """
     Validates user email/emp_code and password:
@@ -214,21 +170,19 @@ def login(data: LoginRequest, db: Session = Depends(get_db)):
       and returns an OTP challenge requiring 2FA verification.
     """
     return login_user(
-        # Set db variable to store db value
         db=db,
-        # Set email variable to store email value
         email=data.email,
-        # Placeholder statement performing no operation
         password=data.password
-    # Execute statement to process data and maintain state
     )
 
 
 # ==============================================================================
-# 🛡️ ENDPOINT: Verify 2FA OTP (Step 2: Session Token Issuance)
+# ENDPOINT: verify_otp (Step 2: 2FA Verification & JWT Issuance)
+# Purpose: Validate the 6-digit OTP and issue a signed JWT bearer token.
+# Inputs: data (OTPVerifyRequest), db (Session).
+# Outputs: JWT access_token and user profile payload from verify_user_otp.
 # ==============================================================================
 @router.post("/verify-otp")
-# Define verify_otp function to handle verify otp
 def verify_otp(data: OTPVerifyRequest, db: Session = Depends(get_db)):
     """
     Validates the 6-digit OTP entered by the employee:
@@ -238,26 +192,31 @@ def verify_otp(data: OTPVerifyRequest, db: Session = Depends(get_db)):
 
 
 # ==============================================================================
-# 🔁 ENDPOINT: Resend OTP Code
+# ENDPOINT: resend_otp
+# Purpose: Issue a fresh 6-digit OTP email when requested by the login screen.
+# Inputs: data (ResendOTPRequest), db (Session).
+# Outputs: Status payload from resend_user_otp.
 # ==============================================================================
 @router.post("/resend-otp")
-# Define resend_otp function to handle resend otp
 def resend_otp(data: ResendOTPRequest, db: Session = Depends(get_db)):
     """Generates a fresh 6-digit OTP and dispatches a new email to the user."""
     return resend_user_otp(db, email=data.email)
 
 
 # ==============================================================================
-# ☁️ ENDPOINTS: Single Sign-On (SSO) & Microsoft Azure OAuth2
+# ENDPOINTS: sso_send_otp_route, sso_direct_route, Microsoft OAuth2 URL/Callback/Logout
+# Purpose: Support OTP-based SSO, secret-authenticated bot token exchange (Teams/AI Cogni), and Azure AD OAuth2 login/logout.
 # ==============================================================================
 @router.post("/sso/send-otp")
-# Define sso_send_otp_route function to handle sso send otp route
 def sso_send_otp_route(data: SSORequest, db: Session = Depends(get_db)):
     """Generates an SSO OTP challenge for organizational corporate emails."""
     return sso_send_otp(db, data.email)
 
 
-# Define HTTP POST route endpoint handler
+# Function: sso_direct_route
+# Purpose: Issue an employee JWT directly for authorized bots (Teams/AI Cogni) via X-Bot-Api-Secret/bot_secret, or fall back to email OTP for browser /sso/direct calls.
+# Inputs: data (SSORequest), request (Request), db (Session).
+# Outputs: JWT bearer response for bots or OTP challenge response for browsers.
 @router.post("/sso/direct")
 @router.post("/token-exchange")
 def sso_direct_route(data: SSORequest, request: Request, db: Session = Depends(get_db)):
@@ -274,6 +233,7 @@ def sso_direct_route(data: SSORequest, request: Request, db: Session = Depends(g
     is_token_exchange = request.url.path.rstrip("/").endswith("/token-exchange")
     bot_secret_attempted = (header_secret is not None) or (body_secret is not None) or is_token_exchange
 
+    # Enforce constant-time bot secret validation whenever a bot endpoint or secret is invoked.
     if bot_secret_attempted:
         raw_secret = header_secret if (header_secret is not None and header_secret.strip()) else body_secret
         candidate = (raw_secret or "").strip()
@@ -294,6 +254,7 @@ def sso_direct_route(data: SSORequest, request: Request, db: Session = Depends(g
                 detail="Invalid or missing bot API secret.",
             )
 
+        # Look up employee profile by email first, falling back to emp_code if no '@' is given.
         from app.core.security import create_access_token
         clean_email = data.email.strip()
         user = (
@@ -315,6 +276,7 @@ def sso_direct_route(data: SSORequest, request: Request, db: Session = Depends(g
                 detail=f"Employee profile for email or code '{clean_email}' not found in HRMS"
             )
 
+        # Mint a 24-hour signed JWT scoped to the resolved employee.
         role_clean = (user.role or "employee").strip().lower()
         display_name = (
             f"{user.first_name or ''} {user.last_name or ''}".strip() or user.email
@@ -334,38 +296,40 @@ def sso_direct_route(data: SSORequest, request: Request, db: Session = Depends(g
             "expires_in": 86400
         }
 
+    # Interactive browser users without bot credentials fall back to email OTP verification.
     return sso_send_otp(db, data.email)
 
 
-# Define HTTP GET route endpoint handler
+# Function: sso_microsoft_url_route
+# Purpose: Generate the Microsoft Entra ID (Azure AD) OAuth2 authorize URL for frontend redirect.
+# Inputs: redirect_uri (str callback URL).
+# Outputs: Authorize URL dictionary from get_microsoft_sso_url.
 @router.get("/sso/microsoft/url")
-# Define sso_microsoft_url_route function to handle sso microsoft url route
 def sso_microsoft_url_route(redirect_uri: str = "http://localhost:5173/login"):
     """Returns the official Microsoft Azure Active Directory OAuth2 login redirect URL."""
     return get_microsoft_sso_url(redirect_uri)
 
 
-# Define HTTP POST route endpoint handler
+# Function: sso_microsoft_callback_route
+# Purpose: Exchange Microsoft OAuth authorization code for employee profile lookup and HRMS JWT issuance.
+# Inputs: data (SSOCallbackRequest with code and redirect_uri), db (Session).
+# Outputs: Login session dictionary from handle_microsoft_sso_callback.
 @router.post("/sso/microsoft/callback")
-# Define sso_microsoft_callback_route function to handle sso microsoft callback route
 def sso_microsoft_callback_route(data: SSOCallbackRequest, db: Session = Depends(get_db)):
     """Exchanges Microsoft authorization code for access tokens, matches profile, and logs user in."""
     return handle_microsoft_sso_callback(db, data.code, data.redirect_uri)
 
 
-# Define HTTP GET route endpoint handler
+# Function: sso_microsoft_logout_url_route
+# Purpose: Build the Microsoft 365 single sign-out URL with post-logout frontend redirect.
+# Inputs: redirect_uri (str destination after Microsoft sign-out).
+# Outputs: Dictionary containing logout_url and tenant_id.
 @router.get("/sso/microsoft/logout-url")
-# Define sso_microsoft_logout_url_route function to handle sso microsoft logout url route
 def sso_microsoft_logout_url_route(redirect_uri: str = "http://localhost:5173/login"):
     """Returns official Microsoft 365 logout endpoint URL to clear enterprise SSO session."""
     import os
-    # Set tenant_id variable to store tenant id value
     tenant_id = os.getenv("TENANT_ID") or os.getenv("OUTLOOK_TENANT_ID") or "b292bf8e-4b06-4865-b248-a1d099b8c151"
-    # Return computed result or response payload to caller
     return {
-        # Specify parameter value for "logout_url": f"https://login.microsoftonline.com/{tenant_id}/oauth2/v2.0/logout?post_logout_redirect_uri
         "logout_url": f"https://login.microsoftonline.com/{tenant_id}/oauth2/v2.0/logout?post_logout_redirect_uri={redirect_uri}",
-        # Execute statement to process data and maintain state
         "tenant_id": tenant_id
-    # Execute statement to process data and maintain state
     }
