@@ -1,3 +1,15 @@
+/* ==========================================================================
+   CommandPalette.css — Global Command Palette (Ctrl+K / Cmd+K) Styles
+   Connected component: Frontend/hrms-frontend/src/components/ui/CommandPalette.jsx
+   Purpose: Provides backdrop overlay, modal layout, search bar, result rows,
+            selection states, and keyboard shortcut footer styling.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Modal Backdrop, Entrance Animation & Dialog Container
+   Inputs: .cmd-backdrop and .cmd-modal classes applied when palette is open.
+   Outputs: Full-screen blurred backdrop and centered modal card.
+   -------------------------------------------------------------------------- */
 /* Command Palette Modal (Ctrl + K) */
 .cmd-backdrop {
   position: fixed;
@@ -12,11 +24,13 @@
   animation: cmdFadeIn 0.15s ease-out;
 }
 
+/* Entrance animation for the command palette backdrop */
 @keyframes cmdFadeIn {
   from { opacity: 0; transform: scale(0.98); }
   to { opacity: 1; transform: scale(1); }
 }
 
+/* Centered dialog container with rounded corners and elevation shadow */
 .cmd-modal {
   width: 90%;
   max-width: 620px;
@@ -26,6 +40,11 @@
   overflow: hidden;
 }
 
+/* --------------------------------------------------------------------------
+   Search Input Bar & Escape Badge
+   Inputs: .cmd-input-bar, .cmd-search-icon, .cmd-input, .cmd-esc-badge.
+   Outputs: Top search row with leading icon, borderless input, and ESC pill.
+   -------------------------------------------------------------------------- */
 .cmd-input-bar {
   display: flex;
   align-items: center;
@@ -65,6 +84,12 @@
   cursor: pointer;
 }
 
+/* --------------------------------------------------------------------------
+   Results List & Command Item Rows
+   Inputs: .cmd-results container, .cmd-empty fallback, and .cmd-item rows
+           with optional .is-selected state class.
+   Outputs: Scrollable list of matching commands with active highlight styles.
+   -------------------------------------------------------------------------- */
 .cmd-results {
   max-height: 380px;
   overflow-y: auto;
@@ -88,6 +113,7 @@
   transition: background 0.12s ease;
 }
 
+/* Highlighted state for hovered or keyboard-selected command row */
 .cmd-item:hover,
 .cmd-item.is-selected {
   background: #f8fafc;
@@ -142,6 +168,11 @@
   color: #6366f1;
 }
 
+/* --------------------------------------------------------------------------
+   Keyboard Shortcuts Footer
+   Inputs: .cmd-footer container and nested <kbd> hint tags.
+   Outputs: Bottom bar displaying keyboard navigation hints.
+   -------------------------------------------------------------------------- */
 .cmd-footer {
   display: flex;
   align-items: center;
