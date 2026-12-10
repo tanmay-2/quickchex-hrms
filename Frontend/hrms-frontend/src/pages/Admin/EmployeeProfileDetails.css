@@ -1,4 +1,8 @@
-/* EmployeeProfileDetails.css — LA ESFERA Premium HRMS Theme */
+/*
+ * File: Frontend/hrms-frontend/src/pages/Admin/EmployeeProfileDetails.css
+ * Purpose: Styles the tabbed Employee Profile Details page including summary banner, metric cards, attendance calendar grid, data tables, and mobile responsiveness.
+ * Connected files: Frontend/hrms-frontend/src/pages/Admin/EmployeeProfileDetails.jsx.
+ */
 
 .epd-container {
   padding: 24px;
