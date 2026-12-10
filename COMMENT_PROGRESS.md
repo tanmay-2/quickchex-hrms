@@ -1,6 +1,6 @@
 # Code Documentation Progress Tracker
 
-Branch: `add-comments` | Total scanned: 1164 | TODO: 481 | DONE: 32 | SKIPPED: 651
+Branch: `add-comments` | Total scanned: 1164 | TODO: 473 | DONE: 40 | SKIPPED: 651
 
 | Status | File | Notes |
 |---|---|---|
@@ -75,14 +75,14 @@ Branch: `add-comments` | Total scanned: 1164 | TODO: 481 | DONE: 32 | SKIPPED: 6
 | DONE | Attendance-portal/backend/scripts_clean_db.py | Added simple-English comments for two-level regularization migration and employee/supervisor cleanup; py_compile and token parity passed |
 | DONE | Attendance-portal/backend/setup_and_migrate_postgres.py | Added simple-English comments for CLI/wizard PostgreSQL provisioning and Neon schema/data replication; py_compile and token parity passed |
 | DONE | Attendance-portal/backend/start_backend_and_tunnel.py | Replaced noisy boilerplate comments with simple-English comments for one-shot Uvicorn + Cloudflare tunnel launch; py_compile and token parity passed |
-| TODO | Attendance-portal/backend/sync_all_company_employees.py |  |
-| TODO | Attendance-portal/backend/sync_databases.py |  |
-| TODO | Attendance-portal/backend/sync_neon_to_local.py |  |
-| TODO | Attendance-portal/backend/sync_pg_to_sqlite.py |  |
-| TODO | Attendance-portal/backend/test_all_evening_logouts.py |  |
-| TODO | Attendance-portal/backend/test_all_scenarios_ist.py |  |
-| TODO | Attendance-portal/backend/test_auth_flow.py |  |
-| TODO | Attendance-portal/backend/test_auth_hierarchy.py |  |
+| DONE | Attendance-portal/backend/sync_all_company_employees.py | Replaced noisy boilerplate comments with simple-English comments for TSV parsing, code remapping, profile sync, and FK cascades; py_compile and token parity passed |
+| DONE | Attendance-portal/backend/sync_databases.py | Added simple-English comments for SQLite payslips backfill and PostgreSQL-to-SQLite table sync; py_compile and token parity passed |
+| DONE | Attendance-portal/backend/sync_neon_to_local.py | Added simple-English comments for Neon-to-local PostgreSQL replication and sequence sync (gitignored by *sync*.py; py_compile passed) |
+| DONE | Attendance-portal/backend/sync_pg_to_sqlite.py | Added simple-English comments for prioritized PostgreSQL-to-SQLite table replication; py_compile and token parity passed |
+| DONE | Attendance-portal/backend/test_all_evening_logouts.py | Replaced boilerplate comments with simple-English comments for 6 PM+ UTC drift healing tests; py_compile, token parity, and script run passed |
+| DONE | Attendance-portal/backend/test_all_scenarios_ist.py | Replaced boilerplate comments with simple-English comments for 10 IST attendance test scenarios; py_compile, token parity, and 10/10 tests passed |
+| DONE | Attendance-portal/backend/test_auth_flow.py | Replaced boilerplate comments with simple-English comments for login, OTP, and password reset authorization tests; py_compile and token parity passed |
+| DONE | Attendance-portal/backend/test_auth_hierarchy.py | Replaced boilerplate comments with simple-English comments for health/ready and RBAC boundary tests; py_compile and token parity passed |
 | TODO | Attendance-portal/backend/test_ist_timings.py |  |
 | SKIPPED | Attendance-portal/backend/tunnel_service.log | generated runtime log or output text |
 | TODO | Attendance-portal/backend/update_email.py |  |
