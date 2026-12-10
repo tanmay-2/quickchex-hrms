@@ -1,57 +1,51 @@
 # ==============================================================================
 # QUICKCHEX HRMS BACKEND - REGULARIZATION.PY
 # Path: Attendance-portal/backend/app/schemas/regularization.py
-# Purpose: Pydantic data validation and serialization schema definitions for 'regularization'.
-# Classes / Data Models:
-#   • RegularizationCreate
-#   • RegularizationStatusUpdate
-#   • RegularizationResponse
+# Purpose: Pydantic schemas for attendance regularization requests, approvals, and responses.
+# Connected modules: app.models.regularization; app.api.v1.endpoints.regularization (currently uses raw payloads).
 # ==============================================================================
 
-# Import BaseModel from pydantic for module operations
+# Import Pydantic base model, date/datetime types, and typing helpers
 from pydantic import BaseModel
-# Import date, datetime from datetime for module operations
 from datetime import date, datetime
-# Import Optional, Any from typing for module operations
 from typing import Optional, Any
 
-# Define class RegularizationCreate inheriting from BaseModel
+# Purpose: Validates an employee's attendance regularization request payload.
+# Inputs: target_date, issued_for_in_time, issued_for_out_time, comment (all optional).
+# Outputs: Validated RegularizationCreate schema instance.
 class RegularizationCreate(BaseModel):
-    # Define target_date schema field with type Optional[Any] and default value
+    # Target attendance date and requested corrected punch times
     target_date: Optional[Any] = None
-    # Define issued_for_in_time schema field with type Optional[Any] and default value
     issued_for_in_time: Optional[Any] = None
-    # Define issued_for_out_time schema field with type Optional[Any] and default value
     issued_for_out_time: Optional[Any] = None
-    # Define comment schema field with type Optional[str] and default value
+    # Employee explanation for the regularization request
     comment: Optional[str] = None
  
-# Define class RegularizationStatusUpdate inheriting from BaseModel
+# Purpose: Validates a manager or admin status update on a regularization request.
+# Inputs: status ("Approved" or "Rejected").
+# Outputs: Validated RegularizationStatusUpdate schema instance.
 class RegularizationStatusUpdate(BaseModel):
-    status: str # "Approved" or "Rejected"
- 
-# Define class RegularizationResponse inheriting from BaseModel
-class RegularizationResponse(BaseModel):
-    # Define id schema field with type int
-    id: int
-    # Define emp_code schema field with type str
-    emp_code: str
-    # Define request_date schema field with type Optional[Any] and default value
-    request_date: Optional[Any] = None
-    # Define target_date schema field with type Optional[Any] and default value
-    target_date: Optional[Any] = None
-    # Define issued_for_in_time schema field with type Optional[Any] and default value
-    issued_for_in_time: Optional[Any] = None
-    # Define issued_for_out_time schema field with type Optional[Any] and default value
-    issued_for_out_time: Optional[Any] = None
-    # Define comment schema field with type Optional[str] and default value
-    comment: Optional[str] = None
-    # Define status schema field with type str
+    # New approval status value ("Approved" or "Rejected")
     status: str
  
-    # Define class Config to encapsulate data and behavior
+# Purpose: Formats a regularization record for API responses.
+# Inputs: id, emp_code, request_date, target_date, in/out times, comment, status.
+# Outputs: Serialized RegularizationResponse schema instance.
+class RegularizationResponse(BaseModel):
+    # Record identifier and employee code
+    id: int
+    emp_code: str
+    # Submission date, target attendance date, and requested punch times
+    request_date: Optional[Any] = None
+    target_date: Optional[Any] = None
+    issued_for_in_time: Optional[Any] = None
+    issued_for_out_time: Optional[Any] = None
+    # Request comment and current approval status
+    comment: Optional[str] = None
+    status: str
+ 
+    # Purpose: Enables Pydantic to read fields directly from SQLAlchemy ORM objects.
     class Config:
-        # Set from_attributes variable to store from attributes value
         from_attributes = True
  
  
