@@ -1,13 +1,5 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - MANAGERLOGINPAGE.JSX
-// Path: Frontend/hrms-frontend/src/manager-portal/pages/auth/ManagerLoginPage.jsx
-// Purpose: Web portal page component managing 'ManagerLoginPage' views, user interactions, and state.
-// UI Components:
-//   • <ManagerLoginPage />
-// Key Functions & Handlers:
-//   • handleSubmit()
-//   • handleForgotSubmit()
-// ==============================================================================
+// Purpose: Manager Portal split-screen login page with email/password OTP login, Microsoft SSO button, and forgot-password modal.
+// Connected files: ./ManagerLoginPage.css, ManagerAuthContext.jsx, managerAuthService.js, ManagerModal.jsx, utils/authUtils.js.
 
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -29,10 +21,14 @@ import { managerToast } from "../../components/ManagerToast";
 import { initiateMicrosoftSSO } from "../../../utils/authUtils";
 import "./ManagerLoginPage.css";
 
+// Purpose: Render Manager Portal login form, SSO trigger, and password-reset modal.
+// Inputs: none (uses login state from ManagerAuthContext and remembered email from managerAuthService).
+// Outputs: Split-panel login page JSX.
 export const ManagerLoginPage = () => {
   const navigate = useNavigate();
   const { login, loading } = useManagerAuth();
 
+  // Form credentials, remember-me toggle, password masking, and forgot-password modal state.
   const [email, setEmail] = useState(
     () => managerAuthService.getRememberedEmail() || ""
   );
@@ -42,6 +38,7 @@ export const ManagerLoginPage = () => {
   const [forgotModalOpen, setForgotModalOpen] = useState(false);
   const [forgotEmail, setForgotEmail] = useState("");
 
+  // Submit email/password login, request OTP verification, and redirect to /manager/otp.
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!email || !password) {
@@ -57,6 +54,7 @@ export const ManagerLoginPage = () => {
     }
   };
 
+  // Validate reset email and display password-reset confirmation toast.
   const handleForgotSubmit = (e) => {
     e.preventDefault();
     if (!forgotEmail) {
