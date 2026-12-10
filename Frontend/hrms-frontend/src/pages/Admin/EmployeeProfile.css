@@ -1,7 +1,8 @@
-/* =========================================================
-   EMPLOYEE PROFILE / PERSONAL DETAILS (subpage of Employee
-   Directory) — scoped to .ep-page. Purple HRMS theme.
-   ========================================================= */
+/*
+ * File: Frontend/hrms-frontend/src/pages/Admin/EmployeeProfile.css
+ * Purpose: Styles the legacy Employee Profile subpage with header card, section navigation sidebar, collapsible form cards, documents table, change-log timeline, and mobile responsive rules.
+ * Connected files: Frontend/hrms-frontend/src/pages/Admin/EmployeeProfile.jsx.
+ */
 
 /* Fill the full dashboard width next to the shared sidebar */
 .dash-shell:has(.ep-page) .dash-inner,
