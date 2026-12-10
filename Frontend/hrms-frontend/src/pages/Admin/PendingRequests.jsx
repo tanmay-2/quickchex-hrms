@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - PENDINGREQUESTS.JSX
-// Path: Frontend/hrms-frontend/src/pages/Admin/PendingRequests.jsx
-// Purpose: Web portal page component managing 'PendingRequests' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/Admin/PendingRequests.jsx
+ * Purpose: Admin page for reviewing and approving/rejecting pending attendance, leave, and regularization requests.
+ * Connected files: PendingRequests.css, Dashboard.jsx, Sidebar.jsx, config/api.js.
+ */
 // UI Components:
 //   • <AVATAR_COLORS />
 //   • <PendingRequests />
