@@ -1,3 +1,11 @@
+-- =============================================================================
+-- File: Attendance-portal/backend/attendance_db_backup.sql
+-- Purpose: Full PostgreSQL pg_dump schema and data backup for the Quickchex
+--          HRMS database (monthly attendance/leave/regularization/tasks tables,
+--          core employee/payroll/policy/ticket tables, sequences, PKs, indexes).
+-- Connects to: Restore scripts (restore_database.py / load_remaining_dump_data.py)
+--              and PostgreSQL psql client.
+-- =============================================================================
 --
 -- PostgreSQL database dump
 --
@@ -7,6 +15,7 @@
 -- Dumped from database version 18.6
 -- Dumped by pg_dump version 18.6
 
+-- Section 1: PostgreSQL session restore settings (timeouts, encoding, security)
 SET statement_timeout = 0;
 SET lock_timeout = 0;
 SET idle_in_transaction_session_timeout = 0;
@@ -27,6 +36,8 @@ SET default_table_access_method = heap;
 -- Name: attendance_2026_08; Type: TABLE; Schema: public; Owner: -
 --
 
+-- Section 2: Table and auto-increment ID sequence definitions (DDL)
+-- Defines table schema for public.attendance_2026_08
 CREATE TABLE public.attendance_2026_08 (
     id integer NOT NULL,
     emp_code character varying(50) NOT NULL,
@@ -58,6 +69,7 @@ CREATE TABLE public.attendance_2026_08 (
 -- Name: attendance_2026_08_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
+-- Creates auto-increment integer sequence for attendance_2026_08_id_seq
 CREATE SEQUENCE public.attendance_2026_08_id_seq
     AS integer
     START WITH 1
@@ -71,6 +83,7 @@ CREATE SEQUENCE public.attendance_2026_08_id_seq
 -- Name: attendance_2026_08_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
+-- Links sequence attendance_2026_08_id_seq ownership to its parent table id column
 ALTER SEQUENCE public.attendance_2026_08_id_seq OWNED BY public.attendance_2026_08.id;
 
 
@@ -78,6 +91,7 @@ ALTER SEQUENCE public.attendance_2026_08_id_seq OWNED BY public.attendance_2026_
 -- Name: attendance_2026_09; Type: TABLE; Schema: public; Owner: -
 --
 
+-- Defines table schema for public.attendance_2026_09
 CREATE TABLE public.attendance_2026_09 (
     id integer NOT NULL,
     emp_code character varying(50) NOT NULL,
@@ -109,6 +123,7 @@ CREATE TABLE public.attendance_2026_09 (
 -- Name: attendance_2026_09_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
+-- Creates auto-increment integer sequence for attendance_2026_09_id_seq
 CREATE SEQUENCE public.attendance_2026_09_id_seq
     AS integer
     START WITH 1
@@ -122,6 +137,7 @@ CREATE SEQUENCE public.attendance_2026_09_id_seq
 -- Name: attendance_2026_09_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
+-- Links sequence attendance_2026_09_id_seq ownership to its parent table id column
 ALTER SEQUENCE public.attendance_2026_09_id_seq OWNED BY public.attendance_2026_09.id;
 
 
@@ -129,6 +145,7 @@ ALTER SEQUENCE public.attendance_2026_09_id_seq OWNED BY public.attendance_2026_
 -- Name: attendance_2026_10; Type: TABLE; Schema: public; Owner: -
 --
 
+-- Defines table schema for public.attendance_2026_10
 CREATE TABLE public.attendance_2026_10 (
     id integer NOT NULL,
     emp_code character varying(50) NOT NULL,
@@ -160,6 +177,7 @@ CREATE TABLE public.attendance_2026_10 (
 -- Name: attendance_2026_10_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
+-- Creates auto-increment integer sequence for attendance_2026_10_id_seq
 CREATE SEQUENCE public.attendance_2026_10_id_seq
     AS integer
     START WITH 1
@@ -173,6 +191,7 @@ CREATE SEQUENCE public.attendance_2026_10_id_seq
 -- Name: attendance_2026_10_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
+-- Links sequence attendance_2026_10_id_seq ownership to its parent table id column
 ALTER SEQUENCE public.attendance_2026_10_id_seq OWNED BY public.attendance_2026_10.id;
 
 
@@ -180,6 +199,7 @@ ALTER SEQUENCE public.attendance_2026_10_id_seq OWNED BY public.attendance_2026_
 -- Name: attendance_2026_11; Type: TABLE; Schema: public; Owner: -
 --
 
+-- Defines table schema for public.attendance_2026_11
 CREATE TABLE public.attendance_2026_11 (
     id integer NOT NULL,
     emp_code character varying(50) NOT NULL,
@@ -211,6 +231,7 @@ CREATE TABLE public.attendance_2026_11 (
 -- Name: attendance_2026_11_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
+-- Creates auto-increment integer sequence for attendance_2026_11_id_seq
 CREATE SEQUENCE public.attendance_2026_11_id_seq
     AS integer
     START WITH 1
@@ -224,6 +245,7 @@ CREATE SEQUENCE public.attendance_2026_11_id_seq
 -- Name: attendance_2026_11_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
+-- Links sequence attendance_2026_11_id_seq ownership to its parent table id column
 ALTER SEQUENCE public.attendance_2026_11_id_seq OWNED BY public.attendance_2026_11.id;
 
 
@@ -231,6 +253,7 @@ ALTER SEQUENCE public.attendance_2026_11_id_seq OWNED BY public.attendance_2026_
 -- Name: attendance_2026_12; Type: TABLE; Schema: public; Owner: -
 --
 
+-- Defines table schema for public.attendance_2026_12
 CREATE TABLE public.attendance_2026_12 (
     id integer NOT NULL,
     emp_code character varying(50) NOT NULL,
@@ -259,6 +282,7 @@ CREATE TABLE public.attendance_2026_12 (
 -- Name: attendance_2026_12_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
+-- Creates auto-increment integer sequence for attendance_2026_12_id_seq
 CREATE SEQUENCE public.attendance_2026_12_id_seq
     AS integer
     START WITH 1
@@ -272,6 +296,7 @@ CREATE SEQUENCE public.attendance_2026_12_id_seq
 -- Name: attendance_2026_12_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
+-- Links sequence attendance_2026_12_id_seq ownership to its parent table id column
 ALTER SEQUENCE public.attendance_2026_12_id_seq OWNED BY public.attendance_2026_12.id;
 
 
@@ -279,6 +304,7 @@ ALTER SEQUENCE public.attendance_2026_12_id_seq OWNED BY public.attendance_2026_
 -- Name: attendance_settings; Type: TABLE; Schema: public; Owner: -
 --
 
+-- Defines table schema for public.attendance_settings
 CREATE TABLE public.attendance_settings (
     id integer NOT NULL,
     office_name character varying(150),
@@ -311,6 +337,7 @@ CREATE TABLE public.attendance_settings (
 -- Name: attendance_settings_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
+-- Creates auto-increment integer sequence for attendance_settings_id_seq
 CREATE SEQUENCE public.attendance_settings_id_seq
     AS integer
     START WITH 1
@@ -324,6 +351,7 @@ CREATE SEQUENCE public.attendance_settings_id_seq
 -- Name: attendance_settings_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
+-- Links sequence attendance_settings_id_seq ownership to its parent table id column
 ALTER SEQUENCE public.attendance_settings_id_seq OWNED BY public.attendance_settings.id;
 
 
@@ -331,6 +359,7 @@ ALTER SEQUENCE public.attendance_settings_id_seq OWNED BY public.attendance_sett
 -- Name: client_sites; Type: TABLE; Schema: public; Owner: -
 --
 
+-- Defines table schema for public.client_sites
 CREATE TABLE public.client_sites (
     id integer NOT NULL,
     name character varying(100) NOT NULL,
@@ -349,6 +378,7 @@ CREATE TABLE public.client_sites (
 -- Name: client_sites_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
+-- Creates auto-increment integer sequence for client_sites_id_seq
 CREATE SEQUENCE public.client_sites_id_seq
     AS integer
     START WITH 1
@@ -362,6 +392,7 @@ CREATE SEQUENCE public.client_sites_id_seq
 -- Name: client_sites_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
+-- Links sequence client_sites_id_seq ownership to its parent table id column
 ALTER SEQUENCE public.client_sites_id_seq OWNED BY public.client_sites.id;
 
 
@@ -369,6 +400,7 @@ ALTER SEQUENCE public.client_sites_id_seq OWNED BY public.client_sites.id;
 -- Name: comp_offs; Type: TABLE; Schema: public; Owner: -
 --
 
+-- Defines table schema for public.comp_offs
 CREATE TABLE public.comp_offs (
     id integer NOT NULL,
     emp_code character varying(50) NOT NULL,
@@ -392,6 +424,7 @@ CREATE TABLE public.comp_offs (
 -- Name: comp_offs_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
+-- Creates auto-increment integer sequence for comp_offs_id_seq
 CREATE SEQUENCE public.comp_offs_id_seq
     AS integer
     START WITH 1
@@ -405,6 +438,7 @@ CREATE SEQUENCE public.comp_offs_id_seq
 -- Name: comp_offs_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
+-- Links sequence comp_offs_id_seq ownership to its parent table id column
 ALTER SEQUENCE public.comp_offs_id_seq OWNED BY public.comp_offs.id;
 
 
@@ -412,6 +446,7 @@ ALTER SEQUENCE public.comp_offs_id_seq OWNED BY public.comp_offs.id;
 -- Name: daily_tasks; Type: TABLE; Schema: public; Owner: -
 --
 
+-- Defines table schema for public.daily_tasks
 CREATE TABLE public.daily_tasks (
     id integer NOT NULL,
     monthly_sheet_id integer NOT NULL,
@@ -427,6 +462,7 @@ CREATE TABLE public.daily_tasks (
 -- Name: daily_tasks_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
+-- Creates auto-increment integer sequence for daily_tasks_id_seq
 CREATE SEQUENCE public.daily_tasks_id_seq
     AS integer
     START WITH 1
@@ -440,6 +476,7 @@ CREATE SEQUENCE public.daily_tasks_id_seq
 -- Name: daily_tasks_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
+-- Links sequence daily_tasks_id_seq ownership to its parent table id column
 ALTER SEQUENCE public.daily_tasks_id_seq OWNED BY public.daily_tasks.id;
 
 
@@ -447,6 +484,7 @@ ALTER SEQUENCE public.daily_tasks_id_seq OWNED BY public.daily_tasks.id;
 -- Name: employee_documents; Type: TABLE; Schema: public; Owner: -
 --
 
+-- Defines table schema for public.employee_documents
 CREATE TABLE public.employee_documents (
     id integer NOT NULL,
     emp_code character varying NOT NULL,
@@ -462,6 +500,7 @@ CREATE TABLE public.employee_documents (
 -- Name: employee_documents_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
+-- Creates auto-increment integer sequence for employee_documents_id_seq
 CREATE SEQUENCE public.employee_documents_id_seq
     AS integer
     START WITH 1
@@ -475,6 +514,7 @@ CREATE SEQUENCE public.employee_documents_id_seq
 -- Name: employee_documents_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
+-- Links sequence employee_documents_id_seq ownership to its parent table id column
 ALTER SEQUENCE public.employee_documents_id_seq OWNED BY public.employee_documents.id;
 
 
@@ -482,6 +522,7 @@ ALTER SEQUENCE public.employee_documents_id_seq OWNED BY public.employee_documen
 -- Name: employee_work_mode_assignments; Type: TABLE; Schema: public; Owner: -
 --
 
+-- Defines table schema for public.employee_work_mode_assignments
 CREATE TABLE public.employee_work_mode_assignments (
     id integer NOT NULL,
     emp_code character varying(50) NOT NULL,
@@ -497,6 +538,7 @@ CREATE TABLE public.employee_work_mode_assignments (
 -- Name: employee_work_mode_assignments_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
+-- Creates auto-increment integer sequence for employee_work_mode_assignments_id_seq
 CREATE SEQUENCE public.employee_work_mode_assignments_id_seq
     AS integer
     START WITH 1
@@ -510,6 +552,7 @@ CREATE SEQUENCE public.employee_work_mode_assignments_id_seq
 -- Name: employee_work_mode_assignments_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
+-- Links sequence employee_work_mode_assignments_id_seq ownership to its parent table id column
 ALTER SEQUENCE public.employee_work_mode_assignments_id_seq OWNED BY public.employee_work_mode_assignments.id;
 
 
@@ -517,6 +560,7 @@ ALTER SEQUENCE public.employee_work_mode_assignments_id_seq OWNED BY public.empl
 -- Name: employment_contracts; Type: TABLE; Schema: public; Owner: -
 --
 
+-- Defines table schema for public.employment_contracts
 CREATE TABLE public.employment_contracts (
     id integer NOT NULL,
     contract_code character varying(50) NOT NULL,
@@ -537,6 +581,7 @@ CREATE TABLE public.employment_contracts (
 -- Name: employment_contracts_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
+-- Creates auto-increment integer sequence for employment_contracts_id_seq
 CREATE SEQUENCE public.employment_contracts_id_seq
     AS integer
     START WITH 1
@@ -550,6 +595,7 @@ CREATE SEQUENCE public.employment_contracts_id_seq
 -- Name: employment_contracts_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
+-- Links sequence employment_contracts_id_seq ownership to its parent table id column
 ALTER SEQUENCE public.employment_contracts_id_seq OWNED BY public.employment_contracts.id;
 
 
@@ -557,6 +603,7 @@ ALTER SEQUENCE public.employment_contracts_id_seq OWNED BY public.employment_con
 -- Name: holidays; Type: TABLE; Schema: public; Owner: -
 --
 
+-- Defines table schema for public.holidays
 CREATE TABLE public.holidays (
     id integer NOT NULL,
     name character varying(100) NOT NULL,
@@ -572,6 +619,7 @@ CREATE TABLE public.holidays (
 -- Name: holidays_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
+-- Creates auto-increment integer sequence for holidays_id_seq
 CREATE SEQUENCE public.holidays_id_seq
     AS integer
     START WITH 1
@@ -585,6 +633,7 @@ CREATE SEQUENCE public.holidays_id_seq
 -- Name: holidays_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
+-- Links sequence holidays_id_seq ownership to its parent table id column
 ALTER SEQUENCE public.holidays_id_seq OWNED BY public.holidays.id;
 
 
@@ -592,6 +641,7 @@ ALTER SEQUENCE public.holidays_id_seq OWNED BY public.holidays.id;
 -- Name: intern_conversion_records; Type: TABLE; Schema: public; Owner: -
 --
 
+-- Defines table schema for public.intern_conversion_records
 CREATE TABLE public.intern_conversion_records (
     id integer NOT NULL,
     emp_code character varying(50) NOT NULL,
@@ -613,6 +663,7 @@ CREATE TABLE public.intern_conversion_records (
 -- Name: intern_conversion_records_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
+-- Creates auto-increment integer sequence for intern_conversion_records_id_seq
 CREATE SEQUENCE public.intern_conversion_records_id_seq
     AS integer
     START WITH 1
@@ -626,6 +677,7 @@ CREATE SEQUENCE public.intern_conversion_records_id_seq
 -- Name: intern_conversion_records_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
+-- Links sequence intern_conversion_records_id_seq ownership to its parent table id column
 ALTER SEQUENCE public.intern_conversion_records_id_seq OWNED BY public.intern_conversion_records.id;
 
 
@@ -633,6 +685,7 @@ ALTER SEQUENCE public.intern_conversion_records_id_seq OWNED BY public.intern_co
 -- Name: leave_2026_08; Type: TABLE; Schema: public; Owner: -
 --
 
+-- Defines table schema for public.leave_2026_08
 CREATE TABLE public.leave_2026_08 (
     id integer NOT NULL,
     emp_code character varying(50) NOT NULL,
@@ -669,6 +722,7 @@ CREATE TABLE public.leave_2026_08 (
 -- Name: leave_2026_08_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
+-- Creates auto-increment integer sequence for leave_2026_08_id_seq
 CREATE SEQUENCE public.leave_2026_08_id_seq
     AS integer
     START WITH 1
@@ -682,6 +736,7 @@ CREATE SEQUENCE public.leave_2026_08_id_seq
 -- Name: leave_2026_08_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
+-- Links sequence leave_2026_08_id_seq ownership to its parent table id column
 ALTER SEQUENCE public.leave_2026_08_id_seq OWNED BY public.leave_2026_08.id;
 
 
@@ -689,6 +744,7 @@ ALTER SEQUENCE public.leave_2026_08_id_seq OWNED BY public.leave_2026_08.id;
 -- Name: leave_2026_09; Type: TABLE; Schema: public; Owner: -
 --
 
+-- Defines table schema for public.leave_2026_09
 CREATE TABLE public.leave_2026_09 (
     id integer NOT NULL,
     emp_code character varying(50) NOT NULL,
@@ -725,6 +781,7 @@ CREATE TABLE public.leave_2026_09 (
 -- Name: leave_2026_09_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
+-- Creates auto-increment integer sequence for leave_2026_09_id_seq
 CREATE SEQUENCE public.leave_2026_09_id_seq
     AS integer
     START WITH 1
@@ -738,6 +795,7 @@ CREATE SEQUENCE public.leave_2026_09_id_seq
 -- Name: leave_2026_09_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
+-- Links sequence leave_2026_09_id_seq ownership to its parent table id column
 ALTER SEQUENCE public.leave_2026_09_id_seq OWNED BY public.leave_2026_09.id;
 
 
@@ -745,6 +803,7 @@ ALTER SEQUENCE public.leave_2026_09_id_seq OWNED BY public.leave_2026_09.id;
 -- Name: leave_2026_10; Type: TABLE; Schema: public; Owner: -
 --
 
+-- Defines table schema for public.leave_2026_10
 CREATE TABLE public.leave_2026_10 (
     id integer NOT NULL,
     emp_code character varying(50) NOT NULL,
@@ -781,6 +840,7 @@ CREATE TABLE public.leave_2026_10 (
 -- Name: leave_2026_10_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
+-- Creates auto-increment integer sequence for leave_2026_10_id_seq
 CREATE SEQUENCE public.leave_2026_10_id_seq
     AS integer
     START WITH 1
@@ -794,6 +854,7 @@ CREATE SEQUENCE public.leave_2026_10_id_seq
 -- Name: leave_2026_10_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
+-- Links sequence leave_2026_10_id_seq ownership to its parent table id column
 ALTER SEQUENCE public.leave_2026_10_id_seq OWNED BY public.leave_2026_10.id;
 
 
@@ -801,6 +862,7 @@ ALTER SEQUENCE public.leave_2026_10_id_seq OWNED BY public.leave_2026_10.id;
 -- Name: leave_2026_11; Type: TABLE; Schema: public; Owner: -
 --
 
+-- Defines table schema for public.leave_2026_11
 CREATE TABLE public.leave_2026_11 (
     id integer NOT NULL,
     emp_code character varying(50) NOT NULL,
@@ -837,6 +899,7 @@ CREATE TABLE public.leave_2026_11 (
 -- Name: leave_2026_11_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
+-- Creates auto-increment integer sequence for leave_2026_11_id_seq
 CREATE SEQUENCE public.leave_2026_11_id_seq
     AS integer
     START WITH 1
@@ -850,6 +913,7 @@ CREATE SEQUENCE public.leave_2026_11_id_seq
 -- Name: leave_2026_11_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
+-- Links sequence leave_2026_11_id_seq ownership to its parent table id column
 ALTER SEQUENCE public.leave_2026_11_id_seq OWNED BY public.leave_2026_11.id;
 
 
@@ -857,6 +921,7 @@ ALTER SEQUENCE public.leave_2026_11_id_seq OWNED BY public.leave_2026_11.id;
 -- Name: leave_2026_12; Type: TABLE; Schema: public; Owner: -
 --
 
+-- Defines table schema for public.leave_2026_12
 CREATE TABLE public.leave_2026_12 (
     id integer NOT NULL,
     emp_code character varying(50) NOT NULL,
@@ -893,6 +958,7 @@ CREATE TABLE public.leave_2026_12 (
 -- Name: leave_2026_12_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
+-- Creates auto-increment integer sequence for leave_2026_12_id_seq
 CREATE SEQUENCE public.leave_2026_12_id_seq
     AS integer
     START WITH 1
@@ -906,6 +972,7 @@ CREATE SEQUENCE public.leave_2026_12_id_seq
 -- Name: leave_2026_12_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
+-- Links sequence leave_2026_12_id_seq ownership to its parent table id column
 ALTER SEQUENCE public.leave_2026_12_id_seq OWNED BY public.leave_2026_12.id;
 
 
@@ -913,6 +980,7 @@ ALTER SEQUENCE public.leave_2026_12_id_seq OWNED BY public.leave_2026_12.id;
 -- Name: leave_balances; Type: TABLE; Schema: public; Owner: -
 --
 
+-- Defines table schema for public.leave_balances
 CREATE TABLE public.leave_balances (
     id integer NOT NULL,
     emp_code character varying,
@@ -926,6 +994,7 @@ CREATE TABLE public.leave_balances (
 -- Name: leave_balances_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
+-- Creates auto-increment integer sequence for leave_balances_id_seq
 CREATE SEQUENCE public.leave_balances_id_seq
     AS integer
     START WITH 1
@@ -939,6 +1008,7 @@ CREATE SEQUENCE public.leave_balances_id_seq
 -- Name: leave_balances_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
+-- Links sequence leave_balances_id_seq ownership to its parent table id column
 ALTER SEQUENCE public.leave_balances_id_seq OWNED BY public.leave_balances.id;
 
 
@@ -946,6 +1016,7 @@ ALTER SEQUENCE public.leave_balances_id_seq OWNED BY public.leave_balances.id;
 -- Name: leave_requests; Type: TABLE; Schema: public; Owner: -
 --
 
+-- Defines table schema for public.leave_requests
 CREATE TABLE public.leave_requests (
     id integer NOT NULL,
     emp_code character varying,
@@ -981,6 +1052,7 @@ CREATE TABLE public.leave_requests (
 -- Name: leave_requests_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
+-- Creates auto-increment integer sequence for leave_requests_id_seq
 CREATE SEQUENCE public.leave_requests_id_seq
     AS integer
     START WITH 1
@@ -994,6 +1066,7 @@ CREATE SEQUENCE public.leave_requests_id_seq
 -- Name: leave_requests_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
+-- Links sequence leave_requests_id_seq ownership to its parent table id column
 ALTER SEQUENCE public.leave_requests_id_seq OWNED BY public.leave_requests.id;
 
 
@@ -1001,6 +1074,7 @@ ALTER SEQUENCE public.leave_requests_id_seq OWNED BY public.leave_requests.id;
 -- Name: monthly_sheets; Type: TABLE; Schema: public; Owner: -
 --
 
+-- Defines table schema for public.monthly_sheets
 CREATE TABLE public.monthly_sheets (
     id integer NOT NULL,
     employee_id integer NOT NULL,
@@ -1015,6 +1089,7 @@ CREATE TABLE public.monthly_sheets (
 -- Name: monthly_sheets_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
+-- Creates auto-increment integer sequence for monthly_sheets_id_seq
 CREATE SEQUENCE public.monthly_sheets_id_seq
     AS integer
     START WITH 1
@@ -1028,6 +1103,7 @@ CREATE SEQUENCE public.monthly_sheets_id_seq
 -- Name: monthly_sheets_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
+-- Links sequence monthly_sheets_id_seq ownership to its parent table id column
 ALTER SEQUENCE public.monthly_sheets_id_seq OWNED BY public.monthly_sheets.id;
 
 
@@ -1035,6 +1111,7 @@ ALTER SEQUENCE public.monthly_sheets_id_seq OWNED BY public.monthly_sheets.id;
 -- Name: notifications; Type: TABLE; Schema: public; Owner: -
 --
 
+-- Defines table schema for public.notifications
 CREATE TABLE public.notifications (
     id integer NOT NULL,
     recipient_user_id integer,
@@ -1056,6 +1133,7 @@ CREATE TABLE public.notifications (
 -- Name: notifications_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
+-- Creates auto-increment integer sequence for notifications_id_seq
 CREATE SEQUENCE public.notifications_id_seq
     AS integer
     START WITH 1
@@ -1069,6 +1147,7 @@ CREATE SEQUENCE public.notifications_id_seq
 -- Name: notifications_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
+-- Links sequence notifications_id_seq ownership to its parent table id column
 ALTER SEQUENCE public.notifications_id_seq OWNED BY public.notifications.id;
 
 
@@ -1076,6 +1155,7 @@ ALTER SEQUENCE public.notifications_id_seq OWNED BY public.notifications.id;
 -- Name: organization_calendar; Type: TABLE; Schema: public; Owner: -
 --
 
+-- Defines table schema for public.organization_calendar
 CREATE TABLE public.organization_calendar (
     id integer NOT NULL,
     date date NOT NULL,
@@ -1091,6 +1171,7 @@ CREATE TABLE public.organization_calendar (
 -- Name: organization_calendar_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
+-- Creates auto-increment integer sequence for organization_calendar_id_seq
 CREATE SEQUENCE public.organization_calendar_id_seq
     AS integer
     START WITH 1
@@ -1104,6 +1185,7 @@ CREATE SEQUENCE public.organization_calendar_id_seq
 -- Name: organization_calendar_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
+-- Links sequence organization_calendar_id_seq ownership to its parent table id column
 ALTER SEQUENCE public.organization_calendar_id_seq OWNED BY public.organization_calendar.id;
 
 
@@ -1111,6 +1193,7 @@ ALTER SEQUENCE public.organization_calendar_id_seq OWNED BY public.organization_
 -- Name: otp; Type: TABLE; Schema: public; Owner: -
 --
 
+-- Defines table schema for public.otp
 CREATE TABLE public.otp (
     id integer NOT NULL,
     email character varying,
@@ -1124,6 +1207,7 @@ CREATE TABLE public.otp (
 -- Name: otp_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
+-- Creates auto-increment integer sequence for otp_id_seq
 CREATE SEQUENCE public.otp_id_seq
     AS integer
     START WITH 1
@@ -1137,6 +1221,7 @@ CREATE SEQUENCE public.otp_id_seq
 -- Name: otp_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
+-- Links sequence otp_id_seq ownership to its parent table id column
 ALTER SEQUENCE public.otp_id_seq OWNED BY public.otp.id;
 
 
@@ -1144,6 +1229,7 @@ ALTER SEQUENCE public.otp_id_seq OWNED BY public.otp.id;
 -- Name: payroll_profiles; Type: TABLE; Schema: public; Owner: -
 --
 
+-- Defines table schema for public.payroll_profiles
 CREATE TABLE public.payroll_profiles (
     id integer NOT NULL,
     emp_code character varying(50) NOT NULL,
@@ -1176,6 +1262,7 @@ CREATE TABLE public.payroll_profiles (
 -- Name: payroll_profiles_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
+-- Creates auto-increment integer sequence for payroll_profiles_id_seq
 CREATE SEQUENCE public.payroll_profiles_id_seq
     AS integer
     START WITH 1
@@ -1189,6 +1276,7 @@ CREATE SEQUENCE public.payroll_profiles_id_seq
 -- Name: payroll_profiles_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
+-- Links sequence payroll_profiles_id_seq ownership to its parent table id column
 ALTER SEQUENCE public.payroll_profiles_id_seq OWNED BY public.payroll_profiles.id;
 
 
@@ -1196,6 +1284,7 @@ ALTER SEQUENCE public.payroll_profiles_id_seq OWNED BY public.payroll_profiles.i
 -- Name: payroll_records; Type: TABLE; Schema: public; Owner: -
 --
 
+-- Defines table schema for public.payroll_records
 CREATE TABLE public.payroll_records (
     id integer NOT NULL,
     month character varying(20) NOT NULL,
@@ -1254,6 +1343,7 @@ CREATE TABLE public.payroll_records (
 -- Name: payroll_records_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
+-- Creates auto-increment integer sequence for payroll_records_id_seq
 CREATE SEQUENCE public.payroll_records_id_seq
     AS integer
     START WITH 1
@@ -1267,6 +1357,7 @@ CREATE SEQUENCE public.payroll_records_id_seq
 -- Name: payroll_records_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
+-- Links sequence payroll_records_id_seq ownership to its parent table id column
 ALTER SEQUENCE public.payroll_records_id_seq OWNED BY public.payroll_records.id;
 
 
@@ -1274,6 +1365,7 @@ ALTER SEQUENCE public.payroll_records_id_seq OWNED BY public.payroll_records.id;
 -- Name: payroll_runs; Type: TABLE; Schema: public; Owner: -
 --
 
+-- Defines table schema for public.payroll_runs
 CREATE TABLE public.payroll_runs (
     id integer NOT NULL,
     month character varying(20) NOT NULL,
@@ -1301,6 +1393,7 @@ CREATE TABLE public.payroll_runs (
 -- Name: payroll_runs_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
+-- Creates auto-increment integer sequence for payroll_runs_id_seq
 CREATE SEQUENCE public.payroll_runs_id_seq
     AS integer
     START WITH 1
@@ -1314,6 +1407,7 @@ CREATE SEQUENCE public.payroll_runs_id_seq
 -- Name: payroll_runs_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
+-- Links sequence payroll_runs_id_seq ownership to its parent table id column
 ALTER SEQUENCE public.payroll_runs_id_seq OWNED BY public.payroll_runs.id;
 
 
@@ -1321,6 +1415,7 @@ ALTER SEQUENCE public.payroll_runs_id_seq OWNED BY public.payroll_runs.id;
 -- Name: payroll_settings; Type: TABLE; Schema: public; Owner: -
 --
 
+-- Defines table schema for public.payroll_settings
 CREATE TABLE public.payroll_settings (
     id integer NOT NULL,
     salary_day_basis character varying(50),
@@ -1349,6 +1444,7 @@ CREATE TABLE public.payroll_settings (
 -- Name: payroll_settings_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
+-- Creates auto-increment integer sequence for payroll_settings_id_seq
 CREATE SEQUENCE public.payroll_settings_id_seq
     AS integer
     START WITH 1
@@ -1362,6 +1458,7 @@ CREATE SEQUENCE public.payroll_settings_id_seq
 -- Name: payroll_settings_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
+-- Links sequence payroll_settings_id_seq ownership to its parent table id column
 ALTER SEQUENCE public.payroll_settings_id_seq OWNED BY public.payroll_settings.id;
 
 
@@ -1369,6 +1466,7 @@ ALTER SEQUENCE public.payroll_settings_id_seq OWNED BY public.payroll_settings.i
 -- Name: payslips; Type: TABLE; Schema: public; Owner: -
 --
 
+-- Defines table schema for public.payslips
 CREATE TABLE public.payslips (
     id integer NOT NULL,
     emp_code character varying(50) NOT NULL,
@@ -1399,6 +1497,7 @@ CREATE TABLE public.payslips (
 -- Name: payslips_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
+-- Creates auto-increment integer sequence for payslips_id_seq
 CREATE SEQUENCE public.payslips_id_seq
     AS integer
     START WITH 1
@@ -1412,6 +1511,7 @@ CREATE SEQUENCE public.payslips_id_seq
 -- Name: payslips_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
+-- Links sequence payslips_id_seq ownership to its parent table id column
 ALTER SEQUENCE public.payslips_id_seq OWNED BY public.payslips.id;
 
 
@@ -1419,6 +1519,7 @@ ALTER SEQUENCE public.payslips_id_seq OWNED BY public.payslips.id;
 -- Name: policies; Type: TABLE; Schema: public; Owner: -
 --
 
+-- Defines table schema for public.policies
 CREATE TABLE public.policies (
     id integer NOT NULL,
     name character varying,
@@ -1438,6 +1539,7 @@ CREATE TABLE public.policies (
 -- Name: policies_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
+-- Creates auto-increment integer sequence for policies_id_seq
 CREATE SEQUENCE public.policies_id_seq
     AS integer
     START WITH 1
@@ -1451,6 +1553,7 @@ CREATE SEQUENCE public.policies_id_seq
 -- Name: policies_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
+-- Links sequence policies_id_seq ownership to its parent table id column
 ALTER SEQUENCE public.policies_id_seq OWNED BY public.policies.id;
 
 
@@ -1458,6 +1561,7 @@ ALTER SEQUENCE public.policies_id_seq OWNED BY public.policies.id;
 -- Name: profile_master; Type: TABLE; Schema: public; Owner: -
 --
 
+-- Defines table schema for public.profile_master
 CREATE TABLE public.profile_master (
     id integer NOT NULL,
     emp_code character varying,
@@ -1520,6 +1624,7 @@ CREATE TABLE public.profile_master (
 -- Name: profile_master_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
+-- Creates auto-increment integer sequence for profile_master_id_seq
 CREATE SEQUENCE public.profile_master_id_seq
     AS integer
     START WITH 1
@@ -1533,6 +1638,7 @@ CREATE SEQUENCE public.profile_master_id_seq
 -- Name: profile_master_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
+-- Links sequence profile_master_id_seq ownership to its parent table id column
 ALTER SEQUENCE public.profile_master_id_seq OWNED BY public.profile_master.id;
 
 
@@ -1540,6 +1646,7 @@ ALTER SEQUENCE public.profile_master_id_seq OWNED BY public.profile_master.id;
 -- Name: regularization_2026_08; Type: TABLE; Schema: public; Owner: -
 --
 
+-- Defines table schema for public.regularization_2026_08
 CREATE TABLE public.regularization_2026_08 (
     id integer NOT NULL,
     emp_code character varying(50) NOT NULL,
@@ -1573,6 +1680,7 @@ CREATE TABLE public.regularization_2026_08 (
 -- Name: regularization_2026_08_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
+-- Creates auto-increment integer sequence for regularization_2026_08_id_seq
 CREATE SEQUENCE public.regularization_2026_08_id_seq
     AS integer
     START WITH 1
@@ -1586,6 +1694,7 @@ CREATE SEQUENCE public.regularization_2026_08_id_seq
 -- Name: regularization_2026_08_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
+-- Links sequence regularization_2026_08_id_seq ownership to its parent table id column
 ALTER SEQUENCE public.regularization_2026_08_id_seq OWNED BY public.regularization_2026_08.id;
 
 
@@ -1593,6 +1702,7 @@ ALTER SEQUENCE public.regularization_2026_08_id_seq OWNED BY public.regularizati
 -- Name: regularization_2026_09; Type: TABLE; Schema: public; Owner: -
 --
 
+-- Defines table schema for public.regularization_2026_09
 CREATE TABLE public.regularization_2026_09 (
     id integer NOT NULL,
     emp_code character varying(50) NOT NULL,
@@ -1626,6 +1736,7 @@ CREATE TABLE public.regularization_2026_09 (
 -- Name: regularization_2026_09_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
+-- Creates auto-increment integer sequence for regularization_2026_09_id_seq
 CREATE SEQUENCE public.regularization_2026_09_id_seq
     AS integer
     START WITH 1
@@ -1639,6 +1750,7 @@ CREATE SEQUENCE public.regularization_2026_09_id_seq
 -- Name: regularization_2026_09_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
+-- Links sequence regularization_2026_09_id_seq ownership to its parent table id column
 ALTER SEQUENCE public.regularization_2026_09_id_seq OWNED BY public.regularization_2026_09.id;
 
 
@@ -1646,6 +1758,7 @@ ALTER SEQUENCE public.regularization_2026_09_id_seq OWNED BY public.regularizati
 -- Name: regularization_2026_10; Type: TABLE; Schema: public; Owner: -
 --
 
+-- Defines table schema for public.regularization_2026_10
 CREATE TABLE public.regularization_2026_10 (
     id integer NOT NULL,
     emp_code character varying(50) NOT NULL,
@@ -1683,6 +1796,7 @@ CREATE TABLE public.regularization_2026_10 (
 -- Name: regularization_2026_10_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
+-- Creates auto-increment integer sequence for regularization_2026_10_id_seq
 CREATE SEQUENCE public.regularization_2026_10_id_seq
     AS integer
     START WITH 1
@@ -1696,6 +1810,7 @@ CREATE SEQUENCE public.regularization_2026_10_id_seq
 -- Name: regularization_2026_10_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
+-- Links sequence regularization_2026_10_id_seq ownership to its parent table id column
 ALTER SEQUENCE public.regularization_2026_10_id_seq OWNED BY public.regularization_2026_10.id;
 
 
@@ -1703,6 +1818,7 @@ ALTER SEQUENCE public.regularization_2026_10_id_seq OWNED BY public.regularizati
 -- Name: regularization_2026_11; Type: TABLE; Schema: public; Owner: -
 --
 
+-- Defines table schema for public.regularization_2026_11
 CREATE TABLE public.regularization_2026_11 (
     id integer NOT NULL,
     emp_code character varying(50) NOT NULL,
@@ -1740,6 +1856,7 @@ CREATE TABLE public.regularization_2026_11 (
 -- Name: regularization_2026_11_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
+-- Creates auto-increment integer sequence for regularization_2026_11_id_seq
 CREATE SEQUENCE public.regularization_2026_11_id_seq
     AS integer
     START WITH 1
@@ -1753,6 +1870,7 @@ CREATE SEQUENCE public.regularization_2026_11_id_seq
 -- Name: regularization_2026_11_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
+-- Links sequence regularization_2026_11_id_seq ownership to its parent table id column
 ALTER SEQUENCE public.regularization_2026_11_id_seq OWNED BY public.regularization_2026_11.id;
 
 
@@ -1760,6 +1878,7 @@ ALTER SEQUENCE public.regularization_2026_11_id_seq OWNED BY public.regularizati
 -- Name: regularization_2026_12; Type: TABLE; Schema: public; Owner: -
 --
 
+-- Defines table schema for public.regularization_2026_12
 CREATE TABLE public.regularization_2026_12 (
     id integer NOT NULL,
     emp_code character varying(50) NOT NULL,
@@ -1797,6 +1916,7 @@ CREATE TABLE public.regularization_2026_12 (
 -- Name: regularization_2026_12_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
+-- Creates auto-increment integer sequence for regularization_2026_12_id_seq
 CREATE SEQUENCE public.regularization_2026_12_id_seq
     AS integer
     START WITH 1
@@ -1810,6 +1930,7 @@ CREATE SEQUENCE public.regularization_2026_12_id_seq
 -- Name: regularization_2026_12_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
+-- Links sequence regularization_2026_12_id_seq ownership to its parent table id column
 ALTER SEQUENCE public.regularization_2026_12_id_seq OWNED BY public.regularization_2026_12.id;
 
 
@@ -1817,6 +1938,7 @@ ALTER SEQUENCE public.regularization_2026_12_id_seq OWNED BY public.regularizati
 -- Name: regularizations; Type: TABLE; Schema: public; Owner: -
 --
 
+-- Defines table schema for public.regularizations
 CREATE TABLE public.regularizations (
     id integer NOT NULL,
     emp_code character varying,
@@ -1855,6 +1977,7 @@ CREATE TABLE public.regularizations (
 -- Name: regularizations_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
+-- Creates auto-increment integer sequence for regularizations_id_seq
 CREATE SEQUENCE public.regularizations_id_seq
     AS integer
     START WITH 1
@@ -1868,6 +1991,7 @@ CREATE SEQUENCE public.regularizations_id_seq
 -- Name: regularizations_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
+-- Links sequence regularizations_id_seq ownership to its parent table id column
 ALTER SEQUENCE public.regularizations_id_seq OWNED BY public.regularizations.id;
 
 
@@ -1875,6 +1999,7 @@ ALTER SEQUENCE public.regularizations_id_seq OWNED BY public.regularizations.id;
 -- Name: resignation_requests; Type: TABLE; Schema: public; Owner: -
 --
 
+-- Defines table schema for public.resignation_requests
 CREATE TABLE public.resignation_requests (
     id integer NOT NULL,
     emp_code character varying(50) NOT NULL,
@@ -1891,6 +2016,7 @@ CREATE TABLE public.resignation_requests (
 -- Name: resignation_requests_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
+-- Creates auto-increment integer sequence for resignation_requests_id_seq
 CREATE SEQUENCE public.resignation_requests_id_seq
     AS integer
     START WITH 1
@@ -1904,6 +2030,7 @@ CREATE SEQUENCE public.resignation_requests_id_seq
 -- Name: resignation_requests_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
+-- Links sequence resignation_requests_id_seq ownership to its parent table id column
 ALTER SEQUENCE public.resignation_requests_id_seq OWNED BY public.resignation_requests.id;
 
 
@@ -1911,6 +2038,7 @@ ALTER SEQUENCE public.resignation_requests_id_seq OWNED BY public.resignation_re
 -- Name: resignations; Type: TABLE; Schema: public; Owner: -
 --
 
+-- Defines table schema for public.resignations
 CREATE TABLE public.resignations (
     id integer NOT NULL,
     emp_code character varying(50) NOT NULL,
@@ -1933,6 +2061,7 @@ CREATE TABLE public.resignations (
 -- Name: resignations_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
+-- Creates auto-increment integer sequence for resignations_id_seq
 CREATE SEQUENCE public.resignations_id_seq
     AS integer
     START WITH 1
@@ -1946,6 +2075,7 @@ CREATE SEQUENCE public.resignations_id_seq
 -- Name: resignations_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
+-- Links sequence resignations_id_seq ownership to its parent table id column
 ALTER SEQUENCE public.resignations_id_seq OWNED BY public.resignations.id;
 
 
@@ -1953,6 +2083,7 @@ ALTER SEQUENCE public.resignations_id_seq OWNED BY public.resignations.id;
 -- Name: roles; Type: TABLE; Schema: public; Owner: -
 --
 
+-- Defines table schema for public.roles
 CREATE TABLE public.roles (
     id integer NOT NULL,
     name character varying
@@ -1963,6 +2094,7 @@ CREATE TABLE public.roles (
 -- Name: roles_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
+-- Creates auto-increment integer sequence for roles_id_seq
 CREATE SEQUENCE public.roles_id_seq
     AS integer
     START WITH 1
@@ -1976,6 +2108,7 @@ CREATE SEQUENCE public.roles_id_seq
 -- Name: roles_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
+-- Links sequence roles_id_seq ownership to its parent table id column
 ALTER SEQUENCE public.roles_id_seq OWNED BY public.roles.id;
 
 
@@ -1983,6 +2116,7 @@ ALTER SEQUENCE public.roles_id_seq OWNED BY public.roles.id;
 -- Name: tasks_2026_08; Type: TABLE; Schema: public; Owner: -
 --
 
+-- Defines table schema for public.tasks_2026_08
 CREATE TABLE public.tasks_2026_08 (
     id integer NOT NULL,
     emp_code character varying(50) NOT NULL,
@@ -1998,6 +2132,7 @@ CREATE TABLE public.tasks_2026_08 (
 -- Name: tasks_2026_08_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
+-- Creates auto-increment integer sequence for tasks_2026_08_id_seq
 CREATE SEQUENCE public.tasks_2026_08_id_seq
     AS integer
     START WITH 1
@@ -2011,6 +2146,7 @@ CREATE SEQUENCE public.tasks_2026_08_id_seq
 -- Name: tasks_2026_08_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
+-- Links sequence tasks_2026_08_id_seq ownership to its parent table id column
 ALTER SEQUENCE public.tasks_2026_08_id_seq OWNED BY public.tasks_2026_08.id;
 
 
@@ -2018,6 +2154,7 @@ ALTER SEQUENCE public.tasks_2026_08_id_seq OWNED BY public.tasks_2026_08.id;
 -- Name: tasks_2026_09; Type: TABLE; Schema: public; Owner: -
 --
 
+-- Defines table schema for public.tasks_2026_09
 CREATE TABLE public.tasks_2026_09 (
     id integer NOT NULL,
     emp_code character varying(50) NOT NULL,
@@ -2033,6 +2170,7 @@ CREATE TABLE public.tasks_2026_09 (
 -- Name: tasks_2026_09_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
+-- Creates auto-increment integer sequence for tasks_2026_09_id_seq
 CREATE SEQUENCE public.tasks_2026_09_id_seq
     AS integer
     START WITH 1
@@ -2046,6 +2184,7 @@ CREATE SEQUENCE public.tasks_2026_09_id_seq
 -- Name: tasks_2026_09_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
+-- Links sequence tasks_2026_09_id_seq ownership to its parent table id column
 ALTER SEQUENCE public.tasks_2026_09_id_seq OWNED BY public.tasks_2026_09.id;
 
 
@@ -2053,6 +2192,7 @@ ALTER SEQUENCE public.tasks_2026_09_id_seq OWNED BY public.tasks_2026_09.id;
 -- Name: tasks_2026_10; Type: TABLE; Schema: public; Owner: -
 --
 
+-- Defines table schema for public.tasks_2026_10
 CREATE TABLE public.tasks_2026_10 (
     id integer NOT NULL,
     emp_code character varying(50) NOT NULL,
@@ -2068,6 +2208,7 @@ CREATE TABLE public.tasks_2026_10 (
 -- Name: tasks_2026_10_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
+-- Creates auto-increment integer sequence for tasks_2026_10_id_seq
 CREATE SEQUENCE public.tasks_2026_10_id_seq
     AS integer
     START WITH 1
@@ -2081,6 +2222,7 @@ CREATE SEQUENCE public.tasks_2026_10_id_seq
 -- Name: tasks_2026_10_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
+-- Links sequence tasks_2026_10_id_seq ownership to its parent table id column
 ALTER SEQUENCE public.tasks_2026_10_id_seq OWNED BY public.tasks_2026_10.id;
 
 
@@ -2088,6 +2230,7 @@ ALTER SEQUENCE public.tasks_2026_10_id_seq OWNED BY public.tasks_2026_10.id;
 -- Name: tasks_2026_11; Type: TABLE; Schema: public; Owner: -
 --
 
+-- Defines table schema for public.tasks_2026_11
 CREATE TABLE public.tasks_2026_11 (
     id integer NOT NULL,
     emp_code character varying(50) NOT NULL,
@@ -2103,6 +2246,7 @@ CREATE TABLE public.tasks_2026_11 (
 -- Name: tasks_2026_11_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
+-- Creates auto-increment integer sequence for tasks_2026_11_id_seq
 CREATE SEQUENCE public.tasks_2026_11_id_seq
     AS integer
     START WITH 1
@@ -2116,6 +2260,7 @@ CREATE SEQUENCE public.tasks_2026_11_id_seq
 -- Name: tasks_2026_11_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
+-- Links sequence tasks_2026_11_id_seq ownership to its parent table id column
 ALTER SEQUENCE public.tasks_2026_11_id_seq OWNED BY public.tasks_2026_11.id;
 
 
@@ -2123,6 +2268,7 @@ ALTER SEQUENCE public.tasks_2026_11_id_seq OWNED BY public.tasks_2026_11.id;
 -- Name: tasks_2026_12; Type: TABLE; Schema: public; Owner: -
 --
 
+-- Defines table schema for public.tasks_2026_12
 CREATE TABLE public.tasks_2026_12 (
     id integer NOT NULL,
     emp_code character varying(50) NOT NULL,
@@ -2138,6 +2284,7 @@ CREATE TABLE public.tasks_2026_12 (
 -- Name: tasks_2026_12_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
+-- Creates auto-increment integer sequence for tasks_2026_12_id_seq
 CREATE SEQUENCE public.tasks_2026_12_id_seq
     AS integer
     START WITH 1
@@ -2151,6 +2298,7 @@ CREATE SEQUENCE public.tasks_2026_12_id_seq
 -- Name: tasks_2026_12_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
+-- Links sequence tasks_2026_12_id_seq ownership to its parent table id column
 ALTER SEQUENCE public.tasks_2026_12_id_seq OWNED BY public.tasks_2026_12.id;
 
 
@@ -2158,6 +2306,7 @@ ALTER SEQUENCE public.tasks_2026_12_id_seq OWNED BY public.tasks_2026_12.id;
 -- Name: tickets; Type: TABLE; Schema: public; Owner: -
 --
 
+-- Defines table schema for public.tickets
 CREATE TABLE public.tickets (
     id integer NOT NULL,
     created_by character varying,
@@ -2176,6 +2325,7 @@ CREATE TABLE public.tickets (
 -- Name: tickets_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
+-- Creates auto-increment integer sequence for tickets_id_seq
 CREATE SEQUENCE public.tickets_id_seq
     AS integer
     START WITH 1
@@ -2189,6 +2339,7 @@ CREATE SEQUENCE public.tickets_id_seq
 -- Name: tickets_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
+-- Links sequence tickets_id_seq ownership to its parent table id column
 ALTER SEQUENCE public.tickets_id_seq OWNED BY public.tickets.id;
 
 
@@ -2196,6 +2347,7 @@ ALTER SEQUENCE public.tickets_id_seq OWNED BY public.tickets.id;
 -- Name: users; Type: TABLE; Schema: public; Owner: -
 --
 
+-- Defines table schema for public.users
 CREATE TABLE public.users (
     id integer NOT NULL,
     empcode character varying NOT NULL,
@@ -2211,6 +2363,7 @@ CREATE TABLE public.users (
 -- Name: users_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
+-- Creates auto-increment integer sequence for users_id_seq
 CREATE SEQUENCE public.users_id_seq
     AS integer
     START WITH 1
@@ -2224,6 +2377,7 @@ CREATE SEQUENCE public.users_id_seq
 -- Name: users_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
 --
 
+-- Links sequence users_id_seq ownership to its parent table id column
 ALTER SEQUENCE public.users_id_seq OWNED BY public.users.id;
 
 
@@ -2231,6 +2385,7 @@ ALTER SEQUENCE public.users_id_seq OWNED BY public.users.id;
 -- Name: attendance_2026_08 id; Type: DEFAULT; Schema: public; Owner: -
 --
 
+-- Section 3: Attach default nextval() sequence generators to table id columns
 ALTER TABLE ONLY public.attendance_2026_08 ALTER COLUMN id SET DEFAULT nextval('public.attendance_2026_08_id_seq'::regclass);
 
 
@@ -2567,6 +2722,8 @@ ALTER TABLE ONLY public.users ALTER COLUMN id SET DEFAULT nextval('public.users_
 -- Data for Name: attendance_2026_08; Type: TABLE DATA; Schema: public; Owner: -
 --
 
+-- Section 4: Bulk table data rows (pg_dump COPY ... FROM stdin streams)
+-- Restores stored rows into public.attendance_2026_08
 COPY public.attendance_2026_08 (id, emp_code, date, punch_in_time, punch_out_time, punch_in_location, punch_out_location, punch_in_image, punch_out_image, hours_completed, status, remark, punch_in_latitude, punch_in_longitude, punch_in_accuracy, punch_out_latitude, punch_out_longitude, punch_out_accuracy, first_punch_out_time, correction_status, work_mode, client_site_id, client_site_name) FROM stdin;
 \.
 
@@ -2575,6 +2732,7 @@ COPY public.attendance_2026_08 (id, emp_code, date, punch_in_time, punch_out_tim
 -- Data for Name: attendance_2026_09; Type: TABLE DATA; Schema: public; Owner: -
 --
 
+-- Restores stored rows into public.attendance_2026_09
 COPY public.attendance_2026_09 (id, emp_code, date, punch_in_time, punch_out_time, punch_in_location, punch_out_location, punch_in_image, punch_out_image, hours_completed, status, remark, punch_in_latitude, punch_in_longitude, punch_in_accuracy, punch_out_latitude, punch_out_longitude, punch_out_accuracy, first_punch_out_time, correction_status, work_mode, client_site_id, client_site_name) FROM stdin;
 13	LE243	2026-09-29	2026-09-29 18:22:32.310212	2026-09-29 18:22:32.391109	Location Detected	Location Detected	\N	\N	0	Absent	Late	\N	\N	\N	\N	\N	\N	\N	NONE	OFFICE	\N	\N
 16	LE249	2026-09-30	2026-09-30 13:15:50.958525	\N	Quickchex Tech Hub, 5th Floor, Mumbai	\N	\N	\N	\N	Punched In	Late	\N	\N	\N	\N	\N	\N	\N	NONE	OFFICE	\N	\N
@@ -2601,6 +2759,7 @@ COPY public.attendance_2026_09 (id, emp_code, date, punch_in_time, punch_out_tim
 -- Data for Name: attendance_2026_10; Type: TABLE DATA; Schema: public; Owner: -
 --
 
+-- Restores stored rows into public.attendance_2026_10
 COPY public.attendance_2026_10 (id, emp_code, date, punch_in_time, punch_out_time, punch_in_location, punch_out_location, punch_in_image, punch_out_image, punch_in_latitude, punch_in_longitude, punch_in_accuracy, punch_out_latitude, punch_out_longitude, punch_out_accuracy, hours_completed, status, remark, first_punch_out_time, correction_status, work_mode, client_site_id, client_site_name) FROM stdin;
 219	LE238	2026-10-30	2026-10-30 07:45:01.32702	\N	Powai, Mumbai	\N	data:image/jpeg;base64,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	\N	19.124376	72.896136	13	\N	\N	\N	\N	Punched In	On Time	\N	NONE	OFFICE	\N	\N
 9	LE252	2026-10-11	2026-10-11 11:37:22.275784	\N	Shivai Nagar, Shivai Nagar, Thane	\N	\N	\N	19.217927	72.95782	159	\N	\N	\N	\N	Punched In	Late	\N	NONE	OFFICE	\N	\N
@@ -2864,6 +3023,7 @@ COPY public.attendance_2026_10 (id, emp_code, date, punch_in_time, punch_out_tim
 -- Data for Name: attendance_2026_11; Type: TABLE DATA; Schema: public; Owner: -
 --
 
+-- Restores stored rows into public.attendance_2026_11
 COPY public.attendance_2026_11 (id, emp_code, date, punch_in_time, punch_out_time, punch_in_location, punch_out_location, punch_in_image, punch_out_image, punch_in_latitude, punch_in_longitude, punch_in_accuracy, punch_out_latitude, punch_out_longitude, punch_out_accuracy, hours_completed, status, remark, first_punch_out_time, correction_status, work_mode, client_site_id, client_site_name) FROM stdin;
 1	LE257	2026-11-01	2026-11-01 07:47:02.58837	2026-11-01 14:27:31.855165	Internal Road, Powai, Mumbai	Powai, Mumbai	data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCAB4AKADASIAAhEBAxEB/8QAGwAAAgMBAQEAAAAAAAAAAAAAAAUCAwQBBgf/xAA1EAACAgEDAgQEBAUEAwAAAAABAgADEQQSITFBBRNRcSIyYZEUQlKBBiMzYnIVgqHBU7Hw/8QAGAEAAwEBAAAAAAAAAAAAAAAAAAECAwT/xAAdEQEBAQEBAQEBAQEAAAAAAAAAARECEiETUTFB/9oADAMBAAIRAxEAPwCb6WvzMJqFGenaQupas8MCe+D1k9JdS5U3qGBB4B7ytjuuwMD0nP8AGziE/mH3lu0qA2ev0ltNiV1tXfRuPYjqJr8ql9KWCsu08HsYBnpsIIwT7TXXY59PaYlqdnArHJ9JorruVyrLyBnBEYa0sbowIM1K64UnjPWL1ZmAGMS+tiOG7wI0rtCbSrCNKNUtijPBxECHAyDkTRTcO+Y51hWHgtQ456yYORE62MOczZRdnAJmk6TeW2E4ORkTspIhCEAIQhACEIQD5DuI6/sZYtjdz06EysLYBt6j6ydRVX/nVsy/2nmczosaa9Y4GGbIPGD3m2vW76vKYnk9jxj2i9m0rAbBYpzzu5lqooXK2KY0n3hOme4WXqowv/2JddRbWRYUZSciLdFbqagPKdgOuAZ6Hw/UjV1DT6gAsBwSZUKlgoy6hQeen1m6zw26vTCwEnjlYyTw8LcrjAx/zN+BiXOUenllrYHpzLkpJJC53AZjx9JUzA4Ax6TLbo1QWWJZ8RGIvJ6wVkseQZqpDbx1myvQ1LWAAc8cy9akGMDpKnJalWMIMyUISkiEIQAhCEAIQhAPmn4cZ6Th0eeRN6KM8D7iSKDpOV1Fn4M9xBdI6nngRsqD9MvWoEcrCUsLqhqlX4GbE1adrhyC2R3zzHXhWhWyvcwwuY3r0mnr5Wpc+uJrOdZ9dSEuk1HiNmBXuYfURoBrGUeZsX/dL3uopHxWIo9MyhvFNGnHnCXIj7Vdmn1R/Nu9mlFvmJwUYEkZmj/VtJ+uTXxLSv8AnhkH1cNQgIDEAyxbFIzuH3mCxKLgX01qh/054P3i+21t21sIRweYr1YM16Dev6h950MD0OZ5hrnxgNxJ1ayxASrESf0Hl6TMMjrniIV8SsGOR0lZ1tjHaGb6gGP2fg5t1SqSAcESFeqzz8xzjiJzYWYcjGOxjDTrQaFItIJ5MW1WRuW/JAZcZkmvrU4LcxI+obeRu5HfMj57Zz394/VLIUjBPBJ95MAEdJxlG7PIlgJ3AD7zBukBkg/+5dnA6gASoDPUSRHwHA5xGWLh47VoNMKkXe45yYr1X8Qau8kebsHovEy60m5slMMoxFliOpPxHPtK9DxG9tY7nlifcznnNFnmWKe/2l9b2Ow4j05zGzzDO+cR3ImSx7EY8SAtsY8gge0NFmGdestU/OT78xnRqmtrG8ZX6iItNncCck/4z1ng5GzYExznd6xWprC1dhXfUrkdwR0lQZjw4x7jE9DZW/msyWso9B0lZWwjnY/0ZYtLCcVoybgeB9ZUWCAsCcekcW6ZLFIbTqp9UOIt1elrWttvmBsce8BipblUY4z9ZOq3FVnxHgesVut9RO5DgdT1mjSkvvTruGAc9+sqJaVuGeuZdXdnjImOzT3UrvtX4c4JB6SKWKPXPvA8alXkkMCf8ZPaTgkH7TgAJ4GD7SQ9On7TNomBgYbiRsB2YAPPpAHBODkQa5cc4+0Whg1RB1BwCOBwZU1aOOk2+JWVuiOjDcnX2mMMAu6NpKpfSoFycZktPpxkYHMH1IwRtyTM+6zJZH2/7oC1q1GmBOWx95FNMjdsYmN2uJy75+gaTr1QXjHPvHNLTFKwg4WOvCnyh57zz66gkDibqtTbXWqLgRp6x6FmXJ5E4HUj0ER/irzwXkSzN81jRYg01HiFWnb4yTk4i+/xKormsgtnoeJQwr/Oc+4gaqCudq/aOQaidWlpO9FOe26Qqailt6MQemJd5Vf/AIwfeAoU/lAjJZ+ITUV+QVI3EHcOssq8LbfmksQO7JnJlS0Y+UAH1nd2sSwNXYuB2MYxiDWvwBg/2zXp9FrbPlqYg9yJ6unR6an+lSi+wlpAl/nEfp/HnF8E1h+axFz6GXp4AvW+9mP9vEdk49oHGJXiFe6XV+EaOsZ8rd/kYk8T8Js04ZqPirJ545E9WcYmfUGtUJdgox3MViueq8KoGDwB9TD+cvyMmPrHOq0NNzM9J/cRRdo9QnzK2PWZ42lUt5jfO649BKGBZtqqD7CaBpbG65ImzS6PBGREEvB9LXqHep8i4fKe3tNb6d62KOoDA8zVoPDmW3z688GNdboxqaty/wBZRx9ZpOdjLrp580agKCKmAPQ44lfl2ZIY9PSNvD9cdPYab8hM4OfymNbtFp71yVAJ6MsLx/E+3lVqA+bJlqsQNoLbfTM26vRnTvtPxA9DMxVZFli59V846D7QAJ7SY+kOggAM+uJIe8j2nMwD1h4kScyp7OBzwTOK+ZsynK1fQyLL2BMN3cTucwGKxTzy7n6ZkDpqiclAT9ZeDzDHMD2sx06YwBj2lJ0nPXPvN+JzaIsVOym3w2pvkAR/Q9DMf4Z0uFRUqxOJ6I1gjBwRKnRdynbll6GT4+qnadQTTUhegAxicsay2o+X8BIOD3zOrWwO5uf+pbwfeaMq8ZqLrF1DG1iXJw2fWeg8G1vm1GknLIPh+oi3+ItNsv8ANUYDjP7xVpNY+nurtQnK9R9Iv+rzZr2eqrW+llPpkTz9i7SQeojuvULeivWcq65EX+IUbGFgHwt195Pf0+ZjCOO8NwnDxIk8zNTpPMJz9pwkD1gRzqdQQEA69TL636H1EITYL14EmhhCCK7kZkweIQjS5mEIRE5mRPzg9oQgqLM8TgIJ+sIRpLfHafM0RYdUOZ4xm2uw7ZhCTWvP+HXgeuOxtOcfqU/9R6Qt1Plt0PeEIlEupramwo3b/mZ90ISKHQxAg2IQiTX/2Q==	data:image/jpeg;base64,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	19.123891	72.89709	14	19.123936	72.8961124	15	6.67	Half Day	On Time	2026-11-01 14:27:31.855165	CORRECTION_PENDING	OFFICE	\N	\N
 2	LE238	2026-11-02	2026-11-02 08:01:17.491438	\N	Powai, Mumbai	\N	data:image/jpeg;base64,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	\N	19.124468	72.895844	10	\N	\N	\N	\N	Punched In	On Time	\N	NONE	CLIENT_SITE	\N	Client Site
@@ -3070,6 +3230,7 @@ COPY public.attendance_2026_11 (id, emp_code, date, punch_in_time, punch_out_tim
 -- Data for Name: attendance_2026_12; Type: TABLE DATA; Schema: public; Owner: -
 --
 
+-- Restores stored rows into public.attendance_2026_12
 COPY public.attendance_2026_12 (id, emp_code, date, punch_in_time, punch_out_time, punch_in_location, punch_out_location, punch_in_image, punch_out_image, punch_in_latitude, punch_in_longitude, punch_in_accuracy, punch_out_latitude, punch_out_longitude, punch_out_accuracy, hours_completed, status, remark, first_punch_out_time, correction_status) FROM stdin;
 \.
 
@@ -3078,6 +3239,7 @@ COPY public.attendance_2026_12 (id, emp_code, date, punch_in_time, punch_out_tim
 -- Data for Name: attendance_settings; Type: TABLE DATA; Schema: public; Owner: -
 --
 
+-- Restores stored rows into public.attendance_settings
 COPY public.attendance_settings (id, office_name, office_address, office_latitude, office_longitude, office_radius, enforce_geofence, wfh_enabled, wfh_requires_approval, wfh_requires_location, wfh_requires_camera, allowed_work_modes, updated_at, punch_in_latitude, punch_in_longitude, punch_in_accuracy, punch_out_latitude, punch_out_longitude, punch_out_accuracy, first_punch_out_time, correction_status, work_mode, client_site_id, client_site_name) FROM stdin;
 1	LA ESFERA Head Office	Kanjurmarg West, Mumbai, Maharashtra, 400078	19.1232	72.9284	250	f	t	f	t	t	["OFFICE","WFH","CLIENT_SITE"]	\N	\N	\N	\N	\N	\N	\N	\N	NONE	OFFICE	\N	\N
 \.
@@ -3087,6 +3249,7 @@ COPY public.attendance_settings (id, office_name, office_address, office_latitud
 -- Data for Name: client_sites; Type: TABLE DATA; Schema: public; Owner: -
 --
 
+-- Restores stored rows into public.client_sites
 COPY public.client_sites (id, name, client_name, address, latitude, longitude, allowed_radius, is_active, created_at, updated_at) FROM stdin;
 1	NCDX	National Commodity & Derivatives Exchange	Kanjur Station Road, Kanjur West, S Ward, Mumbai, Maharashtra 400042	19.132413	72.927876	200	t	\N	\N
 2	UBI	Union Bank of India	Nariman Point, Colaba, Mumbai, Maharashtra 400021	18.9262	72.8219	200	t	\N	\N
@@ -3098,6 +3261,7 @@ COPY public.client_sites (id, name, client_name, address, latitude, longitude, a
 -- Data for Name: comp_offs; Type: TABLE DATA; Schema: public; Owner: -
 --
 
+-- Restores stored rows into public.comp_offs
 COPY public.comp_offs (id, emp_code, employee_name, department, applied_on, applied_for, is_half_day, duration, used_on, comment, status, level, reviewed_by, reviewed_at, created_at) FROM stdin;
 1	EMP005	Akash Maurya	Engineering	2026-08-12	2026-08-16	No	1 Day (8 Hours)	—	Weekend deployment & server monitoring support.	Pending	Level 1	\N	\N	2026-10-19 19:01:53.622859
 2	EMP014	Aachal P.	Design	2026-08-10	2026-08-15	Yes	0.5 Day (4 Hours)	—	Emergency product design assets for client release.	Pending	Level 1	\N	\N	2026-10-19 19:01:53.622866
@@ -3111,6 +3275,7 @@ COPY public.comp_offs (id, emp_code, employee_name, department, applied_on, appl
 -- Data for Name: daily_tasks; Type: TABLE DATA; Schema: public; Owner: -
 --
 
+-- Restores stored rows into public.daily_tasks
 COPY public.daily_tasks (id, monthly_sheet_id, task_date, task_title, description, status, designation) FROM stdin;
 \.
 
@@ -3119,6 +3284,7 @@ COPY public.daily_tasks (id, monthly_sheet_id, task_date, task_title, descriptio
 -- Data for Name: employee_documents; Type: TABLE DATA; Schema: public; Owner: -
 --
 
+-- Restores stored rows into public.employee_documents
 COPY public.employee_documents (id, emp_code, file_name, file_location, uploaded_at, category, file_size) FROM stdin;
 5	LE254	01_pan_card_upload_test.pdf	uploads/documents/48798466-a229-4901-bfc9-6a3cfe6bb824.pdf	2026-10-21 14:09:36.07722+05:30	pan_card	2336
 6	LE238	Sagar Pokhariyal PAN Card.pdf	uploads/documents/77fc199d-88a7-411d-8cc8-f6d4f7387a0e.pdf	2026-10-22 13:37:08.047241+05:30	pan_card	566815
@@ -3129,6 +3295,7 @@ COPY public.employee_documents (id, emp_code, file_name, file_location, uploaded
 -- Data for Name: employee_work_mode_assignments; Type: TABLE DATA; Schema: public; Owner: -
 --
 
+-- Restores stored rows into public.employee_work_mode_assignments
 COPY public.employee_work_mode_assignments (id, emp_code, allow_office, allow_wfh, allow_client_site, assigned_client_site_ids, updated_at) FROM stdin;
 \.
 
@@ -3137,6 +3304,7 @@ COPY public.employee_work_mode_assignments (id, emp_code, allow_office, allow_wf
 -- Data for Name: employment_contracts; Type: TABLE DATA; Schema: public; Owner: -
 --
 
+-- Restores stored rows into public.employment_contracts
 COPY public.employment_contracts (id, contract_code, emp_code, employee_name, department, contract_type, start_date, end_date, approval_proof, agreement, notes, created_at) FROM stdin;
 3	EC-1003	EMP004	Pratik Shah	Engineering	Permanent Employment Contract	2026-10-01	2027-09-30	uploaded	uploaded	\N	2026-10-19 13:06:24.869456
 5	EC-1005	LE222	Vishwaja Pilankar	AI/ML Developer	Permanent Employment Contract	2026-11-01	2027-10-31	uploaded	uploaded		2026-10-21 09:28:25.595263
@@ -3153,6 +3321,7 @@ COPY public.employment_contracts (id, contract_code, emp_code, employee_name, de
 -- Data for Name: holidays; Type: TABLE DATA; Schema: public; Owner: -
 --
 
+-- Restores stored rows into public.holidays
 COPY public.holidays (id, name, holiday_date, day_of_week, type, status, created_at) FROM stdin;
 1	Republic Day	2026-01-26	Monday	National	Active	\N
 2	Holi	2026-03-14	Saturday	Gazetted	Active	\N
@@ -3179,6 +3348,7 @@ COPY public.holidays (id, name, holiday_date, day_of_week, type, status, created
 -- Data for Name: intern_conversion_records; Type: TABLE DATA; Schema: public; Owner: -
 --
 
+-- Restores stored rows into public.intern_conversion_records
 COPY public.intern_conversion_records (id, emp_code, joining_date, internship_period_months, eligibility_date, decision, effective_employee_date, extension_months, notes, decided_by, decided_at, created_at, updated_at) FROM stdin;
 \.
 
@@ -3187,6 +3357,7 @@ COPY public.intern_conversion_records (id, emp_code, joining_date, internship_pe
 -- Data for Name: leave_2026_08; Type: TABLE DATA; Schema: public; Owner: -
 --
 
+-- Restores stored rows into public.leave_2026_08
 COPY public.leave_2026_08 (id, emp_code, category, start_date, end_date, total_days, reason, has_half_days, half_day_details, status, created_at, overall_status, manager_status, admin_status, manager_reviewed_by, manager_reviewed_at, manager_comment, manager_rejection_reason, admin_reviewed_by, admin_reviewed_at, admin_comment, admin_rejection_reason, submitted_at, employee_name, manager_id, manager_name, approval_level, is_notif_read) FROM stdin;
 \.
 
@@ -3195,6 +3366,7 @@ COPY public.leave_2026_08 (id, emp_code, category, start_date, end_date, total_d
 -- Data for Name: leave_2026_09; Type: TABLE DATA; Schema: public; Owner: -
 --
 
+-- Restores stored rows into public.leave_2026_09
 COPY public.leave_2026_09 (id, emp_code, category, start_date, end_date, total_days, reason, has_half_days, half_day_details, status, created_at, overall_status, manager_status, admin_status, manager_reviewed_by, manager_reviewed_at, manager_comment, manager_rejection_reason, admin_reviewed_by, admin_reviewed_at, admin_comment, admin_rejection_reason, submitted_at, employee_name, manager_id, manager_name, approval_level, is_notif_read) FROM stdin;
 6	LE243	Casual Leave	2026-09-24	2026-09-25	2	Mobile Phone Test: Family wedding in Pune	f	\N	Approved	2026-09-30 13:14:18.11162	APPROVED	APPROVED	APPROVED	\N	\N	\N	\N	\N	\N	\N	\N	2026-10-11 04:05:01.063478	Parth Patil	ADM003	Janhavi Solanki	1	f
 7	LE243	Casual Leave	2026-09-24	2026-09-25	2	Mobile Phone Test: Family wedding in Pune	f	\N	Approved	2026-09-30 13:15:51.330569	APPROVED	APPROVED	APPROVED	\N	\N	\N	\N	\N	\N	\N	\N	2026-10-11 04:05:01.063478	Parth Patil	ADM003	Janhavi Solanki	1	f
@@ -3208,6 +3380,7 @@ COPY public.leave_2026_09 (id, emp_code, category, start_date, end_date, total_d
 -- Data for Name: leave_2026_10; Type: TABLE DATA; Schema: public; Owner: -
 --
 
+-- Restores stored rows into public.leave_2026_10
 COPY public.leave_2026_10 (id, emp_code, category, start_date, end_date, total_days, reason, has_half_days, half_day_details, status, overall_status, manager_status, admin_status, manager_reviewed_by, manager_reviewed_at, manager_comment, manager_rejection_reason, admin_reviewed_by, admin_reviewed_at, admin_comment, admin_rejection_reason, submitted_at, employee_name, manager_id, manager_name, approval_level, created_at, is_notif_read) FROM stdin;
 13	LE222	Sick Leave	2026-10-22	2026-10-23	2	im sick	f	\N	Approved	APPROVED	PENDING	APPROVED	\N	\N	\N	\N	Admin Approver	2026-10-21 05:44:48.822455	Approved by Admin	\N	2026-10-21 09:57:46.616437	Vishwaja Pilankar	kevin.j@laesfera.co	kevin.j@laesfera.co	3	2026-10-21 09:57:46.616437	f
 8	LE252	Casual Leave	2026-10-21	2026-10-27	5	test	f	\N	Approved	APPROVED	PENDING	APPROVED	\N	\N	\N	\N	tanmay.s@laesfera.co	2026-10-11 09:06:41.689864	Approved by Admin	\N	2026-10-11 09:06:31.440049	Tanmay Salgoankar	ADM002	Migdad Mirza	3	2026-10-11 09:06:31.440049	t
@@ -3227,6 +3400,7 @@ COPY public.leave_2026_10 (id, emp_code, category, start_date, end_date, total_d
 -- Data for Name: leave_2026_11; Type: TABLE DATA; Schema: public; Owner: -
 --
 
+-- Restores stored rows into public.leave_2026_11
 COPY public.leave_2026_11 (id, emp_code, category, start_date, end_date, total_days, reason, has_half_days, half_day_details, status, overall_status, manager_status, admin_status, manager_reviewed_by, manager_reviewed_at, manager_comment, manager_rejection_reason, admin_reviewed_by, admin_reviewed_at, admin_comment, admin_rejection_reason, submitted_at, employee_name, manager_id, manager_name, approval_level, created_at, is_notif_read) FROM stdin;
 18	ADM001	Casual Leave	2026-11-15	2026-11-16	2	Test leave application	f	\N	PENDING_MANAGER	PENDING_MANAGER	PENDING	PENDING	\N	\N	\N	\N	\N	\N	\N	\N	2026-11-09 13:40:15.642444	ADM001	\N	Unassigned	1	2026-11-09 13:40:15.642444	f
 19	LE252	Casual Leave	2026-11-09	2026-11-09	1	test	f	\N	PENDING_MANAGER	PENDING_MANAGER	PENDING	PENDING	\N	\N	\N	\N	\N	\N	\N	\N	2026-11-09 13:50:09.541493	Tanmay Salgaonkar	Migdad Mirza	Migdad Mirza	1	2026-11-09 13:50:09.541493	f
@@ -3238,6 +3412,7 @@ COPY public.leave_2026_11 (id, emp_code, category, start_date, end_date, total_d
 -- Data for Name: leave_2026_12; Type: TABLE DATA; Schema: public; Owner: -
 --
 
+-- Restores stored rows into public.leave_2026_12
 COPY public.leave_2026_12 (id, emp_code, category, start_date, end_date, total_days, reason, has_half_days, half_day_details, status, overall_status, manager_status, admin_status, manager_reviewed_by, manager_reviewed_at, manager_comment, manager_rejection_reason, admin_reviewed_by, admin_reviewed_at, admin_comment, admin_rejection_reason, submitted_at, employee_name, manager_id, manager_name, approval_level, created_at, is_notif_read) FROM stdin;
 \.
 
@@ -3246,6 +3421,7 @@ COPY public.leave_2026_12 (id, emp_code, category, start_date, end_date, total_d
 -- Data for Name: leave_balances; Type: TABLE DATA; Schema: public; Owner: -
 --
 
+-- Restores stored rows into public.leave_balances
 COPY public.leave_balances (id, emp_code, allowed_leaves, used_leaves, is_notif_read) FROM stdin;
 1	ADM001	21	0	f
 2	ADM002	21	0	f
@@ -3311,6 +3487,7 @@ COPY public.leave_balances (id, emp_code, allowed_leaves, used_leaves, is_notif_
 -- Data for Name: leave_requests; Type: TABLE DATA; Schema: public; Owner: -
 --
 
+-- Restores stored rows into public.leave_requests
 COPY public.leave_requests (id, emp_code, category, start_date, end_date, total_days, has_half_days, half_day_details, reason, status, overall_status, manager_status, admin_status, manager_reviewed_by, manager_reviewed_at, manager_comment, manager_rejection_reason, admin_reviewed_by, admin_reviewed_at, admin_comment, admin_rejection_reason, submitted_at, employee_name, manager_id, manager_name, approval_level, is_notif_read) FROM stdin;
 13	LE222	Sick Leave	2026-10-22	2026-10-23	2	f	\N	im sick	Approved	APPROVED	PENDING	APPROVED	\N	\N	\N	\N	Admin Approver	2026-10-21 05:44:48.822455	Approved by Admin	\N	2026-10-21 09:57:46.616437	Vishwaja Pilankar	kevin.j@laesfera.co	kevin.j@laesfera.co	3	f
 6	LE243	Casual Leave	2026-09-24	2026-09-25	2	f	\N	Mobile Phone Test: Family wedding in Pune	Approved	APPROVED	APPROVED	APPROVED	Aaquib Khan	2026-09-30 13:15:51.637903	Approved by Manager from Desktop PC	\N	\N	\N	\N	\N	2026-09-30 13:14:18.11162	Parth Patil	ADM003	Unassigned	2	f
@@ -3338,6 +3515,7 @@ COPY public.leave_requests (id, emp_code, category, start_date, end_date, total_
 -- Data for Name: monthly_sheets; Type: TABLE DATA; Schema: public; Owner: -
 --
 
+-- Restores stored rows into public.monthly_sheets
 COPY public.monthly_sheets (id, employee_id, month, year, total_working_days, status) FROM stdin;
 \.
 
@@ -3346,6 +3524,7 @@ COPY public.monthly_sheets (id, employee_id, month, year, total_working_days, st
 -- Data for Name: notifications; Type: TABLE DATA; Schema: public; Owner: -
 --
 
+-- Restores stored rows into public.notifications
 COPY public.notifications (id, recipient_user_id, recipient_emp_code, recipient_role, notification_type, title, message, reference_type, reference_id, metadata, is_read, created_at, read_at) FROM stdin;
 1	5	MGR001	manager	POLICY_UPDATED	Company Policy Updated	The company policy "Comprehensive Code of Conduct" has been updated. Please review the latest version.	POLICY	1	{"policy_id": 1, "policy_name": "Comprehensive Code of Conduct", "category": "General", "version_number": "2.0", "updated_date": "29-09-2026"}	f	2026-09-29 06:20:42.445226	\N
 77	65	LE207	employee	POLICY_UPDATED	Company Policy Updated	The company policy "Comprehensive Code of Conduct" has been updated. Please review the latest version.	POLICY	1	{"policy_id": 1, "policy_name": "Comprehensive Code of Conduct", "category": "General", "version_number": "2.1", "updated_date": "29-09-2026"}	t	2026-10-21 04:57:03.720923	2026-10-21 09:37:11.870744
@@ -3441,6 +3620,7 @@ COPY public.notifications (id, recipient_user_id, recipient_emp_code, recipient_
 -- Data for Name: organization_calendar; Type: TABLE DATA; Schema: public; Owner: -
 --
 
+-- Restores stored rows into public.organization_calendar
 COPY public.organization_calendar (id, date, status, holiday_name, description, created_at, updated_at) FROM stdin;
 1	2026-09-04	HOLIDAY	Holiday	\N	2026-09-27 16:56:38.905425+05:30	2026-09-28 06:46:32.64748+05:30
 2	2026-09-05	WEEKLY_OFF	\N	\N	2026-09-27 16:56:38.905425+05:30	2026-09-28 06:46:32.64748+05:30
@@ -3510,6 +3690,7 @@ COPY public.organization_calendar (id, date, status, holiday_name, description, 
 -- Data for Name: otp; Type: TABLE DATA; Schema: public; Owner: -
 --
 
+-- Restores stored rows into public.otp
 COPY public.otp (id, email, otp, expires_at, created_at) FROM stdin;
 98	bhagyashri.b@laesfera.co	761625	2026-11-16 06:56:07.788674	2026-11-16 06:46:07.808708
 \.
@@ -3519,6 +3700,7 @@ COPY public.otp (id, email, otp, expires_at, created_at) FROM stdin;
 -- Data for Name: payroll_profiles; Type: TABLE DATA; Schema: public; Owner: -
 --
 
+-- Restores stored rows into public.payroll_profiles
 COPY public.payroll_profiles (id, emp_code, basic_salary, hra, special_allowance, gross_salary, pf_deduction, pt_deduction, other_deductions, net_salary, employer_pf, employer_contributions, ctc, pay_frequency, effective_date, status, pt_applicable, pf_applicable, created_at, updated_at, tds, lwf, arrears, esic) FROM stdin;
 1	LE252	0.00	0.00	0.00	0.00	0.00	0.00	0.00	0.00	0.00	0.00	0.00	Monthly	2026-06-03	Payroll Setup Required	\N	\N	2026-09-27 19:04:40.170666	2026-09-27 19:04:40.170666	0.00	0.00	0.00	0.00
 2	LE243	0.00	0.00	0.00	0.00	0.00	0.00	0.00	0.00	0.00	0.00	0.00	Monthly	2026-08-01	Payroll Setup Required	\N	\N	2026-09-28 17:53:13.980825	2026-09-28 17:53:13.980825	0.00	0.00	0.00	0.00
@@ -3540,6 +3722,7 @@ COPY public.payroll_profiles (id, emp_code, basic_salary, hra, special_allowance
 -- Data for Name: payroll_records; Type: TABLE DATA; Schema: public; Owner: -
 --
 
+-- Restores stored rows into public.payroll_records
 COPY public.payroll_records (id, month, year, emp_code, employee_name, department, designation, worker_type, employment_status, joining_date, last_working_date, conversion_status, conversion_date, monthly_compensation, calendar_days, eligible_days, daily_salary, present_days, half_days, paid_leave_days, unpaid_leave_days, weekly_off_days, holiday_days, absent_days, paid_equivalent_days, lop_days, lop_deduction, basic_salary, hra, special_allowance, earn_basic, earn_hra, earn_special_allowance, pf_applicable, pf_wages, pf_deduction, esic_deduction, tds_deduction, lwf_deduction, arrears, pt_applicable, pt_deduction, other_deductions, net_salary, status, exceptions, calculation_notes, created_at, updated_at, gross_earned_salary) FROM stdin;
 28	October	2026	LE855	Aachal	Design	Financial Analyst	Regular Employee	Active	2026-10-04	\N	N/A	\N	0.00	31	28	0.0000	1.00	0.00	0.00	0.00	24.00	1.00	2.00	26.00	2.00	0.00	0.00	0.00	0.00	0.00	0.00	0.00	f	0.00	0.00	0.00	0.00	0.00	0.00	t	0.00	0.00	0.00	Salary Not Configured	[{"type": "Salary Not Configured", "message": "No active salary / stipend configuration found for October 2026.", "action": "Configure Salary"}]	\N	2026-10-11 08:55:09.915804	2026-10-11 09:04:20.814266	0.00
 29	October	2026	LE873	Kirshna	Design	Intern Software Trainee	Intern	Active	2026-10-04	\N	Active Intern (0/6 mos)	\N	0.00	31	28	0.0000	0.00	0.00	0.00	0.00	27.00	1.00	0.00	28.00	0.00	0.00	0.00	0.00	0.00	0.00	0.00	0.00	f	0.00	0.00	0.00	0.00	0.00	0.00	t	0.00	0.00	0.00	Salary Not Configured	[{"type": "Salary Not Configured", "message": "No active salary / stipend configuration found for October 2026.", "action": "Configure Salary"}]	\N	2026-10-11 08:55:09.915804	2026-10-11 09:04:20.814266	0.00
@@ -3644,6 +3827,7 @@ COPY public.payroll_records (id, month, year, emp_code, employee_name, departmen
 -- Data for Name: payroll_runs; Type: TABLE DATA; Schema: public; Owner: -
 --
 
+-- Restores stored rows into public.payroll_runs
 COPY public.payroll_runs (id, month, year, calendar_days, status, total_employees, total_interns, total_gross, total_lop, total_pt, total_other_deductions, total_net, total_exceptions, created_at, updated_at, finalized_at, finalized_by, reopened_at, reopened_by) FROM stdin;
 1	October	2026	31	Draft	51	17	0.00	0.00	0.00	0.00	0.00	68	2026-10-11 08:46:49.378503	2026-10-31 17:18:04.599872	\N	\N	\N	\N
 \.
@@ -3653,6 +3837,7 @@ COPY public.payroll_runs (id, month, year, calendar_days, status, total_employee
 -- Data for Name: payroll_settings; Type: TABLE DATA; Schema: public; Owner: -
 --
 
+-- Restores stored rows into public.payroll_settings
 COPY public.payroll_settings (id, salary_day_basis, pt_enabled, pt_amount, pf_applicable, pf_wages_basis, pf_employee_percent, pf_employer_percent, pf_wage_ceiling, intern_eligibility_months, intern_conversion_mode, intern_paid_leave_enabled, intern_paid_leave_quota, intern_unpaid_leave_enabled, employee_paid_leave_enabled, weekly_off_paid, paid_holiday_paid, allow_negative_salary, updated_at, updated_by) FROM stdin;
 1	Calendar Days	t	200.00	f	Basic + DA	12.00	12.00	25000.00	6	Manual HR Approval	f	0.0	t	t	t	t	f	2026-10-11 08:46:49.383425	System Init
 \.
@@ -3662,6 +3847,7 @@ COPY public.payroll_settings (id, salary_day_basis, pt_enabled, pt_amount, pf_ap
 -- Data for Name: payslips; Type: TABLE DATA; Schema: public; Owner: -
 --
 
+-- Restores stored rows into public.payslips
 COPY public.payslips (id, emp_code, employee_name, month, year, financial_year, basic_salary, hra, special_allowance, gross_earnings, pf_deduction, pt_deduction, total_deductions, net_salary, employer_pf, employer_contributions, ctc, total_days, paid_days, status, generated_on, created_at) FROM stdin;
 1	LE991	Sophia Williams	April	2026	2026-2027	32500.00	13000.00	19500.00	65000.00	3900.00	200.00	4100.00	60900.00	3900.00	3900.00	68900.00	30	30	Paid	2026-09-25	2026-09-25 18:14:40
 2	LE991	Sophia Williams	May	2026	2026-2027	32500.00	13000.00	19500.00	65000.00	3900.00	200.00	4100.00	60900.00	3900.00	3900.00	68900.00	30	30	Paid	2026-09-25	2026-09-25 18:14:40
@@ -3695,6 +3881,7 @@ COPY public.payslips (id, emp_code, employee_name, month, year, financial_year, 
 -- Data for Name: policies; Type: TABLE DATA; Schema: public; Owner: -
 --
 
+-- Restores stored rows into public.policies
 COPY public.policies (id, name, department, description, created_date, file_path, category, publish_date, updated_date, version_number, status) FROM stdin;
 2	Comprehensive Code of Conduct	All Department	Updated section 4 on workplace conduct and remote policies.	2026-09-29	uploads/policies/Laesfera Automation Task2.pdf	General	\N	29-09-2026	2.0	Published
 3	Comprehensive Code of Conduct	All Department	Updated section 4 on workplace conduct and remote policies.	2026-09-29	uploads/policies/Laesfera Automation Task2.pdf	General	\N	29-09-2026	2.0	Published
@@ -3707,6 +3894,7 @@ COPY public.policies (id, name, department, description, created_date, file_path
 -- Data for Name: profile_master; Type: TABLE DATA; Schema: public; Owner: -
 --
 
+-- Restores stored rows into public.profile_master
 COPY public.profile_master (id, emp_code, first_name, middle_name, last_name, email, mobile_no, gender, dob, marital_status, pan_no, aadhar_no, father_name, mother_name, family_contact, address1, address2, country, state, city, pincode, employment_type, skill_level, emp_effective_from, emp_effective_to, confirmation_due, confirmation_date, employment_status, job_effective_from, job_effective_to, branch_location, role, designation, department, reporting_supervisor, emp_join_date, about, pf_applicable, esic_applicable, pt_applicable, lwf_applicable, it_applicable, gratuity_applicable, nps_applicable, pran_number, tax_regime, tax_regime_updated_at, tax_regime_updated_by, decimal_rates_allowed, tax_no_on_pan, password_hash, must_change_password, profile_image, blood_group) FROM stdin;
 47	LE114	Pratik	\N	Shah	pratik.s@laesfera.co	9820632227	male	1993-05-04	Single	\N	\N	Smita shah	\N	9820632227	B/504,shanti CHS, opp. Shakti nagar , CS road no.3 ,Dahisar east mumbai 400068	B/504,shanti CHS, opp. Shakti nagar , CS road no.3 ,Dahisar east mumbai 400068	India	Maharashtra	Mumbai	400068	Full-time	\N	\N	\N	01-01-2022	01-01-2022	Confirmed	\N	\N	Mumbai	employee	Pre Sales	Pre Sales	accounts@laesfera.co	2022-01-01	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	$2b$12$WQpgUJQRc3/xHnknML2CzeI9YYLM0iSe3tBi9S1lURy7knFRGK6n.	t	\N	\N
 10	LE243	Parth	Pravin	Patil	parth.p@laesfera.co	8767936161	male	2004-02-21	Single	\N	\N	\N	\N	\N	C-8/405 raunak city sector c near cardinal school kalyan west.	\N	India	Maharashtra	Mumbai	\N	Full-time	\N	\N	\N	30-09-2026	\N	Probation	\N	\N	Mumbai	employee	Software Developer	Software Developer	migdad.m@laesfera.co	2026-07-02		\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	$2b$12$/H1JzIZcXxSHttlRAEia0e79WQtS8zoyn/1AOz1ZmxUwv.EKW9cu.	f	/uploads/Abhishek_15April_in.png	\N
@@ -3783,6 +3971,7 @@ COPY public.profile_master (id, emp_code, first_name, middle_name, last_name, em
 -- Data for Name: regularization_2026_08; Type: TABLE DATA; Schema: public; Owner: -
 --
 
+-- Restores stored rows into public.regularization_2026_08
 COPY public.regularization_2026_08 (id, emp_code, target_date, issued_for_in_time, issued_for_out_time, status, comment, created_at, overall_status, manager_status, admin_status, manager_reviewed_by, manager_reviewed_at, manager_comment, manager_rejection_reason, admin_reviewed_by, admin_reviewed_at, admin_comment, admin_rejection_reason, submitted_at, employee_name, manager_id, manager_name, approval_level, is_notif_read) FROM stdin;
 \.
 
@@ -3791,6 +3980,7 @@ COPY public.regularization_2026_08 (id, emp_code, target_date, issued_for_in_tim
 -- Data for Name: regularization_2026_09; Type: TABLE DATA; Schema: public; Owner: -
 --
 
+-- Restores stored rows into public.regularization_2026_09
 COPY public.regularization_2026_09 (id, emp_code, target_date, issued_for_in_time, issued_for_out_time, status, comment, created_at, overall_status, manager_status, admin_status, manager_reviewed_by, manager_reviewed_at, manager_comment, manager_rejection_reason, admin_reviewed_by, admin_reviewed_at, admin_comment, admin_rejection_reason, submitted_at, employee_name, manager_id, manager_name, approval_level, is_notif_read) FROM stdin;
 1	LE239	2026-09-18	2026-09-18 09:30:00	2026-09-18 18:30:00	Approved	Missing check-out: Forget to punch out	2026-09-27 13:51:55.397675	APPROVED	APPROVED	APPROVED	\N	\N	\N	\N	\N	\N	\N	\N	2026-10-11 04:05:01.063478	Aaquib Khan	ADM002	Migdad Mirza	1	t
 8	LE249	2026-09-20	2026-09-20 09:05:00	2026-09-20 18:10:00	PENDING_MANAGER	Forget to punch out	2026-09-28 12:48:44.196517	PENDING_MANAGER	PENDING	PENDING	\N	\N	\N	\N	\N	\N	\N	\N	2026-10-11 04:05:01.063478	Payal Mundhe	ADM002	Migdad Mirza	1	f
@@ -3812,6 +4002,7 @@ COPY public.regularization_2026_09 (id, emp_code, target_date, issued_for_in_tim
 -- Data for Name: regularization_2026_10; Type: TABLE DATA; Schema: public; Owner: -
 --
 
+-- Restores stored rows into public.regularization_2026_10
 COPY public.regularization_2026_10 (id, emp_code, target_date, issued_for_in_time, issued_for_out_time, status, overall_status, manager_status, admin_status, comment, employee_id, employee_name, manager_id, manager_name, approval_level, manager_action, manager_reviewed_by, manager_reviewed_at, manager_comment, manager_rejection_reason, admin_action, admin_reviewed_by, admin_reviewed_at, admin_comment, admin_rejection_reason, submitted_at, created_at, updated_at, is_notif_read) FROM stdin;
 18	LE243	2026-10-05	2026-10-05 09:00:00	2026-10-05 18:00:00	Approved	APPROVED	APPROVED	APPROVED	October dynamic table test	LE243	Parth Patil	ADM003	Unassigned	3	\N	\N	\N	\N	\N	Approved	Vivek Vitthal Vitthal Shigvan	2026-10-19 11:43:51.287714	Approved by Admin	\N	2026-09-30 13:16:08.843964	2026-09-30 13:16:08.843964	2026-10-19 11:43:51.287714	f
 24	LE243	2026-10-19	2026-10-19 09:30:00	2026-10-19 18:30:00	Approved	APPROVED	APPROVED	APPROVED	Test	LE243	Parth Patil	migdad.m@laesfera.co	Migdad Mirza	3	\N	\N	\N	\N	\N	Approved	Vivek Vitthal Vitthal Shigvan	2026-10-19 11:43:52.245403	Approved by Admin	\N	2026-10-19 17:12:45.547005	2026-10-19 17:12:45.547005	2026-10-19 11:43:52.245403	f
@@ -3830,6 +4021,7 @@ COPY public.regularization_2026_10 (id, emp_code, target_date, issued_for_in_tim
 -- Data for Name: regularization_2026_11; Type: TABLE DATA; Schema: public; Owner: -
 --
 
+-- Restores stored rows into public.regularization_2026_11
 COPY public.regularization_2026_11 (id, emp_code, target_date, issued_for_in_time, issued_for_out_time, status, overall_status, manager_status, admin_status, comment, employee_id, employee_name, manager_id, manager_name, approval_level, manager_action, manager_reviewed_by, manager_reviewed_at, manager_comment, manager_rejection_reason, admin_action, admin_reviewed_by, admin_reviewed_at, admin_comment, admin_rejection_reason, submitted_at, created_at, updated_at, is_notif_read) FROM stdin;
 28	LE224	2026-11-04	2026-11-04 10:30:00	2026-11-04 19:35:00	PENDING_MANAGER	PENDING_MANAGER	PENDING	PENDING	I have Punched in on right time but when I opened the site to punch out it shows that I haven't punched in	LE224	Mohit Singh	ashvnee.singh@laesfera.co	Ashvnee Singh	1	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	2026-11-04 19:47:30.462826	2026-11-04 19:47:30.462826	2026-11-04 19:47:30.462826	f
 \.
@@ -3839,6 +4031,7 @@ COPY public.regularization_2026_11 (id, emp_code, target_date, issued_for_in_tim
 -- Data for Name: regularization_2026_12; Type: TABLE DATA; Schema: public; Owner: -
 --
 
+-- Restores stored rows into public.regularization_2026_12
 COPY public.regularization_2026_12 (id, emp_code, target_date, issued_for_in_time, issued_for_out_time, status, overall_status, manager_status, admin_status, comment, employee_id, employee_name, manager_id, manager_name, approval_level, manager_action, manager_reviewed_by, manager_reviewed_at, manager_comment, manager_rejection_reason, admin_action, admin_reviewed_by, admin_reviewed_at, admin_comment, admin_rejection_reason, submitted_at, created_at, updated_at, is_notif_read) FROM stdin;
 \.
 
@@ -3847,6 +4040,7 @@ COPY public.regularization_2026_12 (id, emp_code, target_date, issued_for_in_tim
 -- Data for Name: regularizations; Type: TABLE DATA; Schema: public; Owner: -
 --
 
+-- Restores stored rows into public.regularizations
 COPY public.regularizations (id, emp_code, request_date, target_date, issued_for_in_time, issued_for_out_time, comment, status, overall_status, manager_status, admin_status, employee_id, employee_name, manager_id, manager_name, approval_level, manager_action, manager_reviewed_by, manager_reviewed_at, manager_comment, manager_rejection_reason, admin_action, admin_reviewed_by, admin_reviewed_at, admin_comment, admin_rejection_reason, submitted_at, created_at, updated_at, is_notif_read) FROM stdin;
 1	EMP001	\N	2026-09-18	2026-09-18 09:30:00	2026-09-18 18:30:00	Missing check-out: Forget to punch out	Approved	APPROVED	APPROVED	APPROVED	EMP001	Aaquib Khan	MGR001	Kevin John	3	\N	\N	\N	\N	\N	Approved	Admin Approver	2026-09-27 20:08:47.596489	Approved by Admin	\N	2026-09-27 13:51:55.397675	2026-09-27 13:51:55.397675	2026-09-27 20:08:47.596489	f
 2	ADM003	\N	2026-09-25	2026-09-25 09:30:00	2026-09-25 18:30:00	Missing check-out: Forget to punch out	Approved	APPROVED	APPROVED	APPROVED	ADM003	Janhavi Samant	MGR001	Kevin John	2	Approved	Manager	2026-09-27 20:09:15.476303	Approved by Manager	\N	\N	\N	\N	\N	\N	2026-09-27 16:13:04.269767	2026-09-27 16:13:04.269767	2026-09-27 20:09:15.476303	f
@@ -3880,6 +4074,7 @@ COPY public.regularizations (id, emp_code, request_date, target_date, issued_for
 -- Data for Name: resignation_requests; Type: TABLE DATA; Schema: public; Owner: -
 --
 
+-- Restores stored rows into public.resignation_requests
 COPY public.resignation_requests (id, emp_code, primary_reason, proposed_last_working_day, comment, status, created_at, updated_at) FROM stdin;
 \.
 
@@ -3888,6 +4083,7 @@ COPY public.resignation_requests (id, emp_code, primary_reason, proposed_last_wo
 -- Data for Name: resignations; Type: TABLE DATA; Schema: public; Owner: -
 --
 
+-- Restores stored rows into public.resignations
 COPY public.resignations (id, emp_code, name, email, department, designation, reporting_manager, resignation_date, notice_period, last_working_day, primary_reason, comment, status, created_at) FROM stdin;
 1	EMP014	Aachal P.	aachal.p@laesfera.co	Design	UI Designer	Kevin John	2026-09-28	30 Days	2026-10-28	Better Career Opportunity	Transitioning to higher product design role.	Active Notice	2026-10-15 10:34:40.739575
 2	EMP002	Migdad Mirza	migdad.m@laesfera.co	Engineering	Team Leader	Kevin John	2026-09-01	45 Days	2026-10-16	Higher Studies	Pursuing master's program.	Urgent	2026-10-15 10:34:40.739584
@@ -3902,6 +4098,7 @@ COPY public.resignations (id, emp_code, name, email, department, designation, re
 -- Data for Name: roles; Type: TABLE DATA; Schema: public; Owner: -
 --
 
+-- Restores stored rows into public.roles
 COPY public.roles (id, name) FROM stdin;
 \.
 
@@ -3910,6 +4107,7 @@ COPY public.roles (id, name) FROM stdin;
 -- Data for Name: tasks_2026_08; Type: TABLE DATA; Schema: public; Owner: -
 --
 
+-- Restores stored rows into public.tasks_2026_08
 COPY public.tasks_2026_08 (id, emp_code, task_date, task_description, hours_spent, status, created_at) FROM stdin;
 \.
 
@@ -3918,6 +4116,7 @@ COPY public.tasks_2026_08 (id, emp_code, task_date, task_description, hours_spen
 -- Data for Name: tasks_2026_09; Type: TABLE DATA; Schema: public; Owner: -
 --
 
+-- Restores stored rows into public.tasks_2026_09
 COPY public.tasks_2026_09 (id, emp_code, task_date, task_description, hours_spent, status, created_at) FROM stdin;
 \.
 
@@ -3926,6 +4125,7 @@ COPY public.tasks_2026_09 (id, emp_code, task_date, task_description, hours_spen
 -- Data for Name: tasks_2026_10; Type: TABLE DATA; Schema: public; Owner: -
 --
 
+-- Restores stored rows into public.tasks_2026_10
 COPY public.tasks_2026_10 (id, emp_code, task_date, task_description, hours_spent, status, created_at) FROM stdin;
 \.
 
@@ -3934,6 +4134,7 @@ COPY public.tasks_2026_10 (id, emp_code, task_date, task_description, hours_spen
 -- Data for Name: tasks_2026_11; Type: TABLE DATA; Schema: public; Owner: -
 --
 
+-- Restores stored rows into public.tasks_2026_11
 COPY public.tasks_2026_11 (id, emp_code, task_date, task_description, hours_spent, status, created_at) FROM stdin;
 \.
 
@@ -3942,6 +4143,7 @@ COPY public.tasks_2026_11 (id, emp_code, task_date, task_description, hours_spen
 -- Data for Name: tasks_2026_12; Type: TABLE DATA; Schema: public; Owner: -
 --
 
+-- Restores stored rows into public.tasks_2026_12
 COPY public.tasks_2026_12 (id, emp_code, task_date, task_description, hours_spent, status, created_at) FROM stdin;
 \.
 
@@ -3950,6 +4152,7 @@ COPY public.tasks_2026_12 (id, emp_code, task_date, task_description, hours_spen
 -- Data for Name: tickets; Type: TABLE DATA; Schema: public; Owner: -
 --
 
+-- Restores stored rows into public.tickets
 COPY public.tickets (id, created_by, title, description, status, impact, urgency, priority, created_at, updated_at) FROM stdin;
 \.
 
@@ -3958,6 +4161,7 @@ COPY public.tickets (id, created_by, title, description, status, impact, urgency
 -- Data for Name: users; Type: TABLE DATA; Schema: public; Owner: -
 --
 
+-- Restores stored rows into public.users
 COPY public.users (id, empcode, username, email, password, role, designation) FROM stdin;
 2	LE243	Parth Patil	parth.p@laesfera.co	$2b$12$mNwe9GWQpojvsiaeOhrYQOSph1Rb0XXiA0RRLhcyWcCfHrrxtgrEO	employee	Srringboot developer
 3	LE198	AK14	aaquibkhan20@gmail.com	$2b$12$AAwYjtlNWGda86FGqzHmOewHkkpVB4/wHxij8qR1e9n/5GPER04SC	employee	DESINGER
@@ -3979,6 +4183,7 @@ COPY public.users (id, empcode, username, email, password, role, designation) FR
 -- Name: attendance_2026_08_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
+-- Section 5: Sync each table's ID sequence counter after bulk data load
 SELECT pg_catalog.setval('public.attendance_2026_08_id_seq', 1, true);
 
 
@@ -4699,6 +4904,7 @@ ALTER TABLE ONLY public.users
 -- Name: idx_attendance_2026_10_date; Type: INDEX; Schema: public; Owner: -
 --
 
+-- Section 7: Performance and uniqueness indexes on monthly tables
 CREATE INDEX idx_attendance_2026_10_date ON public.attendance_2026_10 USING btree (date);
 
 
