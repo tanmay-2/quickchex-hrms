@@ -1,20 +1,20 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - APPROVALPROGRESS.JSX
-// Path: Frontend/hrms-frontend/src/components/ApprovalProgress/ApprovalProgress.jsx
-// Purpose: Reusable UI component 'ApprovalProgress' rendering structured interface controls and visual layouts.
-// UI Components:
-//   • <ApprovalProgress />
-// Key Functions & Handlers:
-//   • fmtTime()
-// ==============================================================================
+// Two-level (Manager and Admin) approval progress indicator component.
+// Connected styles: ./ApprovalProgress.css
+// Renders either a compact inline tag row or a full vertical approval timeline.
 
 import React from "react";
 import { Check, Clock, X, Minus } from "lucide-react";
 import "./ApprovalProgress.css";
 
 /**
- * Reusable Two-Level Approval Progress Component
- * Displays Manager stage and Admin stage with reviewer name, timestamp, and status.
+ * Displays Manager and Admin approval stages with reviewer names, dates, comments, and rejection reasons.
+ * Props:
+ *   managerStatus, adminStatus, overallStatus - Status strings (e.g. PENDING, APPROVED, REJECTED).
+ *   managerName, managerReviewedAt, managerComment, managerRejectionReason - Manager stage details.
+ *   adminName, adminReviewedAt, adminComment, adminRejectionReason - Admin stage details.
+ *   submittedAt - Request submission timestamp.
+ *   compact - When true, renders a condensed inline summary instead of the full timeline.
+ * Output: JSX element representing the compact or full approval progress view.
  */
 export const ApprovalProgress = ({
   managerStatus = "PENDING",
@@ -31,6 +31,7 @@ export const ApprovalProgress = ({
   submittedAt = null,
   compact = false,
 }) => {
+  // Normalize incoming status strings and derive boolean flags for both approval stages
   const normMgr = String(managerStatus || "PENDING").toUpperCase();
   const normAdm = String(adminStatus || "PENDING").toUpperCase();
   const normOverall = String(overallStatus || "PENDING_MANAGER").toUpperCase();
@@ -44,6 +45,8 @@ export const ApprovalProgress = ({
   const isAdmPending = isMgrApproved && !isAdmApproved && !isAdmRejected;
   const isAdmSkipped = isMgrRejected;
 
+  // Formats a timestamp into "D Mon YYYY" (en-GB), returning empty string or raw text on invalid input.
+  // Input: ts (date string, timestamp, or null). Output: formatted date string.
   const fmtTime = (ts) => {
     if (!ts || ts === "—") return "";
     try {
@@ -59,8 +62,10 @@ export const ApprovalProgress = ({
     }
   };
 
+  // Render condensed inline status tags when compact mode is enabled
   if (compact) {
-    return (
+    // Render full two-step vertical timeline
+  return (
       <div className="ap-compact-container">
         <div className="ap-compact-step">
           <span className="ap-compact-label">Manager:</span>
@@ -80,6 +85,7 @@ export const ApprovalProgress = ({
     );
   }
 
+  // Render full two-step vertical timeline
   return (
     <div className="ap-full-container">
       <div className="ap-header">
@@ -90,7 +96,7 @@ export const ApprovalProgress = ({
       </div>
 
       <div className="ap-timeline">
-        {/* STEP 1: MANAGER */}
+        {/* Step 1: Manager approval stage */}
         <div className={`ap-step ${isMgrApproved ? "is-approved" : isMgrRejected ? "is-rejected" : "is-pending"}`}>
           <div className="ap-indicator">
             {isMgrApproved && <Check size={14} className="ap-icon" />}
@@ -117,10 +123,10 @@ export const ApprovalProgress = ({
           </div>
         </div>
 
-        {/* CONNECTOR LINE */}
+        {/* Vertical line connecting Manager and Admin stages */}
         <div className={`ap-connector ${isMgrApproved ? "is-approved" : ""}`} />
 
-        {/* STEP 2: ADMIN */}
+        {/* Step 2: Admin final approval stage */}
         <div className={`ap-step ${isAdmApproved ? "is-approved" : isAdmRejected ? "is-rejected" : isAdmPending ? "is-pending" : "is-skipped"}`}>
           <div className="ap-indicator">
             {isAdmApproved && <Check size={14} className="ap-icon" />}
