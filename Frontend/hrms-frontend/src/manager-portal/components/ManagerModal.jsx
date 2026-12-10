@@ -1,14 +1,12 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - MANAGERMODAL.JSX
-// Path: Frontend/hrms-frontend/src/manager-portal/components/ManagerModal.jsx
-// Purpose: Reusable UI component 'ManagerModal' rendering structured interface controls and visual layouts.
-// UI Components:
-//   • <ManagerModal />
-// ==============================================================================
+// Reusable centered modal dialog for the Manager Portal with backdrop dismiss and scroll locking.
+// Connected styles: uses Manager Portal CSS variables (--mp-surface, --mp-border, --mp-shadow-lg, etc.) and mpFadeIn/mpScaleUp keyframes.
 
 import React, { useEffect } from "react";
 import { X } from "lucide-react";
 
+// Purpose: Renders an overlay modal dialog when open, locking body scrolling while mounted/active.
+// Props: isOpen (boolean), onClose (function), title (node), subtitle (node), children (node), footer (node), maxWidth (string).
+// Output: JSX modal overlay or null when closed.
 export const ManagerModal = ({
   isOpen,
   onClose,
@@ -18,6 +16,7 @@ export const ManagerModal = ({
   footer,
   maxWidth = "540px",
 }) => {
+  // Prevent background page scrolling while the modal is open
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = "hidden";
