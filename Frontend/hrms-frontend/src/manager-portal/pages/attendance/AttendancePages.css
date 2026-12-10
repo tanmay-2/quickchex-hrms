@@ -1,6 +1,8 @@
-/* ==========================================================================
-   MANAGER ATTENDANCE PAGES CSS
-   ========================================================================== */
+/*
+ * File: Frontend/hrms-frontend/src/manager-portal/pages/attendance/AttendancePages.css
+ * Purpose: Shared attendance card grid, matrix badge styles, and desktop attendance log filter/table/pagination layout.
+ * Connected files: AttendanceLogs.jsx, AttendanceRecords.jsx
+ */
 
 @keyframes mp-pulse {
   0%, 100% { opacity: 0.6; }
@@ -205,6 +207,7 @@
   flex-wrap: wrap;
 }
 
+/* Export and Primary Action Buttons */
 .mp-logs-btn {
   display: inline-flex;
   align-items: center;
@@ -552,6 +555,7 @@
   border-bottom: none;
 }
 
+/* Table Cell Typography and Pill Variants */
 .mp-emp-user-cell {
   display: flex;
   align-items: center;
