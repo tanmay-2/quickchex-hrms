@@ -1,4 +1,8 @@
-/* EventsPage.css */
+/*
+ * File: Frontend/hrms-frontend/src/pages/Admin/EventsPage.css
+ * Purpose: Styles for the admin EventsPage calendar, event cards, and create-event modal.
+ * Connected files: EventsPage.jsx.
+ */
 
 .events-page {
   padding: 0 4px 32px;
