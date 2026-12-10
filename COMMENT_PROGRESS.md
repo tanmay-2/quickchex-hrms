@@ -1,6 +1,6 @@
 # Code Documentation Progress Tracker
 
-Branch: `add-comments` | Total scanned: 1164 | TODO: 489 | DONE: 24 | SKIPPED: 651
+Branch: `add-comments` | Total scanned: 1164 | TODO: 481 | DONE: 32 | SKIPPED: 651
 
 | Status | File | Notes |
 |---|---|---|
@@ -67,14 +67,14 @@ Branch: `add-comments` | Total scanned: 1164 | TODO: 489 | DONE: 24 | SKIPPED: 6
 | DONE | Attendance-portal/backend/requirements.txt | Documented all 47 pinned Python packages in original order; exact non-comment line parity passed |
 | DONE | Attendance-portal/backend/reset_admin.py | Added simple-English comments for CLI admin listing, password reset/creation, and login check; py_compile and token parity passed |
 | DONE | Attendance-portal/backend/reset_and_init_db.py | Added simple-English comments for schema drop/recreate, monthly tables, migrations, and seeding; py_compile and token parity passed |
-| TODO | Attendance-portal/backend/restore_database.py |  |
-| TODO | Attendance-portal/backend/run_full_migration.py |  |
-| TODO | Attendance-portal/backend/run_tunnel_service.py |  |
-| TODO | Attendance-portal/backend/scratch_check_dbs.py |  |
-| TODO | Attendance-portal/backend/scratch_gen_token.py |  |
-| TODO | Attendance-portal/backend/scripts_clean_db.py |  |
-| TODO | Attendance-portal/backend/setup_and_migrate_postgres.py |  |
-| TODO | Attendance-portal/backend/start_backend_and_tunnel.py |  |
+| DONE | Attendance-portal/backend/restore_database.py | Added simple-English comments for psql discovery, .env parsing, restore command, and DB verification; py_compile and token parity passed |
+| DONE | Attendance-portal/backend/run_full_migration.py | Added simple-English comments for full SQLite-to-PostgreSQL upsert migration and sequence sync; py_compile and token parity passed |
+| DONE | Attendance-portal/backend/run_tunnel_service.py | Replaced verbose boilerplate comments with clear simple-English comments for Uvicorn/cloudflared supervision and Vercel sync; py_compile and token parity passed |
+| DONE | Attendance-portal/backend/scratch_check_dbs.py | Added simple-English comments for PostgreSQL and SQLite row-count diagnostic checks; py_compile and token parity passed |
+| DONE | Attendance-portal/backend/scratch_gen_token.py | Added simple-English comments for JWT access token and user JSON generator; py_compile and token parity passed |
+| DONE | Attendance-portal/backend/scripts_clean_db.py | Added simple-English comments for two-level regularization migration and employee/supervisor cleanup; py_compile and token parity passed |
+| DONE | Attendance-portal/backend/setup_and_migrate_postgres.py | Added simple-English comments for CLI/wizard PostgreSQL provisioning and Neon schema/data replication; py_compile and token parity passed |
+| DONE | Attendance-portal/backend/start_backend_and_tunnel.py | Replaced noisy boilerplate comments with simple-English comments for one-shot Uvicorn + Cloudflare tunnel launch; py_compile and token parity passed |
 | TODO | Attendance-portal/backend/sync_all_company_employees.py |  |
 | TODO | Attendance-portal/backend/sync_databases.py |  |
 | TODO | Attendance-portal/backend/sync_neon_to_local.py |  |
