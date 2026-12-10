@@ -1,27 +1,6 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - ALLTICKETS.JSX
-// Path: Frontend/hrms-frontend/src/pages/Admin/AllTickets.jsx
-// Purpose: Web portal page component managing 'AllTickets' views, user interactions, and state.
-// UI Components:
-//   • <INITIAL_TICKETS />
-//   • <TICKET_CATEGORIES />
-//   • <CATEGORY_STYLE />
-//   • <CustomSelect />
-//   • <TicketReport />
-//   • <TicketReportContent />
-//   • <STATS />
-//   • <HEAT_COLS />
-// Key Functions & Handlers:
-//   • updatePosition()
-//   • handleScrollOrResize()
-//   • handleKeyDown()
-//   • handleOutside()
-//   • toggleDropdown()
-//   • fetchTickets()
-//   • handleOutsideClick()
-//   • openRaiseTicket()
-//   • ... and 10 more handlers
-// ==============================================================================
+// File: Frontend/hrms-frontend/src/pages/Admin/AllTickets.jsx
+// Purpose: Renders the Support Ticket Report & My Support Tickets portal with KPI stats, heatmap, category filtering, detail drawer with attachments, and raise-ticket modal.
+// Connected files: AllTickets.css, DashboardHeader.jsx, apiClient.js, react-router-dom.
 
 import React, { useState, useRef, useEffect, useContext, useMemo } from "react";
 import { useLocation } from "react-router-dom";
@@ -89,6 +68,9 @@ const CATEGORY_STYLE = {
 /* CUSTOM PORTAL-BASED RESPONSIVE SELECT DROPDOWN                   */
 /* ---------------------------------------------------------------- */
 
+// Purpose: Portal-rendered responsive dropdown selector with smart viewport flip and scroll tracking.
+// Inputs: value, onChange, options, placeholder, icon, hideAllOption, alignRight.
+// Outputs: JSX select button and portaled dropdown menu.
 const CustomSelect = ({
   value,
   onChange,
@@ -117,6 +99,9 @@ const CustomSelect = ({
     [options]
   );
 
+  // Purpose: Calculates viewport coordinates and opens menu upward or downward based on available space.
+  // Inputs: None.
+  // Outputs: None (updates coords state).
   const updatePosition = () => {
     if (!triggerRef.current) return;
     const rect = triggerRef.current.getBoundingClientRect();
@@ -195,6 +180,9 @@ const CustomSelect = ({
   const displayLabel = selectedOpt ? selectedOpt.label : placeholder || "Select";
   const hasValue = value && value !== "All";
 
+  // Purpose: Recalculates menu position before toggling dropdown open state.
+  // Inputs: None.
+  // Outputs: None.
   const toggleDropdown = () => {
     if (!isOpen) {
       updatePosition();
@@ -273,6 +261,9 @@ const CustomSelect = ({
 /* ============================================================
    ROOT COMPONENT WITH SHELL INTEGRATION
    ============================================================ */
+// Purpose: Top-level TicketReport component wrapping content inside DashboardShell unless rendered inside EmployeePortal.
+// Inputs: props (object).
+// Outputs: JSX element rendering ticket overview and controls.
 export default function TicketReport(props) {
   const isInsideShell = useContext(DashboardShellContext);
   const location = useLocation();
@@ -303,6 +294,9 @@ export default function TicketReport(props) {
 /* ============================================================
    CONTENT COMPONENT
    ============================================================ */
+// Purpose: Core ticket dashboard state controller managing filters, heatmap analytics, ticket status updates, CSV export, and ticket creation.
+// Inputs: isAdmin (boolean), userRole (string).
+// Outputs: JSX element rendering analytics, table/mobile cards, drawer, and raise-ticket modal.
 function TicketReportContent({ isAdmin = true, userRole = "admin" }) {
   const currentEmpCode = localStorage.getItem("emp_code") || localStorage.getItem("employee_code") || "";
   const [tickets, setTickets] = useState(INITIAL_TICKETS);
@@ -342,6 +336,9 @@ function TicketReportContent({ isAdmin = true, userRole = "admin" }) {
 
   const rowMenuRef = useRef(null);
 
+  // Purpose: Normalizes raw backend ticket JSON into uniform UI ticket card/table objects.
+  // Inputs: t (object) - Raw backend ticket record.
+  // Outputs: Normalized ticket object.
   const mapTicketFromApi = (t) => ({
     id: t.id ? (String(t.id).startsWith("TCK-") ? String(t.id) : `TCK-${t.id}`) : `TCK-${Math.floor(Math.random() * 1000)}`,
     rawId: t.id,
@@ -362,6 +359,9 @@ function TicketReportContent({ isAdmin = true, userRole = "admin" }) {
     closedAt: t.closed_at || "",
   });
 
+  // Purpose: Opens the ticket detail drawer and initializes the closure/remarks reason input state.
+  // Inputs: ticket (object), initialError (string).
+  // Outputs: None.
   const openTicketDrawer = (ticket, initialError = "") => {
     setModalTicket(ticket);
     setStatusReason(ticket?.closeReason || "");
@@ -407,6 +407,9 @@ function TicketReportContent({ isAdmin = true, userRole = "admin" }) {
     };
   }, [modalTicket?.id, modalTicket?.attachmentUrl]);
 
+  // Purpose: Fetches all tickets from backend API and restricts visibility to caller's own tickets for non-admin roles.
+  // Inputs: None.
+  // Outputs: Promise<void>.
   const fetchTickets = async () => {
     try {
       const token = localStorage.getItem("token") || localStorage.getItem("authToken");
@@ -448,6 +451,9 @@ function TicketReportContent({ isAdmin = true, userRole = "admin" }) {
     return () => document.removeEventListener("mousedown", handleOutsideClick);
   }, []);
 
+  // Purpose: Resets form state and opens the Raise Support Ticket modal with an optional default category.
+  // Inputs: category (string) - Default category name.
+  // Outputs: None.
   const openRaiseTicket = (category = "Complaint") => {
     setRaiseTicket({
       category: TICKET_CATEGORIES.includes(category) ? category : "Complaint",
@@ -460,17 +466,26 @@ function TicketReportContent({ isAdmin = true, userRole = "admin" }) {
     setRaiseTicketOpen(true);
   };
 
+  // Purpose: Closes the Raise Support Ticket modal and clears validation/submission state.
+  // Inputs: None.
+  // Outputs: None.
   const closeRaiseTicket = () => {
     setRaiseTicketOpen(false);
     setRaiseTicketError("");
     setIsSubmitting(false);
   };
 
+  // Purpose: Updates a field on the new ticket form and clears previous validation errors.
+  // Inputs: field (string), value (any).
+  // Outputs: None.
   const handleRaiseTicketChange = (field, value) => {
     setRaiseTicket((prev) => ({ ...prev, [field]: value }));
     setRaiseTicketError("");
   };
 
+  // Purpose: Validates and submits a new ticket (and optional file attachment) to the backend API with local fallback.
+  // Inputs: None.
+  // Outputs: Promise<void>.
   const handleSubmitRaiseTicket = async () => {
     const title = raiseTicket.title.trim();
     const description = raiseTicket.description.trim();
@@ -648,10 +663,20 @@ function TicketReportContent({ isAdmin = true, userRole = "admin" }) {
 
   /* ---------------- Selection logic ---------------- */
   const allSelected = filtered.length > 0 && filtered.every((t) => selected.includes(t.id));
+  // Purpose: Selects or clears all tickets currently visible in the filtered list.
+  // Inputs: None.
+  // Outputs: None.
   const toggleAll = () => setSelected(allSelected ? [] : filtered.map((t) => t.id));
+
+  // Purpose: Toggles checkbox selection for a single ticket row ID.
+  // Inputs: id (string) - Ticket ID.
+  // Outputs: None.
   const toggleRow = (id) => setSelected((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
 
   /* ---------------- Action Handlers ---------------- */
+  // Purpose: Updates ticket status on the backend (requiring a reason when closing) and syncs UI state.
+  // Inputs: id (string), newStatus (string), reasonOverride (string|null).
+  // Outputs: Promise<boolean>.
   const handleUpdateStatus = async (id, newStatus, reasonOverride = null) => {
     const target = tickets.find((t) => t.id === id);
     const trimmedReason = String(reasonOverride !== null ? reasonOverride : statusReason || "").trim();
@@ -725,23 +750,35 @@ function TicketReportContent({ isAdmin = true, userRole = "admin" }) {
     return true;
   };
 
+  // Purpose: Removes a single ticket from local state and selection array.
+  // Inputs: id (string) - Ticket ID.
+  // Outputs: None.
   const handleDeleteTicket = (id) => {
     setTickets((prev) => prev.filter((t) => t.id !== id));
     setSelected((prev) => prev.filter((item) => item !== id));
     setActiveMenuId(null);
   };
 
+  // Purpose: Removes all currently selected tickets from local state.
+  // Inputs: None.
+  // Outputs: None.
   const handleBulkDelete = () => {
     setTickets((prev) => prev.filter((t) => !selected.includes(t.id)));
     setSelected([]);
   };
 
+  // Purpose: Bulk updates local ticket status for all currently selected ticket rows.
+  // Inputs: newStatus (string) - Target status string.
+  // Outputs: None.
   const handleBulkStatusChange = (newStatus) => {
     setTickets((prev) =>
       prev.map((t) => (selected.includes(t.id) ? { ...t, status: newStatus } : t))
     );
   };
 
+  // Purpose: Generates and downloads a UTF-8 CSV report of all currently filtered tickets.
+  // Inputs: None.
+  // Outputs: None (triggers file download).
   const handleExportCSV = () => {
     const headers = ["ID", "Employee Code", "Employee Name", "Title", "Category", "Agent", "Tenant", "Status", "Priority", "Date"];
     const rows = filtered.map((t) => [
