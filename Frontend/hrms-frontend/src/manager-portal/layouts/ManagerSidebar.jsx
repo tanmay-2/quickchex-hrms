@@ -1,18 +1,7 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - MANAGERSIDEBAR.JSX
-// Path: Frontend/hrms-frontend/src/manager-portal/layouts/ManagerSidebar.jsx
-// Purpose: UI / application module.
-// UI Components:
-//   • <MANAGER_NAV_ITEMS />
-//   • <ManagerSidebar />
-//   • <Icon />
-// Key Functions & Handlers:
-//   • fetchCount()
-//   • handleSync()
-//   • handleVisibilityChange()
-//   • toggleSection()
-//   • handleItemClick()
-// ==============================================================================
+// Purpose: Collapsible Manager Portal navigation sidebar with accordion groups and live unread notification badge.
+// Connected files: ManagerLayout.jsx, ManagerLayout.css, managerApiService.js (getUnreadCount), ManagerRoutes.jsx.
+
+// React hooks, Router helpers, Lucide navigation icons, brand assets, and notification API helper.
 
 import React, { useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
@@ -36,6 +25,7 @@ import logo from "../../assets/img/logo.png";
 import fullLogo from "../../assets/img/laesfera_full_logo.png";
 import { getUnreadCount } from "../services/managerApiService";
 
+// Manager portal navigation tree defining top-level routes and collapsible sub-menus.
 export const MANAGER_NAV_ITEMS = [
   {
     id: "dashboard",
@@ -104,10 +94,14 @@ export const MANAGER_NAV_ITEMS = [
   },
 ];
 
+// Purpose: Render collapsible left navigation drawer for Manager Portal routes.
+// Inputs: { expanded, setExpanded }.
+// Outputs: Sidebar <aside> containing brand header, accordion navigation links, and copyright footer.
 export const ManagerSidebar = ({ expanded, setExpanded }) => {
   const navigate = useNavigate();
   const location = useLocation();
 
+  // Track expanded/collapsed accordion groups and unread notification count badge.
   const [openSections, setOpenSections] = useState({
     attendance: true,
     approvals: true,
@@ -115,6 +109,7 @@ export const ManagerSidebar = ({ expanded, setExpanded }) => {
 
   const [unreadCount, setUnreadCount] = useState(0);
 
+  // Poll unread notification count while tab is visible and sync on notification update events.
   useEffect(() => {
     let mounted = true;
     const fetchCount = async () => {
@@ -167,10 +162,12 @@ export const ManagerSidebar = ({ expanded, setExpanded }) => {
     });
   }, [location.pathname]);
 
+  // Toggle accordion group open/closed state by item id.
   const toggleSection = (id) => {
     setOpenSections((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
+  // Expand group when parent has children, otherwise navigate and auto-close drawer on mobile.
   const handleItemClick = (item) => {
     if (item.children) {
       toggleSection(item.id);
