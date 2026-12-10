@@ -1,7 +1,8 @@
-/* ==========================================================================
-   LeaveBalances.css — Scoped strictly to Leave Balances page (.lb-*)
-   Implements Option B - Balance Overview Mobile Responsive Redesign
-   ========================================================================== */
+/*
+ * File: Frontend/hrms-frontend/src/pages/Admin/LeaveBalances.css
+ * Purpose: Scoped styles for the admin LeaveBalances page (.lb-*), including balance cards and responsive table.
+ * Connected files: LeaveBalances.jsx.
+ */
 
 /* ─── Page Wrapper ───────────────────────────────────────────────── */
 .lb-page {
