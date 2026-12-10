@@ -1,5 +1,6 @@
 /* =========================================================
    PAYROLL UI FIX
+   Connected components: CustomDropdown.jsx and Admin payroll/salary views.
    1. Removes nested/native-looking dropdown controls.
    2. Adds polished custom dropdown menus.
    3. Removes the employee-search inner/double border.
