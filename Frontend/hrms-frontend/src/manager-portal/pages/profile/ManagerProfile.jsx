@@ -1,12 +1,5 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - MANAGERPROFILE.JSX
-// Path: Frontend/hrms-frontend/src/manager-portal/pages/profile/ManagerProfile.jsx
-// Purpose: Web portal page component managing 'ManagerProfile' views, user interactions, and state.
-// UI Components:
-//   • <ManagerProfile />
-// Key Functions & Handlers:
-//   • handleSave()
-// ==============================================================================
+// Purpose: Manager Profile page displaying managerial role info, direct report count, and inline contact/location editing.
+// Connected files: ./ProfilePages.css, ../../auth/ManagerAuthContext.jsx, ../../services/managerApiService.js (getTeam), ../../components/ManagerToast.jsx.
 
 import React, { useState, useEffect } from "react";
 import { useManagerAuth } from "../../auth/ManagerAuthContext";
@@ -15,6 +8,8 @@ import { managerToast } from "../../components/ManagerToast";
 import { getTeam } from "../../services/managerApiService";
 import "./ProfilePages.css";
 
+// Purpose: Render manager profile summary card and editable phone/location details.
+// Inputs: none (reads manager and updateProfile from ManagerAuthContext). Outputs: Profile page JSX.
 export const ManagerProfile = () => {
   const { manager, updateProfile } = useManagerAuth();
   const [editing, setEditing] = useState(false);
@@ -22,6 +17,7 @@ export const ManagerProfile = () => {
   const [phone, setPhone] = useState(manager?.phone || manager?.mobile_no || "");
   const [location, setLocation] = useState(manager?.location || manager?.branch_location || "Mumbai Office");
 
+  // Load direct report headcount for the profile summary counter on mount.
   useEffect(() => {
     getTeam()
       .then((data) => {
@@ -30,6 +26,7 @@ export const ManagerProfile = () => {
       .catch(() => {});
   }, []);
 
+  // Persist updated contact phone and branch location via ManagerAuthContext.
   const handleSave = (e) => {
     e.preventDefault();
     updateProfile({ phone, location });
@@ -37,6 +34,7 @@ export const ManagerProfile = () => {
     managerToast.success("Manager profile updated successfully.", { title: "Profile Updated" });
   };
 
+  // Derive display name and two-letter initials for the avatar badge.
   const name = manager?.name || `${manager?.first_name || ""} ${manager?.last_name || ""}`.trim() || "Manager User";
   const initials = manager?.initials || name.split(" ").map((n) => n[0]).join("").toUpperCase().slice(0, 2) || "MG";
 
