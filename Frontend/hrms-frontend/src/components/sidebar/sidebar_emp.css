@@ -1,4 +1,9 @@
-/* SIDEBAR */
+/*
+ * Legacy fixed employee sidebar styles (expanded/collapsed widths, logo, icons, and submenus).
+ * Connected components: Frontend/hrms-frontend/src/components/sidebar/Sidebar_emp.jsx and Sidebar.jsx.
+ */
+
+/* Fixed sidebar container (collapsed 80px width by default) */
 .sidebar {
   width: 80px;
   height: 100vh;
@@ -163,6 +168,7 @@
   opacity: 1;
 }
  
+/* Hover and active-item highlight pills, icons, and nested accordion submenus */
 /* HOVER */
 .menu-item:hover {
   background: rgba(255, 255, 255, 0.2);
@@ -205,6 +211,7 @@
   transition: all 0.2s ease;
 }
  
+/* Hover and active-item highlight pills, icons, and nested accordion submenus */
 /* HOVER */
 .submenu-item:hover {
   background: rgba(255,255,255,0.18);
