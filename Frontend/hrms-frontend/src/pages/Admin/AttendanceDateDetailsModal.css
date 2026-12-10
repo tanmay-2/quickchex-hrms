@@ -1,7 +1,8 @@
-/* ==========================================================================
-   ATTENDANCE DATE DETAILS MODAL CSS
-   Matches Desktop & Mobile Reference UI Pixel-for-Pixel
-   ========================================================================== */
+/*
+ * File: Frontend/hrms-frontend/src/pages/Admin/AttendanceDateDetailsModal.css
+ * Purpose: Styles the Attendance Date Details modal dialog, employee summary card, attendance metadata grid, punch photo cards, fullscreen lightbox, and mobile responsive rules.
+ * Connected files: Frontend/hrms-frontend/src/pages/Admin/AttendanceDateDetailsModal.jsx.
+ */
 
 .addm-backdrop {
   position: fixed;
