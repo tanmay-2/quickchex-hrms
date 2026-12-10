@@ -1,20 +1,7 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - MANAGERHEADER.JSX
-// Path: Frontend/hrms-frontend/src/manager-portal/layouts/ManagerHeader.jsx
-// Purpose: UI / application module.
-// UI Components:
-//   • <ManagerHeader />
-// Key Functions & Handlers:
-//   • handleUpdate()
-//   • formatCountdown()
-//   • handleOutside()
-//   • handleSync()
-//   • handleHeaderMarkAllRead()
-//   • getNotifMeta()
-//   • formatRelative()
-//   • handleSignOut()
-//   • ... and 3 more handlers
-// ==============================================================================
+// Purpose: Top header bar for the Manager Portal with breadcrumbs, quick Punch In/Out + 15-min correction buffer timer, notifications popover, and profile menu.
+// Connected files: ManagerLayout.jsx, ManagerAuthContext.jsx, managerApiService.js, AttendancePunch.jsx.
+
+// React hooks, Router helpers, Lucide icons, auth context, manager API, and reusable punch widget.
 
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
@@ -41,6 +28,8 @@ import AttendancePunch from "../../pages/EmployeePortal/components/AttendancePun
 import logo from "../../assets/img/logo.png";
 import fullLogo from "../../assets/img/laesfera_full_logo.png";
 
+// Purpose: Render Manager Portal top navigation bar, quick punch controls, notification dropdown, and user profile menu.
+// Inputs: { onToggleSidebar } callback toggling mobile navigation drawer. Outputs: <header> JSX + optional punch modal.
 export const ManagerHeader = ({ onToggleSidebar }) => {
   const navigate = useNavigate();
   const location = useLocation();
@@ -113,6 +102,7 @@ export const ManagerHeader = ({ onToggleSidebar }) => {
     return () => clearInterval(interval);
   }, [punchRecord, fetchMyPunch]);
 
+  // Format remaining buffer countdown seconds into MM:SS display text.
   const formatCountdown = (secs) => {
     const s = Math.max(0, Math.floor(secs || 0));
     const m = Math.floor(s / 60);
@@ -165,6 +155,7 @@ export const ManagerHeader = ({ onToggleSidebar }) => {
     if (notifOpen) fetchNotifications();
   }, [notifOpen, fetchNotifications]);
 
+  // Mark all visible notifications read locally and sync across backend and custom events.
   const handleHeaderMarkAllRead = async () => {
     try {
       await markAllNotificationsRead();
@@ -206,11 +197,13 @@ export const ManagerHeader = ({ onToggleSidebar }) => {
     }
   };
 
+  // Clear manager auth state and redirect user to the shared /login route.
   const handleSignOut = () => {
     logout();
     navigate("/login");
   };
 
+  // Resolve header breadcrumb title matching the active Manager Portal path.
   const getPageTitle = (pathname) => {
     if (pathname.includes("attendance/live")) return "Live Attendance";
     if (pathname.includes("attendance/records")) return "Attendance Records";
@@ -228,6 +221,7 @@ export const ManagerHeader = ({ onToggleSidebar }) => {
     return "Live Attendance";
   };
 
+  // Compute two-letter fallback initials for the manager avatar button.
   const managerInitials = (() => {
     if (manager?.initials) return manager.initials;
     const name = manager?.name || manager?.fullName || "";
@@ -239,6 +233,7 @@ export const ManagerHeader = ({ onToggleSidebar }) => {
     return parts[0].slice(0, 2).toUpperCase();
   })();
 
+  // Select header punch pill variant (Punch In, Active Checked-In, Buffer Countdown, Correction Ready, or Completed).
   const renderPunchControl = () => {
     if (punchRecord?.checkOut) {
       if (
