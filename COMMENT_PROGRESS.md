@@ -1,6 +1,6 @@
 # Code Documentation Progress Tracker
 
-Branch: `add-comments` | Total scanned: 1164 | TODO: 497 | DONE: 16 | SKIPPED: 651
+Branch: `add-comments` | Total scanned: 1164 | TODO: 489 | DONE: 24 | SKIPPED: 651
 
 | Status | File | Notes |
 |---|---|---|
@@ -58,15 +58,15 @@ Branch: `add-comments` | Total scanned: 1164 | TODO: 497 | DONE: 16 | SKIPPED: 6
 | DONE | Attendance-portal/backend/inspect_profiles.py |  |
 | DONE | Attendance-portal/backend/load_remaining_dump_data.py |  |
 | DONE | Attendance-portal/backend/migrate_data.py |  |
-| TODO | Attendance-portal/backend/migrate_default_passwords.py |  |
-| TODO | Attendance-portal/backend/migrate_missing_pg_data.py |  |
-| TODO | Attendance-portal/backend/migrate_payroll_tables.py |  |
-| TODO | Attendance-portal/backend/migrate_sqlite_to_postgres.py |  |
-| TODO | Attendance-portal/backend/punch_records_LE252.sql |  |
+| DONE | Attendance-portal/backend/migrate_default_passwords.py | Added simple-English file, function, query, and verification comments; py_compile and token parity passed |
+| DONE | Attendance-portal/backend/migrate_missing_pg_data.py | Added simple-English comments for SQLite-to-PostgreSQL migrations, sequence resets, and holiday seeding; py_compile and token parity passed |
+| DONE | Attendance-portal/backend/migrate_payroll_tables.py | Added simple-English comments for payroll_profiles creation and payslips PK rebuild; py_compile and token parity passed |
+| DONE | Attendance-portal/backend/migrate_sqlite_to_postgres.py | Added simple-English comments for dynamic monthly tables, SQLite copy, type normalization, sequence reset, and seed verification; py_compile and token parity passed |
+| DONE | Attendance-portal/backend/punch_records_LE252.sql | Added simple-English SQL comments outside base64 payloads (gitignored by *.sql; all 56 SQL lines preserved) |
 | SKIPPED | Attendance-portal/backend/quickchex_backup.dump | binary or database file |
-| TODO | Attendance-portal/backend/requirements.txt |  |
-| TODO | Attendance-portal/backend/reset_admin.py |  |
-| TODO | Attendance-portal/backend/reset_and_init_db.py |  |
+| DONE | Attendance-portal/backend/requirements.txt | Documented all 47 pinned Python packages in original order; exact non-comment line parity passed |
+| DONE | Attendance-portal/backend/reset_admin.py | Added simple-English comments for CLI admin listing, password reset/creation, and login check; py_compile and token parity passed |
+| DONE | Attendance-portal/backend/reset_and_init_db.py | Added simple-English comments for schema drop/recreate, monthly tables, migrations, and seeding; py_compile and token parity passed |
 | TODO | Attendance-portal/backend/restore_database.py |  |
 | TODO | Attendance-portal/backend/run_full_migration.py |  |
 | TODO | Attendance-portal/backend/run_tunnel_service.py |  |
