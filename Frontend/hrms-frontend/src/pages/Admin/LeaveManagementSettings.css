@@ -1,8 +1,8 @@
-/* ==========================================================================
-   LEAVE MANAGEMENT SETTINGS — OPTION B: SECTIONED SETTINGS DASHBOARD
-   Scoped to .lms-page with responsive mobile adaptation (320px - 430px)
-   and preserved desktop layout.
-   ========================================================================== */
+/*
+ * File: Frontend/hrms-frontend/src/pages/Admin/LeaveManagementSettings.css
+ * Purpose: Scoped styles for the admin LeaveManagementSettings page (.lms-page).
+ * Connected files: LeaveManagementSettings.jsx.
+ */
 
 /* Shell host overrides to use full viewport width */
 .dash-shell:has(.lms-page) .dash-inner,
