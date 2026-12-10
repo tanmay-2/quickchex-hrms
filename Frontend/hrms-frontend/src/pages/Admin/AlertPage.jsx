@@ -1,27 +1,6 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - ALERTPAGE.JSX
-// Path: Frontend/hrms-frontend/src/pages/Admin/AlertPage.jsx
-// Purpose: Web portal page component managing 'AlertPage' views, user interactions, and state.
-// UI Components:
-//   • <AVATAR_PALETTES />
-//   • <STATUS_OPTIONS />
-//   • <AlertStatusDropdown />
-//   • <LEAVE_TYPE_OPTIONS />
-//   • <LeaveTypeDropdown />
-//   • <AlertSeverityBadge />
-//   • <INITIAL_ALERTS />
-//   • <AlertPageContent />
-// Key Functions & Handlers:
-//   • formatDate()
-//   • getInitials()
-//   • getAvatarStyle()
-//   • handleClickOutside()
-//   • handleKeyDown()
-//   • getCategoryTotal()
-//   • handleApproveSingle()
-//   • handleRejectSingle()
-//   • ... and 4 more handlers
-// ==============================================================================
+// File: Frontend/hrms-frontend/src/pages/Admin/AlertPage.jsx
+// Purpose: Renders the Admin Alert Center page, pending request summaries (leave, regularization, setup, process), and batch leave approval detail views.
+// Connected files: AlertPage.css, DashboardHeader.jsx, apiClient.js, react-router-dom.
 
 import React, { useCallback, useEffect, useMemo, useState, useContext, useRef } from "react";
 import { useNavigate, useParams } from "react-router-dom";
@@ -64,6 +43,9 @@ import "./AlertPage.css";
    DATE & AVATAR FORMATTING HELPERS
    ========================================================= */
 
+// Purpose: Formats DD-MM-YYYY or ISO date strings into readable "DD Mon YYYY" format.
+// Inputs: dateStr (string) - Raw date value from API records.
+// Outputs: Formatted date string or "—" placeholder.
 const formatDate = (dateStr) => {
   if (!dateStr || dateStr === "—") return "—";
   try {
@@ -82,6 +64,9 @@ const formatDate = (dateStr) => {
   return String(dateStr);
 };
 
+// Purpose: Formats a Date instance into "DD Mon YYYY, hh:mm AM/PM" sync status text.
+// Inputs: date (Date) - Timestamp object defaulting to current time.
+// Outputs: Formatted timestamp label.
 const formatSyncTimestamp = (date = new Date()) => {
   const dStr = date.toLocaleDateString("en-GB", {
     day: "2-digit",
@@ -96,6 +81,9 @@ const formatSyncTimestamp = (date = new Date()) => {
   return `${dStr}, ${tStr}`;
 };
 
+// Purpose: Computes up to two uppercase initials from an employee name.
+// Inputs: name (string) - Employee full name.
+// Outputs: Uppercase initials string (defaults to "EMP").
 const getInitials = (name) => {
   if (!name) return "EMP";
   const clean = name.trim().replace(/^none\s+/i, "");
@@ -115,6 +103,9 @@ const AVATAR_PALETTES = [
   { bg: "#ccfbf1", color: "#0f766e" }, // soft teal
 ];
 
+// Purpose: Picks a deterministic soft background/text color pair for an employee avatar based on name hash.
+// Inputs: name (string) - Employee name.
+// Outputs: Palette object with bg and color hex values.
 const getAvatarStyle = (name) => {
   if (!name) return AVATAR_PALETTES[0];
   let hash = 0;
@@ -135,6 +126,9 @@ const STATUS_OPTIONS = [
   { value: "resolved", label: "Resolved" },
 ];
 
+// Purpose: Custom dropdown menu component to filter alert cards by workflow status.
+// Inputs: value (string), onChange (function).
+// Outputs: JSX dropdown selector.
 function AlertStatusDropdown({ value, onChange }) {
   const [open, setOpen] = useState(false);
   const dropdownRef = useRef(null);
@@ -217,6 +211,9 @@ const LEAVE_TYPE_OPTIONS = [
   { value: "paid", label: "Paid Leave" },
 ];
 
+// Purpose: Custom dropdown menu component to filter pending/reviewed leave records by leave category.
+// Inputs: value (string), onChange (function).
+// Outputs: JSX dropdown selector.
 function LeaveTypeDropdown({ value, onChange }) {
   const [open, setOpen] = useState(false);
   const dropdownRef = useRef(null);
@@ -291,6 +288,9 @@ function LeaveTypeDropdown({ value, onChange }) {
   );
 }
 
+// Purpose: Renders a color-coded severity or workflow status badge for an alert card.
+// Inputs: severity (string) - Severity or status label.
+// Outputs: Styled span badge JSX.
 function AlertSeverityBadge({ severity }) {
   const raw = String(severity || "Medium").trim();
   const lower = raw.toLowerCase();
@@ -411,6 +411,9 @@ const INITIAL_ALERTS = {
    MAIN COMPONENT
    ========================================================= */
 
+// Purpose: Inner controller rendering Alert Center overview, Leave Approval detail table/cards, and single/batch action modals.
+// Inputs: None (reads alertId route param and fetches live backend data).
+// Outputs: JSX element rendering the alert center content.
 function AlertPageContent() {
   const navigate = useNavigate();
   const { alertId } = useParams();
@@ -450,6 +453,9 @@ function AlertPageContent() {
      DATA FETCH & REFRESH
      ======================================================= */
 
+  // Purpose: Fetches leaves, regularizations, today's attendance, and notifications in parallel to build category alert counts.
+  // Inputs: None.
+  // Outputs: Promise<void>.
   const refreshAlerts = useCallback(async () => {
     setLoading(true);
     setError(false);
@@ -637,6 +643,9 @@ function AlertPageContent() {
      CALCULATED METRICS & CATEGORY TOTALS
      ======================================================= */
 
+  // Purpose: Sums numeric counts across alert items in a single category array.
+  // Inputs: items (Array) - List of category alert items.
+  // Outputs: Total alert count number.
   const getCategoryTotal = (items = []) => items.reduce((total, item) => total + (item.count || 0), 0);
 
   const pendingCategoryTotal = getCategoryTotal(alerts.pending);
@@ -733,6 +742,9 @@ function AlertPageContent() {
      ACTION HANDLERS: APPROVE & REJECT
      ======================================================= */
 
+  // Purpose: Approves a single leave request by ID, updates selection state, and refreshes alert lists.
+  // Inputs: leaveId (string|number) - Leave record ID.
+  // Outputs: Promise<void>.
   const handleApproveSingle = async (leaveId) => {
     setLoading(true);
     setActionToast({ type: "info", text: "Processing approval..." });
@@ -762,6 +774,9 @@ function AlertPageContent() {
     }
   };
 
+  // Purpose: Rejects a single leave request by ID, updates selection state, and refreshes alert lists.
+  // Inputs: leaveId (string|number) - Leave record ID.
+  // Outputs: Promise<void>.
   const handleRejectSingle = async (leaveId) => {
     setLoading(true);
     setActionToast({ type: "info", text: "Processing rejection..." });
@@ -791,6 +806,9 @@ function AlertPageContent() {
     }
   };
 
+  // Purpose: Sends parallel approval requests for all currently checked leave IDs.
+  // Inputs: None.
+  // Outputs: Promise<void>.
   const handleBatchApprove = async () => {
     if (selectedLeaveIds.size === 0) return;
     setLoading(true);
@@ -820,6 +838,9 @@ function AlertPageContent() {
     }
   };
 
+  // Purpose: Sends parallel rejection requests for all currently checked leave IDs.
+  // Inputs: None.
+  // Outputs: Promise<void>.
   const handleBatchReject = async () => {
     if (selectedLeaveIds.size === 0) return;
     setLoading(true);
@@ -849,6 +870,9 @@ function AlertPageContent() {
     }
   };
 
+  // Purpose: Selects or deselects all visible leave rows on the current page.
+  // Inputs: None.
+  // Outputs: None (updates selectedLeaveIds Set).
   const toggleSelectAll = () => {
     if (selectedLeaveIds.size === paginatedLeaves.length && paginatedLeaves.length > 0) {
       setSelectedLeaveIds(new Set());
@@ -857,6 +881,9 @@ function AlertPageContent() {
     }
   };
 
+  // Purpose: Toggles selection membership for a single leave request row.
+  // Inputs: id (string|number) - Leave record ID.
+  // Outputs: None (updates selectedLeaveIds Set).
   const toggleSelectRow = (id) => {
     setSelectedLeaveIds((prev) => {
       const next = new Set(prev);
@@ -1986,6 +2013,9 @@ function AlertPageContent() {
   );
 }
 
+// Purpose: Top-level AlertPage wrapper ensuring DashboardShell is applied when mounted directly.
+// Inputs: props (object).
+// Outputs: JSX element wrapping AlertPageContent.
 export default function AlertPage(props) {
   const isInsideShell = useContext(DashboardShellContext);
 
