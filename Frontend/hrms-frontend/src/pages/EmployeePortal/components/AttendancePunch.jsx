@@ -2179,7 +2179,6 @@ export default function AttendancePunch({
                             setCapturedLocation(res.location || null);
                             setCapturedGeoError(res.location ? null : { code: res.errorCode, message: res.errorMessage });
                           });
-                          detectLiveLocation();
                           setFlowStep('camera');
                           startCameraStream(facingMode);
                         }}
