@@ -1,6 +1,8 @@
-/* ==========================================================================
-   REPORTS.CSS — Option 2: Tabbed List View (Professional & Compact)
-   ========================================================================== */
+/*
+ * File: Frontend/hrms-frontend/src/pages/Admin/Reports.css
+ * Purpose: Scoped styles for the admin Reports page (.reports-page.option2-layout).
+ * Connected files: Reports.jsx.
+ */
 
 .reports-page.option2-layout {
   width: 100%;
