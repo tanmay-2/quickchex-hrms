@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - PROCESSALERTS.JSX
-// Path: Frontend/hrms-frontend/src/pages/Admin/ProcessAlerts.jsx
-// Purpose: Web portal page component managing 'ProcessAlerts' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/Admin/ProcessAlerts.jsx
+ * Purpose: Admin page for monitoring and resolving HR/payroll/attendance process alerts by severity.
+ * Connected files: ProcessAlerts.css, Dashboard.jsx, Sidebar.jsx, config/api.js.
+ */
 // UI Components:
 //   • <INITIAL_ALERTS />
 //   • <SEVERITY_CARDS />
