@@ -1,22 +1,6 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - DEVICEREGISTRATION.JSX
-// Path: Frontend/hrms-frontend/src/pages/Admin/DeviceRegistration.jsx
-// Purpose: Web portal page component managing 'DeviceRegistration' views, user interactions, and state.
-// UI Components:
-//   • <EMPTY_STATE_IMG />
-//   • <INITIAL_REQUESTS />
-//   • <DeviceRegistration />
-// Key Functions & Handlers:
-//   • getCleanDeviceName()
-//   • formatDate()
-//   • showToast()
-//   • toggleSelectAll()
-//   • toggleSelectRow()
-//   • handleApprove()
-//   • handleReject()
-//   • handleBulkApprove()
-//   • ... and 5 more handlers
-// ==============================================================================
+// File: Frontend/hrms-frontend/src/pages/Admin/DeviceRegistration.jsx
+// Purpose: Manages employee hardware/device registration requests with Pending/Completed/No Device tabs, bulk approve/reject, CSV export, and review modals.
+// Connected files: DeviceRegistration.css, DashboardHeader.jsx, react-router-dom.
 
 import React, { useState, useMemo, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
@@ -422,7 +406,9 @@ const INITIAL_REQUESTS = [
   },
 ];
 
-/* Helper: Get clean device name (e.g. 'iPhone 15', 'Dell Latitude 7420', 'Samsung Galaxy S23') */
+// Purpose: Formats a device request item's brand and model into a clean display label without duplicate brand names.
+// Inputs: item (object) - Device request record.
+// Outputs: Clean device display name string.
 const getCleanDeviceName = (item) => {
   if (!item) return "—";
   if (
@@ -457,7 +443,9 @@ const getCleanDeviceName = (item) => {
   return item.model || "Device";
 };
 
-/* Helper: Format date as '17 Sep 2026' */
+// Purpose: Formats a date string into "D Mon YYYY" (en-GB) display format.
+// Inputs: dateStr (string) - ISO date or raw date string.
+// Outputs: Formatted date string or "—".
 const formatDate = (dateStr) => {
   if (!dateStr) return "—";
   try {
@@ -477,6 +465,9 @@ const formatDate = (dateStr) => {
    DEVICE REGISTRATION REQUEST COMPONENT
    ========================================================= */
 
+// Purpose: Main DeviceRegistration component managing hardware approval workflows, filters, sorting, and desktop/mobile views.
+// Inputs: None.
+// Outputs: JSX element rendering the device registration portal.
 function DeviceRegistration() {
   const navigate = useNavigate();
 
@@ -533,6 +524,9 @@ function DeviceRegistration() {
 
   // Close dropdown on outside click
   useEffect(() => {
+    // Purpose: Closes actions or sort dropdowns when a click occurs outside their DOM refs.
+    // Inputs: event (MouseEvent).
+    // Outputs: None.
     function handleClickOutside(event) {
       if (
         actionsRef.current &&
@@ -550,6 +544,9 @@ function DeviceRegistration() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
+  // Purpose: Displays a temporary toast message for 3.5 seconds.
+  // Inputs: msg (string) - Feedback text.
+  // Outputs: None.
   const showToast = (msg) => {
     setToastMessage(msg);
     setTimeout(() => setToastMessage(""), 3500);
@@ -627,6 +624,9 @@ function DeviceRegistration() {
   const allSelected =
     filteredRequests.length > 0 && selectedIds.length === filteredRequests.length;
 
+  // Purpose: Toggles selection of all requests in the current filtered view.
+  // Inputs: None.
+  // Outputs: None.
   const toggleSelectAll = () => {
     if (allSelected) {
       setSelectedIds([]);
@@ -635,6 +635,9 @@ function DeviceRegistration() {
     }
   };
 
+  // Purpose: Adds or removes a single request ID from the selected rows list.
+  // Inputs: id (string) - Request identifier.
+  // Outputs: None.
   const toggleSelectRow = (id) => {
     setSelectedIds((prev) =>
       prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
@@ -642,6 +645,9 @@ function DeviceRegistration() {
   };
 
   // Actions
+  // Purpose: Marks a pending device registration request as Completed.
+  // Inputs: id (string) - Request identifier.
+  // Outputs: None.
   const handleApprove = (id) => {
     setRequests((prev) =>
       prev.map((r) => (r.id === id ? { ...r, status: "Completed" } : r))
@@ -649,11 +655,17 @@ function DeviceRegistration() {
     showToast("Device registration request approved successfully");
   };
 
+  // Purpose: Removes a rejected device registration request from state.
+  // Inputs: id (string) - Request identifier.
+  // Outputs: None.
   const handleReject = (id) => {
     setRequests((prev) => prev.filter((r) => r.id !== id));
     showToast("Device registration request rejected");
   };
 
+  // Purpose: Approves all currently selected pending requests in one batch.
+  // Inputs: None.
+  // Outputs: None.
   const handleBulkApprove = () => {
     if (selectedIds.length === 0) {
       showToast("Please select at least one request");
@@ -667,6 +679,9 @@ function DeviceRegistration() {
     showToast(`Approved ${selectedIds.length} device requests`);
   };
 
+  // Purpose: Removes all currently selected requests in one batch.
+  // Inputs: None.
+  // Outputs: None.
   const handleBulkReject = () => {
     if (selectedIds.length === 0) {
       showToast("Please select at least one request");
@@ -678,6 +693,9 @@ function DeviceRegistration() {
     showToast(`Removed ${selectedIds.length} requests`);
   };
 
+  // Purpose: Exports all device registration records into a downloadable CSV file.
+  // Inputs: None.
+  // Outputs: None.
   const handleExportCSV = () => {
     const csvContent =
       "data:text/csv;charset=utf-8," +
@@ -702,6 +720,9 @@ function DeviceRegistration() {
     showToast("Exported device registrations to CSV");
   };
 
+  // Purpose: Validates and appends a newly created device registration request to local state.
+  // Inputs: e (Event) - Form submit event.
+  // Outputs: None.
   const handleAddRequest = (e) => {
     e.preventDefault();
     if (!newEmpName || !newDeviceId) {
@@ -743,6 +764,9 @@ function DeviceRegistration() {
     showToast("New device registration request created");
   };
 
+  // Purpose: Selects the Lucide device icon corresponding to laptop, tablet, smartphone, or missing device.
+  // Inputs: type (string) - Device type or model hint.
+  // Outputs: JSX icon element.
   const getDeviceIcon = (type) => {
     const t = (type || "").toLowerCase();
     if (
@@ -763,6 +787,9 @@ function DeviceRegistration() {
     return <Smartphone size={14} className="dr-device-type-icon" />;
   };
 
+  // Purpose: Renders a color-coded mobile status pill badge for Pending, Approved, or No Device states.
+  // Inputs: status (string) - Request status label.
+  // Outputs: JSX span element.
   const getStatusBadge = (status) => {
     if (status === "Pending") {
       return (

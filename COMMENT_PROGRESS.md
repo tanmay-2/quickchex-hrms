@@ -1,6 +1,6 @@
 # Code Documentation Progress Tracker
 
-Branch: `add-comments` | Total scanned: 1164 | TODO: 212 | DONE: 296 | SKIPPED: 656
+Branch: `add-comments` | Total scanned: 1164 | TODO: 204 | DONE: 304 | SKIPPED: 656
 
 | Status | File | Notes |
 |---|---|---|
@@ -936,14 +936,14 @@ Branch: `add-comments` | Total scanned: 1164 | TODO: 212 | DONE: 296 | SKIPPED: 
 | DONE | Frontend/hrms-frontend/src/pages/Admin/AllTickets.jsx | Commented header, functions, handlers |
 | DONE | Frontend/hrms-frontend/src/pages/Admin/AttendanceDateDetailsModal.css | Commented file header |
 | DONE | Frontend/hrms-frontend/src/pages/Admin/AttendanceDateDetailsModal.jsx | Commented header, functions, handlers |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/CompOffs.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/CompOffs.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/Dashboard.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/Dashboard.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/DashboardInfoPage.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/DashboardInfoPage.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/DeviceRegistration.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/DeviceRegistration.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/CompOffs.css | Commented file header |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/CompOffs.jsx | Commented header, functions, handlers |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/Dashboard.css | Commented file header |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/Dashboard.jsx | Commented header, functions, handlers |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/DashboardInfoPage.css | Commented file header |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/DashboardInfoPage.jsx | Commented header, component |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/DeviceRegistration.css | Commented file header |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/DeviceRegistration.jsx | Commented header, functions, handlers |
 | TODO | Frontend/hrms-frontend/src/pages/Admin/EmployeeDirectory.css |  |
 | TODO | Frontend/hrms-frontend/src/pages/Admin/EmployeeDirectory.jsx |  |
 | TODO | Frontend/hrms-frontend/src/pages/Admin/EmployeeProfile.css |  |
