@@ -1,6 +1,7 @@
 /* ==========================================================================
    UI primitives. Every rule here reads from tokens.css, so all of it
    themes automatically. Nothing in this file contains a raw colour.
+   Connected files: Frontend/hrms-frontend/src/components/ui/index.jsx and tokens.css.
    ========================================================================== */
 
 /* --- Button -------------------------------------------------------------- */
