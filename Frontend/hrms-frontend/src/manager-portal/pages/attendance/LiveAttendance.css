@@ -1,7 +1,8 @@
-/* ==========================================================================
-   LIVE ATTENDANCE PAGE CSS — PREMIUM HRMS REDESIGN
-   Scoped strictly under .mp-live-attendance
-   ========================================================================== */
+/*
+ * File: Frontend/hrms-frontend/src/manager-portal/pages/attendance/LiveAttendance.css
+ * Purpose: Styles for the Manager Live Attendance monitor including clickable KPI stat cards, search/filter pills, desktop table, mobile cards, and responsive breakpoints.
+ * Connected files: TeamAttendance.jsx
+ */
 
 .mp-live-attendance {
   display: flex;
