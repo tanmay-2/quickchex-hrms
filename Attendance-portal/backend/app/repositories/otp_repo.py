@@ -1,113 +1,88 @@
 # ==============================================================================
 # QUICKCHEX HRMS BACKEND - OTP_REPO.PY
 # Path: Attendance-portal/backend/app/repositories/otp_repo.py
-# Purpose: Data access repository encapsulating queries and mutations for 'otp_repo'.
-# Primary Functions:
-#   • purge_expired_otps()
-#   • create_otp()
-#   • get_latest_otp()
-#   • delete_otp()
+# Purpose: Data access repository for creating, querying, and cleaning up one-time
+#          password (OTP) verification records.
+# Connected Modules / Tables:
+#   - app.models.otp.OTP (ORM model)
+#   - otp (database table mapped by OTP)
 # ==============================================================================
 
-# Import Session from sqlalchemy.orm for module operations
+# Import SQLAlchemy session, datetime for expiration checks, and the OTP ORM model
 from sqlalchemy.orm import Session
-# Import datetime from datetime for module operations
 from datetime import datetime
-# Import OTP from app.models.otp for module operations
 from app.models.otp import OTP
 
 
-# Define purge_expired_otps function to handle purge expired otps
+# Delete all expired OTP records across all users to keep the table clean.
+# Inputs: db (SQLAlchemy Session).
+# Outputs: Integer count of deleted rows (returns 0 and rolls back on failure).
 def purge_expired_otps(db: Session) -> int:
     """Delete all expired OTP records across all users. Returns count deleted."""
+    # Remove any OTP whose expiration timestamp is earlier than current UTC time
     try:
-        # Set deleted variable to store deleted value
         deleted = (
-            # Initiate database query on specified model
             db.query(OTP)
-            # Invoke .filter to perform operational action
             .filter(OTP.expires_at < datetime.utcnow())
-            # Invoke .delete to perform operational action
             .delete(synchronize_session=False)
-        # Execute statement to process data and maintain state
         )
-        # Commit transaction to persist changes in database
         db.commit()
-        # Return computed result or response payload to caller
         return deleted
-    # Catch and handle specific exception if raised
     except Exception:
-        # Roll back transaction to revert changes on failure
+        # Roll back on database error and report zero deletions
         db.rollback()
-        # Return computed result or response payload to caller
         return 0
 
 
-# Define create_otp function to handle create otp
+# Store a new OTP for an email after removing previous OTPs for that email and expired rows.
+# Inputs: db (SQLAlchemy Session), email (str), otp (str), expires_at (datetime).
+# Outputs: Newly created and refreshed OTP model instance.
 def create_otp(db: Session, email: str, otp: str, expires_at):
     # Purge any previous OTPs for this specific email first
     try:
-        # Initiate database query on specified model
         db.query(OTP).filter(OTP.email == email).delete()
-        # Commit transaction to persist changes in database
         db.commit()
-    # Catch and handle specific exception if raised
     except Exception:
-        # Roll back transaction to revert changes on failure
         db.rollback()
 
     # Also silently purge globally expired OTPs to keep table clean
     try:
-        # Initiate database query on specified model
         db.query(OTP).filter(OTP.expires_at < datetime.utcnow()).delete(synchronize_session=False)
-        # Commit transaction to persist changes in database
         db.commit()
-    # Catch and handle specific exception if raised
     except Exception:
-        # Roll back transaction to revert changes on failure
         db.rollback()
 
-    # Set db_otp variable to store db otp value
+    # Insert, commit, and refresh the new OTP record
     db_otp = OTP(email=email, otp=otp, expires_at=expires_at)
-    # Stage new entity instance into database session
     db.add(db_otp)
-    # Commit transaction to persist changes in database
     db.commit()
-    # Refresh instance state with updated database values
     db.refresh(db_otp)
-    # Return computed result or response payload to caller
     return db_otp
 
 
-# Define get_latest_otp function to handle get latest otp
+# Retrieve the most recently created OTP record for a given email address.
+# Inputs: db (SQLAlchemy Session), email (str).
+# Outputs: Latest OTP model instance for the email, or None if none exists.
 def get_latest_otp(db: Session, email: str):
-    # Return computed result or response payload to caller
+    # Query OTPs matching the email ordered newest-first and return the first match
     return (
-        # Initiate database query on specified model
         db.query(OTP)
-        # Invoke .filter to perform operational action
         .filter(OTP.email == email)
-        # Invoke .order_by to perform operational action
         .order_by(OTP.created_at.desc())
-        # Invoke .first to perform operational action
         .first()
-    # Execute statement to process data and maintain state
     )
 
 
-# Define delete_otp function to handle delete otp
+# Delete a specific OTP record from the database if it is not None.
+# Inputs: db (SQLAlchemy Session), otp_obj (OTP instance or None).
+# Outputs: None.
 def delete_otp(db: Session, otp_obj):
-    # Evaluate condition to control execution branch
+    # Skip deletion when no OTP instance was provided
     if otp_obj is None:
-        # Return computed result or response payload to caller
         return
-    # Begin guarded execution block to trap exceptions
+    # Delete and commit the record, rolling back silently on failure
     try:
-        # Mark entity instance for deletion in database
         db.delete(otp_obj)
-        # Commit transaction to persist changes in database
         db.commit()
-    # Catch and handle specific exception if raised
     except Exception:
-        # Roll back transaction to revert changes on failure
         db.rollback()
