@@ -1,187 +1,165 @@
-# ==============================================================================
-# QUICKCHEX HRMS BACKEND - TASK_SERVICE.PY
-# Path: Attendance-portal/backend/app/services/task_service.py
-# Purpose: Core business logic service orchestrating database transactions and workflow rules for 'task_service'.
-# Classes / Data Models:
-#   • stream
-# Primary Functions:
-#   • create_or_update_task()
-#   • get_tasks_by_sheet()
-#   • get_monthly_tasks()
-#   • export_monthly_tasks()
-# ==============================================================================
+# Daily task management and Excel export service.
+# Connected files: app/models/task_model.py (DailyTask ORM model), app/api/v1/endpoints/ (task routes),
+# and openpyxl for generating downloadable monthly task spreadsheets.
 
-# Import Session from sqlalchemy.orm for module operations
+# Standard library, FastAPI, SQLAlchemy, and Excel export imports
 from sqlalchemy.orm import Session
-# Import date, datetime from datetime for module operations
 from datetime import date, datetime
-# Import HTTPException from fastapi for module operations
 from fastapi import HTTPException
-# Import DailyTask from app.models.task_model for module operations
 from app.models.task_model import DailyTask
-# Import module calendar for system functionality
 import calendar
-# Import BytesIO from io for module operations
 from io import BytesIO
-# Import Workbook from openpyxl for module operations
 from openpyxl import Workbook
-# Import Optional, Iterable from typing for module operations
 from typing import Optional, Iterable
 
 
-# Concrete implementation of a simple in-memory "stream" class
-# that provides the common file-like methods backed by BytesIO.
+# Purpose: Lightweight in-memory binary stream wrapper backed by BytesIO, supporting context management.
+# Inputs: Optional initial bytes on construction.
+# Outputs: File-like stream object exposing read/write/seek/getvalue methods.
 class stream:
-    # Define __init__ function to handle   init  
+    # Purpose: Initialize the underlying BytesIO buffer with optional starting bytes.
+    # Inputs: initial (Optional[bytes]).
+    # Outputs: None.
     def __init__(self, initial: Optional[bytes] = None):
-        # Execute statement to process data and maintain state
         self._buf = BytesIO(initial) if initial is not None else BytesIO()
 
-    # Define read function to handle read
+    # Purpose: Read up to size bytes from the buffer.
+    # Inputs: size (int, -1 reads all remaining bytes).
+    # Outputs: bytes read from the buffer.
     def read(self, size: int = -1) -> bytes:
-        # Return computed result or response payload to caller
         return self._buf.read(size)
 
-    # Define write function to handle write
+    # Purpose: Write bytes into the buffer.
+    # Inputs: data (bytes).
+    # Outputs: Number of bytes written (int).
     def write(self, data: bytes) -> int:
-        # Return computed result or response payload to caller
         return self._buf.write(data)
 
-    # Define seek function to handle seek
+    # Purpose: Move the current stream cursor position.
+    # Inputs: offset (int) and whence (int, default 0).
+    # Outputs: New cursor position (int).
     def seek(self, offset: int, whence: int = 0) -> int:
-        # Return computed result or response payload to caller
         return self._buf.seek(offset, whence)
 
-    # Define tell function to handle tell
+    # Purpose: Return the current cursor offset in the buffer.
+    # Inputs: None.
+    # Outputs: Current byte position (int).
     def tell(self) -> int:
-        # Return computed result or response payload to caller
         return self._buf.tell()
 
-    # Define close function to handle close
+    # Purpose: Close and release the underlying BytesIO buffer.
+    # Inputs: None.
+    # Outputs: None.
     def close(self) -> None:
-        # Invoke self._buf.close to perform operational action
         self._buf.close()
 
-    # Define getvalue function to handle getvalue
+    # Purpose: Return all bytes currently stored in the buffer.
+    # Inputs: None.
+    # Outputs: Full buffer contents as bytes.
     def getvalue(self) -> bytes:
-        # Return computed result or response payload to caller
         return self._buf.getvalue()
 
-    # Define readinto function to handle readinto
+    # Purpose: Read bytes directly into a pre-allocated writable buffer.
+    # Inputs: b (writable bytes-like object).
+    # Outputs: Number of bytes read (int).
     def readinto(self, b) -> int:
-        # Return computed result or response payload to caller
         return self._buf.readinto(b)
 
-    # Define readline function to handle readline
+    # Purpose: Read a single line from the buffer.
+    # Inputs: None.
+    # Outputs: Next line as bytes.
     def readline(self) -> bytes:
-        # Return computed result or response payload to caller
         return self._buf.readline()
 
-    # Define readlines function to handle readlines
+    # Purpose: Read all remaining lines from the buffer.
+    # Inputs: None.
+    # Outputs: List of byte lines.
     def readlines(self) -> list:
-        # Return computed result or response payload to caller
         return self._buf.readlines()
 
-    # Define writelines function to handle writelines
+    # Purpose: Write a sequence of byte chunks to the buffer.
+    # Inputs: lines (Iterable[bytes]).
+    # Outputs: None.
     def writelines(self, lines: Iterable[bytes]) -> None:
-        # Invoke self._buf.writelines to perform operational action
         self._buf.writelines(lines)
 
-    # Define flush function to handle flush
+    # Purpose: Flush any buffered writes.
+    # Inputs: None.
+    # Outputs: None.
     def flush(self) -> None:
-        # Return computed result or response payload to caller
         return self._buf.flush()
 
-    # Define seekable function to handle seekable
+    # Purpose: Report whether random-access seeking is supported.
+    # Inputs: None.
+    # Outputs: True if seekable (bool).
     def seekable(self) -> bool:
-        # Return computed result or response payload to caller
         return self._buf.seekable()
 
-    # Define __enter__ function to handle   enter  
+    # Purpose: Enter a `with` context block returning this stream instance.
+    # Inputs: None.
+    # Outputs: self.
     def __enter__(self):
-        # Return computed result or response payload to caller
         return self
 
-    # Define __exit__ function to handle   exit  
+    # Purpose: Close the stream automatically when exiting a `with` block.
+    # Inputs: exc_type, exc, tb exception details if raised.
+    # Outputs: False so exceptions propagate normally.
     def __exit__(self, exc_type, exc, tb):
-        # Invoke self.close to perform operational action
         self.close()
-        # Return computed result or response payload to caller
         return False
  
  
-# ✅ CREATE / UPDATE TASK (ONLY TODAY)
+# Purpose: Create a new daily task entry or update the existing one for a given sheet and date.
+# Inputs: db (SQLAlchemy Session), data (request payload with monthly_sheet_id, task_date, task_title, description), user (current user object with role).
+# Outputs: Saved DailyTask ORM record; raises HTTPException(400) if an employee targets a date other than today.
 def create_or_update_task(db: Session, data, user):
-    # Set today variable to store today value
     today = date.today()
  
-    # 🚫 Only EMPLOYEE restricted to today
+    # Employees may only log or edit tasks for today; managers/admins are unrestricted
     if user.role.lower() == "employee" and data.task_date != today:
-        # Raise HTTP exception with status code and error details
         raise HTTPException(
-            # Set status_code variable to store status code value
             status_code=400,
-            # Set detail variable to store detail value
             detail="You can only create/update today's task"
-        # Execute statement to process data and maintain state
         )
  
-    # Initiate database query on specified model
+    # Check whether a task record already exists for this monthly sheet and date
     existing = db.query(DailyTask).filter(
-        # Specify parameter value for DailyTask.monthly_sheet_id
         DailyTask.monthly_sheet_id == data.monthly_sheet_id,
-        # Execute statement to process data and maintain state
         DailyTask.task_date == data.task_date
-    # Execute statement to process data and maintain state
     ).first()
  
-    # Evaluate condition to control execution branch
+    # Update existing task in place if found
     if existing:
-        # Execute statement to process data and maintain state
         existing.task_title = data.task_title
-        # Execute statement to process data and maintain state
         existing.description = data.description
-        # Commit transaction to persist changes in database
         db.commit()
-        # Refresh instance state with updated database values
         db.refresh(existing)
-        # Return computed result or response payload to caller
         return existing
  
-    # Set new_task variable to store new task value
+    # Otherwise create and persist a new DailyTask row
     new_task = DailyTask(
-        # Set monthly_sheet_id variable to store monthly sheet id value
         monthly_sheet_id=data.monthly_sheet_id,
-        # Set task_date variable to store task date value
         task_date=data.task_date,
-        # Set task_title variable to store task title value
         task_title=data.task_title,
-        # Set description variable to store description value
         description=data.description
-    # Execute statement to process data and maintain state
     )
  
-    # Stage new entity instance into database session
     db.add(new_task)
-    # Commit transaction to persist changes in database
     db.commit()
-    # Refresh instance state with updated database values
     db.refresh(new_task)
-    # Return computed result or response payload to caller
     return new_task
  
  
-# ✅ GET TASKS BY SHEET
+# Purpose: Fetch all daily tasks linked to a specific monthly sheet ID.
+# Inputs: db (SQLAlchemy Session), sheet_id (int).
+# Outputs: List of matching DailyTask ORM objects.
 def get_tasks_by_sheet(db: Session, sheet_id: int):
-    # Initiate database query on specified model
     return db.query(DailyTask).filter(
-        # Execute statement to process data and maintain state
         DailyTask.monthly_sheet_id == sheet_id
-    # Execute statement to process data and maintain state
     ).all()
  
  
-# ✅ MONTHLY TASK VIEW (TL + ADMIN)
+# Legacy single-sheet get_monthly_tasks implementation kept commented out for reference:
 # def get_monthly_tasks(db: Session, sheet_id: int, month: str):
 #     """
 #     month format: YYYY-MM
@@ -224,168 +202,112 @@ def get_tasks_by_sheet(db: Session, sheet_id: int):
 #     return result
  
  
-# ✅ EXPORT TO EXCEL
-# ✅ MONTHLY TASK VIEW (ROLE BASED)
+# Purpose: Build a day-by-day task summary for an entire month, scoped by the user's role.
+# Inputs: db (SQLAlchemy Session), user (current user with role), sheet_id (int), month (str in 'YYYY-MM' format).
+# Outputs: List of dicts per calendar day with keys 'date' and 'tasks' (marking Sundays and empty days).
 def get_monthly_tasks(db: Session, user, sheet_id: int, month: str):
     """
     month format: YYYY-MM
     """
  
-    # Execute statement to process data and maintain state
+    # Parse year and month and compute the first and last calendar date of the month
     year, month_num = map(int, month.split("-"))
-    # Set total_days variable to store total days value
     total_days = calendar.monthrange(year, month_num)[1]
  
-    # Set start_date variable to store start date value
     start_date = date(year, month_num, 1)
-    # Set end_date variable to store end date value
     end_date = date(year, month_num, total_days)
  
-    # Set role variable to store role value
+    # Query tasks across the month: employees see only their sheet; team leads and admins see all sheets
     role = user.role.lower()
  
-    # Evaluate condition to control execution branch
     if role == "employee":
-        # Initiate database query on specified model
         tasks = db.query(DailyTask).filter(
-            # Specify parameter value for DailyTask.monthly_sheet_id
             DailyTask.monthly_sheet_id == sheet_id,
-            # Invoke DailyTask.task_date.between to perform operational action
             DailyTask.task_date.between(start_date, end_date)
-        # Execute statement to process data and maintain state
         ).all()
  
-    # Evaluate alternate branch condition
     elif role == "team lead":
-        # Initiate database query on specified model
         tasks = db.query(DailyTask).filter(
-            # Invoke DailyTask.task_date.between to perform operational action
             DailyTask.task_date.between(start_date, end_date)
-        # Execute statement to process data and maintain state
         ).all()
  
-    # Evaluate alternate branch condition
     elif role == "admin":
-        # Initiate database query on specified model
         tasks = db.query(DailyTask).filter(
-            # Invoke DailyTask.task_date.between to perform operational action
             DailyTask.task_date.between(start_date, end_date)
-        # Execute statement to process data and maintain state
         ).all()
  
-    # Execute fallback branch when conditions are not met
     else:
-        # Set tasks variable to store tasks value
         tasks = []
  
-    # Set task_map variable to store task map value
+    # Group fetched tasks by date so each day can hold one or more employee entries
     task_map = {}
-    # Iterate through items in sequence loop
     for task in tasks:
-        # Execute statement to process data and maintain state
         task_map.setdefault(task.task_date, []).append({
-            # Execute statement to process data and maintain state
             "task": f"{task.task_title} - {task.description or ''}",
-            # Execute statement to process data and maintain state
             "employee_name": getattr(task, "employee_name", "N/A")
-        # Execute statement to process data and maintain state
         })
  
-    # Set result variable to store result value
+    # Build one entry for every day of the month, labeling Sundays and days without tasks
     result = []
-    # Iterate through items in sequence loop
     for day in range(1, total_days + 1):
-        # Set current_date variable to store current date value
         current_date = date(year, month_num, day)
  
-        # Evaluate condition to control execution branch
         if current_date.weekday() == 6:
-            # Execute statement to process data and maintain state
             result.append({
-                # Execute statement to process data and maintain state
                 "date": current_date,
-                # Execute statement to process data and maintain state
                 "tasks": [{"task": "SUNDAY", "employee_name": ""}]
-            # Execute statement to process data and maintain state
             })
-            # Skip to next iteration of active loop
             continue
  
-        # Evaluate condition to control execution branch
         if current_date in task_map:
-            # Execute statement to process data and maintain state
             result.append({
-                # Execute statement to process data and maintain state
                 "date": current_date,
-                # Execute statement to process data and maintain state
                 "tasks": task_map[current_date]
-            # Execute statement to process data and maintain state
             })
-        # Execute fallback branch when conditions are not met
         else:
-            # Execute statement to process data and maintain state
             result.append({
-                # Execute statement to process data and maintain state
                 "date": current_date,
-                # Execute statement to process data and maintain state
                 "tasks": [{"task": "No Task", "employee_name": ""}]
-            # Execute statement to process data and maintain state
             })
  
-    # Return computed result or response payload to caller
     return result
  
-
-# Define export_monthly_tasks function to handle export monthly tasks
+ 
+# Purpose: Export the monthly task schedule produced by get_monthly_tasks() into an in-memory .xlsx workbook.
+# Inputs: data (list of day dicts with 'date' and 'tasks' from get_monthly_tasks()).
+# Outputs: BytesIO stream positioned at byte 0 containing the formatted Excel workbook.
 def export_monthly_tasks(data):
     """
     Builds an .xlsx file from the list returned by get_monthly_tasks().
     """
+    # Create workbook and write column headers
     wb = Workbook()
-    # Set ws variable to store ws value
     ws = wb.active
-    # Execute statement to process data and maintain state
     ws.title = "Monthly Tasks"
 
-    # Invoke ws.append to perform operational action
     ws.append(["Date", "Day", "Employee", "Task"])
 
-    # Iterate through items in sequence loop
+    # Populate one Excel row per task entry for each day
     for row in data:
-        # Set current variable to store current value
         current = row.get("date")
-        # Set day_name variable to store day name value
         day_name = current.strftime("%A") if current else ""
-        # Set date_str variable to store date str value
         date_str = current.strftime("%d-%m-%Y") if current else ""
 
-        # Iterate through items in sequence loop
         for item in row.get("tasks", []):
-            # Execute statement to process data and maintain state
             ws.append([
-                # Execute statement to process data and maintain state
                 date_str,
-                # Execute statement to process data and maintain state
                 day_name,
-                # Invoke item.get to perform operational action
                 item.get("employee_name", ""),
-                # Invoke item.get to perform operational action
                 item.get("task", ""),
-            # Execute statement to process data and maintain state
             ])
 
-    # Iterate through items in sequence loop
+    # Auto-fit column widths based on cell text length (capped at 60 characters)
     for column in ws.columns:
-        # Set width variable to store width value
         width = max((len(str(c.value)) for c in column if c.value), default=0)
-        # Execute statement to process data and maintain state
         ws.column_dimensions[column[0].column_letter].width = min(width + 2, 60)
 
-    # Set stream variable to store stream value
+    # Save workbook to an in-memory binary stream and rewind for download
     stream = BytesIO()
-    # Invoke wb.save to perform operational action
     wb.save(stream)
-    # Invoke stream.seek to perform operational action
     stream.seek(0)
-    # Return computed result or response payload to caller
     return stream
