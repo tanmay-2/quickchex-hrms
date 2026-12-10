@@ -1,7 +1,15 @@
 /* ==========================================================================
    CustomDatePicker — Professional Popover Calendar Styling
+   Connected component: Frontend/hrms-frontend/src/components/ui/CustomDatePicker.jsx
+   Purpose: Styles the date picker trigger button, portaled calendar popover,
+            month/year grids, day cells, footer actions, and dark mode theme.
    ========================================================================== */
 
+/* --------------------------------------------------------------------------
+   Container & Trigger Button
+   Inputs: .c-datepicker-container with .is-open / .is-disabled states.
+   Outputs: Interactive date display field with clear and calendar icons.
+   -------------------------------------------------------------------------- */
 .c-datepicker-container {
   position: relative;
   width: 100%;
@@ -92,6 +100,11 @@
   color: var(--state-absent, #ef4444);
 }
 
+/* --------------------------------------------------------------------------
+   Floating Popover & Portal Positioning
+   Inputs: .c-datepicker-popover and .c-datepicker-portal mounted in document.body.
+   Outputs: Elevated calendar dialog with fixed viewport positioning and fade-in.
+   -------------------------------------------------------------------------- */
 /* Floating Popover */
 .c-datepicker-popover {
   position: absolute;
@@ -124,6 +137,11 @@
   }
 }
 
+/* --------------------------------------------------------------------------
+   Quick Presets Bar (optional preset buttons row)
+   Inputs: .c-datepicker-presets container and .c-dp-preset-btn buttons.
+   Outputs: Horizontal row of quick date selection chips.
+   -------------------------------------------------------------------------- */
 /* Quick Presets Bar */
 .c-datepicker-presets {
   display: flex;
@@ -152,6 +170,11 @@
   color: var(--brand-700, #6d28d9);
 }
 
+/* --------------------------------------------------------------------------
+   Calendar Header & Month/Year Navigation
+   Inputs: .c-datepicker-header with prev/next buttons and mode toggle buttons.
+   Outputs: Top navigation bar for paging months and switching selector views.
+   -------------------------------------------------------------------------- */
 /* Header */
 .c-datepicker-header {
   display: flex;
@@ -204,6 +227,11 @@
   color: var(--brand-600, #7c3aed);
 }
 
+/* --------------------------------------------------------------------------
+   Weekday Header Row
+   Inputs: .c-datepicker-weekdays 7-column grid and .c-dp-weekday labels.
+   Outputs: Uppercase Sunday-to-Saturday column headings.
+   -------------------------------------------------------------------------- */
 /* Weekday Row */
 .c-datepicker-weekdays {
   display: grid;
@@ -220,6 +248,12 @@
   text-transform: uppercase;
 }
 
+/* --------------------------------------------------------------------------
+   Days Grid Matrix
+   Inputs: .c-datepicker-days-grid and .c-dp-day-cell with .is-overflow,
+           .is-selected, and .is-today state modifiers.
+   Outputs: 7-column calendar day buttons with today indicator and active pill.
+   -------------------------------------------------------------------------- */
 /* Days Matrix */
 .c-datepicker-days-grid {
   display: grid;
@@ -275,6 +309,11 @@
   background: var(--brand-500, #7c3aed);
 }
 
+/* --------------------------------------------------------------------------
+   Months & Years Selector Grids
+   Inputs: .c-dp-months-grid and .c-dp-years-grid with .is-selected cells.
+   Outputs: 3-column scrollable grids for quick month and year selection.
+   -------------------------------------------------------------------------- */
 /* Months & Years Selector Grids */
 .c-dp-months-grid,
 .c-dp-years-grid {
@@ -313,6 +352,11 @@
   font-weight: 600;
 }
 
+/* --------------------------------------------------------------------------
+   Footer Action Bar
+   Inputs: .c-datepicker-footer with .c-dp-clear-link and .c-dp-today-link.
+   Outputs: Bottom bar housing Clear and Today shortcut buttons.
+   -------------------------------------------------------------------------- */
 /* Footer Bar */
 .c-datepicker-footer {
   display: flex;
@@ -352,6 +396,11 @@
   color: var(--brand-700, #6d28d9);
 }
 
+/* --------------------------------------------------------------------------
+   Dark Mode Overrides
+   Inputs: [data-theme='dark'] ancestor attribute.
+   Outputs: Dark surface, border, and purple highlight colors for all picker parts.
+   -------------------------------------------------------------------------- */
 /* Dark Mode */
 [data-theme='dark'] .c-datepicker-trigger {
   background: var(--surface, #1e1b2e);
