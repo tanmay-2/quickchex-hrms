@@ -1,16 +1,5 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - TEAMMEMBERDETAIL.JSX
-// Path: Frontend/hrms-frontend/src/manager-portal/pages/team/TeamMemberDetail.jsx
-// Purpose: Web portal page component managing 'TeamMemberDetail' views, user interactions, and state.
-// UI Components:
-//   • <TeamMemberDetail />
-// Key Functions & Handlers:
-//   • getInitials()
-//   • parseDateParts()
-//   • formatTimeDisplay()
-//   • formatDurationDisplay()
-//   • getStatusCategory()
-// ==============================================================================
+// Purpose: Individual team member detail view (/manager/team/:memberId) showing live status, KPI metrics, and recent punch logs.
+// Connected files: ./Team.css, ../../services/managerApiService.js, TeamMembers.jsx.
 
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import { useParams, useNavigate } from "react-router-dom";
@@ -118,10 +107,13 @@ const getStatusCategory = (rawStatus, isLate) => {
   return "absent";
 };
 
+// Purpose: Resolve profile details, today status, recent attendance logs, leave count, and pending regularizations for :memberId.
+// Inputs: none (reads :memberId URL parameter). Outputs: Employee profile analytics JSX.
 export const TeamMemberDetail = () => {
   const { memberId } = useParams();
   const navigate = useNavigate();
 
+  // Employee profile, loading/error status, and attendance/leave metric state.
   const [member, setMember] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -134,6 +126,7 @@ export const TeamMemberDetail = () => {
   const [todayLiveStatus, setTodayLiveStatus] = useState("absent");
   const [todayLiveLabel, setTodayLiveLabel] = useState("Absent");
 
+  // Sequentially fetch team record, today's punch status, 30-day logs, leaves, and pending requests.
   const loadMemberData = useCallback(async () => {
     setLoading(true);
     setError(null);
@@ -260,6 +253,7 @@ export const TeamMemberDetail = () => {
     }
   }, [memberId]);
 
+  // Trigger member data load whenever memberId route param changes.
   useEffect(() => {
     loadMemberData();
   }, [loadMemberData]);
@@ -302,6 +296,7 @@ export const TeamMemberDetail = () => {
     ];
   }, [logs]);
 
+  // Show loading or not-found fallback views before rendering main employee analytics card.
   if (loading) {
     return (
       <div className="mp-empdetail-container">
