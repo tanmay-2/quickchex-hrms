@@ -1,6 +1,6 @@
 # Code Documentation Progress Tracker
 
-Branch: `add-comments` | Total scanned: 1164 | TODO: 13 | DONE: 495 | SKIPPED: 656
+Branch: `add-comments` | Total scanned: 1164 | TODO: 0 | DONE: 504 | SKIPPED: 660
 
 | Status | File | Notes |
 |---|---|---|
@@ -1123,15 +1123,15 @@ Branch: `add-comments` | Total scanned: 1164 | TODO: 13 | DONE: 495 | SKIPPED: 6
 | SKIPPED | mobile-app/LICENSE | markdown/license documentation |
 | SKIPPED | mobile-app/README.md | markdown/license documentation |
 | SKIPPED | mobile-app/apk_download_qr.png | image/icon asset |
-| TODO | mobile-app/app.json |  |
-| TODO | mobile-app/eas.json |  |
+| SKIPPED | mobile-app/app.json | JSON file - cannot hold comments |
+| SKIPPED | mobile-app/eas.json | JSON file - cannot hold comments |
 | SKIPPED | mobile-app/expo_qr_code.png | image/icon asset |
 | DONE | mobile-app/index.js |  |
 | SKIPPED | mobile-app/la_esfera_live_qr.png | image/icon asset |
 | SKIPPED | mobile-app/la_esfera_qr.png | image/icon asset |
 | SKIPPED | mobile-app/package-lock.json | lock file |
-| TODO | mobile-app/package.json |  |
-| TODO | mobile-app/.claude/settings.json |  |
+| SKIPPED | mobile-app/package.json | JSON file - cannot hold comments |
+| SKIPPED | mobile-app/.claude/settings.json | JSON file - cannot hold comments |
 | SKIPPED | mobile-app/.expo/dev/logs/export.log | generated runtime log or output text |
 | SKIPPED | mobile-app/assets/android-icon-background.png | image/icon asset |
 | SKIPPED | mobile-app/assets/android-icon-foreground.png | image/icon asset |
@@ -1159,12 +1159,12 @@ Branch: `add-comments` | Total scanned: 1164 | TODO: 13 | DONE: 495 | SKIPPED: 6
 | DONE | mobile-app/src/screens/PoliciesScreen.js |  |
 | DONE | mobile-app/src/screens/ProfileScreen.js |  |
 | DONE | mobile-app/src/screens/RegularizationScreen.js |  |
-| TODO | mobile-app/src/screens/ReportsScreen.js |  |
-| TODO | mobile-app/src/screens/SalaryScreen.js |  |
-| TODO | mobile-app/src/screens/TasksScreen.js |  |
-| TODO | mobile-app/src/screens/TicketsScreen.js |  |
-| TODO | mobile-app/src/screens/WebCloneScreen.js |  |
-| TODO | mobile-app/src/services/apiService.js |  |
-| TODO | mobile-app/src/services/attendanceService.js |  |
-| TODO | mobile-app/src/services/authService.js |  |
-| TODO | mobile-app/src/theme/tokens.js |  |
+| DONE | mobile-app/src/screens/ReportsScreen.js |  |
+| DONE | mobile-app/src/screens/SalaryScreen.js |  |
+| DONE | mobile-app/src/screens/TasksScreen.js |  |
+| DONE | mobile-app/src/screens/TicketsScreen.js |  |
+| DONE | mobile-app/src/screens/WebCloneScreen.js |  |
+| DONE | mobile-app/src/services/apiService.js |  |
+| DONE | mobile-app/src/services/attendanceService.js |  |
+| DONE | mobile-app/src/services/authService.js |  |
+| DONE | mobile-app/src/theme/tokens.js |  |

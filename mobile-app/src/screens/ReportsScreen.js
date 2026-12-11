@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS MOBILE APP - REPORTSSCREEN.JS
-// Path: mobile-app/src/screens/ReportsScreen.js
-// Purpose: React Native screen view managing 'Reports' workflows, UI presentation, and API integration.
+/**
+ * File: mobile-app/src/screens/ReportsScreen.js
+ * Purpose: Mobile admin/manager screen for generating and viewing attendance, leave, and payroll reports.
+ * Connected files: src/services/apiService.js, src/components/ui.js.
+ */
 // UI Components:
 //   • <REPORT_TYPES />
 //   • <MONTHS />
