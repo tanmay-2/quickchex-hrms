@@ -1,6 +1,8 @@
-// ==============================================================================
-// EMPLOYEE DIRECTORY SCREEN (DirectoryScreen.js)
-// ==============================================================================
+/**
+ * File: mobile-app/src/screens/DirectoryScreen.js
+ * Purpose: Mobile employee directory screen with search, department filters, and contact details.
+ * Connected files: src/services/apiService.js, src/components/ui.js.
+ */
 // This screen shows the list of all employees in the company on the mobile phone:
 // 1. Search Box: Type any name, email, or job title to find someone quickly.
 // 2. Department Buttons: Tap a department (like IT, Sales, HR) to see people in that team.
