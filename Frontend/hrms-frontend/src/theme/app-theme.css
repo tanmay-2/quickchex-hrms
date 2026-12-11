@@ -1,3 +1,9 @@
+/*
+ * File: Frontend/hrms-frontend/src/theme/app-theme.css
+ * Purpose: Theme retrofit layer overriding hardcoded page colors with CSS design tokens.
+ * Connected files: tokens.css, main.jsx.
+ */
+
 /* ==========================================================================
    app-theme.css - RETROFIT LAYER
    --------------------------------------------------------------------------
