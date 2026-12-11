@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - RESETPASSWORD.JSX
-// Path: Frontend/hrms-frontend/src/pages/Login/ResetPassword.jsx
-// Purpose: Web portal page component managing 'ResetPassword' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/Login/ResetPassword.jsx
+ * Purpose: Password reset page allowing users to set a new password using a reset token.
+ * Connected files: loginPage.jsx, config/api.js.
+ */
 // UI Components:
 //   • <ResetPassword />
 // Key Functions & Handlers:
