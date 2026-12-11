@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - TICKETS_EMP.JSX
-// Path: Frontend/hrms-frontend/src/pages/Dashboard/Tickets_emp.jsx
-// Purpose: Web portal page component managing 'Tickets_emp' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/Dashboard/Tickets_emp.jsx
+ * Purpose: Employee dashboard page for raising and tracking HR/IT support tickets.
+ * Connected files: Sidebar.jsx, config/api.js.
+ */
 // UI Components:
 //   • <API_BASE_URL />
 //   • <Tickets_emp />
