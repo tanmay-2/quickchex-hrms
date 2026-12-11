@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - EMPLOYEEDISPLAY.JS
-// Path: Frontend/hrms-frontend/src/utils/employeeDisplay.js
-// Purpose: Utility helper functions and formatting routines for 'employeeDisplay'.
+/**
+ * File: Frontend/hrms-frontend/src/utils/employeeDisplay.js
+ * Purpose: Name formatting, email fallback, duplicate prevention, and avatar initials helpers.
+ * Connected files: employeeDisplay.test.js, EmployeeDirectory.
+ */
 // ==============================================================================
 
 /**
