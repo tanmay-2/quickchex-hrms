@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - EMPLOYEEOTPVERIFICATION.JSX
-// Path: Frontend/hrms-frontend/src/pages/EmployeePortal/components/EmployeeOtpVerification.jsx
-// Purpose: Web portal page component managing 'EmployeeOtpVerification' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/EmployeePortal/components/EmployeeOtpVerification.jsx
+ * Purpose: OTP verification modal for employee login with resend countdown and code input.
+ * Connected files: EmployeeOtpVerification.css, config/api.js.
+ */
 // UI Components:
 //   • <VERIFY_URL />
 //   • <RESEND_URL />
