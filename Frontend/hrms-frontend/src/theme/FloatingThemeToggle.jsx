@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - FLOATINGTHEMETOGGLE.JSX
-// Path: Frontend/hrms-frontend/src/theme/FloatingThemeToggle.jsx
-// Purpose: UI / application module.
+/**
+ * File: Frontend/hrms-frontend/src/theme/FloatingThemeToggle.jsx
+ * Purpose: Floating light/dark theme toggle button shown on non-sidebar routes.
+ * Connected files: ThemeProvider.jsx, App.jsx.
+ */
 // UI Components:
 //   • <NO_SIDEBAR />
 //   • <FloatingThemeToggle />
