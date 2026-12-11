@@ -1,6 +1,6 @@
 # Code Documentation Progress Tracker
 
-Branch: `add-comments` | Total scanned: 1164 | TODO: 76 | DONE: 432 | SKIPPED: 656
+Branch: `add-comments` | Total scanned: 1164 | TODO: 68 | DONE: 440 | SKIPPED: 656
 
 | Status | File | Notes |
 |---|---|---|
@@ -1076,14 +1076,14 @@ Branch: `add-comments` | Total scanned: 1164 | TODO: 76 | DONE: 432 | SKIPPED: 6
 | DONE | Frontend/hrms-frontend/src/pages/EmployeePortal/pages/Regularization.css |  |
 | DONE | Frontend/hrms-frontend/src/pages/EmployeePortal/pages/Regularization.jsx |  |
 | DONE | Frontend/hrms-frontend/src/pages/Login/OtpPage.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Login/OtpPage.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Login/ResetPassword.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Login/loginPage.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Login/loginPage.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Profile/Profile.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Profile/Profile.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Profile/components/ProfileHeader.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Profile/components/ProfileSidebar.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Login/OtpPage.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Login/ResetPassword.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Login/loginPage.css |  |
+| DONE | Frontend/hrms-frontend/src/pages/Login/loginPage.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Profile/Profile.css |  |
+| DONE | Frontend/hrms-frontend/src/pages/Profile/Profile.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Profile/components/ProfileHeader.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Profile/components/ProfileSidebar.jsx |  |
 | TODO | Frontend/hrms-frontend/src/pages/Profile/sections/Documents.jsx |  |
 | TODO | Frontend/hrms-frontend/src/pages/Profile/sections/Employment.jsx |  |
 | TODO | Frontend/hrms-frontend/src/pages/Profile/sections/Personal.jsx |  |

@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - OTPPAGE.JSX
-// Path: Frontend/hrms-frontend/src/pages/Login/OtpPage.jsx
-// Purpose: Web portal page component managing 'OtpPage' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/Login/OtpPage.jsx
+ * Purpose: OTP verification page for employee/admin login with resend timer and verification API calls.
+ * Connected files: OtpPage.css, loginPage.jsx, config/api.js.
+ */
 // UI Components:
 //   • <OtpPage />
 // Key Functions & Handlers:
