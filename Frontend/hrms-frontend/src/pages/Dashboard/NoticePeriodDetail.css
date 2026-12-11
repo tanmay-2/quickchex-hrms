@@ -1,7 +1,8 @@
-/* ==========================================================================
-   NOTICE PERIOD DETAIL PAGE — PROFESSIONAL PURPLE DESIGN SYSTEM
-   Full Employee Offboarding & Resignation Information
-   ========================================================================== */
+/*
+ * File: Frontend/hrms-frontend/src/pages/Dashboard/NoticePeriodDetail.css
+ * Purpose: Scoped styles for the Dashboard NoticePeriodDetail page (.npd-container).
+ * Connected files: NoticePeriodDetail.jsx.
+ */
 
 .npd-container {
   width: 100%;
