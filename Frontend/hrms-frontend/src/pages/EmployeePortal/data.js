@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - DATA.JS
-// Path: Frontend/hrms-frontend/src/pages/EmployeePortal/data.js
-// Purpose: Web portal page component managing 'data' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/EmployeePortal/data.js
+ * Purpose: Default/fallback employee metadata constants for EmployeePortal.
+ * Connected files: EmployeePortal pages.
+ */
 // ==============================================================================
 
 export const employee = {
