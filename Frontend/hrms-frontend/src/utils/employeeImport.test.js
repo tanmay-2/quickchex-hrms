@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - EMPLOYEEIMPORT.TEST.JS
-// Path: Frontend/hrms-frontend/src/utils/employeeImport.test.js
-// Purpose: Utility helper functions and formatting routines for 'employeeImport.test'.
+/**
+ * File: Frontend/hrms-frontend/src/utils/employeeImport.test.js
+ * Purpose: Unit tests for universal employee Excel/CSV row parsing.
+ * Connected files: EmployeeDirectory.jsx.
+ */
 // Key Functions & Handlers:
 //   • getVal()
 //   • parseUniversalEmployeeRowTest()
