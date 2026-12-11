@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - DASHBOARD_EMP.JSX
-// Path: Frontend/hrms-frontend/src/pages/Dashboard/Dashboard_emp.jsx
-// Purpose: Web portal page component managing 'Dashboard_emp' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/Dashboard/Dashboard_emp.jsx
+ * Purpose: Employee dashboard home page with punch-in/out modal, attendance summary, and quick actions.
+ * Connected files: Dashboard_emp.css, Sidebar.jsx, config/api.js.
+ */
 // UI Components:
 //   • <API_BASE_URL />
 //   • <MONTHS />
