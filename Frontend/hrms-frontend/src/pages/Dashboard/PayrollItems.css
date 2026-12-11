@@ -1,7 +1,8 @@
-/* ==========================================================================
-   PAYROLL ITEMS — MODERN SAAS PURPLE DESIGN SYSTEM
-   Matches EmployeeDirectory / Termination / NoticePeriod visual benchmark
-   ========================================================================== */
+/*
+ * File: Frontend/hrms-frontend/src/pages/Dashboard/PayrollItems.css
+ * Purpose: Scoped styles for the Dashboard PayrollItems page.
+ * Connected files: PayrollItems.jsx.
+ */
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
