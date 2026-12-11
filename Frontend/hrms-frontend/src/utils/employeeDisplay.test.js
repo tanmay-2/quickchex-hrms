@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - EMPLOYEEDISPLAY.TEST.JS
-// Path: Frontend/hrms-frontend/src/utils/employeeDisplay.test.js
-// Purpose: Utility helper functions and formatting routines for 'employeeDisplay.test'.
+/**
+ * File: Frontend/hrms-frontend/src/utils/employeeDisplay.test.js
+ * Purpose: Unit tests for getEmployeeDisplayName and getInitials in employeeDisplay.js.
+ * Connected files: employeeDisplay.js.
+ */
 // Key Functions & Handlers:
 //   • assertEqual()
 // ==============================================================================
