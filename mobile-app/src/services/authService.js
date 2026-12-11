@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS MOBILE APP - AUTHSERVICE.JS
-// Path: mobile-app/src/services/authService.js
-// Purpose: API network client service coordinating HTTP requests and caching for 'authService'.
+/**
+ * File: mobile-app/src/services/authService.js
+ * Purpose: Mobile authentication service handling login, SecureStore session persistence, and logout.
+ * Connected files: apiService.js, App.js, LoginScreen.js.
+ */
 // Key Functions & Handlers:
 //   • tryLogin()
 // ==============================================================================
