@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - RESIGNATION.JSX
-// Path: Frontend/hrms-frontend/src/pages/Dashboard/Resignation.jsx
-// Purpose: Web portal page component managing 'Resignation' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/Dashboard/Resignation.jsx
+ * Purpose: Dashboard page for submitting and tracking employee resignation requests.
+ * Connected files: Resignation.css, Sidebar.jsx, config/api.js.
+ */
 // UI Components:
 //   • <API_BASE_URL />
 //   • <RESIGNATION_API_URL />
