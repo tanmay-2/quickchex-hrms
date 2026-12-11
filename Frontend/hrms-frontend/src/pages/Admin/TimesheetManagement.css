@@ -1,9 +1,8 @@
-/* =========================================================
-   TIMESHEET MANAGEMENT PAGE
-   Scoped to .timesheet-mgmt-page
-   Theme: HRMS Purple (#7c3aed / #6d28d9 / #5b21b6)
-   Option B — Settings Dashboard & Mobile Responsive Layout
-   ========================================================= */
+/*
+ * File: Frontend/hrms-frontend/src/pages/Admin/TimesheetManagement.css
+ * Purpose: Scoped styles for the admin TimesheetManagement settings page (.timesheet-mgmt-page).
+ * Connected files: TimesheetManagement.jsx.
+ */
 
 .timesheet-mgmt-page {
   --tm-purple: #7c3aed;
