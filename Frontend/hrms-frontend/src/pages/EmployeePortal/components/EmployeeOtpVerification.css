@@ -1,4 +1,8 @@
-/* This file sets the look of the code check box used by workers. */
+/*
+ * File: Frontend/hrms-frontend/src/pages/EmployeePortal/components/EmployeeOtpVerification.css
+ * Purpose: Styles for the employee OTP verification modal (.employee-otp-overlay).
+ * Connected files: EmployeeOtpVerification.jsx.
+ */
 
 .employee-otp-overlay{position:fixed;inset:0;z-index:3000;display:grid;place-items:center;padding:24px;font-family:inherit}
 .employee-otp-backdrop{position:absolute;inset:0;background:rgba(15,12,35,.42);backdrop-filter:blur(10px)}
