@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS MOBILE APP - ALLATTENDANCESCREEN.JS
-// Path: mobile-app/src/screens/AllAttendanceScreen.js
-// Purpose: React Native screen view managing 'AllAttendance' workflows, UI presentation, and API integration.
+/**
+ * File: mobile-app/src/screens/AllAttendanceScreen.js
+ * Purpose: Mobile screen for admins/managers to view all employees' daily attendance records.
+ * Connected files: src/services/attendanceService.js, src/components/ui.js.
+ */
 // UI Components:
 //   • <AllAttendanceScreen />
 // Key Functions & Handlers:

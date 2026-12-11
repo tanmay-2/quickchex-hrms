@@ -1,6 +1,6 @@
 # Code Documentation Progress Tracker
 
-Branch: `add-comments` | Total scanned: 1164 | TODO: 29 | DONE: 479 | SKIPPED: 656
+Branch: `add-comments` | Total scanned: 1164 | TODO: 21 | DONE: 487 | SKIPPED: 656
 
 | Status | File | Notes |
 |---|---|---|
@@ -1143,14 +1143,14 @@ Branch: `add-comments` | Total scanned: 1164 | TODO: 29 | DONE: 479 | SKIPPED: 6
 | DONE | mobile-app/src/components/ui.js |  |
 | DONE | mobile-app/src/config/apiConfig.js |  |
 | DONE | mobile-app/src/screens/AdminDashboardScreen.js |  |
-| TODO | mobile-app/src/screens/AllAttendanceScreen.js |  |
-| TODO | mobile-app/src/screens/AttendanceScreen.js |  |
-| TODO | mobile-app/src/screens/DashboardScreen.js |  |
-| TODO | mobile-app/src/screens/DirectoryScreen.js |  |
-| TODO | mobile-app/src/screens/GeoLocationScreen.js |  |
-| TODO | mobile-app/src/screens/HolidaysScreen.js |  |
-| TODO | mobile-app/src/screens/HomeScreen.js |  |
-| TODO | mobile-app/src/screens/LeaveApprovalsScreen.js |  |
+| DONE | mobile-app/src/screens/AllAttendanceScreen.js |  |
+| DONE | mobile-app/src/screens/AttendanceScreen.js |  |
+| DONE | mobile-app/src/screens/DashboardScreen.js |  |
+| DONE | mobile-app/src/screens/DirectoryScreen.js |  |
+| DONE | mobile-app/src/screens/GeoLocationScreen.js |  |
+| DONE | mobile-app/src/screens/HolidaysScreen.js |  |
+| DONE | mobile-app/src/screens/HomeScreen.js |  |
+| DONE | mobile-app/src/screens/LeaveApprovalsScreen.js |  |
 | TODO | mobile-app/src/screens/LeaveScreen.js |  |
 | TODO | mobile-app/src/screens/LeavesScreen.js |  |
 | TODO | mobile-app/src/screens/LoginScreen.js |  |
