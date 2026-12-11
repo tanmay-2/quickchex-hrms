@@ -1,6 +1,6 @@
 # Code Documentation Progress Tracker
 
-Branch: `add-comments` | Total scanned: 1164 | TODO: 164 | DONE: 344 | SKIPPED: 656
+Branch: `add-comments` | Total scanned: 1164 | TODO: 156 | DONE: 352 | SKIPPED: 656
 
 | Status | File | Notes |
 |---|---|---|
@@ -984,14 +984,14 @@ Branch: `add-comments` | Total scanned: 1164 | TODO: 164 | DONE: 344 | SKIPPED: 
 | DONE | Frontend/hrms-frontend/src/pages/Admin/Rollovers.css |  |
 | DONE | Frontend/hrms-frontend/src/pages/Admin/Rollovers.jsx |  |
 | DONE | Frontend/hrms-frontend/src/pages/Admin/SetupIssues.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/SetupIssues.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/TimesheetManagement.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/TimesheetManagement.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/TimesheetRecords.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/TimesheetRecords.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/TimesheetRequests.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/TimesheetRequests.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/employment-contracts.css |  |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/SetupIssues.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/TimesheetManagement.css |  |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/TimesheetManagement.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/TimesheetRecords.css |  |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/TimesheetRecords.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/TimesheetRequests.css |  |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/TimesheetRequests.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/employment-contracts.css |  |
 | TODO | Frontend/hrms-frontend/src/pages/Admin/Payroll/AdminPayroll.css |  |
 | TODO | Frontend/hrms-frontend/src/pages/Admin/Payroll/AdminPayroll.jsx |  |
 | TODO | Frontend/hrms-frontend/src/pages/Attendance/Attendance.css |  |

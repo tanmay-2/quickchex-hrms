@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - SETUPISSUES.JSX
-// Path: Frontend/hrms-frontend/src/pages/Admin/SetupIssues.jsx
-// Purpose: Web portal page component managing 'SetupIssues' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/Admin/SetupIssues.jsx
+ * Purpose: Admin page for viewing and resolving system/onboarding setup issues and checking resolved history.
+ * Connected files: SetupIssues.css, Dashboard.jsx, Sidebar.jsx.
+ */
 // UI Components:
 //   • <INITIAL_ISSUES />
 //   • <RESOLVED_HISTORY />
