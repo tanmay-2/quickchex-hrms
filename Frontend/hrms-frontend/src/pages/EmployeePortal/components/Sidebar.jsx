@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - SIDEBAR.JSX
-// Path: Frontend/hrms-frontend/src/pages/EmployeePortal/components/Sidebar.jsx
-// Purpose: Web portal page component managing 'Sidebar' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/EmployeePortal/components/Sidebar.jsx
+ * Purpose: Collapsible navigation sidebar for EmployeePortal with route links and active state.
+ * Connected files: Layout.jsx.
+ */
 // UI Components:
 //   • <MenuItem />
 //   • <Icon />

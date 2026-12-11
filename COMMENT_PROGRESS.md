@@ -1,6 +1,6 @@
 # Code Documentation Progress Tracker
 
-Branch: `add-comments` | Total scanned: 1164 | TODO: 92 | DONE: 416 | SKIPPED: 656
+Branch: `add-comments` | Total scanned: 1164 | TODO: 84 | DONE: 424 | SKIPPED: 656
 
 | Status | File | Notes |
 |---|---|---|
@@ -1060,14 +1060,14 @@ Branch: `add-comments` | Total scanned: 1164 | TODO: 92 | DONE: 416 | SKIPPED: 6
 | DONE | Frontend/hrms-frontend/src/pages/EmployeePortal/components/Layout.jsx |  |
 | DONE | Frontend/hrms-frontend/src/pages/EmployeePortal/components/PageHeader.jsx |  |
 | DONE | Frontend/hrms-frontend/src/pages/EmployeePortal/components/PayslipDocument.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/components/Sidebar.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/components/StatCard.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/context/ThemeContext.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/pages/AttendanceRecords.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/pages/Dashboard.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/pages/EmployeeDirectory.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/pages/EmployeeDirectory.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/pages/GenericPage.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/EmployeePortal/components/Sidebar.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/EmployeePortal/components/StatCard.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/EmployeePortal/context/ThemeContext.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/EmployeePortal/pages/AttendanceRecords.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/EmployeePortal/pages/Dashboard.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/EmployeePortal/pages/EmployeeDirectory.css |  |
+| DONE | Frontend/hrms-frontend/src/pages/EmployeePortal/pages/EmployeeDirectory.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/EmployeePortal/pages/GenericPage.jsx |  |
 | TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/pages/LeaveApplications.css |  |
 | TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/pages/LeaveApplications.jsx |  |
 | TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/pages/Login.css |  |
