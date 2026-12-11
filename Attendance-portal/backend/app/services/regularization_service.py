@@ -700,7 +700,12 @@ def get_all_regularizations_admin(db: Session, supervisor_code: str = None, limi
         rows = db.execute(query, params).mappings().all()
         for r in rows:
             actual_id = r.get("id")
-            comp_key = (str(r.get("emp_code") or "").upper().strip(), str(r.get("target_date") or "").strip())
+            comp_key = (
+                str(r.get("emp_code") or "").upper().strip(),
+                str(r.get("target_date") or "").strip(),
+                str(r.get("issued_for_in_time") or "").strip(),
+                str(r.get("issued_for_out_time") or "").strip(),
+            )
             if actual_id in seen_keys or comp_key in seen_keys:
                 continue
             seen_keys.add(actual_id)
@@ -890,7 +895,12 @@ def get_all_regularizations_admin(db: Session, supervisor_code: str = None, limi
             """)).mappings().all()
             for r in m_rows:
                 actual_id = r.get("id")
-                comp_key = (str(r.get("emp_code") or "").upper().strip(), str(r.get("target_date") or "").strip())
+                comp_key = (
+                    str(r.get("emp_code") or "").upper().strip(),
+                    str(r.get("target_date") or "").strip(),
+                    str(r.get("issued_for_in_time") or "").strip(),
+                    str(r.get("issued_for_out_time") or "").strip(),
+                )
                 if (actual_id and actual_id in seen_keys) or comp_key in seen_keys:
                     continue
                 if actual_id:
