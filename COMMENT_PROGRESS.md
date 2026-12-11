@@ -1,6 +1,6 @@
 # Code Documentation Progress Tracker
 
-Branch: `add-comments` | Total scanned: 1164 | TODO: 140 | DONE: 368 | SKIPPED: 656
+Branch: `add-comments` | Total scanned: 1164 | TODO: 132 | DONE: 376 | SKIPPED: 656
 
 | Status | File | Notes |
 |---|---|---|
@@ -1008,14 +1008,14 @@ Branch: `add-comments` | Total scanned: 1164 | TODO: 140 | DONE: 368 | SKIPPED: 
 | DONE | Frontend/hrms-frontend/src/pages/Dashboard/AttendanceRecord.css |  |
 | DONE | Frontend/hrms-frontend/src/pages/Dashboard/AttendanceRecord.jsx |  |
 | DONE | Frontend/hrms-frontend/src/pages/Dashboard/Attendance_FULL_REBUILD.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Dashboard/CompanyPolicies.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Dashboard/CompanyPolicies.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Dashboard/CustomDropdown.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Dashboard/DailyTask.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Dashboard/DailyTaskPage.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Dashboard/Dashboard_emp.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Dashboard/Dashboard_emp.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Dashboard/Departments.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Dashboard/CompanyPolicies.css |  |
+| DONE | Frontend/hrms-frontend/src/pages/Dashboard/CompanyPolicies.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Dashboard/CustomDropdown.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Dashboard/DailyTask.css |  |
+| DONE | Frontend/hrms-frontend/src/pages/Dashboard/DailyTaskPage.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Dashboard/Dashboard_emp.css |  |
+| DONE | Frontend/hrms-frontend/src/pages/Dashboard/Dashboard_emp.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Dashboard/Departments.jsx |  |
 | TODO | Frontend/hrms-frontend/src/pages/Dashboard/EmployeeDetails.jsx |  |
 | TODO | Frontend/hrms-frontend/src/pages/Dashboard/Holidays.css |  |
 | TODO | Frontend/hrms-frontend/src/pages/Dashboard/Holidays.jsx |  |
