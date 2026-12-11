@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - PAYROLLTEMPLATE.JS
-// Path: Frontend/hrms-frontend/src/services/payrollTemplate.js
-// Purpose: API network client service coordinating HTTP requests and caching for 'payrollTemplate'.
+/**
+ * File: Frontend/hrms-frontend/src/services/payrollTemplate.js
+ * Purpose: Defines payroll Excel import headers, sample rows, and template download helper.
+ * Connected files: AdminPayroll.jsx, Salary.jsx.
+ */
 // UI Components:
 //   • <PAYROLL_TEMPLATE_HEADERS />
 //   • <PAYROLL_TEMPLATE_SAMPLE />
