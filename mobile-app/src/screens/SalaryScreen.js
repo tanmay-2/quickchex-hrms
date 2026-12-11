@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS MOBILE APP - SALARYSCREEN.JS
-// Path: mobile-app/src/screens/SalaryScreen.js
-// Purpose: React Native screen view managing 'Salary' workflows, UI presentation, and API integration.
+/**
+ * File: mobile-app/src/screens/SalaryScreen.js
+ * Purpose: Mobile screen displaying employee monthly salary breakdown and payslip details.
+ * Connected files: src/services/apiService.js, src/components/ui.js.
+ */
 // UI Components:
 //   • <SalaryScreen />
 // Key Functions & Handlers:
