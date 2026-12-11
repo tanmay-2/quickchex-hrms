@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - EMPLOYEEDIRECTORY.JSX
-// Path: Frontend/hrms-frontend/src/pages/EmployeePortal/pages/EmployeeDirectory.jsx
-// Purpose: Web portal page component managing 'EmployeeDirectory' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/EmployeePortal/pages/EmployeeDirectory.jsx
+ * Purpose: EmployeePortal colleague directory page with search, department filters, and profile detail modal.
+ * Connected files: EmployeeDirectory.css, api.js.
+ */
 // UI Components:
 //   • <PAGE_SIZE />
 //   • <AVATAR_PALETTES />
