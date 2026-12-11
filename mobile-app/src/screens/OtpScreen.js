@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS MOBILE APP - OTPSCREEN.JS
-// Path: mobile-app/src/screens/OtpScreen.js
-// Purpose: React Native screen view managing 'Otp' workflows, UI presentation, and API integration.
+/**
+ * File: mobile-app/src/screens/OtpScreen.js
+ * Purpose: Mobile OTP verification screen with resend timer and verification API integration.
+ * Connected files: LoginScreen.js, src/config/apiConfig.js.
+ */
 // UI Components:
 //   • <VERIFY_OTP_URL />
 //   • <RESEND_OTP_URL />
