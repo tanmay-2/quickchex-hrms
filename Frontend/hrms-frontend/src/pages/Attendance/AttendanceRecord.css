@@ -1,6 +1,8 @@
-/* ==========================================================================
-   ADMIN ATTENDANCE RECORDS — MODERN HRMS UI
-   ========================================================================== */
+/*
+ * File: Frontend/hrms-frontend/src/pages/Attendance/AttendanceRecord.css
+ * Purpose: Scoped styles for the AttendanceRecord page (.attendance-record-page).
+ * Connected files: AttendanceRecord.jsx.
+ */
 
 .attendance-record-page {
   --ar-bg: #f6f7fb;
