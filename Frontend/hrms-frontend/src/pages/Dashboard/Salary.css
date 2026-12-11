@@ -1,7 +1,8 @@
-/* ==========================================================================
-   EMPLOYEE SALARY & PAYSLIPS — MODERN SAAS PURPLE DESIGN SYSTEM
-   Matches EmployeeDirectory / Termination / NoticePeriod visual benchmark
-   ========================================================================== */
+/*
+ * File: Frontend/hrms-frontend/src/pages/Dashboard/Salary.css
+ * Purpose: Scoped styles for the Dashboard Salary & Payslips page.
+ * Connected files: Salary.jsx.
+ */
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
