@@ -1,6 +1,6 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - EMPLOYEEDETAILS.JSX
-// Path: Frontend/hrms-frontend/src/pages/Dashboard/EmployeeDetails.jsx
-// Purpose: Web portal page component managing 'EmployeeDetails' views, user interactions, and state.
-// ==============================================================================
+/**
+ * File: Frontend/hrms-frontend/src/pages/Dashboard/EmployeeDetails.jsx
+ * Purpose: Placeholder/stub Dashboard page for EmployeeDetails.
+ * Connected files: Sidebar.jsx.
+ */
 

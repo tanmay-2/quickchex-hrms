@@ -1,6 +1,6 @@
 # Code Documentation Progress Tracker
 
-Branch: `add-comments` | Total scanned: 1164 | TODO: 132 | DONE: 376 | SKIPPED: 656
+Branch: `add-comments` | Total scanned: 1164 | TODO: 124 | DONE: 384 | SKIPPED: 656
 
 | Status | File | Notes |
 |---|---|---|
@@ -1016,14 +1016,14 @@ Branch: `add-comments` | Total scanned: 1164 | TODO: 132 | DONE: 376 | SKIPPED: 
 | DONE | Frontend/hrms-frontend/src/pages/Dashboard/Dashboard_emp.css |  |
 | DONE | Frontend/hrms-frontend/src/pages/Dashboard/Dashboard_emp.jsx |  |
 | DONE | Frontend/hrms-frontend/src/pages/Dashboard/Departments.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Dashboard/EmployeeDetails.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Dashboard/Holidays.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Dashboard/Holidays.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Dashboard/LeaveApplication.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Dashboard/LeaveApplication.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Dashboard/NoticePeriod.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Dashboard/NoticePeriod.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Dashboard/NoticePeriodDetail.css |  |
+| DONE | Frontend/hrms-frontend/src/pages/Dashboard/EmployeeDetails.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Dashboard/Holidays.css |  |
+| DONE | Frontend/hrms-frontend/src/pages/Dashboard/Holidays.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Dashboard/LeaveApplication.css |  |
+| DONE | Frontend/hrms-frontend/src/pages/Dashboard/LeaveApplication.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Dashboard/NoticePeriod.css |  |
+| DONE | Frontend/hrms-frontend/src/pages/Dashboard/NoticePeriod.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Dashboard/NoticePeriodDetail.css |  |
 | TODO | Frontend/hrms-frontend/src/pages/Dashboard/NoticePeriodDetail.jsx |  |
 | TODO | Frontend/hrms-frontend/src/pages/Dashboard/PayrollItems.css |  |
 | TODO | Frontend/hrms-frontend/src/pages/Dashboard/PayrollItems.jsx |  |
