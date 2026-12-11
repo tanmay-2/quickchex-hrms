@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - GENERICPAGE.JSX
-// Path: Frontend/hrms-frontend/src/pages/EmployeePortal/pages/GenericPage.jsx
-// Purpose: Web portal page component managing 'GenericPage' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/EmployeePortal/pages/GenericPage.jsx
+ * Purpose: Multi-purpose EmployeePortal page housing RegularizationPage, Daily Tasks, Payslips, Policies, and Helpdesk.
+ * Connected files: api.js, PayslipDocument.jsx, PageHeader.jsx.
+ */
 // UI Components:
 //   • <GenericPage />
 //   • <RegularizationPage />
