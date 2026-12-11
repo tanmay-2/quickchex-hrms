@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS MOBILE APP - HOLIDAYSSCREEN.JS
-// Path: mobile-app/src/screens/HolidaysScreen.js
-// Purpose: React Native screen view managing 'Holidays' workflows, UI presentation, and API integration.
+/**
+ * File: mobile-app/src/screens/HolidaysScreen.js
+ * Purpose: Mobile screen displaying the company holiday calendar grouped by month.
+ * Connected files: src/services/apiService.js, src/components/ui.js.
+ */
 // UI Components:
 //   • <MONTHS />
 //   • <HolidaysScreen />
