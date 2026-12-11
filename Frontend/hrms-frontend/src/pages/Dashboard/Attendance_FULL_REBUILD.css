@@ -1,4 +1,8 @@
-/* This file sets the look of the rebuilt time and presence page. */
+/*
+ * File: Frontend/hrms-frontend/src/pages/Dashboard/Attendance_FULL_REBUILD.css
+ * Purpose: Styles for the rebuilt Dashboard attendance page layout and components.
+ * Connected files: Dashboard Attendance views.
+ */
 
 * {
     box-sizing: border-box;
