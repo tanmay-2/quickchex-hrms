@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - EMPLOYMENT.JSX
-// Path: Frontend/hrms-frontend/src/pages/Profile/sections/Employment.jsx
-// Purpose: Web portal page component managing 'Employment' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/Profile/sections/Employment.jsx
+ * Purpose: Profile Employment section displaying job role, department, supervisor, and joining details.
+ * Connected files: Profile.jsx, config/api.js.
+ */
 // UI Components:
 //   • <Employment />
 // Key Functions & Handlers:
