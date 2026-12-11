@@ -1,4 +1,8 @@
-/* This file sets the look of the top bar on the main page. */
+/*
+ * File: Frontend/hrms-frontend/src/pages/Dashboard/topHeader.css
+ * Purpose: Styles for the Dashboard TopHeader banner (.top-header).
+ * Connected files: TopHeader.jsx.
+ */
 
 .top-header {
   width: 100%;
