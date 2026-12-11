@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS MOBILE APP - ATTENDANCESERVICE.JS
-// Path: mobile-app/src/services/attendanceService.js
-// Purpose: API network client service coordinating HTTP requests and caching for 'attendanceService'.
+/**
+ * File: mobile-app/src/services/attendanceService.js
+ * Purpose: Mobile attendance service handling GPS location lookup, punch-in/out API calls, and monthly summaries.
+ * Connected files: apiService.js, src/config/apiConfig.js, HomeScreen.js, AttendanceScreen.js.
+ */
 // ==============================================================================
 
 import * as Location from 'expo-location';
