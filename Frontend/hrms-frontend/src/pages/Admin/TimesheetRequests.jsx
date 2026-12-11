@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - TIMESHEETREQUESTS.JSX
-// Path: Frontend/hrms-frontend/src/pages/Admin/TimesheetRequests.jsx
-// Purpose: Web portal page component managing 'TimesheetRequests' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/Admin/TimesheetRequests.jsx
+ * Purpose: Admin page for reviewing, approving, rejecting, and drilling into employee timesheet requests.
+ * Connected files: TimesheetRequests.css, EmployeeTimesheetDetail.jsx, Dashboard.jsx, Sidebar.jsx, config/api.js.
+ */
 // UI Components:
 //   • <MONTHS />
 //   • <STORAGE_KEY />
