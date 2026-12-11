@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - HEADER.JSX
-// Path: Frontend/hrms-frontend/src/pages/EmployeePortal/components/Header.jsx
-// Purpose: Web portal page component managing 'Header' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/EmployeePortal/components/Header.jsx
+ * Purpose: Top navigation bar for EmployeePortal with page title, notifications bell, theme toggle, and profile menu.
+ * Connected files: Layout.jsx, ThemeContext.jsx.
+ */
 // UI Components:
 //   • <DEFAULT_NOTIFICATIONS />
 //   • <ROUTE_TITLES />
