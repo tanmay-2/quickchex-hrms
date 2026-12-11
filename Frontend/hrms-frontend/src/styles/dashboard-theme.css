@@ -1,11 +1,8 @@
-/* ==========================================================================
-   dashboard-theme.css — Unified HRMS Dashboard Design System
-   Matches the "Daily Tasks" design language:
-   - Primary Purple: #7C3AED / #6D28D9
-   - Surfaces: Off-white canvas (#f8fafc / var(--canvas)), White cards (#ffffff)
-   - Borders: 1px solid #e2e8f0, Radius: 12px–16px
-   - Clean, compact SaaS tables, standard headers, KPI cards, form fields & pills
-   ========================================================================== */
+/*
+ * File: Frontend/hrms-frontend/src/styles/dashboard-theme.css
+ * Purpose: Unified HRMS Dashboard Design System stylesheet (tables, headers, KPI cards, forms).
+ * Connected files: Dashboard pages.
+ */
 
 /* ── Page Layout & Spacing ──────────────────────────────────────────────── */
 .dash-shell:has(.dash-page-container) .dash-inner,
