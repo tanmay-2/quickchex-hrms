@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS MOBILE APP - APP.JS
-// Path: mobile-app/App.js
-// Purpose: UI / application module.
+/**
+ * File: mobile-app/App.js
+ * Purpose: Root Expo React Native application component managing navigation, session restore, and OTA updates.
+ * Connected files: index.js, src/services/authService.js, src/screens/*.
+ */
 // UI Components:
 //   • <TAB_SCREENS />
 //   • <App />
