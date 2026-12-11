@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - TIMEZONE.JS
-// Path: Frontend/hrms-frontend/src/utils/timezone.js
-// Purpose: Utility helper functions and formatting routines for 'timezone'.
+/**
+ * File: Frontend/hrms-frontend/src/utils/timezone.js
+ * Purpose: IST (Asia/Kolkata) date/time formatting and day-period helpers.
+ * Connected files: Attendance and Dashboard pages.
+ */
 // UI Components:
 //   • <IST_TIMEZONE />
 // Key Functions & Handlers:
