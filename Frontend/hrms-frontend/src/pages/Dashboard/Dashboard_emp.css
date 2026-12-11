@@ -1,5 +1,9 @@
 
-/* Employee dashboard stylesheet: fully scoped to .dash-shell */
+/*
+ * File: Frontend/hrms-frontend/src/pages/Dashboard/Dashboard_emp.css
+ * Purpose: Employee dashboard shell stylesheet, scoped to .dash-shell.
+ * Connected files: Dashboard_emp.jsx.
+ */
 .dash-shell,
 .dash-shell * ,
 .dash-shell *::before,
