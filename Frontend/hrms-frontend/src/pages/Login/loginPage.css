@@ -1,8 +1,8 @@
-/* =========================================================
-   LA ESFERA EMPLOYEE LOGIN
-   Canonical /login stylesheet
-   Completely scoped to .login-page-root
-   ========================================================= */
+/*
+ * File: Frontend/hrms-frontend/src/pages/Login/loginPage.css
+ * Purpose: Canonical /login stylesheet scoped to .login-page-root.
+ * Connected files: loginPage.jsx.
+ */
 
 .login-page-root,
 .login-page-root[data-theme],
