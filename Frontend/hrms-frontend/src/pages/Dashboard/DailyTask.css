@@ -1,10 +1,7 @@
 /*
- * DailyTask.css
- * ─────────────────────────────────────────────────────────────────
- * Daily Tasks Dashboard Styles (Inside DashboardShell with Sidebar)
- * THEME: HRMS Purple / Violet (#7c3aed / #6d28d9 / #5b21b6)
- * Replaces all green accents with harmonious purple shades.
- * ─────────────────────────────────────────────────────────────────
+ * File: Frontend/hrms-frontend/src/pages/Dashboard/DailyTask.css
+ * Purpose: Scoped styles for the Daily Tasks Dashboard page.
+ * Connected files: DailyTaskPage.jsx.
  */
 
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
