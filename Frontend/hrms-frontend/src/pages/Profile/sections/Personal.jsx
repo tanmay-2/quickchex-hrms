@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - PERSONAL.JSX
-// Path: Frontend/hrms-frontend/src/pages/Profile/sections/Personal.jsx
-// Purpose: Web portal page component managing 'Personal' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/Profile/sections/Personal.jsx
+ * Purpose: Profile Personal section for viewing and editing personal contact and address fields.
+ * Connected files: Profile.jsx.
+ */
 // UI Components:
 //   • <Personal />
 //   • <Field />
