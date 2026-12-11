@@ -1,7 +1,8 @@
-/* ==========================================================================
-   TODAY'S PUNCH / ATTENDANCE PUNCH CARD — REDESIGN
-   Spacious, responsive, professional, fully contained layout
-   ========================================================================== */
+/*
+ * File: Frontend/hrms-frontend/src/pages/EmployeePortal/components/AttendancePunch.css
+ * Purpose: Scoped styles for the EmployeePortal AttendancePunch card and selfie camera modal.
+ * Connected files: AttendancePunch.jsx.
+ */
 
 :root,
 .attendance-card-unified,
