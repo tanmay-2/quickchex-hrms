@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS MOBILE APP - TOKENS.JS
-// Path: mobile-app/src/theme/tokens.js
-// Purpose: UI / application module.
+/**
+ * File: mobile-app/src/theme/tokens.js
+ * Purpose: Mobile app design tokens (colors, radii, spacing, typography, and header dimensions).
+ * Connected files: src/components/ui.js, src/components/ModernUI.js, all mobile screens.
+ */
 // UI Components:
 //   • <COLORS />
 //   • <RADII />
