@@ -1,8 +1,8 @@
-/* =========================================================
-   TIMESHEET REQUESTS PAGE (MAIN LIST)
-   Scoped to .timesheet-requests-page
-   Theme: HRMS Purple (#7c3aed / #6d28d9 / #5b21b6)
-   ========================================================= */
+/*
+ * File: Frontend/hrms-frontend/src/pages/Admin/TimesheetRequests.css
+ * Purpose: Scoped styles for the admin TimesheetRequests page (.timesheet-requests-page).
+ * Connected files: TimesheetRequests.jsx.
+ */
 
 .timesheet-requests-page {
   --ts-purple: #7c3aed;
