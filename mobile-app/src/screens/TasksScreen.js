@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS MOBILE APP - TASKSSCREEN.JS
-// Path: mobile-app/src/screens/TasksScreen.js
-// Purpose: React Native screen view managing 'Tasks' workflows, UI presentation, and API integration.
+/**
+ * File: mobile-app/src/screens/TasksScreen.js
+ * Purpose: Mobile screen for viewing and updating assigned daily tasks and their statuses.
+ * Connected files: src/services/apiService.js, src/components/ui.js.
+ */
 // UI Components:
 //   • <TASK_STATUS_COLORS />
 //   • <TasksScreen />
