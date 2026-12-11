@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - ATTENDANCEPUNCH.JSX
-// Path: Frontend/hrms-frontend/src/pages/EmployeePortal/components/AttendancePunch.jsx
-// Purpose: Web portal page component managing 'AttendancePunch' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/EmployeePortal/components/AttendancePunch.jsx
+ * Purpose: Employee punch-in/punch-out component with live GPS geofence check, selfie camera capture, and verification steps.
+ * Connected files: AttendancePunch.css, AttendanceSuccessAnimation.jsx, api.js.
+ */
 // UI Components:
 //   • <REQUIRED_MINUTES />
 //   • <RECOVERY_WINDOW_MS />
