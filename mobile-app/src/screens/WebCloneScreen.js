@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS MOBILE APP - WEBCLONESCREEN.JS
-// Path: mobile-app/src/screens/WebCloneScreen.js
-// Purpose: React Native screen view managing 'WebClone' workflows, UI presentation, and API integration.
+/**
+ * File: mobile-app/src/screens/WebCloneScreen.js
+ * Purpose: Mobile WebView wrapper screen rendering the web HRMS portal with native back-button support.
+ * Connected files: App.js.
+ */
 // UI Components:
 //   • <WEB_APP_URL />
 //   • <WebCloneScreen />
