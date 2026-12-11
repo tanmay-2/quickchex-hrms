@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - ATTENDANCELOGS.JSX
-// Path: Frontend/hrms-frontend/src/pages/Dashboard/AttendanceLogs.jsx
-// Purpose: Web portal page component managing 'AttendanceLogs' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/Dashboard/AttendanceLogs.jsx
+ * Purpose: Dashboard page for viewing daily punch logs, filtering by month/employee, and inspecting punch details.
+ * Connected files: AttendanceLogs.css, Dashboard.jsx, Sidebar.jsx, config/api.js.
+ */
 // UI Components:
 //   • <MONTH_OPTIONS />
 //   • <PAGE_SIZE />
