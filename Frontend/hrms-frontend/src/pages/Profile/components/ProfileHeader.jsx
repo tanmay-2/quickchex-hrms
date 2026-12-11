@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - PROFILEHEADER.JSX
-// Path: Frontend/hrms-frontend/src/pages/Profile/components/ProfileHeader.jsx
-// Purpose: Web portal page component managing 'ProfileHeader' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/Profile/components/ProfileHeader.jsx
+ * Purpose: Header bar for the Profile page displaying employee name, initials avatar, and section actions.
+ * Connected files: Profile.jsx.
+ */
 // UI Components:
 //   • <ProfileHeader />
 // Key Functions & Handlers:
