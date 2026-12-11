@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - LAYOUT.JSX
-// Path: Frontend/hrms-frontend/src/pages/EmployeePortal/components/Layout.jsx
-// Purpose: Web portal page component managing 'Layout' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/EmployeePortal/components/Layout.jsx
+ * Purpose: Main shell layout for EmployeePortal combining Sidebar, Header, and routed Outlet content.
+ * Connected files: Sidebar.jsx, Header.jsx.
+ */
 // UI Components:
 //   • <Layout />
 // ==============================================================================
