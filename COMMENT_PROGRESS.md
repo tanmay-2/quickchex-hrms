@@ -1,6 +1,6 @@
 # Code Documentation Progress Tracker
 
-Branch: `add-comments` | Total scanned: 1164 | TODO: 84 | DONE: 424 | SKIPPED: 656
+Branch: `add-comments` | Total scanned: 1164 | TODO: 76 | DONE: 432 | SKIPPED: 656
 
 | Status | File | Notes |
 |---|---|---|
@@ -1068,14 +1068,14 @@ Branch: `add-comments` | Total scanned: 1164 | TODO: 84 | DONE: 424 | SKIPPED: 6
 | DONE | Frontend/hrms-frontend/src/pages/EmployeePortal/pages/EmployeeDirectory.css |  |
 | DONE | Frontend/hrms-frontend/src/pages/EmployeePortal/pages/EmployeeDirectory.jsx |  |
 | DONE | Frontend/hrms-frontend/src/pages/EmployeePortal/pages/GenericPage.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/pages/LeaveApplications.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/pages/LeaveApplications.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/pages/Login.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/pages/Login.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/pages/Profile.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/pages/Regularization.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/pages/Regularization.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Login/OtpPage.css |  |
+| DONE | Frontend/hrms-frontend/src/pages/EmployeePortal/pages/LeaveApplications.css |  |
+| DONE | Frontend/hrms-frontend/src/pages/EmployeePortal/pages/LeaveApplications.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/EmployeePortal/pages/Login.css |  |
+| DONE | Frontend/hrms-frontend/src/pages/EmployeePortal/pages/Login.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/EmployeePortal/pages/Profile.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/EmployeePortal/pages/Regularization.css |  |
+| DONE | Frontend/hrms-frontend/src/pages/EmployeePortal/pages/Regularization.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Login/OtpPage.css |  |
 | TODO | Frontend/hrms-frontend/src/pages/Login/OtpPage.jsx |  |
 | TODO | Frontend/hrms-frontend/src/pages/Login/ResetPassword.jsx |  |
 | TODO | Frontend/hrms-frontend/src/pages/Login/loginPage.css |  |

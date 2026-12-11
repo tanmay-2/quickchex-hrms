@@ -1,4 +1,8 @@
-/* ── Leave Applications Page ───────────────────────────────────────── */
+/*
+ * File: Frontend/hrms-frontend/src/pages/EmployeePortal/pages/LeaveApplications.css
+ * Purpose: Scoped styles for the EmployeePortal LeaveApplications page (.la-page).
+ * Connected files: LeaveApplications.jsx.
+ */
 .la-page {
   position: relative;
 }
