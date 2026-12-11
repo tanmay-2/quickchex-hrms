@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - TOPHEADER.JSX
-// Path: Frontend/hrms-frontend/src/pages/Dashboard/TopHeader.jsx
-// Purpose: Web portal page component managing 'TopHeader' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/Dashboard/TopHeader.jsx
+ * Purpose: Top header banner component for Dashboard pages.
+ * Connected files: topHeader.css.
+ */
 // UI Components:
 //   • <TopHeader />
 // ==============================================================================

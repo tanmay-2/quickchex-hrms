@@ -1,6 +1,6 @@
 # Code Documentation Progress Tracker
 
-Branch: `add-comments` | Total scanned: 1164 | TODO: 108 | DONE: 400 | SKIPPED: 656
+Branch: `add-comments` | Total scanned: 1164 | TODO: 100 | DONE: 408 | SKIPPED: 656
 
 | Status | File | Notes |
 |---|---|---|
@@ -1040,18 +1040,18 @@ Branch: `add-comments` | Total scanned: 1164 | TODO: 108 | DONE: 400 | SKIPPED: 
 | DONE | Frontend/hrms-frontend/src/pages/Dashboard/Termination.css |  |
 | DONE | Frontend/hrms-frontend/src/pages/Dashboard/Termination.jsx |  |
 | DONE | Frontend/hrms-frontend/src/pages/Dashboard/Tickets_emp.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Dashboard/TopHeader.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Dashboard/topHeader.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/api.js |  |
-| TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/data.js |  |
-| TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/styles.css |  |
+| DONE | Frontend/hrms-frontend/src/pages/Dashboard/TopHeader.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Dashboard/topHeader.css |  |
+| DONE | Frontend/hrms-frontend/src/pages/EmployeePortal/api.js |  |
+| DONE | Frontend/hrms-frontend/src/pages/EmployeePortal/data.js |  |
+| DONE | Frontend/hrms-frontend/src/pages/EmployeePortal/styles.css |  |
 | SKIPPED | Frontend/hrms-frontend/src/pages/EmployeePortal/assets/img/employee-login-reference-hero.png | image/icon asset |
 | SKIPPED | Frontend/hrms-frontend/src/pages/EmployeePortal/assets/img/la-esfera-logo.png | image/icon asset |
 | SKIPPED | Frontend/hrms-frontend/src/pages/EmployeePortal/assets/img/laesfera_full_logo.png | image/icon asset |
 | SKIPPED | Frontend/hrms-frontend/src/pages/EmployeePortal/assets/img/laesfera_logo_white.png | image/icon asset |
-| TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/components/AttendancePunch.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/components/AttendancePunch.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/components/AttendanceSuccessAnimation.css |  |
+| DONE | Frontend/hrms-frontend/src/pages/EmployeePortal/components/AttendancePunch.css |  |
+| DONE | Frontend/hrms-frontend/src/pages/EmployeePortal/components/AttendancePunch.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/EmployeePortal/components/AttendanceSuccessAnimation.css |  |
 | TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/components/AttendanceSuccessAnimation.jsx |  |
 | TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/components/Character3DScene.jsx |  |
 | TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/components/EmployeeOtpVerification.css |  |
