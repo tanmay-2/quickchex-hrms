@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - PAYSLIPDOCUMENT.JSX
-// Path: Frontend/hrms-frontend/src/pages/EmployeePortal/components/PayslipDocument.jsx
-// Purpose: Web portal page component managing 'PayslipDocument' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/EmployeePortal/components/PayslipDocument.jsx
+ * Purpose: Printable payslip document component with earnings, deductions, and number-to-words formatting.
+ * Connected files: EmployeePortal Payslips page.
+ */
 // UI Components:
 //   • <PayslipDocument />
 // Key Functions & Handlers:
