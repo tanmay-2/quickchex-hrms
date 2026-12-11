@@ -1,8 +1,8 @@
-/* =========================================================
-   TIMESHEET RECORDS PAGE
-   Scoped to .timesheet-records-page
-   Theme: HRMS Purple (#7c3aed / #6d28d9 / #5b21b6)
-   ========================================================= */
+/*
+ * File: Frontend/hrms-frontend/src/pages/Admin/TimesheetRecords.css
+ * Purpose: Scoped styles for the admin TimesheetRecords page (.timesheet-records-page).
+ * Connected files: TimesheetRecords.jsx.
+ */
 
 .timesheet-records-page {
   --tr-purple: #7c3aed;
