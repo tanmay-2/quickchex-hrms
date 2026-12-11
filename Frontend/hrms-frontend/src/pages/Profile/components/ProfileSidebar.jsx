@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - PROFILESIDEBAR.JSX
-// Path: Frontend/hrms-frontend/src/pages/Profile/components/ProfileSidebar.jsx
-// Purpose: Web portal page component managing 'ProfileSidebar' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/Profile/components/ProfileSidebar.jsx
+ * Purpose: Sidebar navigation and profile photo upload widget for the Profile page.
+ * Connected files: Profile.jsx, config/api.js.
+ */
 // UI Components:
 //   • <ProfileSidebar />
 //   • <API_BASE_URL />
