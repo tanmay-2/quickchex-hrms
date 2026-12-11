@@ -1,7 +1,8 @@
-/* ==============================================================================
-   QUICKCHEX HRMS - MODERN WEB DESIGN SYSTEM ENHANCEMENTS
-   Path: Frontend/hrms-frontend/src/styles/modern-web.css
-   ============================================================================== */
+/*
+ * File: Frontend/hrms-frontend/src/styles/modern-web.css
+ * Purpose: Global typography and modern web design system enhancements.
+ * Connected files: App.jsx, main.jsx.
+ */
 
 /* ── 1. TYPOGRAPHY & LETTER SPACING ── */
 body, button, input, select, textarea {
