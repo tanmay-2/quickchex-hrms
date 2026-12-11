@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - STATCARD.JSX
-// Path: Frontend/hrms-frontend/src/pages/EmployeePortal/components/StatCard.jsx
-// Purpose: Web portal page component managing 'StatCard' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/EmployeePortal/components/StatCard.jsx
+ * Purpose: Compact KPI stat card component for EmployeePortal dashboards.
+ * Connected files: EmployeePortal Dashboard.jsx.
+ */
 // UI Components:
 //   • <StatCard />
 // ==============================================================================
