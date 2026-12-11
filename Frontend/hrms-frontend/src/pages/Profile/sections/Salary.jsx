@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - SALARY.JSX
-// Path: Frontend/hrms-frontend/src/pages/Profile/sections/Salary.jsx
-// Purpose: Web portal page component managing 'Salary' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/Profile/sections/Salary.jsx
+ * Purpose: Profile Salary section displaying formatted compensation and CTC breakdown.
+ * Connected files: Profile.jsx.
+ */
 // UI Components:
 //   • <Salary />
 // Key Functions & Handlers:
