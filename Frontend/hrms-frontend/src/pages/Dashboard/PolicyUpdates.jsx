@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - POLICYUPDATES.JSX
-// Path: Frontend/hrms-frontend/src/pages/Dashboard/PolicyUpdates.jsx
-// Purpose: Web portal page component managing 'PolicyUpdates' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/Dashboard/PolicyUpdates.jsx
+ * Purpose: Dashboard page for viewing policy update notifications and marking updates as read.
+ * Connected files: PolicyUpdates.css, Sidebar.jsx, config/api.js.
+ */
 // UI Components:
 //   • <PolicyUpdates />
 // Key Functions & Handlers:
