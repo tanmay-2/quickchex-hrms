@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - ATTENDANCESUCCESSANIMATION.JSX
-// Path: Frontend/hrms-frontend/src/pages/EmployeePortal/components/AttendanceSuccessAnimation.jsx
-// Purpose: Web portal page component managing 'AttendanceSuccessAnimation' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/EmployeePortal/components/AttendanceSuccessAnimation.jsx
+ * Purpose: Full-screen celebration overlay shown after a successful employee punch-in or punch-out.
+ * Connected files: AttendanceSuccessAnimation.css, Character3DScene.jsx, AttendancePunch.jsx.
+ */
 // UI Components:
 //   • <AttendanceSuccessAnimation />
 // Key Functions & Handlers:

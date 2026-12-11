@@ -1,6 +1,6 @@
 # Code Documentation Progress Tracker
 
-Branch: `add-comments` | Total scanned: 1164 | TODO: 100 | DONE: 408 | SKIPPED: 656
+Branch: `add-comments` | Total scanned: 1164 | TODO: 92 | DONE: 416 | SKIPPED: 656
 
 | Status | File | Notes |
 |---|---|---|
@@ -1052,14 +1052,14 @@ Branch: `add-comments` | Total scanned: 1164 | TODO: 100 | DONE: 408 | SKIPPED: 
 | DONE | Frontend/hrms-frontend/src/pages/EmployeePortal/components/AttendancePunch.css |  |
 | DONE | Frontend/hrms-frontend/src/pages/EmployeePortal/components/AttendancePunch.jsx |  |
 | DONE | Frontend/hrms-frontend/src/pages/EmployeePortal/components/AttendanceSuccessAnimation.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/components/AttendanceSuccessAnimation.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/components/Character3DScene.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/components/EmployeeOtpVerification.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/components/EmployeeOtpVerification.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/components/Header.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/components/Layout.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/components/PageHeader.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/components/PayslipDocument.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/EmployeePortal/components/AttendanceSuccessAnimation.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/EmployeePortal/components/Character3DScene.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/EmployeePortal/components/EmployeeOtpVerification.css |  |
+| DONE | Frontend/hrms-frontend/src/pages/EmployeePortal/components/EmployeeOtpVerification.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/EmployeePortal/components/Header.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/EmployeePortal/components/Layout.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/EmployeePortal/components/PageHeader.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/EmployeePortal/components/PayslipDocument.jsx |  |
 | TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/components/Sidebar.jsx |  |
 | TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/components/StatCard.jsx |  |
 | TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/context/ThemeContext.jsx |  |
