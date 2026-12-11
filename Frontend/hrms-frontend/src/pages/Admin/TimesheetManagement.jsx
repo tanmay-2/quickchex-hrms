@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - TIMESHEETMANAGEMENT.JSX
-// Path: Frontend/hrms-frontend/src/pages/Admin/TimesheetManagement.jsx
-// Purpose: Web portal page component managing 'TimesheetManagement' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/Admin/TimesheetManagement.jsx
+ * Purpose: Admin page for configuring timesheet submission schedules, frequencies, and approval rules.
+ * Connected files: TimesheetManagement.css, Dashboard.jsx, Sidebar.jsx, config/api.js.
+ */
 // UI Components:
 //   • <DAYS />
 //   • <MONTHS />
