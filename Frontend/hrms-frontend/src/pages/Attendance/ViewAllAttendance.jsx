@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - VIEWALLATTENDANCE.JSX
-// Path: Frontend/hrms-frontend/src/pages/Attendance/ViewAllAttendance.jsx
-// Purpose: Web portal page component managing 'ViewAllAttendance' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/Attendance/ViewAllAttendance.jsx
+ * Purpose: Page displaying full attendance history with regularization request modal and time picker.
+ * Connected files: Dashboard.jsx, Sidebar.jsx, config/api.js.
+ */
 // UI Components:
 //   • <API_BASE_URL />
 //   • <REG_API_URL />
