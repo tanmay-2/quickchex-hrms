@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS MOBILE APP - LOGINSCREEN.JS
-// Path: mobile-app/src/screens/LoginScreen.js
-// Purpose: React Native screen view managing 'Login' workflows, UI presentation, and API integration.
+/**
+ * File: mobile-app/src/screens/LoginScreen.js
+ * Purpose: Mobile login screen supporting email/password sign-in, Microsoft SSO, and OTP flow.
+ * Connected files: src/services/authService.js, OtpScreen.js.
+ */
 // UI Components:
 //   • <LoginScreen />
 // Key Functions & Handlers:
