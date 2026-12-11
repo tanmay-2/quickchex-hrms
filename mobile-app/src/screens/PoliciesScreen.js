@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS MOBILE APP - POLICIESSCREEN.JS
-// Path: mobile-app/src/screens/PoliciesScreen.js
-// Purpose: React Native screen view managing 'Policies' workflows, UI presentation, and API integration.
+/**
+ * File: mobile-app/src/screens/PoliciesScreen.js
+ * Purpose: Mobile screen for browsing and opening company HR policy documents.
+ * Connected files: src/services/apiService.js, src/components/ui.js.
+ */
 // UI Components:
 //   • <PoliciesScreen />
 //   • <POLICY_ICONS />
