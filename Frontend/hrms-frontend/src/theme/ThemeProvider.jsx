@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - THEMEPROVIDER.JSX
-// Path: Frontend/hrms-frontend/src/theme/ThemeProvider.jsx
-// Purpose: UI / application module.
+/**
+ * File: Frontend/hrms-frontend/src/theme/ThemeProvider.jsx
+ * Purpose: Global React context provider managing light/dark theme persistence in localStorage.
+ * Connected files: FloatingThemeToggle.jsx, App.jsx, tokens.css.
+ */
 // UI Components:
 //   • <STORAGE_KEY />
 //   • <ThemeContext />
