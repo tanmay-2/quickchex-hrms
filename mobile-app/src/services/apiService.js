@@ -1,6 +1,8 @@
-// ==============================================================================
-// QUICKCHEX MOBILE APP - AXIOS HTTP CLIENT & INTERCEPTORS (apiService.js)
-// ==============================================================================
+/**
+ * File: mobile-app/src/services/apiService.js
+ * Purpose: Central Axios HTTP client with SecureStore JWT/identity request interceptors and error normalization.
+ * Connected files: src/config/apiConfig.js, all mobile screens/services.
+ */
 // Configures the central Axios HTTP client for mobile app network requests:
 // 1. Sets base backend URL and request timeout (30 seconds).
 // 2. Request Interceptor: Automatically retrieves JWT and employee identity
