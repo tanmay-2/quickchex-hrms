@@ -1,6 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS FRONTEND - CENTRALIZED PRODUCTION API CLIENT (apiClient.js)
-// ==============================================================================
+/**
+ * File: Frontend/hrms-frontend/src/services/apiClient.js
+ * Purpose: Centralized HTTP client resolving backend base URLs and attaching JWT Bearer auth headers.
+ * Connected files: config/api.js, EmployeePortal/api.js, all frontend pages/services.
+ */
 // This file coordinates all HTTP network communication for the web frontend:
 // 1. Dynamic Base URL Resolution:
 //    - Production cloud backend (https://quickchex-backend-v2.onrender.com)
