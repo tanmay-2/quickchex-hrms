@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - API.JS
-// Path: Frontend/hrms-frontend/src/pages/EmployeePortal/api.js
-// Purpose: Web portal page component managing 'api' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/EmployeePortal/api.js
+ * Purpose: Thin API wrapper for EmployeePortal pages, delegating to services/apiClient.js.
+ * Connected files: services/apiClient.js, EmployeePortal pages.
+ */
 // ==============================================================================
 
 import { apiRequest, getApiUrl, authHeaders } from '../../services/apiClient';
