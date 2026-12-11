@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - TIMESHEETRECORDS.JSX
-// Path: Frontend/hrms-frontend/src/pages/Admin/TimesheetRecords.jsx
-// Purpose: Web portal page component managing 'TimesheetRecords' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/Admin/TimesheetRecords.jsx
+ * Purpose: Admin page for viewing historical employee timesheet records, filtering by month/status, and exporting.
+ * Connected files: TimesheetRecords.css, Dashboard.jsx, Sidebar.jsx, config/api.js.
+ */
 // UI Components:
 //   • <MONTHS />
 //   • <INITIAL_RECORDS />
