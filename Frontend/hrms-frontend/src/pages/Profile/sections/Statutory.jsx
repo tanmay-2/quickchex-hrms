@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - STATUTORY.JSX
-// Path: Frontend/hrms-frontend/src/pages/Profile/sections/Statutory.jsx
-// Purpose: Web portal page component managing 'Statutory' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/Profile/sections/Statutory.jsx
+ * Purpose: Profile Statutory section for PF, ESI, PAN, Aadhaar, and tax compliance fields.
+ * Connected files: Profile.jsx.
+ */
 // UI Components:
 //   • <Statutory />
 //   • <RadioField />
