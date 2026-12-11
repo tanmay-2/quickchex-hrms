@@ -1,4 +1,8 @@
-/* ── Regularization Page ───────────────────────────────────────────── */
+/*
+ * File: Frontend/hrms-frontend/src/pages/EmployeePortal/pages/Regularization.css
+ * Purpose: Scoped styles for the EmployeePortal Regularization page (.reg-page).
+ * Connected files: Regularization.jsx.
+ */
 .reg-page {
   position: relative;
 }
