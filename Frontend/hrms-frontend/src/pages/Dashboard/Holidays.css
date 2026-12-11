@@ -1,7 +1,8 @@
-/* ==========================================================================
-   COMPANY HOLIDAYS — MODERN SAAS PURPLE DESIGN SYSTEM
-   Matches Daily Tasks (/dashboard/dailytask) & EmployeeDirectory benchmark
-   ========================================================================== */
+/*
+ * File: Frontend/hrms-frontend/src/pages/Dashboard/Holidays.css
+ * Purpose: Scoped styles for the Dashboard Holidays page.
+ * Connected files: Holidays.jsx.
+ */
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
