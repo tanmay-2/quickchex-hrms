@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - DOCUMENTS.JSX
-// Path: Frontend/hrms-frontend/src/pages/Profile/sections/Documents.jsx
-// Purpose: Web portal page component managing 'Documents' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/Profile/sections/Documents.jsx
+ * Purpose: Profile Documents section for uploading, previewing, and downloading employee KYC/HR documents.
+ * Connected files: documents.css, Profile.jsx, config/api.js.
+ */
 // UI Components:
 //   • <MAX_FILE_SIZE />
 //   • <ALLOWED_EXTS />

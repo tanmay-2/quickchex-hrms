@@ -1,6 +1,6 @@
 # Code Documentation Progress Tracker
 
-Branch: `add-comments` | Total scanned: 1164 | TODO: 68 | DONE: 440 | SKIPPED: 656
+Branch: `add-comments` | Total scanned: 1164 | TODO: 60 | DONE: 448 | SKIPPED: 656
 
 | Status | File | Notes |
 |---|---|---|
@@ -1084,14 +1084,14 @@ Branch: `add-comments` | Total scanned: 1164 | TODO: 68 | DONE: 440 | SKIPPED: 6
 | DONE | Frontend/hrms-frontend/src/pages/Profile/Profile.jsx |  |
 | DONE | Frontend/hrms-frontend/src/pages/Profile/components/ProfileHeader.jsx |  |
 | DONE | Frontend/hrms-frontend/src/pages/Profile/components/ProfileSidebar.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Profile/sections/Documents.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Profile/sections/Employment.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Profile/sections/Personal.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Profile/sections/Salary.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Profile/sections/Statutory.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Profile/sections/Transaction.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Profile/sections/documents.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/TeamLeader/TLDashboard.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Profile/sections/Documents.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Profile/sections/Employment.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Profile/sections/Personal.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Profile/sections/Salary.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Profile/sections/Statutory.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Profile/sections/Transaction.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Profile/sections/documents.css |  |
+| DONE | Frontend/hrms-frontend/src/pages/TeamLeader/TLDashboard.jsx |  |
 | TODO | Frontend/hrms-frontend/src/pages/TeamLeader/TLRegularization.jsx |  |
 | TODO | Frontend/hrms-frontend/src/pages/TeamLeader/TeamAttendance.css |  |
 | TODO | Frontend/hrms-frontend/src/pages/TeamLeader/TeamAttendance.jsx |  |
