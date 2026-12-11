@@ -1,6 +1,6 @@
 # Code Documentation Progress Tracker
 
-Branch: `add-comments` | Total scanned: 1164 | TODO: 60 | DONE: 448 | SKIPPED: 656
+Branch: `add-comments` | Total scanned: 1164 | TODO: 52 | DONE: 456 | SKIPPED: 656
 
 | Status | File | Notes |
 |---|---|---|
@@ -1092,14 +1092,14 @@ Branch: `add-comments` | Total scanned: 1164 | TODO: 60 | DONE: 448 | SKIPPED: 6
 | DONE | Frontend/hrms-frontend/src/pages/Profile/sections/Transaction.jsx |  |
 | DONE | Frontend/hrms-frontend/src/pages/Profile/sections/documents.css |  |
 | DONE | Frontend/hrms-frontend/src/pages/TeamLeader/TLDashboard.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/TeamLeader/TLRegularization.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/TeamLeader/TeamAttendance.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/TeamLeader/TeamAttendance.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/TeamLeader/TeamLeaveApplication.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/TeamLeader/TeamLeaveApplication.jsx |  |
-| TODO | Frontend/hrms-frontend/src/services/apiClient.js |  |
-| TODO | Frontend/hrms-frontend/src/services/calendarService.js |  |
-| TODO | Frontend/hrms-frontend/src/services/payrollService.js |  |
+| DONE | Frontend/hrms-frontend/src/pages/TeamLeader/TLRegularization.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/TeamLeader/TeamAttendance.css |  |
+| DONE | Frontend/hrms-frontend/src/pages/TeamLeader/TeamAttendance.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/TeamLeader/TeamLeaveApplication.css |  |
+| DONE | Frontend/hrms-frontend/src/pages/TeamLeader/TeamLeaveApplication.jsx |  |
+| DONE | Frontend/hrms-frontend/src/services/apiClient.js |  |
+| DONE | Frontend/hrms-frontend/src/services/calendarService.js |  |
+| DONE | Frontend/hrms-frontend/src/services/payrollService.js |  |
 | TODO | Frontend/hrms-frontend/src/services/payrollTemplate.js |  |
 | TODO | Frontend/hrms-frontend/src/styles/dashboard-theme.css |  |
 | TODO | Frontend/hrms-frontend/src/styles/modern-web.css |  |

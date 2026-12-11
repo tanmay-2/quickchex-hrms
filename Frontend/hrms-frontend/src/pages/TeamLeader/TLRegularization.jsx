@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - TLREGULARIZATION.JSX
-// Path: Frontend/hrms-frontend/src/pages/TeamLeader/TLRegularization.jsx
-// Purpose: Web portal page component managing 'TLRegularization' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/TeamLeader/TLRegularization.jsx
+ * Purpose: Team Leader page for reviewing, approving, rejecting, and deleting team regularization requests.
+ * Connected files: Sidebar.jsx, config/api.js.
+ */
 // UI Components:
 //   • <ConfirmDeleteModal />
 //   • <TLRegularization />
