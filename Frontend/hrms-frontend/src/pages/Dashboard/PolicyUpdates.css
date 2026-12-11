@@ -1,8 +1,8 @@
-/* ==========================================================================
-   POLICY UPDATES & NOTIFICATIONS — LA ESFERA HRMS
-   Scoped to .pu-page
-   Compatible with Desktop, Tablet, and Mobile (320px - 430px)
-   ========================================================================== */
+/*
+ * File: Frontend/hrms-frontend/src/pages/Dashboard/PolicyUpdates.css
+ * Purpose: Scoped styles for the Dashboard PolicyUpdates page (.pu-page).
+ * Connected files: PolicyUpdates.jsx.
+ */
 
 /* Shell host override: let Policy Updates use full clean width */
 .dash-shell:has(.pu-page) .dash-inner,
