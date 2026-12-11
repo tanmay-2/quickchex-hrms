@@ -1,6 +1,6 @@
 # Code Documentation Progress Tracker
 
-Branch: `add-comments` | Total scanned: 1164 | TODO: 116 | DONE: 392 | SKIPPED: 656
+Branch: `add-comments` | Total scanned: 1164 | TODO: 108 | DONE: 400 | SKIPPED: 656
 
 | Status | File | Notes |
 |---|---|---|
@@ -1032,14 +1032,14 @@ Branch: `add-comments` | Total scanned: 1164 | TODO: 116 | DONE: 392 | SKIPPED: 
 | DONE | Frontend/hrms-frontend/src/pages/Dashboard/PolicyUpdates.css |  |
 | DONE | Frontend/hrms-frontend/src/pages/Dashboard/PolicyUpdates.jsx |  |
 | DONE | Frontend/hrms-frontend/src/pages/Dashboard/RegularizationPage.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Dashboard/RegularizationPage.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Dashboard/Resignation.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Dashboard/Resignation.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Dashboard/Salary.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Dashboard/Salary.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Dashboard/Termination.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Dashboard/Termination.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Dashboard/Tickets_emp.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Dashboard/RegularizationPage.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Dashboard/Resignation.css |  |
+| DONE | Frontend/hrms-frontend/src/pages/Dashboard/Resignation.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Dashboard/Salary.css |  |
+| DONE | Frontend/hrms-frontend/src/pages/Dashboard/Salary.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Dashboard/Termination.css |  |
+| DONE | Frontend/hrms-frontend/src/pages/Dashboard/Termination.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Dashboard/Tickets_emp.jsx |  |
 | TODO | Frontend/hrms-frontend/src/pages/Dashboard/TopHeader.jsx |  |
 | TODO | Frontend/hrms-frontend/src/pages/Dashboard/topHeader.css |  |
 | TODO | Frontend/hrms-frontend/src/pages/EmployeePortal/api.js |  |

@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - REGULARIZATIONPAGE.JSX
-// Path: Frontend/hrms-frontend/src/pages/Dashboard/RegularizationPage.jsx
-// Purpose: Web portal page component managing 'RegularizationPage' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/Dashboard/RegularizationPage.jsx
+ * Purpose: Dashboard page for submitting, viewing, and managing attendance regularization requests.
+ * Connected files: RegularizationPage.css, Sidebar.jsx, config/api.js.
+ */
 // UI Components:
 //   • <INITIAL_REGULARIZATIONS />
 //   • <RegularizationPage />
