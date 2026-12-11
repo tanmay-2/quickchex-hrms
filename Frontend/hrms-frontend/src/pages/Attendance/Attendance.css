@@ -1,4 +1,8 @@
-/* This file sets the look of the time and presence page. */
+/*
+ * File: Frontend/hrms-frontend/src/pages/Attendance/Attendance.css
+ * Purpose: Styles for the employee Attendance page, status pills, calendar, and punch cards.
+ * Connected files: Attendance.jsx.
+ */
 
 * {
     box-sizing: border-box;
