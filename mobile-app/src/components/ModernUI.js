@@ -1,8 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS MOBILE APP - MODERNUI.JS
-// Path: mobile-app/src/components/ModernUI.js
-// Purpose: Premium modern mobile UI components (Circular Progress, Swipe-to-Punch,
-//          Haptics, Weekly Strip, Skeleton Shimmer, Bottom Sheet)
+/**
+ * File: mobile-app/src/components/ModernUI.js
+ * Purpose: Reusable mobile UI primitives (CircularProgress, SwipeToPunch, WeeklyStrip, Skeleton, BottomSheet).
+ * Connected files: src/screens/*, src/theme/tokens.js.
+ */
 // ==============================================================================
 
 import React, { useRef, useEffect, useState } from 'react';
