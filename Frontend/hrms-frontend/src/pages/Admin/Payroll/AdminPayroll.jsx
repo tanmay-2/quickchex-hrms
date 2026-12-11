@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - ADMINPAYROLL.JSX
-// Path: Frontend/hrms-frontend/src/pages/Admin/Payroll/AdminPayroll.jsx
-// Purpose: Web portal page component managing 'AdminPayroll' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/Admin/Payroll/AdminPayroll.jsx
+ * Purpose: Admin page for running monthly payroll, calculating salaries, reviewing payslips, and exporting payroll sheets.
+ * Connected files: AdminPayroll.css, Dashboard.jsx, Sidebar.jsx, config/api.js.
+ */
 // UI Components:
 //   • <MONTHS />
 //   • <YEARS />
