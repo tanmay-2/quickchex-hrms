@@ -1,4 +1,8 @@
-/* This file sets the shared look of the worker pages. */
+/*
+ * File: Frontend/hrms-frontend/src/pages/EmployeePortal/styles.css
+ * Purpose: Shared theme tokens, dark mode variables, and base styles for EmployeePortal (.employee-portal-root).
+ * Connected files: EmployeePortal pages and components.
+ */
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap');
 .employee-portal-root, .custom-calendar-popover, .custom-select-popover, .time-picker-popover, .leave-modal-backdrop, .regularization-modal-backdrop, .directory-modal-backdrop{--primary:#6d44f5;--primary-2:#8d6bff;--primary-100:#f0ebff;--primary-200:#dfd5ff;--bg:#f7f8fc;--surface:#fff;--surface-2:#fafaff;--text:#171923;--muted:#74798a;--border:#e8e8ef;--success:#16a34a;--danger:#dc3f50;--blue:#1688db;--amber:#d99416;--shadow:0 10px 30px rgba(31,24,69,.05);--sidebar:#fff}
