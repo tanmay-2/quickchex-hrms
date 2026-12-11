@@ -5,6 +5,11 @@
    width (still safely to the right of the sidebar).
    ========================================================= */
 
+/*
+ * File: Frontend/hrms-frontend/src/pages/Dashboard/LeaveApplication.css
+ * Purpose: Scoped styles for the Dashboard LeaveApplication page (.leave-application-page).
+ * Connected files: LeaveApplication.jsx.
+ */
 .dash-shell:has(.leave-application-page) .dash-inner,
 .dash-main:has(.leave-application-page) .dash-inner,
 .dash-inner:has(.leave-application-page) {
@@ -1094,7 +1099,12 @@
 }
 
 @media (max-width: 768px) {
-  .dash-shell:has(.leave-application-page) .dash-inner,
+  /*
+ * File: Frontend/hrms-frontend/src/pages/Dashboard/LeaveApplication.css
+ * Purpose: Scoped styles for the Dashboard LeaveApplication page (.leave-application-page).
+ * Connected files: LeaveApplication.jsx.
+ */
+.dash-shell:has(.leave-application-page) .dash-inner,
   .dash-main:has(.leave-application-page) .dash-inner,
   .dash-inner:has(.leave-application-page) {
     padding: 12px 14px calc(96px + env(safe-area-inset-bottom, 24px)) 14px !important;
