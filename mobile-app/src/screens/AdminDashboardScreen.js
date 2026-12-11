@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS MOBILE APP - ADMINDASHBOARDSCREEN.JS
-// Path: mobile-app/src/screens/AdminDashboardScreen.js
-// Purpose: React Native screen view managing 'AdminDashboard' workflows, UI presentation, and API integration.
+/**
+ * File: mobile-app/src/screens/AdminDashboardScreen.js
+ * Purpose: Mobile Admin Dashboard screen showing organization KPIs, department stats, and admin tools.
+ * Connected files: src/services/apiService.js, src/components/ui.js.
+ */
 // UI Components:
 //   • <STAT_CARDS_DEF />
 //   • <DEPT_COLORS />
