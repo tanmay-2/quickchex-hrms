@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS MOBILE APP - GEOLOCATIONSCREEN.JS
-// Path: mobile-app/src/screens/GeoLocationScreen.js
-// Purpose: React Native screen view managing 'GeoLocation' workflows, UI presentation, and API integration.
+/**
+ * File: mobile-app/src/screens/GeoLocationScreen.js
+ * Purpose: Mobile admin screen for viewing, adding, and deleting geofenced office/client locations.
+ * Connected files: src/services/apiService.js, src/components/ui.js.
+ */
 // UI Components:
 //   • <GeoLocationScreen />
 // Key Functions & Handlers:
