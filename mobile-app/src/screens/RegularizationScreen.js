@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS MOBILE APP - REGULARIZATIONSCREEN.JS
-// Path: mobile-app/src/screens/RegularizationScreen.js
-// Purpose: React Native screen view managing 'Regularization' workflows, UI presentation, and API integration.
+/**
+ * File: mobile-app/src/screens/RegularizationScreen.js
+ * Purpose: Mobile screen for submitting and tracking attendance regularization requests.
+ * Connected files: src/services/attendanceService.js, src/components/ui.js.
+ */
 // UI Components:
 //   • <REG_TYPES />
 //   • <RegularizationScreen />
