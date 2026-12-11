@@ -1,7 +1,8 @@
-/* =========================================================
-   OTP PAGE ONLY
-   This stylesheet does not modify loginPage.css.
-   ========================================================= */
+/*
+ * File: Frontend/hrms-frontend/src/pages/Login/OtpPage.css
+ * Purpose: Scoped styles for the Login OtpPage (.otp-page).
+ * Connected files: OtpPage.jsx.
+ */
 
 .otp-page {
   position: relative;
