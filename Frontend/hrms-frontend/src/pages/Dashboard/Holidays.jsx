@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - HOLIDAYS.JSX
-// Path: Frontend/hrms-frontend/src/pages/Dashboard/Holidays.jsx
-// Purpose: Web portal page component managing 'Holidays' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/Dashboard/Holidays.jsx
+ * Purpose: Dashboard page for viewing company holidays, filtering by month/type, and managing holiday entries.
+ * Connected files: Holidays.css, Dashboard.jsx, Sidebar.jsx, config/api.js.
+ */
 // UI Components:
 //   • <MONTH_NAMES />
 //   • <BASELINE_HOLIDAYS />
