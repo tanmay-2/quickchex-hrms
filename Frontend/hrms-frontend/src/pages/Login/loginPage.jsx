@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - LOGINPAGE.JSX
-// Path: Frontend/hrms-frontend/src/pages/Login/loginPage.jsx
-// Purpose: Web portal page component managing 'loginPage' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/Login/loginPage.jsx
+ * Purpose: Main employee login page supporting password login, Microsoft SSO, and OTP redirect.
+ * Connected files: loginPage.css, OtpPage.jsx, config/api.js.
+ */
 // UI Components:
 //   • <MASTER_REFERENCE />
 //   • <HERO_3D_MOBILE />
