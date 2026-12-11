@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS MOBILE APP - TICKETSSCREEN.JS
-// Path: mobile-app/src/screens/TicketsScreen.js
-// Purpose: React Native screen view managing 'Tickets' workflows, UI presentation, and API integration.
+/**
+ * File: mobile-app/src/screens/TicketsScreen.js
+ * Purpose: Mobile screen for raising and tracking HR/IT support tickets.
+ * Connected files: src/services/apiService.js, src/components/ui.js.
+ */
 // UI Components:
 //   • <TicketsScreen />
 //   • <TABS />
