@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - PAYROLLSERVICE.JS
-// Path: Frontend/hrms-frontend/src/services/payrollService.js
-// Purpose: API network client service coordinating HTTP requests and caching for 'payrollService'.
+/**
+ * File: Frontend/hrms-frontend/src/services/payrollService.js
+ * Purpose: Service for fetching, validating, calculating, and exporting monthly payroll data.
+ * Connected files: apiClient.js, AdminPayroll.jsx, Salary.jsx.
+ */
 // UI Components:
 //   • <API_BASE />
 // Key Functions & Handlers:
