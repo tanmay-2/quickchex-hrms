@@ -1,6 +1,6 @@
 # Code Documentation Progress Tracker
 
-Branch: `add-comments` | Total scanned: 1164 | TODO: 21 | DONE: 487 | SKIPPED: 656
+Branch: `add-comments` | Total scanned: 1164 | TODO: 13 | DONE: 495 | SKIPPED: 656
 
 | Status | File | Notes |
 |---|---|---|
@@ -1151,14 +1151,14 @@ Branch: `add-comments` | Total scanned: 1164 | TODO: 21 | DONE: 487 | SKIPPED: 6
 | DONE | mobile-app/src/screens/HolidaysScreen.js |  |
 | DONE | mobile-app/src/screens/HomeScreen.js |  |
 | DONE | mobile-app/src/screens/LeaveApprovalsScreen.js |  |
-| TODO | mobile-app/src/screens/LeaveScreen.js |  |
-| TODO | mobile-app/src/screens/LeavesScreen.js |  |
-| TODO | mobile-app/src/screens/LoginScreen.js |  |
-| TODO | mobile-app/src/screens/ManagerDashboardScreen.js |  |
-| TODO | mobile-app/src/screens/OtpScreen.js |  |
-| TODO | mobile-app/src/screens/PoliciesScreen.js |  |
-| TODO | mobile-app/src/screens/ProfileScreen.js |  |
-| TODO | mobile-app/src/screens/RegularizationScreen.js |  |
+| DONE | mobile-app/src/screens/LeaveScreen.js |  |
+| DONE | mobile-app/src/screens/LeavesScreen.js |  |
+| DONE | mobile-app/src/screens/LoginScreen.js |  |
+| DONE | mobile-app/src/screens/ManagerDashboardScreen.js |  |
+| DONE | mobile-app/src/screens/OtpScreen.js |  |
+| DONE | mobile-app/src/screens/PoliciesScreen.js |  |
+| DONE | mobile-app/src/screens/ProfileScreen.js |  |
+| DONE | mobile-app/src/screens/RegularizationScreen.js |  |
 | TODO | mobile-app/src/screens/ReportsScreen.js |  |
 | TODO | mobile-app/src/screens/SalaryScreen.js |  |
 | TODO | mobile-app/src/screens/TasksScreen.js |  |
