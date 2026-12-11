@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - CALENDARSERVICE.JS
-// Path: Frontend/hrms-frontend/src/services/calendarService.js
-// Purpose: API network client service coordinating HTTP requests and caching for 'calendarService'.
+/**
+ * File: Frontend/hrms-frontend/src/services/calendarService.js
+ * Purpose: Service for fetching and formatting organization calendar events and holidays.
+ * Connected files: apiClient.js, Holidays.jsx, OrganizationCalendar.jsx.
+ */
 // Key Functions & Handlers:
 //   • toIsoDateStr()
 // ==============================================================================
