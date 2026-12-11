@@ -1,6 +1,6 @@
 # Code Documentation Progress Tracker
 
-Branch: `add-comments` | Total scanned: 1164 | TODO: 148 | DONE: 360 | SKIPPED: 656
+Branch: `add-comments` | Total scanned: 1164 | TODO: 140 | DONE: 368 | SKIPPED: 656
 
 | Status | File | Notes |
 |---|---|---|
@@ -1000,14 +1000,14 @@ Branch: `add-comments` | Total scanned: 1164 | TODO: 148 | DONE: 360 | SKIPPED: 
 | DONE | Frontend/hrms-frontend/src/pages/Attendance/AttendanceRecord.jsx |  |
 | DONE | Frontend/hrms-frontend/src/pages/Attendance/ViewAllAttendance.jsx |  |
 | DONE | Frontend/hrms-frontend/src/pages/Dashboard/AttendanceAudit.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Dashboard/AttendanceAudit.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Dashboard/AttendanceFinalization.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Dashboard/AttendanceFinalization.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Dashboard/AttendanceLogs.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Dashboard/AttendanceLogs.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Dashboard/AttendanceRecord.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Dashboard/AttendanceRecord.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Dashboard/Attendance_FULL_REBUILD.css |  |
+| DONE | Frontend/hrms-frontend/src/pages/Dashboard/AttendanceAudit.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Dashboard/AttendanceFinalization.css |  |
+| DONE | Frontend/hrms-frontend/src/pages/Dashboard/AttendanceFinalization.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Dashboard/AttendanceLogs.css |  |
+| DONE | Frontend/hrms-frontend/src/pages/Dashboard/AttendanceLogs.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Dashboard/AttendanceRecord.css |  |
+| DONE | Frontend/hrms-frontend/src/pages/Dashboard/AttendanceRecord.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Dashboard/Attendance_FULL_REBUILD.css |  |
 | TODO | Frontend/hrms-frontend/src/pages/Dashboard/CompanyPolicies.css |  |
 | TODO | Frontend/hrms-frontend/src/pages/Dashboard/CompanyPolicies.jsx |  |
 | TODO | Frontend/hrms-frontend/src/pages/Dashboard/CustomDropdown.jsx |  |

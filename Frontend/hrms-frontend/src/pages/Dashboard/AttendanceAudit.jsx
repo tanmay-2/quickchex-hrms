@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - ATTENDANCEAUDIT.JSX
-// Path: Frontend/hrms-frontend/src/pages/Dashboard/AttendanceAudit.jsx
-// Purpose: Web portal page component managing dynamic 'AttendanceAudit' views, audit trail logs, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/Dashboard/AttendanceAudit.jsx
+ * Purpose: Dashboard page for viewing attendance audit trail logs, exporting audit CSVs, and reverting changes.
+ * Connected files: AttendanceAudit.css, Dashboard.jsx, Sidebar.jsx, config/api.js.
+ */
 // UI Components:
 //   • <AttendanceAudit />
 // Key Functions & Handlers:
