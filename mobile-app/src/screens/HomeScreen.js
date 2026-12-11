@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS MOBILE APP - HOMESCREEN.JS
-// Path: mobile-app/src/screens/HomeScreen.js
-// Purpose: React Native screen view managing 'Home' workflows, UI presentation, and API integration.
+/**
+ * File: mobile-app/src/screens/HomeScreen.js
+ * Purpose: Mobile home screen with swipe-to-punch, GPS geofence verification, selfie capture, and today's summary.
+ * Connected files: src/services/attendanceService.js, src/components/ModernUI.js.
+ */
 // UI Components:
 //   • <HomeScreen />
 // Key Functions & Handlers:
