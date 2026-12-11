@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - DASHBOARD.JSX
-// Path: Frontend/hrms-frontend/src/pages/EmployeePortal/pages/Dashboard.jsx
-// Purpose: Web portal page component managing 'Dashboard' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/EmployeePortal/pages/Dashboard.jsx
+ * Purpose: EmployeePortal home dashboard with punch-in/out card, leave balances, holidays, and attendance summary.
+ * Connected files: AttendancePunch.jsx, StatCard.jsx, api.js.
+ */
 // UI Components:
 //   • <Dashboard />
 // Key Functions & Handlers:
