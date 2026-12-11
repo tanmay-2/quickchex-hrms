@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - PAYROLLITEMS.JSX
-// Path: Frontend/hrms-frontend/src/pages/Dashboard/PayrollItems.jsx
-// Purpose: Web portal page component managing 'PayrollItems' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/Dashboard/PayrollItems.jsx
+ * Purpose: Dashboard page for viewing and managing employee payroll earnings, deductions, and salary components.
+ * Connected files: PayrollItems.css, Sidebar.jsx, config/api.js.
+ */
 // UI Components:
 //   • <PayrollItems />
 //   • <PayrollItemsContent />
