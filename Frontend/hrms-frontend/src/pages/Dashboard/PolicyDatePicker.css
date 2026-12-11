@@ -1,6 +1,8 @@
-/* ==========================================================================
-   PolicyDatePicker — Modern Professional HRMS Calendar Dropdown
-   ========================================================================== */
+/*
+ * File: Frontend/hrms-frontend/src/pages/Dashboard/PolicyDatePicker.css
+ * Purpose: Styles for the PolicyDatePicker calendar dropdown component (.pol-date-container).
+ * Connected files: PolicyDatePicker.jsx.
+ */
 
 .pol-date-container {
   position: relative;
