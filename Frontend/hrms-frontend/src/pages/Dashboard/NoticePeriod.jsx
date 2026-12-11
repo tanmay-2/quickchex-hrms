@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - NOTICEPERIOD.JSX
-// Path: Frontend/hrms-frontend/src/pages/Dashboard/NoticePeriod.jsx
-// Purpose: Web portal page component managing 'NoticePeriod' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/Dashboard/NoticePeriod.jsx
+ * Purpose: Dashboard page for submitting resignation requests, tracking notice period countdown, and managing offboarding.
+ * Connected files: NoticePeriod.css, NoticePeriodDetail.jsx, Dashboard.jsx, Sidebar.jsx, config/api.js.
+ */
 // UI Components:
 //   • <NOTICE_PERIOD_OPTIONS />
 //   • <RESIGNATION_REASONS />
