@@ -1,8 +1,8 @@
-/* =========================================================
-   REGULARIZATION REQUESTS PAGE
-   Scoped to .regularization-page
-   Theme: HRMS Purple (#7c3aed / #6d28d9 / #5b21b6)
-   ========================================================= */
+/*
+ * File: Frontend/hrms-frontend/src/pages/Dashboard/RegularizationPage.css
+ * Purpose: Scoped styles for the Dashboard RegularizationPage (.regularization-page).
+ * Connected files: RegularizationPage.jsx.
+ */
 
 .regularization-page {
   --reg-purple: #7c3aed;
