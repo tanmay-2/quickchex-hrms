@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - PROFILE.JSX
-// Path: Frontend/hrms-frontend/src/pages/EmployeePortal/pages/Profile.jsx
-// Purpose: Web portal page component managing 'Profile' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/EmployeePortal/pages/Profile.jsx
+ * Purpose: EmployeePortal profile page for viewing and updating personal, bank, and emergency contact details.
+ * Connected files: api.js.
+ */
 // UI Components:
 //   • <Profile />
 // Key Functions & Handlers:
