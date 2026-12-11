@@ -1,6 +1,8 @@
-// ==============================================================================
-// QUICKCHEX MOBILE APP - API CONFIGURATION & ROUTE REGISTRY (apiConfig.js)
-// ==============================================================================
+/**
+ * File: mobile-app/src/config/apiConfig.js
+ * Purpose: Centralizes the backend API base URL and endpoint route constants for the mobile app.
+ * Connected files: src/services/apiService.js, src/services/authService.js, src/services/attendanceService.js.
+ */
 // This file centralizes the backend API base URL and all endpoint route paths
 // used across React Native / Expo mobile screens.
 // Changing API_BASE_URL here updates network requests across the entire mobile app.
