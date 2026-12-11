@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - COMPANYPOLICIES.JSX
-// Path: Frontend/hrms-frontend/src/pages/Dashboard/CompanyPolicies.jsx
-// Purpose: Web portal page component managing 'CompanyPolicies' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/Dashboard/CompanyPolicies.jsx
+ * Purpose: Dashboard page for viewing, filtering, uploading, and managing company HR policies.
+ * Connected files: CompanyPolicies.css, Dashboard.jsx, Sidebar.jsx, config/api.js.
+ */
 // UI Components:
 //   • <API />
 //   • <POLICY_CATEGORIES />
