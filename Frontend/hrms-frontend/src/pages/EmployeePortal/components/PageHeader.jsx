@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - PAGEHEADER.JSX
-// Path: Frontend/hrms-frontend/src/pages/EmployeePortal/components/PageHeader.jsx
-// Purpose: Web portal page component managing 'PageHeader' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/EmployeePortal/components/PageHeader.jsx
+ * Purpose: Reusable page title and action bar component for EmployeePortal pages.
+ * Connected files: EmployeePortal pages.
+ */
 // UI Components:
 //   • <PageHeader />
 // ==============================================================================
