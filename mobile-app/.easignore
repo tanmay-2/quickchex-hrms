@@ -1,3 +1,5 @@
+# File: mobile-app/.easignore
+# Purpose: Excludes local build artifacts, dependencies, and logs from EAS cloud builds.
 node_modules
 .expo
 dist
