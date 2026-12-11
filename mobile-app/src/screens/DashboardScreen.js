@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS MOBILE APP - DASHBOARDSCREEN.JS
-// Path: mobile-app/src/screens/DashboardScreen.js
-// Purpose: React Native screen view managing 'Dashboard' workflows, UI presentation, and API integration.
+/**
+ * File: mobile-app/src/screens/DashboardScreen.js
+ * Purpose: Mobile employee dashboard summary screen with attendance stats and quick links.
+ * Connected files: src/services/apiService.js, src/components/ui.js.
+ */
 // UI Components:
 //   • <DashboardScreen />
 // Key Functions & Handlers:
