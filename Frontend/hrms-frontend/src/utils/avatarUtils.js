@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - AVATARUTILS.JS
-// Path: Frontend/hrms-frontend/src/utils/avatarUtils.js
-// Purpose: Utility helper functions and formatting routines for 'avatarUtils'.
+/**
+ * File: Frontend/hrms-frontend/src/utils/avatarUtils.js
+ * Purpose: Resolves employee profile avatar URLs against the active backend API base URL.
+ * Connected files: apiClient.js, Sidebar, EmployeeDirectory.
+ */
 // ==============================================================================
 
 import { getApiUrl } from '../services/apiClient';

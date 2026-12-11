@@ -1,6 +1,6 @@
 # Code Documentation Progress Tracker
 
-Branch: `add-comments` | Total scanned: 1164 | TODO: 44 | DONE: 464 | SKIPPED: 656
+Branch: `add-comments` | Total scanned: 1164 | TODO: 36 | DONE: 472 | SKIPPED: 656
 
 | Status | File | Notes |
 |---|---|---|
@@ -1108,14 +1108,14 @@ Branch: `add-comments` | Total scanned: 1164 | TODO: 44 | DONE: 464 | SKIPPED: 6
 | DONE | Frontend/hrms-frontend/src/theme/app-theme.css |  |
 | DONE | Frontend/hrms-frontend/src/theme/tokens.css |  |
 | DONE | Frontend/hrms-frontend/src/utils/authUtils.js |  |
-| TODO | Frontend/hrms-frontend/src/utils/avatarUtils.js |  |
-| TODO | Frontend/hrms-frontend/src/utils/employeeDisplay.js |  |
-| TODO | Frontend/hrms-frontend/src/utils/employeeDisplay.test.js |  |
-| TODO | Frontend/hrms-frontend/src/utils/employeeImport.test.js |  |
-| TODO | Frontend/hrms-frontend/src/utils/employeeStore.js |  |
-| TODO | Frontend/hrms-frontend/src/utils/timezone.js |  |
-| TODO | mobile-app/.easignore |  |
-| TODO | mobile-app/.gitignore |  |
+| DONE | Frontend/hrms-frontend/src/utils/avatarUtils.js |  |
+| DONE | Frontend/hrms-frontend/src/utils/employeeDisplay.js |  |
+| DONE | Frontend/hrms-frontend/src/utils/employeeDisplay.test.js |  |
+| DONE | Frontend/hrms-frontend/src/utils/employeeImport.test.js |  |
+| DONE | Frontend/hrms-frontend/src/utils/employeeStore.js |  |
+| DONE | Frontend/hrms-frontend/src/utils/timezone.js |  |
+| DONE | mobile-app/.easignore |  |
+| DONE | mobile-app/.gitignore |  |
 | TODO | mobile-app/.npmrc |  |
 | SKIPPED | mobile-app/AGENTS.md | markdown/license documentation |
 | TODO | mobile-app/App.js |  |
