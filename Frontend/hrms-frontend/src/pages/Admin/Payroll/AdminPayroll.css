@@ -1,6 +1,8 @@
-/* =========================================================
-   LA ESFERA ADMIN PORTAL — PAYROLL & SALARY CALCULATOR CSS
-   ========================================================= */
+/*
+ * File: Frontend/hrms-frontend/src/pages/Admin/Payroll/AdminPayroll.css
+ * Purpose: Scoped styles for the admin Payroll & Salary Calculator page (.payroll-root-container).
+ * Connected files: AdminPayroll.jsx.
+ */
 
 .payroll-root-container {
   width: 100%;

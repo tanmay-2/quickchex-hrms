@@ -1,6 +1,6 @@
 # Code Documentation Progress Tracker
 
-Branch: `add-comments` | Total scanned: 1164 | TODO: 156 | DONE: 352 | SKIPPED: 656
+Branch: `add-comments` | Total scanned: 1164 | TODO: 148 | DONE: 360 | SKIPPED: 656
 
 | Status | File | Notes |
 |---|---|---|
@@ -992,14 +992,14 @@ Branch: `add-comments` | Total scanned: 1164 | TODO: 156 | DONE: 352 | SKIPPED: 
 | DONE | Frontend/hrms-frontend/src/pages/Admin/TimesheetRequests.css |  |
 | DONE | Frontend/hrms-frontend/src/pages/Admin/TimesheetRequests.jsx |  |
 | DONE | Frontend/hrms-frontend/src/pages/Admin/employment-contracts.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/Payroll/AdminPayroll.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Admin/Payroll/AdminPayroll.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Attendance/Attendance.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Attendance/Attendance.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Attendance/AttendanceRecord.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Attendance/AttendanceRecord.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Attendance/ViewAllAttendance.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Dashboard/AttendanceAudit.css |  |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/Payroll/AdminPayroll.css |  |
+| DONE | Frontend/hrms-frontend/src/pages/Admin/Payroll/AdminPayroll.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Attendance/Attendance.css |  |
+| DONE | Frontend/hrms-frontend/src/pages/Attendance/Attendance.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Attendance/AttendanceRecord.css |  |
+| DONE | Frontend/hrms-frontend/src/pages/Attendance/AttendanceRecord.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Attendance/ViewAllAttendance.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Dashboard/AttendanceAudit.css |  |
 | TODO | Frontend/hrms-frontend/src/pages/Dashboard/AttendanceAudit.jsx |  |
 | TODO | Frontend/hrms-frontend/src/pages/Dashboard/AttendanceFinalization.css |  |
 | TODO | Frontend/hrms-frontend/src/pages/Dashboard/AttendanceFinalization.jsx |  |
