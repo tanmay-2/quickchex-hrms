@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - THEMECONTEXT.JSX
-// Path: Frontend/hrms-frontend/src/pages/EmployeePortal/context/ThemeContext.jsx
-// Purpose: Web portal page component managing 'ThemeContext' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/EmployeePortal/context/ThemeContext.jsx
+ * Purpose: React context provider managing light/dark theme state for EmployeePortal.
+ * Connected files: Layout.jsx, Header.jsx.
+ */
 // UI Components:
 //   • <ThemeContext />
 //   • <ThemeProvider />
