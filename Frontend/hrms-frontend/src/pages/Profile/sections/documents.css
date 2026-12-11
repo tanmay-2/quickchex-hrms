@@ -1,6 +1,8 @@
-/* ==========================================================================
-   DOCUMENTS SECTION & UPLOAD MODAL STYLING
-   ========================================================================== */
+/*
+ * File: Frontend/hrms-frontend/src/pages/Profile/sections/documents.css
+ * Purpose: Styles for the Profile Documents section and upload modal (.documents-card).
+ * Connected files: Documents.jsx.
+ */
 
 .documents-card {
   width: 100%;
