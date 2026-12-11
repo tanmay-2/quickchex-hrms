@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - CUSTOMDROPDOWN.JSX
-// Path: Frontend/hrms-frontend/src/pages/Dashboard/CustomDropdown.jsx
-// Purpose: Web portal page component managing 'CustomDropdown' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/Dashboard/CustomDropdown.jsx
+ * Purpose: Reusable accessible dropdown select component for Dashboard pages.
+ * Connected files: Used across Dashboard pages.
+ */
 // UI Components:
 //   • <CustomDropdown />
 // Key Functions & Handlers:
