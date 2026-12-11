@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - TRANSACTION.JSX
-// Path: Frontend/hrms-frontend/src/pages/Profile/sections/Transaction.jsx
-// Purpose: Web portal page component managing 'Transaction' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/Profile/sections/Transaction.jsx
+ * Purpose: Profile Transaction section displaying salary/bank transaction history.
+ * Connected files: Profile.jsx.
+ */
 // UI Components:
 //   • <Transaction />
 // ==============================================================================
