@@ -1,6 +1,6 @@
 # Code Documentation Progress Tracker
 
-Branch: `add-comments` | Total scanned: 1164 | TODO: 36 | DONE: 472 | SKIPPED: 656
+Branch: `add-comments` | Total scanned: 1164 | TODO: 29 | DONE: 479 | SKIPPED: 656
 
 | Status | File | Notes |
 |---|---|---|
@@ -1116,9 +1116,9 @@ Branch: `add-comments` | Total scanned: 1164 | TODO: 36 | DONE: 472 | SKIPPED: 6
 | DONE | Frontend/hrms-frontend/src/utils/timezone.js |  |
 | DONE | mobile-app/.easignore |  |
 | DONE | mobile-app/.gitignore |  |
-| TODO | mobile-app/.npmrc |  |
+| DONE | mobile-app/.npmrc |  |
 | SKIPPED | mobile-app/AGENTS.md | markdown/license documentation |
-| TODO | mobile-app/App.js |  |
+| DONE | mobile-app/App.js |  |
 | SKIPPED | mobile-app/HOW_TO_BUILD_APK_AND_IN_APP_UPDATES.md | markdown/license documentation |
 | SKIPPED | mobile-app/LICENSE | markdown/license documentation |
 | SKIPPED | mobile-app/README.md | markdown/license documentation |
@@ -1126,7 +1126,7 @@ Branch: `add-comments` | Total scanned: 1164 | TODO: 36 | DONE: 472 | SKIPPED: 6
 | TODO | mobile-app/app.json |  |
 | TODO | mobile-app/eas.json |  |
 | SKIPPED | mobile-app/expo_qr_code.png | image/icon asset |
-| TODO | mobile-app/index.js |  |
+| DONE | mobile-app/index.js |  |
 | SKIPPED | mobile-app/la_esfera_live_qr.png | image/icon asset |
 | SKIPPED | mobile-app/la_esfera_qr.png | image/icon asset |
 | SKIPPED | mobile-app/package-lock.json | lock file |
@@ -1139,10 +1139,10 @@ Branch: `add-comments` | Total scanned: 1164 | TODO: 36 | DONE: 472 | SKIPPED: 6
 | SKIPPED | mobile-app/assets/favicon.png | image/icon asset |
 | SKIPPED | mobile-app/assets/icon.png | image/icon asset |
 | SKIPPED | mobile-app/assets/splash-icon.png | image/icon asset |
-| TODO | mobile-app/src/components/ModernUI.js |  |
-| TODO | mobile-app/src/components/ui.js |  |
-| TODO | mobile-app/src/config/apiConfig.js |  |
-| TODO | mobile-app/src/screens/AdminDashboardScreen.js |  |
+| DONE | mobile-app/src/components/ModernUI.js |  |
+| DONE | mobile-app/src/components/ui.js |  |
+| DONE | mobile-app/src/config/apiConfig.js |  |
+| DONE | mobile-app/src/screens/AdminDashboardScreen.js |  |
 | TODO | mobile-app/src/screens/AllAttendanceScreen.js |  |
 | TODO | mobile-app/src/screens/AttendanceScreen.js |  |
 | TODO | mobile-app/src/screens/DashboardScreen.js |  |
