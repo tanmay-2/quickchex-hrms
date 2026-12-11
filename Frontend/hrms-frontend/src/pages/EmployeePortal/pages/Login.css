@@ -1,4 +1,8 @@
-/* This file sets the look of the worker sign-in page. */
+/*
+ * File: Frontend/hrms-frontend/src/pages/EmployeePortal/pages/Login.css
+ * Purpose: Scoped styles for the EmployeePortal Login page (.login-page-root).
+ * Connected files: Login.jsx.
+ */
 
 .login-page-root {
   --login-bg: #f2f3ff;
