@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS MOBILE APP - UI.JS
-// Path: mobile-app/src/components/ui.js
-// Purpose: Reusable UI component 'ui' rendering structured interface controls and visual layouts.
+/**
+ * File: mobile-app/src/components/ui.js
+ * Purpose: Core mobile UI components (ScreenHeader, ScreenWrapper, Card, StatusBadge, Loading).
+ * Connected files: src/screens/*, src/theme/tokens.js.
+ */
 // UI Components:
 //   • <ScreenHeader />
 //   • <ScreenWrapper />
