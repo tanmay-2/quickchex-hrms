@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - DAILYTASKPAGE.JSX
-// Path: Frontend/hrms-frontend/src/pages/Dashboard/DailyTaskPage.jsx
-// Purpose: Web portal page component managing 'DailyTaskPage' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/Dashboard/DailyTaskPage.jsx
+ * Purpose: Dashboard page for employees to log, track, and visualize daily tasks and weekly productivity.
+ * Connected files: DailyTask.css, Dashboard.jsx, Sidebar.jsx, config/api.js.
+ */
 // UI Components:
 //   • <INITIAL_TASKS />
 //   • <WEEKLY_CHART_DATA />
