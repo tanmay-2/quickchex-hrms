@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - TLDASHBOARD.JSX
-// Path: Frontend/hrms-frontend/src/pages/TeamLeader/TLDashboard.jsx
-// Purpose: Web portal page component managing 'TLDashboard' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/TeamLeader/TLDashboard.jsx
+ * Purpose: Team Leader dashboard home page with team attendance summary and quick navigation.
+ * Connected files: Sidebar.jsx, TeamAttendance.jsx, TLRegularization.jsx.
+ */
 // UI Components:
 //   • <Dashboard_tl />
 // Key Functions & Handlers:
