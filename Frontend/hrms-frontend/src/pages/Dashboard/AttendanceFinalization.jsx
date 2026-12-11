@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - ATTENDANCEFINALIZATION.JSX
-// Path: Frontend/hrms-frontend/src/pages/Dashboard/AttendanceFinalization.jsx
-// Purpose: Web portal page component managing 'AttendanceFinalization' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/Dashboard/AttendanceFinalization.jsx
+ * Purpose: Dashboard wizard page for reviewing attendance exceptions and finalizing monthly attendance before payroll.
+ * Connected files: AttendanceFinalization.css, Dashboard.jsx, Sidebar.jsx, config/api.js.
+ */
 // UI Components:
 //   • <MONTH_OPTIONS />
 //   • <STEPS />
