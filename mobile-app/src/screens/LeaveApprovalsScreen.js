@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS MOBILE APP - LEAVEAPPROVALSSCREEN.JS
-// Path: mobile-app/src/screens/LeaveApprovalsScreen.js
-// Purpose: React Native screen view managing 'LeaveApprovals' workflows, UI presentation, and API integration.
+/**
+ * File: mobile-app/src/screens/LeaveApprovalsScreen.js
+ * Purpose: Mobile manager/admin screen for reviewing and approving or rejecting team leave requests.
+ * Connected files: src/services/apiService.js, src/components/ui.js.
+ */
 // UI Components:
 //   • <LeaveApprovalsScreen />
 //   • <TABS />
