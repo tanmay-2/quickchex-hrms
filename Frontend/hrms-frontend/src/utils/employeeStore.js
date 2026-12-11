@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - EMPLOYEESTORE.JS
-// Path: Frontend/hrms-frontend/src/utils/employeeStore.js
-// Purpose: Utility helper functions and formatting routines for 'employeeStore'.
+/**
+ * File: Frontend/hrms-frontend/src/utils/employeeStore.js
+ * Purpose: Client-side employee directory store and department defaults with localStorage/API sync.
+ * Connected files: Admin EmployeeDirectory.jsx.
+ */
 // UI Components:
 //   • <STORAGE_KEY />
 //   • <API_BASE />
