@@ -1,7 +1,8 @@
-/* ==========================================================================
-   LA ESFERA HRMS — EMPLOYEE DIRECTORY REDESIGN (DESKTOP & MOBILE RESPONSIVE)
-   Preserves existing brand colors, design tokens, sidebar and header layouts.
-   ========================================================================== */
+/*
+ * File: Frontend/hrms-frontend/src/pages/EmployeePortal/pages/EmployeeDirectory.css
+ * Purpose: Scoped styles for the EmployeePortal EmployeeDirectory page (.ed-page-container).
+ * Connected files: EmployeeDirectory.jsx.
+ */
 
 .ed-page-container {
   display: flex;
