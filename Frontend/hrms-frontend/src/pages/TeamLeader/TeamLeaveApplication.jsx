@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - TEAMLEAVEAPPLICATION.JSX
-// Path: Frontend/hrms-frontend/src/pages/TeamLeader/TeamLeaveApplication.jsx
-// Purpose: Web portal page component managing 'TeamLeaveApplication' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/TeamLeader/TeamLeaveApplication.jsx
+ * Purpose: Team Leader page for reviewing and approving/rejecting team leave applications.
+ * Connected files: TeamLeaveApplication.css, Sidebar.jsx, config/api.js.
+ */
 // UI Components:
 //   • <API_BASE_URL />
 //   • <TeamLeaveApplication />
