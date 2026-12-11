@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - CHARACTER3DSCENE.JSX
-// Path: Frontend/hrms-frontend/src/pages/EmployeePortal/components/Character3DScene.jsx
-// Purpose: Web portal page component managing 'Character3DScene' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/EmployeePortal/components/Character3DScene.jsx
+ * Purpose: Interactive 3D WebGL character and confetti scene rendered inside AttendanceSuccessAnimation.
+ * Connected files: AttendanceSuccessAnimation.jsx.
+ */
 // UI Components:
 //   • <Character3DScene />
 // Key Functions & Handlers:
