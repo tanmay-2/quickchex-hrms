@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS MOBILE APP - INDEX.JS
-// Path: mobile-app/index.js
-// Purpose: UI / application module.
+/**
+ * File: mobile-app/index.js
+ * Purpose: Expo entry point registering the root App component.
+ * Connected files: App.js.
+ */
 // ==============================================================================
 
 import { registerRootComponent } from 'expo';
