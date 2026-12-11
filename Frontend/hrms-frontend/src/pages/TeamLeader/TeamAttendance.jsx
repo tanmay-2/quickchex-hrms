@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - TEAMATTENDANCE.JSX
-// Path: Frontend/hrms-frontend/src/pages/TeamLeader/TeamAttendance.jsx
-// Purpose: Web portal page component managing 'TeamAttendance' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/TeamLeader/TeamAttendance.jsx
+ * Purpose: Team Leader page for viewing daily attendance status of direct team members.
+ * Connected files: TeamAttendance.css, Sidebar.jsx, config/api.js.
+ */
 // UI Components:
 //   • <API_BASE_URL />
 //   • <TeamAttendance />
