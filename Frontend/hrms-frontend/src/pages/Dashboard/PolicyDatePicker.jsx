@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - POLICYDATEPICKER.JSX
-// Path: Frontend/hrms-frontend/src/pages/Dashboard/PolicyDatePicker.jsx
-// Purpose: Web portal page component managing 'PolicyDatePicker' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/Dashboard/PolicyDatePicker.jsx
+ * Purpose: Custom calendar date picker component used in CompanyPolicies and PolicyUpdates.
+ * Connected files: PolicyDatePicker.css, CompanyPolicies.jsx.
+ */
 // UI Components:
 //   • <MONTH_NAMES />
 //   • <WEEKDAYS />
