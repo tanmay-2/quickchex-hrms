@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - LEAVEAPPLICATIONS.JSX
-// Path: Frontend/hrms-frontend/src/pages/EmployeePortal/pages/LeaveApplications.jsx
-// Purpose: Web portal page component managing 'LeaveApplications' views, user interactions, and state.
+/**
+ * File: Frontend/hrms-frontend/src/pages/EmployeePortal/pages/LeaveApplications.jsx
+ * Purpose: EmployeePortal page for applying for leave, checking leave balances, and tracking leave requests.
+ * Connected files: LeaveApplications.css, api.js.
+ */
 // UI Components:
 //   • <LeaveIcon />
 //   • <StatusBadge />
