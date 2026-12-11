@@ -1,11 +1,8 @@
-/* ═══════════════════════════════════════════════════════════════════════════
-   PREMIUM HRMS ATTENDANCE SUCCESS ANIMATION (PHONE 4)
-   - Live Animated 3D Pixar-grade character scene
-   - Three.js 3D WebGL celebration confetti & depth orbs
-   - Single glowing 3D emerald checkmark badge with ripple rings
-   - Pixel-perfect typography, details card & primary Done button
-   - 100% Mobile responsive (320px – 440px desktop container)
-   ═══════════════════════════════════════════════════════════════════════════ */
+/*
+ * File: Frontend/hrms-frontend/src/pages/EmployeePortal/components/AttendanceSuccessAnimation.css
+ * Purpose: Styles for the 3D punch-in/out success celebration overlay.
+ * Connected files: AttendanceSuccessAnimation.jsx.
+ */
 
 /* ── 1. WRAPPER CONTAINER ── */
 .asa-wrapper {
