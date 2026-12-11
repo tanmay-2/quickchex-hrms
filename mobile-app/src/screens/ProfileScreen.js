@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS MOBILE APP - PROFILESCREEN.JS
-// Path: mobile-app/src/screens/ProfileScreen.js
-// Purpose: React Native screen view managing 'Profile' workflows, UI presentation, and API integration.
+/**
+ * File: mobile-app/src/screens/ProfileScreen.js
+ * Purpose: Mobile employee profile screen displaying personal/employment info and logout action.
+ * Connected files: src/services/authService.js, src/components/ui.js.
+ */
 // UI Components:
 //   • <ProfileScreen />
 // Key Functions & Handlers:
