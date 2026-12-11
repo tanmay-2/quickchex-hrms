@@ -1,7 +1,8 @@
-// ==============================================================================
-// QUICKCHEX HRMS WEB FRONTEND - AUTHUTILS.JS
-// Path: Frontend/hrms-frontend/src/utils/authUtils.js
-// Purpose: Utility helper functions and formatting routines for 'authUtils'.
+/**
+ * File: Frontend/hrms-frontend/src/utils/authUtils.js
+ * Purpose: Centralized authentication, token storage, and Microsoft SSO helper utilities.
+ * Connected files: loginPage.jsx, apiClient.js, App.jsx.
+ */
 // ==============================================================================
 
 /**
