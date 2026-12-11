@@ -1,6 +1,6 @@
 # Code Documentation Progress Tracker
 
-Branch: `add-comments` | Total scanned: 1164 | TODO: 124 | DONE: 384 | SKIPPED: 656
+Branch: `add-comments` | Total scanned: 1164 | TODO: 116 | DONE: 392 | SKIPPED: 656
 
 | Status | File | Notes |
 |---|---|---|
@@ -1024,14 +1024,14 @@ Branch: `add-comments` | Total scanned: 1164 | TODO: 124 | DONE: 384 | SKIPPED: 
 | DONE | Frontend/hrms-frontend/src/pages/Dashboard/NoticePeriod.css |  |
 | DONE | Frontend/hrms-frontend/src/pages/Dashboard/NoticePeriod.jsx |  |
 | DONE | Frontend/hrms-frontend/src/pages/Dashboard/NoticePeriodDetail.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Dashboard/NoticePeriodDetail.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Dashboard/PayrollItems.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Dashboard/PayrollItems.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Dashboard/PolicyDatePicker.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Dashboard/PolicyDatePicker.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Dashboard/PolicyUpdates.css |  |
-| TODO | Frontend/hrms-frontend/src/pages/Dashboard/PolicyUpdates.jsx |  |
-| TODO | Frontend/hrms-frontend/src/pages/Dashboard/RegularizationPage.css |  |
+| DONE | Frontend/hrms-frontend/src/pages/Dashboard/NoticePeriodDetail.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Dashboard/PayrollItems.css |  |
+| DONE | Frontend/hrms-frontend/src/pages/Dashboard/PayrollItems.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Dashboard/PolicyDatePicker.css |  |
+| DONE | Frontend/hrms-frontend/src/pages/Dashboard/PolicyDatePicker.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Dashboard/PolicyUpdates.css |  |
+| DONE | Frontend/hrms-frontend/src/pages/Dashboard/PolicyUpdates.jsx |  |
+| DONE | Frontend/hrms-frontend/src/pages/Dashboard/RegularizationPage.css |  |
 | TODO | Frontend/hrms-frontend/src/pages/Dashboard/RegularizationPage.jsx |  |
 | TODO | Frontend/hrms-frontend/src/pages/Dashboard/Resignation.css |  |
 | TODO | Frontend/hrms-frontend/src/pages/Dashboard/Resignation.jsx |  |
