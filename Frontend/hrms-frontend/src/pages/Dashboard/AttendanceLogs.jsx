@@ -265,8 +265,9 @@ export default function AttendanceLogs() {
     };
 
     const cleanVal = (val, fallback = "-") => {
-      if (!val || val === "—") return fallback;
-      return String(val).replace(/—/g, "-");
+      const s = val == null ? "" : String(val).trim();
+      if (!s || s === "—" || s === "-" || s.toUpperCase() === "N/A") return fallback;
+      return s.replace(/—/g, "-");
     };
 
     const header = "Employee Name,Employee Code,Date,Punch In,Punch Out,Created At,Capture Type,Location,Status,Remarks\n";
