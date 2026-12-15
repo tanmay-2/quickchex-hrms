@@ -422,14 +422,14 @@ export const ROUTE_HEADER_MAP = {
     title: "Referral Records",
     subtitle: "Track and manage submitted candidate referrals.",
   },
-  "/dashboard/dailytask": {
+  /*"/dashboard/dailytask": {
     title: "Daily Tasks",
     subtitle: "Manage, organize and track your daily work.",
   },
   "/admin/dailytask": {
     title: "Daily Tasks",
     subtitle: "Manage, organize and track your daily work.",
-  },
+  },*/
   "/dashboard/rollovers": {
     title: "Rollovers",
     subtitle: "View and Generate Rollovers",
@@ -894,7 +894,7 @@ export const DashboardHeader = ({
           );
         }
       })
-      .catch(() => {});
+      .catch(() => { });
   }, [notifOpen]);
 
   const [liveUserName, setLiveUserName] = useState(() => {
@@ -934,7 +934,7 @@ export const DashboardHeader = ({
             if (prof.designation) setLiveUserRole(prof.designation);
           }
         })
-        .catch(() => {});
+        .catch(() => { });
     }
 
     window.addEventListener("storage", updateUserDetails);
@@ -1239,9 +1239,8 @@ export const DashboardHeader = ({
               <li
                 key={n.id}
                 role="menuitem"
-                className={`dh-notif-item is-${n.tone || "blue"}${
-                  n.unread && !readIds.has(n.id) ? " is-unread" : ""
-                }`}
+                className={`dh-notif-item is-${n.tone || "blue"}${n.unread && !readIds.has(n.id) ? " is-unread" : ""
+                  }`}
                 onClick={() => {
                   setReadIds((s) => new Set([...s, n.id]));
                   const token = localStorage.getItem("token") || localStorage.getItem("authToken");
@@ -1249,7 +1248,7 @@ export const DashboardHeader = ({
                     fetch(`${getApiBaseUrl()}/notifications/${n.id}/read`, {
                       method: "PATCH",
                       headers: { Authorization: `Bearer ${token}` },
-                    }).catch(() => {});
+                    }).catch(() => { });
                   }
                   setNotifOpen(false);
                   if (n.id) {

@@ -87,7 +87,7 @@ export const MENU_ITEMS = [
       { label: "Attendance Finalization", path: "/dashboard/attendance-finalization" },
       { label: "Attendance Audit", path: "/dashboard/attendance-audit" },
       { label: "Regularization", path: "/dashboard/regularization" },
-      { label: "Daily Tasks", path: "/dashboard/dailytask" },
+      //{ label: "Daily Tasks", path: "/dashboard/dailytask" },
       { label: "Geo Location Master", path: "/dashboard/geo-location-master" },
       { label: "Device Registration Requests", path: "/dashboard/device-registration" },
     ],
@@ -182,12 +182,12 @@ export const EMPLOYEE_MENU_ITEMS = [
       { label: "My Application", path: "/dashboard_emp/leave" },
     ],
   },
-  {
+  /*{
     id: "dailytask",
     label: "Daily Task",
     icon: <PiListChecksDuotone />,
     path: "/dashboard_emp/dailytask",
-  },
+  }, */
   {
     id: "tickets",
     label: "Tickets",
@@ -236,12 +236,12 @@ export const TL_MENU_ITEMS = [
       { label: "Teams Application", path: "/dashboard_tl/teamleave" },
     ],
   },
-  {
-    id: "dailytask",
-    label: "Daily Task",
-    icon: <PiListChecksDuotone />,
-    path: "/dashboard_tl/dailytask",
-  },
+  //{
+  //id: "dailytask",
+  //label: "Daily Task",
+  //icon: <PiListChecksDuotone />,
+  //path: "/dashboard_tl/dailytask",
+  //},
   {
     id: "tickets",
     label: "Tickets",
@@ -271,22 +271,22 @@ function Sidebar({ expanded, setExpanded }) {
     userRole === "teamleader"
       ? TL_MENU_ITEMS
       : userRole === "employee"
-      ? EMPLOYEE_MENU_ITEMS
-      : MENU_ITEMS;
+        ? EMPLOYEE_MENU_ITEMS
+        : MENU_ITEMS;
 
   const logoPath =
     userRole === "teamleader"
       ? "/dashboard_tl"
       : userRole === "employee"
-      ? "/dashboard_emp"
-      : "/dashboard";
+        ? "/dashboard_emp"
+        : "/dashboard";
 
   const portalBadge =
     userRole === "teamleader"
       ? "TEAM LEADER PORTAL"
       : userRole === "employee"
-      ? "EMPLOYEE PORTAL"
-      : "ADMIN PORTAL";
+        ? "EMPLOYEE PORTAL"
+        : "ADMIN PORTAL";
 
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -426,9 +426,8 @@ function Sidebar({ expanded, setExpanded }) {
       />
 
       <aside
-        className={`sidebar qx-sidebar ${mobileOpen ? "mobile-open is-mobile-open" : ""} ${
-          open ? "expanded" : ""
-        } ${pinned ? "pinned" : ""}`}
+        className={`sidebar qx-sidebar ${mobileOpen ? "mobile-open is-mobile-open" : ""} ${open ? "expanded" : ""
+          } ${pinned ? "pinned" : ""}`}
         onMouseEnter={() => {
           if (typeof window !== "undefined" && window.innerWidth > 900) {
             if (!pinned && typeof setExpanded === "function") {
@@ -503,138 +502,135 @@ function Sidebar({ expanded, setExpanded }) {
           </button>
         </div>
 
-      {/* ================= NAVIGATION LIST ================= */}
-      <nav className="sb-nav qx-sb-nav" aria-label="Dashboard menu">
-        <ul className="qx-nav-list">
-          {currentMenuItems.map((item) => {
-            const hasChildren = Boolean(item.children && item.children.length > 0);
-            const isSectionOpen = Boolean(openSections[item.id]);
+        {/* ================= NAVIGATION LIST ================= */}
+        <nav className="sb-nav qx-sb-nav" aria-label="Dashboard menu">
+          <ul className="qx-nav-list">
+            {currentMenuItems.map((item) => {
+              const hasChildren = Boolean(item.children && item.children.length > 0);
+              const isSectionOpen = Boolean(openSections[item.id]);
 
-            const isDirectActive =
-              Boolean(item.path) &&
-              (location.pathname === item.path ||
-                (item.path === "/dashboard"
-                  ? location.pathname === "/dashboard"
-                  : location.pathname.startsWith(item.path)) ||
-                (item.id === "help-desk" &&
-                  (location.pathname === "/dashboard/faq" ||
-                   location.pathname === "/dashboard/help-desk")) ||
-                (item.id === "policies" &&
-                  (location.pathname === "/admin/policies" ||
-                   location.pathname.startsWith("/admin/policies/"))));
+              const isDirectActive =
+                Boolean(item.path) &&
+                (location.pathname === item.path ||
+                  (item.path === "/dashboard"
+                    ? location.pathname === "/dashboard"
+                    : location.pathname.startsWith(item.path)) ||
+                  (item.id === "help-desk" &&
+                    (location.pathname === "/dashboard/faq" ||
+                      location.pathname === "/dashboard/help-desk")) ||
+                  (item.id === "policies" &&
+                    (location.pathname === "/admin/policies" ||
+                      location.pathname.startsWith("/admin/policies/"))));
 
-            const isAnyChildActive =
-              hasChildren &&
-              item.children.some(
-                (child) =>
-                  location.pathname === child.path ||
-                  location.pathname.startsWith(child.path + "/")
-              );
+              const isAnyChildActive =
+                hasChildren &&
+                item.children.some(
+                  (child) =>
+                    location.pathname === child.path ||
+                    location.pathname.startsWith(child.path + "/")
+                );
 
-            const isParentActive = isDirectActive || isAnyChildActive;
+              const isParentActive = isDirectActive || isAnyChildActive;
 
-            return (
-              <li
-                key={item.id}
-                className={`qx-nav-item ${isParentActive ? "is-active" : ""} ${
-                  hasChildren ? "has-children" : ""
-                } ${isSectionOpen ? "is-open" : ""}`}
-              >
-                <button
-                  type="button"
-                  className={`menu-item qx-menu-btn ${
-                    isParentActive && (!hasChildren || !open) ? "active" : ""
-                  } ${isParentActive ? "group-active" : ""}`}
-                  onClick={() => handleParentClick(item)}
-                  title={open ? undefined : item.label}
-                  aria-expanded={hasChildren ? isSectionOpen : undefined}
+              return (
+                <li
+                  key={item.id}
+                  className={`qx-nav-item ${isParentActive ? "is-active" : ""} ${hasChildren ? "has-children" : ""
+                    } ${isSectionOpen ? "is-open" : ""}`}
                 >
-                  <span className="icon qx-menu-icon">{item.icon}</span>
+                  <button
+                    type="button"
+                    className={`menu-item qx-menu-btn ${isParentActive && (!hasChildren || !open) ? "active" : ""
+                      } ${isParentActive ? "group-active" : ""}`}
+                    onClick={() => handleParentClick(item)}
+                    title={open ? undefined : item.label}
+                    aria-expanded={hasChildren ? isSectionOpen : undefined}
+                  >
+                    <span className="icon qx-menu-icon">{item.icon}</span>
 
-                  {open && (
-                    <>
-                      <span className="label qx-menu-label">
-                        {item.label}
-                        {item.hasRedDot && <span className="qx-red-dot" aria-hidden="true" />}
-                        {item.badge && (
-                          <span className="qx-beta-badge">{item.badge}</span>
-                        )}
-                      </span>
-
-                      {hasChildren && (
-                        <span className="qx-accordion-icon" aria-hidden="true">
-                          <ChevronDown
-                            size={16}
-                            className={`qx-accordion-chevron ${isSectionOpen ? "is-open" : ""}`}
-                          />
+                    {open && (
+                      <>
+                        <span className="label qx-menu-label">
+                          {item.label}
+                          {item.hasRedDot && <span className="qx-red-dot" aria-hidden="true" />}
+                          {item.badge && (
+                            <span className="qx-beta-badge">{item.badge}</span>
+                          )}
                         </span>
-                      )}
-                    </>
+
+                        {hasChildren && (
+                          <span className="qx-accordion-icon" aria-hidden="true">
+                            <ChevronDown
+                              size={16}
+                              className={`qx-accordion-chevron ${isSectionOpen ? "is-open" : ""}`}
+                            />
+                          </span>
+                        )}
+                      </>
+                    )}
+                  </button>
+
+                  {/* ================= ACCORDION SUBMENU ================= */}
+                  {hasChildren && open && isSectionOpen && (
+                    <ul className="qx-submenu" role="menu">
+                      {item.children.map((sub) => {
+                        const isSubActive =
+                          location.pathname === sub.path ||
+                          location.pathname.startsWith(sub.path + "/");
+
+                        return (
+                          <li key={sub.path} className="qx-submenu-item" role="none">
+                            <button
+                              type="button"
+                              role="menuitem"
+                              className={`qx-submenu-link ${isSubActive ? "active-sub" : ""
+                                }`}
+                              onClick={() => {
+                                navigate(sub.path);
+                                if (typeof window !== "undefined" && window.innerWidth <= 900) {
+                                  handleClose();
+                                }
+                              }}
+                              title={sub.label}
+                            >
+                              <span className="qx-sub-bullet" aria-hidden="true" />
+                              <span className="qx-sub-label">{sub.label}</span>
+                            </button>
+                          </li>
+                        );
+                      })}
+                    </ul>
                   )}
-                </button>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
 
-                {/* ================= ACCORDION SUBMENU ================= */}
-                {hasChildren && open && isSectionOpen && (
-                  <ul className="qx-submenu" role="menu">
-                    {item.children.map((sub) => {
-                      const isSubActive =
-                        location.pathname === sub.path ||
-                        location.pathname.startsWith(sub.path + "/");
+        {/* ================= FOOTER / SIGN OUT & COPYRIGHT ================= */}
+        <div className="sb-bottom qx-sb-bottom">
+          <button
+            type="button"
+            className="qx-sidebar-logout-btn"
+            onClick={handleLogout}
+            title={open ? "Sign Out of Admin" : "Sign Out"}
+            aria-label="Sign Out"
+          >
+            <span className="icon qx-menu-icon">
+              <LogOut size={18} />
+            </span>
+            {open && <span className="label qx-menu-label">Sign Out</span>}
+          </button>
 
-                      return (
-                        <li key={sub.path} className="qx-submenu-item" role="none">
-                          <button
-                            type="button"
-                            role="menuitem"
-                            className={`qx-submenu-link ${
-                              isSubActive ? "active-sub" : ""
-                            }`}
-                            onClick={() => {
-                              navigate(sub.path);
-                              if (typeof window !== "undefined" && window.innerWidth <= 900) {
-                                handleClose();
-                              }
-                            }}
-                            title={sub.label}
-                          >
-                            <span className="qx-sub-bullet" aria-hidden="true" />
-                            <span className="qx-sub-label">{sub.label}</span>
-                          </button>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-      </nav>
-
-      {/* ================= FOOTER / SIGN OUT & COPYRIGHT ================= */}
-      <div className="sb-bottom qx-sb-bottom">
-        <button
-          type="button"
-          className="qx-sidebar-logout-btn"
-          onClick={handleLogout}
-          title={open ? "Sign Out of Admin" : "Sign Out"}
-          aria-label="Sign Out"
-        >
-          <span className="icon qx-menu-icon">
-            <LogOut size={18} />
-          </span>
-          {open && <span className="label qx-menu-label">Sign Out</span>}
-        </button>
-
-        {open && (
-          <div className="qx-sb-copyright">
-            <span>COPYRIGHT © {new Date().getFullYear()} LA ESFERA</span>
-          </div>
-        )}
-      </div>
-    </aside>
-    {/* Global Admin Mobile Bottom Navigation */}
-    <AdminBottomNav />
+          {open && (
+            <div className="qx-sb-copyright">
+              <span>COPYRIGHT © {new Date().getFullYear()} LA ESFERA</span>
+            </div>
+          )}
+        </div>
+      </aside>
+      {/* Global Admin Mobile Bottom Navigation */}
+      <AdminBottomNav />
     </>
   );
 }

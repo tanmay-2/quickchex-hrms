@@ -18,7 +18,8 @@
   margin: 0;
 }
 
-.loading-state, .empty-state {
+.loading-state,
+.empty-state {
   text-align: center;
   padding: 60px 20px;
   background: white;
@@ -140,18 +141,21 @@
 
 .summary-container.beauty-mode {
   background: #fff;
-  padding: 0.75rem 1.25rem; /* Slimmer vertical padding */
+  padding: 0.75rem 1.25rem;
+  /* Slimmer vertical padding */
   border-radius: 0.75rem;
   margin-bottom: 1.125rem;
   box-shadow: 0 0.25rem 0.875rem rgba(0, 0, 0, 0.05);
 }
 
 .summary-container.beauty-mode .summary-header {
-  margin-bottom: 10px; /* Reduced margin */
+  margin-bottom: 10px;
+  /* Reduced margin */
 }
 
 .summary-container.beauty-mode .summary-header h3 {
-  font-size: 1rem; /* Slightly smaller header */
+  font-size: 1rem;
+  /* Slightly smaller header */
   font-weight: 600;
   margin: 0;
 }
@@ -168,7 +172,8 @@
   grid-template-columns: repeat(3, 1fr);
   width: 100%;
   margin-top: 10px;
-  gap: 10px; /* Space between the "pills" */
+  gap: 10px;
+  /* Space between the "pills" */
 }
 
 /* Give each partition a light background and more defined border */
@@ -178,8 +183,10 @@
   align-items: center;
   justify-content: center;
   padding: 8px 16px;
-  background: #f8fafc; /* Light gray background to group parts */
-  border-radius: 50px; /* Makes each part look like a pill */
+  background: #f8fafc;
+  /* Light gray background to group parts */
+  border-radius: 50px;
+  /* Makes each part look like a pill */
   transition: all 0.2s ease;
 }
 
@@ -204,7 +211,8 @@
 
 /* Style the number specifically to pop out */
 .metric.large {
-  margin-left: auto; /* Pushes the number to the far right of the pill */
+  margin-left: auto;
+  /* Pushes the number to the far right of the pill */
   font-size: 1.4rem;
   font-weight: 800;
   background: white;
@@ -214,19 +222,28 @@
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
 }
 
-.metric.late { color: #f6ad55; border: 1px solid #f6ad55; }
-.metric.absent { color: #e53e3e; border: 1px solid #e53e3e; }
+.metric.late {
+  color: #f6ad55;
+  border: 1px solid #f6ad55;
+}
+
+.metric.absent {
+  color: #e53e3e;
+  border: 1px solid #e53e3e;
+}
 
 /* ✅ Updated to Horizontal Flow */
 .info-row.centered {
   display: flex;
-  flex-direction: row; /* Horizontal layout */
+  flex-direction: row;
+  /* Horizontal layout */
   align-items: center;
   justify-content: center;
-  gap: 12px; /* Gap between icon, label, and number */
+  gap: 12px;
+  /* Gap between icon, label, and number */
   width: 100%;
 }
 
@@ -234,8 +251,10 @@
 .info-row.centered span {
   font-size: 1rem;
   background: #f8fafc;
-  width: 32px;  /* Reduced from 40px */
-  height: 32px; /* Reduced from 40px */
+  width: 32px;
+  /* Reduced from 40px */
+  height: 32px;
+  /* Reduced from 40px */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -248,13 +267,15 @@
   color: #64748b;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  font-size: 0.7rem; /* Smaller text */
+  font-size: 0.7rem;
+  /* Smaller text */
 }
 
 /* Slim Metrics */
 .metric.large {
   margin: 0;
-  font-size: 1.25rem; /* Reduced from 1.75rem for slimness */
+  font-size: 1.25rem;
+  /* Reduced from 1.75rem for slimness */
   font-weight: 700;
   color: #222;
 }
@@ -309,7 +330,8 @@
     padding: 16px;
   }
 
-  .loading-state, .empty-state {
+  .loading-state,
+  .empty-state {
     padding: 36px 14px;
   }
 }
@@ -328,4 +350,4 @@
     min-width: 30px;
     height: 30px;
   }
-}
+}

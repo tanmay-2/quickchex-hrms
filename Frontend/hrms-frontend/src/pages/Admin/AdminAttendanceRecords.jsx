@@ -148,14 +148,14 @@ export default function AdminAttendanceRecords() {
           setDepartmentsList(depts);
         }
       })
-      .catch(() => {});
+      .catch(() => { });
 
     fetch(`${baseUrl}/api/v1/admin/managers`, { headers })
       .then((res) => res.json())
       .then((data) => {
         if (data && data.managers) setManagersList(data.managers);
       })
-      .catch(() => {});
+      .catch(() => { });
   }, []);
 
   // Purpose: Query backend admin attendance endpoint with all active filters.
@@ -443,7 +443,7 @@ export default function AdminAttendanceRecords() {
       if (!isNaN(d.getTime())) {
         return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
       }
-    } catch (e) {}
+    } catch (e) { }
     return String(dateVal);
   };
 

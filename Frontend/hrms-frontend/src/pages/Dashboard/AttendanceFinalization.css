@@ -83,9 +83,20 @@
   font-size: 18px;
 }
 
-.af-stat-icon.purple { background: var(--af-purple-soft); color: var(--af-purple); }
-.af-stat-icon.green { background: var(--af-green-soft); color: var(--af-green); }
-.af-stat-icon.amber { background: var(--af-amber-soft); color: var(--af-amber); }
+.af-stat-icon.purple {
+  background: var(--af-purple-soft);
+  color: var(--af-purple);
+}
+
+.af-stat-icon.green {
+  background: var(--af-green-soft);
+  color: var(--af-green);
+}
+
+.af-stat-icon.amber {
+  background: var(--af-amber-soft);
+  color: var(--af-amber);
+}
 
 .af-stat-value {
   font-size: 20px;
@@ -108,7 +119,9 @@
   padding: 22px;
 }
 
-.af-pipeline-card { margin-bottom: 20px; }
+.af-pipeline-card {
+  margin-bottom: 20px;
+}
 
 .af-card-head {
   display: flex;
@@ -156,7 +169,9 @@
   box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
 }
 
-.af-caret { display: none; }
+.af-caret {
+  display: none;
+}
 
 /* Run / process button (purple) */
 .af-pipeline-controls button[class*="run"],
@@ -192,7 +207,9 @@
 }
 
 @keyframes afSpin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* ---- Steps ---- */
@@ -229,8 +246,15 @@
 }
 
 @keyframes afPulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(124, 58, 237, 0.35); }
-  50% { box-shadow: 0 0 0 8px rgba(124, 58, 237, 0); }
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(124, 58, 237, 0.35);
+  }
+
+  50% {
+    box-shadow: 0 0 0 8px rgba(124, 58, 237, 0);
+  }
 }
 
 .af-step-name {
@@ -272,7 +296,9 @@
   background: #fff;
 }
 
-.af-search input::placeholder { color: #94a3b8; }
+.af-search input::placeholder {
+  color: #94a3b8;
+}
 
 .af-search input:focus {
   outline: none;
@@ -296,12 +322,19 @@
   transition: background 0.15s ease;
 }
 
-.af-export-btn:hover { background: #e6defc; }
+.af-export-btn:hover {
+  background: #e6defc;
+}
 
 /* ---- Tables ---- */
 
-.af-table-card { margin-bottom: 20px; }
-.af-exc-card { margin-bottom: 8px; }
+.af-table-card {
+  margin-bottom: 20px;
+}
+
+.af-exc-card {
+  margin-bottom: 8px;
+}
 
 .af-table-wrap {
   overflow-x: auto;
@@ -336,8 +369,13 @@
   color: var(--af-ink);
 }
 
-.af-table tbody tr:last-child td { border-bottom: none; }
-.af-table tbody tr:hover { background: #faf9ff; }
+.af-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.af-table tbody tr:hover {
+  background: #faf9ff;
+}
 
 .af-code {
   font-family: "JetBrains Mono", "Consolas", monospace;
@@ -377,12 +415,29 @@
   flex-shrink: 0;
 }
 
-.af-av-a { background: linear-gradient(135deg, #7c3aed, #a78bfa); }
-.af-av-b { background: linear-gradient(135deg, #6d28d9, #8b5cf6); }
-.af-av-c { background: linear-gradient(135deg, #5b21b6, #7c3aed); }
-.af-av-d { background: linear-gradient(135deg, #4f46e5, #818cf8); }
-.af-av-e { background: linear-gradient(135deg, #7e22ce, #c084fc); }
-.af-av-f { background: linear-gradient(135deg, #6b21a8, #a855f7); }
+.af-av-a {
+  background: linear-gradient(135deg, #7c3aed, #a78bfa);
+}
+
+.af-av-b {
+  background: linear-gradient(135deg, #6d28d9, #8b5cf6);
+}
+
+.af-av-c {
+  background: linear-gradient(135deg, #5b21b6, #7c3aed);
+}
+
+.af-av-d {
+  background: linear-gradient(135deg, #4f46e5, #818cf8);
+}
+
+.af-av-e {
+  background: linear-gradient(135deg, #7e22ce, #c084fc);
+}
+
+.af-av-f {
+  background: linear-gradient(135deg, #6b21a8, #a855f7);
+}
 
 .af-badge {
   display: inline-flex;
@@ -393,9 +448,20 @@
   font-weight: 600;
 }
 
-.af-badge.completed { background: var(--af-green-soft); color: var(--af-green); }
-.af-badge.running   { background: var(--af-purple-soft); color: var(--af-purple); }
-.af-badge.failed    { background: #fee2e2; color: #dc2626; }
+.af-badge.completed {
+  background: var(--af-green-soft);
+  color: var(--af-green);
+}
+
+.af-badge.running {
+  background: var(--af-purple-soft);
+  color: var(--af-purple);
+}
+
+.af-badge.failed {
+  background: #fee2e2;
+  color: #dc2626;
+}
 
 .af-exc-type {
   display: inline-flex;
@@ -791,7 +857,9 @@
 }
 
 @media (max-width: 1100px) {
-  .af-stats { grid-template-columns: repeat(2, 1fr); }
+  .af-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (max-width: 768px) {
@@ -900,4 +968,4 @@
   .af-exc-right-group {
     flex-shrink: 0;
   }
-}
+}

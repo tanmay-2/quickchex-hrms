@@ -86,10 +86,25 @@
   font-size: 18px;
 }
 
-.aa-stat-icon.tone-purple { background: var(--aa-purple-soft); color: var(--aa-purple); }
-.aa-stat-icon.tone-green { background: var(--aa-green-soft); color: var(--aa-green); }
-.aa-stat-icon.tone-amber { background: var(--aa-amber-soft); color: var(--aa-amber); }
-.aa-stat-icon.tone-blue { background: var(--aa-blue-soft); color: var(--aa-blue); }
+.aa-stat-icon.tone-purple {
+  background: var(--aa-purple-soft);
+  color: var(--aa-purple);
+}
+
+.aa-stat-icon.tone-green {
+  background: var(--aa-green-soft);
+  color: var(--aa-green);
+}
+
+.aa-stat-icon.tone-amber {
+  background: var(--aa-amber-soft);
+  color: var(--aa-amber);
+}
+
+.aa-stat-icon.tone-blue {
+  background: var(--aa-blue-soft);
+  color: var(--aa-blue);
+}
 
 .aa-stat-value {
   font-size: 20px;
@@ -307,12 +322,29 @@
   letter-spacing: 0.02em;
 }
 
-.aa-av-a { background: #7c3aed; }
-.aa-av-b { background: #9333ea; }
-.aa-av-c { background: #6d28d9; }
-.aa-av-d { background: #a855f7; }
-.aa-av-e { background: #5b21b6; }
-.aa-av-f { background: #8b5cf6; }
+.aa-av-a {
+  background: #7c3aed;
+}
+
+.aa-av-b {
+  background: #9333ea;
+}
+
+.aa-av-c {
+  background: #6d28d9;
+}
+
+.aa-av-d {
+  background: #a855f7;
+}
+
+.aa-av-e {
+  background: #5b21b6;
+}
+
+.aa-av-f {
+  background: #8b5cf6;
+}
 
 .aa-emp-name {
   font-weight: 600;
@@ -474,6 +506,7 @@
 }
 
 @media (max-width: 768px) {
+
   /* Shell inner container */
   .dash-shell:has(.attendance-audit-page) .dash-inner,
   .dash-main:has(.attendance-audit-page) .dash-inner,
@@ -767,4 +800,4 @@
   .aa-summary {
     grid-template-columns: 1fr;
   }
-}
+}

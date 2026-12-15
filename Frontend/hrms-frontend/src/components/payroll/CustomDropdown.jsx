@@ -1,4 +1,4 @@
-// Purpose: Reusable accessible dropdown selector used across payroll pages.
+2// Purpose: Reusable accessible dropdown selector used across payroll pages.
 // Connects to: Frontend/hrms-frontend/src/components/payroll/PayrollUIFix.css and payroll management views.
 
 import React, {
@@ -35,9 +35,9 @@ const CustomDropdown = ({
       typeof option === "object"
         ? option
         : {
-            value: option,
-            label: option,
-          }
+          value: option,
+          label: option,
+        }
     );
 
   // Locate the option object matching the active value.
@@ -101,9 +101,8 @@ const CustomDropdown = ({
   return (
     <div
       ref={rootRef}
-      className={`pay-custom-dropdown ${
-        open ? "is-open" : ""
-      }`}
+      className={`pay-custom-dropdown ${open ? "is-open" : ""
+        }`}
     >
       {/* Optional field label shown above the dropdown trigger */}
       {label && (
@@ -171,11 +170,10 @@ const CustomDropdown = ({
                   aria-selected={
                     selectedOption
                   }
-                  className={`pay-custom-dropdown-option ${
-                    selectedOption
+                  className={`pay-custom-dropdown-option ${selectedOption
                       ? "is-selected"
                       : ""
-                  }`}
+                    }`}
                   onClick={() => {
                     onChange(
                       option.value

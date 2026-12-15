@@ -46,7 +46,7 @@ import EmployeePortalProfile from "./pages/EmployeePortal/pages/Profile";
 import EmployeeDirectory from "./pages/Admin/EmployeeDirectory";
 import EmployeeProfileDetails from "./pages/Admin/EmployeeProfileDetails";
 import RegularizationPage from "./pages/Dashboard/RegularizationPage";
-import DailyTaskPage from "./pages/Dashboard/DailyTaskPage";
+//import DailyTaskPage from "./pages/Dashboard/DailyTaskPage";
 import AllEmpAttendance from "./pages/Admin/AllEmpAttendance";
 import GeoLocationMasterPage from "./pages/Admin/GeoLocationMaster";
 
@@ -198,7 +198,7 @@ const ProtectedRoute = ({ children, allowedRoles }) => {
         <div style={{ background: "#fff", padding: "40px", borderRadius: "16px", boxShadow: "0 10px 30px rgba(0,0,0,0.06)", maxWidth: "460px", textAlign: "center", border: "1px solid #e2e8f0" }}>
           <div style={{ width: "56px", height: "56px", borderRadius: "50%", background: "#fef2f2", color: "#ef4444", display: "grid", placeItems: "center", margin: "0 auto 16px" }}>
             <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+              <path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
             </svg>
           </div>
           <h2 style={{ color: "#0f172a", fontSize: "20px", fontWeight: "700", margin: "0 0 8px" }}>Access Authorization Required</h2>
@@ -392,7 +392,6 @@ function App() {
           <Route path="regularization" element={<EmployeePortalGenericPage />} />
           <Route path="policies" element={<CompanyPolicies />} />
           <Route path="policies/:id" element={<CompanyPolicies />} />
-          <Route path="dailytask" element={<DailyTaskPage />} />
           <Route path="tickets" element={<AllTickets />} />
           <Route path="create_ticket" element={<AllTickets />} />
         </Route>
@@ -766,25 +765,9 @@ function App() {
 
 
 
-        <Route
-          path="/dashboard_emp/dailytask"
-          element={
-            <ProtectedRoute allowedRoles={["employee", "teamleader", "employee"]}>
-              <DashboardShell>
-                <DailyTaskPage />
-              </DashboardShell>
-            </ProtectedRoute>
-          }
-        />
 
-        {/* <Route
-        path="/dashboard_tl/dailytask"
-        element={
-          <ProtectedRoute allowedRoles={["teamleader"]}>
-            <DailyTaskPage/>
-          </ProtectedRoute>
-        }
-      /> */}
+
+
 
 
         <Route
@@ -1029,16 +1012,7 @@ function App() {
           }
         />
 
-        <Route
-          path="/dashboard/dailytask"
-          element={
-            <ProtectedRoute allowedRoles={["admin"]}>
-              <DashboardShell>
-                <DailyTaskPage />
-              </DashboardShell>
-            </ProtectedRoute>
-          }
-        />
+
 
         <Route
           path="/dashboard/timesheet-requests"
