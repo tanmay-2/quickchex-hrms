@@ -959,10 +959,14 @@ def _get_attendance_status_for_date(db: Session, emp_code: str, target_date: dat
     except Exception:
         pass
 
-    # Only for past or current dates (<= today), fallback to Sunday as Weekly Off ONLY IF date is NOT in calendar
+    # Only for past or current dates (<= today), fallback to Sunday (Weekly Off) or 4th Saturday (Holiday) ONLY IF date is NOT in calendar
     if target_date <= today and not cal_exists:
-        if not is_holiday and not is_weekly_off and target_date.weekday() == 6:
-            is_weekly_off = True
+        if not is_holiday and not is_weekly_off:
+            if target_date.weekday() == 6:
+                is_weekly_off = True
+            elif target_date.weekday() == 5 and 22 <= target_date.day <= 28:
+                is_holiday = True
+                holiday_name = "4th Saturday"
 
     # Query the monthly partitioned attendance table (attendance_YYYY_MM) for punch records
     from sqlalchemy import bindparam

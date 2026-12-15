@@ -432,6 +432,9 @@ def get_manager_attendance_matrix(
                     holiday_name = h_name or "Holiday"
             elif is_past_or_today and target.weekday() == 6:
                 is_weekly_off = True
+            elif is_past_or_today and target.weekday() == 5 and 22 <= target.day <= 28:
+                is_holiday = True
+                holiday_name = "4th Saturday"
 
             # Check approved leave and punch record for this employee/date
             leave_type = leave_map.get((mem_code_l, target_str))

@@ -2110,11 +2110,12 @@ def get_employee_monthly_calendar(
     day_map = {}
     for d in range(1, num_days + 1):
         dt = date(t_year, t_month, d)
+        is_fourth_sat = (dt.weekday() == 5 and 22 <= dt.day <= 28)
         is_weekend = dt.weekday() >= 5
         day_map[d] = {
             "day": d,
             "date": dt.isoformat(),
-            "status": "W" if is_weekend else ("A" if dt <= now.date() else "W")
+            "status": "H" if is_fourth_sat else ("W" if is_weekend else ("A" if dt <= now.date() else "W"))
         }
 
     # Centralized organization_calendar check (HOLIDAY / WEEKLY_OFF)

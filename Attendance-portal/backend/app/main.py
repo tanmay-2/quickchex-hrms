@@ -836,6 +836,33 @@ def get_company_holidays(db: Session = Depends(get_db)):
         except Exception:
             pass
 
+        # 3. Include 4th Saturdays for current and next year as Company Holidays (unless already listed).
+        try:
+            import calendar as _cal
+            from datetime import date as _date
+            cur_y = _date.today().year
+            for yr in (cur_y, cur_y + 1):
+                for mo in range(1, 13):
+                    days_in_m = _cal.monthrange(yr, mo)[1]
+                    for day_num in range(22, min(29, days_in_m + 1)):
+                        d_obj = _date(yr, mo, day_num)
+                        if d_obj.weekday() == 5:
+                            d_iso = d_obj.isoformat()
+                            if d_iso not in seen_dates:
+                                seen_dates.add(d_iso)
+                                result.append({
+                                    "id": f"4th-sat-{d_iso}",
+                                    "name": "4th Saturday",
+                                    "date": d_obj.strftime("%d %b %Y"),
+                                    "isoDate": d_iso,
+                                    "day": "Saturday",
+                                    "type": "Company Holiday"
+                                })
+                            break
+            result.sort(key=lambda x: x.get("isoDate") or "")
+        except Exception:
+            pass
+
         if result:
             return result
 
@@ -1018,11 +1045,14 @@ def get_dashboard_summary_root(
             if h_val == 0 and in_dt:
                 h_val = safe_calc_hours(in_dt, out_dt, d_val)
 
+            is_fourth_sat = (d_val.weekday() == 5 and 22 <= d_val.day <= 28)
             status_info = calculate_attendance_status(
                 punch_in_time=in_dt,
                 punch_out_time=out_dt,
                 hours_completed=h_val,
                 target_date=d_val,
+                is_holiday=is_fourth_sat,
+                holiday_name="4th Saturday" if is_fourth_sat else None,
                 is_sunday=(d_val.weekday() == 6),
                 status_override=r["status"]
             )
