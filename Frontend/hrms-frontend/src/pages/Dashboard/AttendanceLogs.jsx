@@ -479,10 +479,10 @@ export default function AttendanceLogs() {
                   <th>Date</th>
                   <th>Punch In</th>
                   <th>Punch Out</th>
-                  <th>Created At</th>
-                  <th>Capture Type</th>
-                  <th>Location</th>
+                  <th>Punch In Location</th>
+                  <th>Punch Out Location</th>
                   <th>Status</th>
+                  <th>Remarks</th>
                   <th>Selfie</th>
                 </tr>
               </thead>
@@ -502,6 +502,10 @@ export default function AttendanceLogs() {
                     const isLate = (row.status || "").toLowerCase() === "late";
                     const pIn = row.punchIn || "—";
                     const pOut = row.punchOut || "—";
+                    const hasIn = pIn !== "—" && pIn !== "-";
+                    const hasOut = pOut !== "—" && pOut !== "-";
+                    const pInLoc = hasIn ? (row.punchInLocation || row.location || "—") : "—";
+                    const pOutLoc = hasOut ? (row.punchOutLocation || row.location || "—") : "—";
 
                     return (
                       <tr key={row.id} className={isRejected ? "al-row-rejected" : ""}>
@@ -516,32 +520,34 @@ export default function AttendanceLogs() {
                         <td className="al-code">{row.code}</td>
                         <td className="al-date">{row.date}</td>
                         <td className="al-time al-punch-in">
-                          <strong style={{ color: pIn !== "—" ? "#16a34a" : "#94a3b8" }}>
+                          <strong style={{ color: hasIn ? "#16a34a" : "#94a3b8" }}>
                             {pIn}
                           </strong>
                         </td>
                         <td className="al-time al-punch-out">
-                          <strong style={{ color: pOut !== "—" ? "#dc2626" : "#94a3b8" }}>
+                          <strong style={{ color: hasOut ? "#dc2626" : "#94a3b8" }}>
                             {pOut}
                           </strong>
                         </td>
-                        <td className="al-created">{row.createdAt}</td>
-                        <td className="al-capture">
-                          <span
-                            className={`al-pill ${
-                              row.captureType === "Check In"
-                                ? "al-pill-in"
-                                : row.captureType === "Check Out"
-                                ? "al-pill-out"
-                                : "al-pill-auto"
-                            }`}
-                          >
-                            {row.captureType}
-                          </span>
+                        <td className="al-location" title={pInLoc}>
+                          {hasIn ? (
+                            <>
+                              <MapPin size={13} style={{ display: "inline", marginRight: 4, verticalAlign: -1 }} />
+                              {pInLoc}
+                            </>
+                          ) : (
+                            <span style={{ color: "#94a3b8" }}>—</span>
+                          )}
                         </td>
-                        <td className="al-location" title={row.location}>
-                          <MapPin size={13} style={{ display: "inline", marginRight: 4, verticalAlign: -1 }} />
-                          {row.location}
+                        <td className="al-location" title={pOutLoc}>
+                          {hasOut ? (
+                            <>
+                              <MapPin size={13} style={{ display: "inline", marginRight: 4, verticalAlign: -1 }} />
+                              {pOutLoc}
+                            </>
+                          ) : (
+                            <span style={{ color: "#94a3b8" }}>—</span>
+                          )}
                         </td>
                         <td>
                           <span
@@ -556,6 +562,7 @@ export default function AttendanceLogs() {
                             {row.status || "Present"}
                           </span>
                         </td>
+                        <td className="al-remark">{row.remark && row.remark !== "—" ? row.remark : "—"}</td>
                         <td>
                           <div className="al-selfie-cell">
                             <div className="al-selfie-group">
