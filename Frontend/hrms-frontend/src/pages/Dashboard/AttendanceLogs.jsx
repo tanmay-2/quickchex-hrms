@@ -270,22 +270,27 @@ export default function AttendanceLogs() {
       return s.replace(/—/g, "-");
     };
 
-    const header = "Employee Name,Employee Code,Date,Punch In,Punch Out,Created At,Capture Type,Location,Status,Remarks\n";
+    const header = "Employee Name,Employee Code,Date,Punch In,Punch Out,Punch In Location,Punch Out Location,Status,Remarks\n";
     const body = filtered
       .map((r) => {
         const isOffDay =
           isSundayOrFourthSaturday(r.date) ||
           /week(ly)?\s*off/i.test(String(r.status || ""));
         const emptyTimingFallback = isOffDay ? "Weekly Off" : "-";
+        const punchInVal = cleanVal(r.punchIn, emptyTimingFallback);
+        const punchOutVal = cleanVal(r.punchOut, emptyTimingFallback);
+        const hasPunchIn = punchInVal !== "-" && punchInVal !== "Weekly Off";
+        const hasPunchOut = punchOutVal !== "-" && punchOutVal !== "Weekly Off";
+        const punchInLoc = hasPunchIn ? cleanVal(r.punchInLocation || r.location) : emptyTimingFallback;
+        const punchOutLoc = hasPunchOut ? cleanVal(r.punchOutLocation || r.location) : emptyTimingFallback;
         return [
           `"${(r.name || "").replace(/"/g, '""')}"`,
           `"${(r.code || "").replace(/"/g, '""')}"`,
           `"${(r.date || "").replace(/"/g, '""')}"`,
-          `"${cleanVal(r.punchIn, emptyTimingFallback)}"`,
-          `"${cleanVal(r.punchOut, emptyTimingFallback)}"`,
-          `"${(r.createdAt || "").replace(/"/g, '""')}"`,
-          `"${(r.captureType || "").replace(/"/g, '""')}"`,
-          `"${(r.location || "").replace(/"/g, '""')}"`,
+          `"${punchInVal}"`,
+          `"${punchOutVal}"`,
+          `"${punchInLoc.replace(/"/g, '""')}"`,
+          `"${punchOutLoc.replace(/"/g, '""')}"`,
           `"${(r.status || "Present").replace(/"/g, '""')}"`,
           `"${cleanVal(r.remark, "").replace(/"/g, '""')}"`,
         ].join(",");
