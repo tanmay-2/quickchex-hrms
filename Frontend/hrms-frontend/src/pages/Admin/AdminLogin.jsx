@@ -198,8 +198,13 @@ const AdminLogin = () => {
       try {
         data = text ? JSON.parse(text) : {};
       } catch {
+        const isHtmlOrGateway =
+          (response.status >= 502 && response.status <= 504) ||
+          /^\s*</.test(text);
         data = {
-          detail: text,
+          detail: isHtmlOrGateway
+            ? "Server is currently unavailable. Please try again in a moment or contact IT."
+            : text,
         };
       }
 
