@@ -904,11 +904,11 @@ export default function RegularizationPage() {
                           <span>REG-{row.id || row.rawId || (idx + 1)}</span>
                         </div>
                       </td>
-                      <td className="reg-date-cell"><Calendar size={11} className="reg-cell-icon" />{row.date || row.attendanceDate || row.targetDate || '—'}</td>
+                      <td className="reg-date-cell"><span className="reg-date-inner"><Calendar size={11} className="reg-cell-icon" />{row.date || row.attendanceDate || row.targetDate || '—'}</span></td>
                       <td className="reg-issue-cell">{row.issue || 'Attendance correction'}</td>
                       <td className="reg-time-cell">{row.checkIn || row.inTime || '—'}</td>
                       <td className="reg-time-cell">{row.checkOut || row.outTime || '—'}</td>
-                      <td className="reg-date-cell"><Calendar size={11} className="reg-cell-icon" />{row.requestDate || row.appliedDate || '—'}</td>
+                      <td className="reg-date-cell"><span className="reg-date-inner"><Calendar size={11} className="reg-cell-icon" />{row.requestDate || row.appliedDate || '—'}</span></td>
                       <td><StatusBadge status={row.status} item={row} /></td>
                       <td>
                         <button className="reg-view-btn" onClick={e => { e.stopPropagation(); setSelectedItem(row); }} title="View details">

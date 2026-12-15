@@ -336,11 +336,14 @@
 
 /* Cell helpers */
 .reg-date-cell {
-  display: flex !important;
-  align-items: center;
-  gap: 5px;
   font-size: 11px !important;
   color: var(--muted) !important;
+  white-space: nowrap;
+}
+.reg-date-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
 }
 .reg-cell-icon { color: var(--muted); flex: none; }
 .reg-time-cell { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 11px !important; }
