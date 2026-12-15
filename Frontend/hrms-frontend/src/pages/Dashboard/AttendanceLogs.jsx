@@ -244,6 +244,26 @@ export default function AttendanceLogs() {
       return;
     }
 
+    const isSundayOrFourthSaturday = (dateStr) => {
+      if (!dateStr) return false;
+      const s = String(dateStr).trim();
+      let dObj = null;
+      const isoMatch = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+      const dmyMatch = s.match(/^(\d{2})-(\d{2})-(\d{4})/);
+      if (isoMatch) {
+        dObj = new Date(Number(isoMatch[1]), Number(isoMatch[2]) - 1, Number(isoMatch[3]));
+      } else if (dmyMatch) {
+        dObj = new Date(Number(dmyMatch[3]), Number(dmyMatch[2]) - 1, Number(dmyMatch[1]));
+      } else {
+        const parsed = new Date(s);
+        if (!Number.isNaN(parsed.getTime())) dObj = parsed;
+      }
+      if (!dObj || Number.isNaN(dObj.getTime())) return false;
+      const day = dObj.getDay();
+      const dom = dObj.getDate();
+      return day === 0 || (day === 6 && dom >= 22 && dom <= 28);
+    };
+
     const cleanVal = (val, fallback = "-") => {
       if (!val || val === "—") return fallback;
       return String(val).replace(/—/g, "-");
@@ -252,12 +272,16 @@ export default function AttendanceLogs() {
     const header = "Employee Name,Employee Code,Date,Punch In,Punch Out,Created At,Capture Type,Location,Status,Remarks\n";
     const body = filtered
       .map((r) => {
+        const isOffDay =
+          isSundayOrFourthSaturday(r.date) ||
+          /week(ly)?\s*off/i.test(String(r.status || ""));
+        const emptyTimingFallback = isOffDay ? "Weekly Off" : "-";
         return [
           `"${(r.name || "").replace(/"/g, '""')}"`,
           `"${(r.code || "").replace(/"/g, '""')}"`,
           `"${(r.date || "").replace(/"/g, '""')}"`,
-          `"${cleanVal(r.punchIn)}"`,
-          `"${cleanVal(r.punchOut)}"`,
+          `"${cleanVal(r.punchIn, emptyTimingFallback)}"`,
+          `"${cleanVal(r.punchOut, emptyTimingFallback)}"`,
           `"${(r.createdAt || "").replace(/"/g, '""')}"`,
           `"${(r.captureType || "").replace(/"/g, '""')}"`,
           `"${(r.location || "").replace(/"/g, '""')}"`,
