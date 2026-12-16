@@ -225,6 +225,21 @@ async def lifespan(app: FastAPI):
             # 3. Every 10 minutes between 2:00 PM and 11:59 PM IST: notify employees who reach 9h 10m since punch-in.
             scheduler.add_job(run_aicogni_night_punchout_check, 'cron', hour='14-23', minute='*/10')
 
+            # 4. Monday 09:30 AM IST: send per-employee last-week missed punch Excel reports (guarded by env flag).
+            if os.getenv("ENABLE_WEEKLY_MISSED_PUNCH_MAIL", "false").lower() in ("true", "1", "yes"):
+                from app.db.session import SessionLocal as _SchedSessionLocal
+                from app.services.weekly_missed_punch_service import send_weekly_missed_punch_emails
+
+                def _run_monday_missed_punch_job():
+                    _db = _SchedSessionLocal()
+                    try:
+                        res = send_weekly_missed_punch_emails(_db)
+                        print(f"📧 Weekly missed-punch mail job: sent={len(res['sent'])}, skipped={len(res['skipped'])}, failed={len(res['failed'])}")
+                    finally:
+                        _db.close()
+
+                scheduler.add_job(_run_monday_missed_punch_job, 'cron', day_of_week='mon', hour=9, minute=30)
+
             scheduler.start()
             print("⏰ Background Scheduler started (ERA Teams alerts: 11:00 AM missing punch-in + Dynamic 9h 10m completion + Midnight Absent check)")
         except Exception as sch_err:

@@ -115,3 +115,55 @@ def send_email_via_graph(to_email: str, otp: str):
     else:
         print("Graph Email Error:", response.text)
         return False
+
+
+def send_html_email_via_graph(
+    to_email: str,
+    subject: str,
+    html_body: str,
+    attachment_bytes: bytes = None,
+    attachment_filename: str = None,
+    content_type: str = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+):
+    """Send an HTML email (with optional single attachment) to one recipient via Microsoft Graph."""
+    import base64
+
+    access_token = get_access_token()
+    if not access_token:
+        print("Failed to get access token from Microsoft Graph API")
+        return False
+
+    sender = SENDER_EMAIL or "aicogni@laesfera.co"
+    url = f"https://graph.microsoft.com/v1.0/users/{sender}/sendMail"
+    headers = {
+        "Authorization": f"Bearer {access_token}",
+        "Content-Type": "application/json",
+    }
+
+    message = {
+        "subject": subject,
+        "body": {
+            "contentType": "HTML",
+            "content": html_body,
+        },
+        "toRecipients": [
+            {"emailAddress": {"address": to_email}}
+        ],
+    }
+
+    if attachment_bytes and attachment_filename:
+        message["attachments"] = [
+            {
+                "@odata.type": "#microsoft.graph.fileAttachment",
+                "name": attachment_filename,
+                "contentType": content_type,
+                "contentBytes": base64.b64encode(attachment_bytes).decode("ascii"),
+            }
+        ]
+
+    response = requests.post(url, headers=headers, json={"message": message}, timeout=15)
+    if response.status_code == 202:
+        print(f"Email sent successfully to {to_email} via Graph API (Sender: {sender})")
+        return True
+    print("Graph Email Error:", response.status_code, response.text)
+    return False

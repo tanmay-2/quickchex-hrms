@@ -2566,5 +2566,25 @@ async def get_database_storage_stats(
         raise HTTPException(status_code=500, detail=f"Failed to check storage: {str(e)}")
 
 
+@router.post("/weekly-missed-punch-emails")
+def trigger_weekly_missed_punch_emails(
+    emp_code: Optional[str] = None,
+    dry_run: bool = True,
+    force_send: bool = False,
+    db: Session = Depends(get_db),
+):
+    """
+    Admin-only trigger for weekly missed punch-in/out emails with individual Excel attachments.
+    Defaults to dry_run=True for safety; pass emp_code=LE252&dry_run=false to test one employee.
+    """
+    from app.services.weekly_missed_punch_service import send_weekly_missed_punch_emails
+    return send_weekly_missed_punch_emails(
+        db=db,
+        target_emp_code=emp_code,
+        dry_run=dry_run,
+        force_send_even_if_no_miss=force_send,
+    )
+
+
 
 
