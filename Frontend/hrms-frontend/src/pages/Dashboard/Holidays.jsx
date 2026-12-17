@@ -137,18 +137,25 @@ function HolidaysContent() {
     ]).then(([legacyHols, calHols, calWeekoffs]) => {
       const mapByIso = new Map();
 
-      // 1. Load baseline schedule
-      BASELINE_HOLIDAYS.forEach((h) => {
-        const d = parseHolidayDate(h);
-        const iso = h.isoDate || (d ? d.toISOString().slice(0, 10) : "");
-        if (iso) {
-          mapByIso.set(iso, {
-            ...h,
-            isoDate: iso,
-            status: d && d.getTime() < today.getTime() ? "Passed" : d && d.getTime() === today.getTime() ? "Today" : "Upcoming",
-          });
-        }
-      });
+      const hasBackendData =
+        (Array.isArray(legacyHols) && legacyHols.length > 0) ||
+        (Array.isArray(calHols) && calHols.length > 0) ||
+        (Array.isArray(calWeekoffs) && calWeekoffs.length > 0);
+
+      // 1. Use baseline schedule only as a fallback when backend returns zero entries
+      if (!hasBackendData) {
+        BASELINE_HOLIDAYS.forEach((h) => {
+          const d = parseHolidayDate(h);
+          const iso = h.isoDate || (d ? d.toISOString().slice(0, 10) : "");
+          if (iso) {
+            mapByIso.set(iso, {
+              ...h,
+              isoDate: iso,
+              status: d && d.getTime() < today.getTime() ? "Passed" : d && d.getTime() === today.getTime() ? "Today" : "Upcoming",
+            });
+          }
+        });
+      }
 
       // 2. Merge legacy holidays from backend
       (Array.isArray(legacyHols) ? legacyHols : []).forEach((h, i) => {

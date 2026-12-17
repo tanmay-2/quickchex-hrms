@@ -21,14 +21,7 @@
  * Resolves the backend base URL dynamically based on current runtime environment.
  */
 export function getApiBaseUrl() {
-  // 1. On Vercel deployments, always use same-origin relative URLs (/api/v1/..., /attendance/..., etc.)
-  // Vercel server-side rewrites in vercel.json forward all requests to the active tunnel.
-  // Returning empty string ensures `${API_BASE}/api/v1/...` never creates duplicate `/api/api/`!
-  if (typeof window !== "undefined" && window.location?.hostname?.includes("vercel.app")) {
-    return "";
-  }
-
-  // 2. Server (Port 8200 / lahrms.laesfera.co uses same-origin IIS reverse proxy) & Localhost (Port 5173 -> Backend 8000)
+  // 1. Server (Port 8200 / lahrms.laesfera.co uses same-origin IIS reverse proxy) & Localhost (Port 5173 -> Backend 8000)
   if (typeof window !== "undefined" && window.location) {
     const { protocol, hostname, port } = window.location;
     // Server deployment: IIS on port 8200 reverse-proxies /api requests directly to backend
@@ -41,13 +34,10 @@ export function getApiBaseUrl() {
     }
   }
 
-  // 3. Environment variable fallback
+  // 2. Environment variable fallback
   const envUrl = import.meta.env?.VITE_API_URL || import.meta.env?.VITE_API_BASE_URL;
   if (envUrl && typeof envUrl === "string" && envUrl.trim()) {
     let trimmed = envUrl.trim().replace(/\/$/, "");
-    if (trimmed.includes("onrender.com") || trimmed.includes("trycloudflare")) {
-      return "";
-    }
     if (trimmed === "/api" || trimmed === "/") {
       return "";
     }

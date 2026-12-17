@@ -279,9 +279,10 @@ app.mount("/uploads", StaticFiles(directory=str(UPLOAD_ROOT)), name="uploads")
 cors_env = os.getenv("CORS_ORIGINS", "")
 allowed_env_origins = [o.strip().rstrip("/") for o in cors_env.split(",") if o.strip()]
 
+frontend_url_env = os.getenv("FRONTEND_URL", "https://lahrms.laesfera.co:8200").strip().rstrip("/")
 default_origins = [
-    "https://la-esfera-hrms.vercel.app",
-    "https://hrms-frontend-xmbb.onrender.com",
+    frontend_url_env,
+    "https://lahrms.laesfera.co:8200",
     "http://localhost:5173",
     "http://127.0.0.1:5173",
     "http://localhost:5174",
@@ -301,11 +302,10 @@ if "*" in all_allowed_origins:
     all_allowed_origins = [o for o in all_allowed_origins if o != "*"]
     local_network_origin_regex = r"^https?://.*$"
 else:
-    # Allow private LAN IPs, localhost ports, and Vercel preview subdomains when CORS_ALLOW_LAN is enabled.
+    # Allow private LAN IPs and localhost ports when CORS_ALLOW_LAN is enabled.
     local_network_origin_regex = (
         r"^https?://(?:localhost|127(?:\.\d{1,3}){3}|10(?:\.\d{1,3}){3}|"
-        r"192\.168(?:\.\d{1,3}){2}|172\.(?:1[6-9]|2\d|3[01])(?:\.\d{1,3}){2})(?::\d{1,5})?$|"
-        r"^https://.*\.vercel\.app$"
+        r"192\.168(?:\.\d{1,3}){2}|172\.(?:1[6-9]|2\d|3[01])(?:\.\d{1,3}){2})(?::\d{1,5})?$"
         if allow_lan_origins else None
     )
 

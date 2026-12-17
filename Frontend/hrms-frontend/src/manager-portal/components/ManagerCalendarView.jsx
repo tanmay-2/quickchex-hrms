@@ -232,24 +232,12 @@ export const ManagerCalendarView = ({
   const eventsByDate = useMemo(() => {
     const map = {};
 
-    // 1. Index baseline holidays (ensure full coverage across 2026 and 2027)
-    BASELINE_HOLIDAYS.forEach((h) => {
-      if (h.isoDate) {
-        if (!map[h.isoDate]) map[h.isoDate] = [];
-        map[h.isoDate].push({
-          type: "holiday",
-          title: h.name || "Holiday",
-          subtitle: h.type || "Public Holiday",
-          status: "Holiday",
-          data: h,
-        });
-      }
-    });
-
-    // 2. Index backend holidays (overrides or adds any custom company holidays)
-    if (Array.isArray(holidays)) {
+    // 1. Index backend holidays first so live database holidays always win
+    const hasBackendHolidays = Array.isArray(holidays) && holidays.length > 0;
+    if (hasBackendHolidays) {
       holidays.forEach((h) => {
-        const iso = h.isoDate || (h.date && h.date.length === 10 ? h.date : null);
+        const rawDate = h.date ? String(h.date).slice(0, 10) : null;
+        const iso = h.isoDate || (/^\d{4}-\d{2}-\d{2}$/.test(rawDate || "") ? rawDate : null);
         if (iso) {
           if (!map[iso]) map[iso] = [];
           if (!map[iso].some((e) => e.type === "holiday")) {
@@ -261,6 +249,20 @@ export const ManagerCalendarView = ({
               data: h,
             });
           }
+        }
+      });
+    } else {
+      // 2. Fallback to baseline holidays only when backend returns nothing
+      BASELINE_HOLIDAYS.forEach((h) => {
+        if (h.isoDate) {
+          if (!map[h.isoDate]) map[h.isoDate] = [];
+          map[h.isoDate].push({
+            type: "holiday",
+            title: h.name || "Holiday",
+            subtitle: h.type || "Public Holiday",
+            status: "Holiday",
+            data: h,
+          });
         }
       });
     }

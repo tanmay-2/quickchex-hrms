@@ -19,7 +19,7 @@ from app.models.leave import Holiday, LeaveRequest
 # Module logger and fallback HRMS portal URL for Adaptive Card buttons.
 logger = logging.getLogger("teams_notifier")
 
-DEFAULT_HRMS_URL = "https://la-esfera-hrms.vercel.app"
+DEFAULT_HRMS_URL = os.getenv("FRONTEND_URL", "https://lahrms.laesfera.co:8200").rstrip("/")
 
 # ── Microsoft Credentials & Tokens ──────────────────────────────────────────
 # In-memory cache for Bot Framework token, Graph token, and email-to-AAD object ID map.

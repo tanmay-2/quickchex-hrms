@@ -2372,7 +2372,7 @@ def trigger_teams_test_alert(email: Optional[str] = None):
     Defaults to Tanmay's email if none provided.
     """
     target_email = (email or "tanmay.s@laesfera.co").strip().lower()
-    from app.services.teams_notifier import resolve_user_aad_id, send_bot_direct_message, send_teams_adaptive_card
+    from app.services.teams_notifier import DEFAULT_HRMS_URL, resolve_user_aad_id, send_bot_direct_message, send_teams_adaptive_card
     
     aad_id = resolve_user_aad_id(target_email)
     bot_sent = False
@@ -2387,7 +2387,7 @@ def trigger_teams_test_alert(email: Optional[str] = None):
                 {"title": "Schedule:", "value": "11:45 AM & 11:00 PM IST"}
             ],
             action_title="Open HRMS Portal",
-            action_url="https://la-esfera-hrms.vercel.app/dashboard",
+            action_url=f"{DEFAULT_HRMS_URL}/dashboard",
             color="Accent"
         )
     
