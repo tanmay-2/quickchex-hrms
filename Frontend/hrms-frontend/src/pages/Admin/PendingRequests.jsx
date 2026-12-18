@@ -99,6 +99,12 @@ const getAvatarColor = (str) => {
   return AVATAR_COLORS[Math.abs(hash) % AVATAR_COLORS.length];
 };
 
+const isRequestPending = (status) => {
+  const s = (status || "").toUpperCase();
+  if (s === "APPROVED" || s.includes("REJECT")) return false;
+  return s === "" || s.includes("PENDING") || s === "APPROVED_BY_MANAGER";
+};
+
 export const PendingRequests = () => {
   const navigate = useNavigate();
   const [requests, setRequests] = useState([]);
@@ -238,11 +244,7 @@ export const PendingRequests = () => {
 
   const kpiSummary = useMemo(() => {
     // A request is "pending" if it is in any state awaiting action
-    const isPending = (r) => {
-      const s = (r.status || "").toUpperCase();
-      return s.includes("PENDING") || s === "PENDING" || s === "" ;
-    };
-    const pendingAll = requests.filter(isPending);
+    const pendingAll = requests.filter((r) => isRequestPending(r.status));
     const pendingLeaves = pendingAll.filter((r) => r.category === "leave").length;
     const pendingRegs = pendingAll.filter((r) => r.category === "regularization").length;
     const pendingTimesheets = pendingAll.filter((r) => r.category === "timesheet").length;
@@ -268,7 +270,7 @@ export const PendingRequests = () => {
   const handleApprove = async (id, e) => {
     if (e) e.stopPropagation();
     const req = requests.find((r) => r.id === id);
-    if (!req) return;
+    if (!req || !isRequestPending(req.status)) return;
     const baseUrl = getApiBaseUrl();
     const token = getToken();
     try {
@@ -311,7 +313,7 @@ export const PendingRequests = () => {
   const handleRejectClick = (id, e) => {
     if (e) e.stopPropagation();
     const req = requests.find((r) => r.id === id);
-    if (!req) return;
+    if (!req || !isRequestPending(req.status)) return;
     if (req.category === "regularization") {
       setRejectReason("");
       setRejectModal({ id, rawId: req.rawId, category: req.category });
@@ -425,23 +427,6 @@ export const PendingRequests = () => {
     fetchRequests();
   };
 
-  const toggleSelect = (id) => {
-    setSelectedIds((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
-  };
-
-  const toggleSelectAll = () => {
-    if (selectedIds.size === filteredRequests.length) {
-      setSelectedIds(new Set());
-    } else {
-      setSelectedIds(new Set(filteredRequests.map((r) => r.id)));
-    }
-  };
-
   const filteredRequests = useMemo(() => {
     return requests.filter((req) => {
       if (activeTab !== "all" && req.category !== activeTab) return false;
@@ -459,6 +444,28 @@ export const PendingRequests = () => {
       return true;
     });
   }, [requests, activeTab, deptFilter, searchQuery]);
+
+  const pendingFilteredRequests = useMemo(
+    () => filteredRequests.filter((r) => isRequestPending(r.status)),
+    [filteredRequests]
+  );
+
+  const toggleSelect = (id) => {
+    setSelectedIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  };
+
+  const toggleSelectAll = () => {
+    if (pendingFilteredRequests.length > 0 && selectedIds.size === pendingFilteredRequests.length) {
+      setSelectedIds(new Set());
+    } else {
+      setSelectedIds(new Set(pendingFilteredRequests.map((r) => r.id)));
+    }
+  };
 
   return (
     <div className="pending-requests-page">
@@ -580,9 +587,10 @@ export const PendingRequests = () => {
                 <th className="pr-th-check">
                   <input
                     type="checkbox"
+                    disabled={pendingFilteredRequests.length === 0}
                     checked={
-                      filteredRequests.length > 0 &&
-                      selectedIds.size === filteredRequests.length
+                      pendingFilteredRequests.length > 0 &&
+                      selectedIds.size === pendingFilteredRequests.length
                     }
                     onChange={toggleSelectAll}
                   />
@@ -622,6 +630,7 @@ export const PendingRequests = () => {
               ) : (
                 filteredRequests.map((req) => {
                   const isSelected = selectedIds.has(req.id);
+                  const canAct = isRequestPending(req.status);
                   return (
                     <tr
                       key={req.id}
@@ -634,8 +643,9 @@ export const PendingRequests = () => {
                       >
                         <input
                           type="checkbox"
-                          checked={isSelected}
-                          onChange={() => toggleSelect(req.id)}
+                          disabled={!canAct}
+                          checked={canAct && isSelected}
+                          onChange={() => canAct && toggleSelect(req.id)}
                         />
                       </td>
                       <td>
@@ -708,16 +718,18 @@ export const PendingRequests = () => {
                         <button
                           type="button"
                           className="pr-action-btn pr-btn-approve"
-                          title="Approve"
-                          onClick={(e) => handleApprove(req.id, e)}
+                          title={canAct ? "Approve" : `Already ${req.status}`}
+                          disabled={!canAct}
+                          onClick={(e) => canAct && handleApprove(req.id, e)}
                         >
                           <Check size={14} />
                         </button>
                         <button
                           type="button"
                           className="pr-action-btn pr-btn-reject"
-                          title="Reject"
-                          onClick={(e) => handleRejectClick(req.id, e)}
+                          title={canAct ? "Reject" : `Already ${req.status}`}
+                          disabled={!canAct}
+                          onClick={(e) => canAct && handleRejectClick(req.id, e)}
                         >
                           <X size={14} />
                         </button>
@@ -756,6 +768,7 @@ export const PendingRequests = () => {
           ) : (
             filteredRequests.map((req) => {
               const s = (req.status || "").toUpperCase();
+              const canAct = isRequestPending(req.status);
               return (
                 <div
                   key={req.id}
@@ -823,16 +836,18 @@ export const PendingRequests = () => {
                       <button
                         type="button"
                         className="pr-action-btn pr-btn-approve"
-                        title="Approve"
-                        onClick={(e) => handleApprove(req.id, e)}
+                        title={canAct ? "Approve" : `Already ${req.status}`}
+                        disabled={!canAct}
+                        onClick={(e) => canAct && handleApprove(req.id, e)}
                       >
                         <Check size={14} />
                       </button>
                       <button
                         type="button"
                         className="pr-action-btn pr-btn-reject"
-                        title="Reject"
-                        onClick={(e) => handleRejectClick(req.id, e)}
+                        title={canAct ? "Reject" : `Already ${req.status}`}
+                        disabled={!canAct}
+                        onClick={(e) => canAct && handleRejectClick(req.id, e)}
                       >
                         <X size={14} />
                       </button>
@@ -930,6 +945,7 @@ export const PendingRequests = () => {
               <button
                 type="button"
                 className="pr-btn pr-btn-reject-modal"
+                disabled={!isRequestPending(selectedModalReq.status)}
                 onClick={() => handleRejectClick(selectedModalReq.id)}
               >
                 <X size={15} />
@@ -938,6 +954,7 @@ export const PendingRequests = () => {
               <button
                 type="button"
                 className="pr-btn pr-btn-approve-modal"
+                disabled={!isRequestPending(selectedModalReq.status)}
                 onClick={() => handleApprove(selectedModalReq.id)}
               >
                 <Check size={15} />

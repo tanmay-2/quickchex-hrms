@@ -292,6 +292,21 @@
   color: #dc2626;
 }
 
+.pr-btn:disabled,
+.pr-btn:disabled:hover {
+  background: #e2e8f0;
+  color: #94a3b8;
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+[data-theme="dark"] .pr-btn:disabled,
+[data-theme="dark"] .pr-btn:disabled:hover {
+  background: #334155;
+  color: #64748b;
+}
+
 /* Table */
 .pr-table-wrap {
   overflow-x: auto;
@@ -495,6 +510,21 @@
 .pr-btn-approve { background: #dcfce7; color: #15803d; }
 .pr-btn-reject  { background: #fee2e2; color: #b91c1c; }
 .pr-btn-view    { background: #ede9fe; color: #6d28d9; }
+
+.pr-action-btn:disabled,
+.pr-action-btn:disabled:hover {
+  background: #e2e8f0;
+  color: #94a3b8;
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+[data-theme="dark"] .pr-action-btn:disabled,
+[data-theme="dark"] .pr-action-btn:disabled:hover {
+  background: #334155;
+  color: #64748b;
+}
 
 /* Empty state */
 .pr-empty-cell {
