@@ -28,9 +28,7 @@ import {
   PiCaretUpBold,
   PiMegaphoneBold,
   PiClipboardTextBold,
-  PiWarningCircleBold,
   PiCalendarBlankBold,
-  PiGearSixBold,
   PiConfettiBold,
   PiGiftBold,
   PiUserCircleBold,
@@ -98,15 +96,6 @@ const STAT_CARDS = [
     path: "/dashboard/pending-requests",
   },
   {
-    key: "alerts",
-    label: "Process Alerts",
-    value: 0,
-    alert: true,
-    tone: "pink",
-    icon: PiWarningCircleBold,
-    path: "/dashboard/process-alerts",
-  },
-  {
     key: "events",
     label: "Today's Events",
     value: 0,
@@ -114,15 +103,6 @@ const STAT_CARDS = [
     tone: "yellow",
     icon: PiCalendarBlankBold,
     path: "/dashboard/events",
-  },
-  {
-    key: "issues",
-    label: "Setup Issues",
-    value: 0,
-    alert: true,
-    tone: "blue",
-    icon: PiGearSixBold,
-    path: "/dashboard/setup-issues",
   },
 ];
 
