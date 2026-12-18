@@ -982,6 +982,170 @@ async def generate_payslips_bulk_api(
     return {"status": "success", "emp_code": emp_code, "summary": calc}
 
 
+def _build_employee_feeds(db: Session, ref_date) -> list:
+    """Build current-month work anniversary and birthday feed items for active employees."""
+    import calendar
+    from datetime import date as _date, datetime as _dt
+    from app.models.profile_model import Profile
+    from app.services.attendance_service import safe_parse_date
+
+    def _to_date(val):
+        if val is None:
+            return None
+        if isinstance(val, _dt):
+            return val.date()
+        if isinstance(val, _date):
+            return val
+        return safe_parse_date(val)
+
+    inactive_statuses = {"terminated", "resigned", "inactive", "exited"}
+    rows = db.query(
+        Profile.emp_code,
+        Profile.first_name,
+        Profile.middle_name,
+        Profile.last_name,
+        Profile.gender,
+        Profile.dob,
+        Profile.emp_join_date,
+        Profile.employment_status,
+        Profile.designation,
+        Profile.department,
+        Profile.profile_image,
+    ).all()
+
+    feeds = []
+    days_in_month = calendar.monthrange(ref_date.year, ref_date.month)[1]
+
+    def _timing_meta(event_day: int):
+        event_date = _date(ref_date.year, ref_date.month, event_day)
+        short_date = event_date.strftime("%d %b")
+        full_date = event_date.strftime("%d %b %Y")
+        if event_day == ref_date.day:
+            return "today", "Today", short_date, full_date
+        if event_day > ref_date.day:
+            return "upcoming", "Upcoming", short_date, full_date
+        return "past", "Earlier this month", short_date, full_date
+
+    for row in rows:
+        status_norm = str(row.employment_status or "").strip().lower()
+        if status_norm in inactive_statuses:
+            continue
+
+        emp_code = str(row.emp_code or "").strip()
+        if not emp_code:
+            continue
+
+        first = str(row.first_name or "").strip()
+        middle = str(row.middle_name or "").strip()
+        last = str(row.last_name or "").strip()
+        if "@" in first:
+            first = ""
+        if "@" in middle:
+            middle = ""
+        if "@" in last:
+            last = ""
+
+        if first and last and first.lower() == last.lower() and not middle:
+            name_parts = [first]
+        else:
+            name_parts = [p for p in (first, middle, last) if p]
+
+        full_name = " ".join(name_parts).strip()
+        if not full_name:
+            continue
+
+        if first and last:
+            initials = f"{first[0]}{last[0]}".upper()
+        elif len(name_parts) >= 2:
+            initials = f"{name_parts[0][0]}{name_parts[-1][0]}".upper()
+        else:
+            initials = full_name[:2].upper()
+
+        g_norm = str(row.gender or "").strip().lower()
+        if g_norm.startswith("f") or g_norm in ("woman", "ms", "mrs"):
+            pronoun = "her"
+        elif g_norm.startswith("m") or g_norm in ("man", "mr"):
+            pronoun = "him"
+        else:
+            pronoun = "them"
+
+        img_url = None
+        if row.profile_image:
+            cleaned = str(row.profile_image).replace("\\", "/").lstrip("/")
+            if cleaned:
+                img_url = f"/{cleaned}"
+
+        join_d = _to_date(row.emp_join_date)
+        if join_d and join_d.month == ref_date.month:
+            years = ref_date.year - join_d.year
+            if years >= 1:
+                event_day = min(join_d.day, days_in_month)
+                timing, timing_label, short_date, full_date = _timing_meta(event_day)
+                year_label = "1 Year" if years == 1 else f"{years} Years"
+                if timing == "today":
+                    msg = f"{full_name}'s {year_label} Work Anniversary! Congratulate {pronoun}!"
+                elif timing == "upcoming":
+                    msg = f"{full_name}'s {year_label} Work Anniversary is on {short_date}! Congratulate {pronoun}!"
+                else:
+                    msg = f"{full_name} completed {year_label} on {short_date}! Congratulate {pronoun}!"
+                feeds.append({
+                    "id": f"anniv-{emp_code}-{ref_date.year}-{ref_date.month:02d}-{event_day:02d}",
+                    "type": "anniversary",
+                    "timing": timing,
+                    "timing_label": timing_label,
+                    "day": event_day,
+                    "emp_code": emp_code,
+                    "name": full_name,
+                    "initials": initials,
+                    "designation": row.designation or "",
+                    "department": row.department or "",
+                    "profile_image": img_url,
+                    "years": years,
+                    "date": full_date,
+                    "short_date": short_date,
+                    "message": msg,
+                })
+
+        dob_d = _to_date(row.dob)
+        if dob_d and dob_d.month == ref_date.month and ref_date.year > dob_d.year:
+            event_day = min(dob_d.day, days_in_month)
+            timing, timing_label, short_date, full_date = _timing_meta(event_day)
+            if timing == "today":
+                msg = f"Today is {full_name}'s Birthday! Wish {pronoun}!"
+            elif timing == "upcoming":
+                msg = f"{full_name}'s Birthday is on {short_date}! Wish {pronoun}!"
+            else:
+                msg = f"{full_name}'s Birthday was on {short_date}! Wish {pronoun}!"
+            feeds.append({
+                "id": f"bday-{emp_code}-{ref_date.year}-{ref_date.month:02d}-{event_day:02d}",
+                "type": "birthday",
+                "timing": timing,
+                "timing_label": timing_label,
+                "day": event_day,
+                "emp_code": emp_code,
+                "name": full_name,
+                "initials": initials,
+                "designation": row.designation or "",
+                "department": row.department or "",
+                "profile_image": img_url,
+                "years": None,
+                "date": full_date,
+                "short_date": short_date,
+                "message": msg,
+            })
+
+    def _sort_key(item):
+        t = item["timing"]
+        if t == "today":
+            return (0, item["day"], 0 if item["type"] == "anniversary" else 1, item["name"].lower())
+        if t == "upcoming":
+            return (1, item["day"], 0 if item["type"] == "anniversary" else 1, item["name"].lower())
+        return (2, -item["day"], 0 if item["type"] == "anniversary" else 1, item["name"].lower())
+
+    feeds.sort(key=_sort_key)
+    return feeds
+
+
 # ------------------------------------------------------------------------------
 # DASHBOARD SUMMARY ENDPOINT (/dashboard/summary)
 # Function: get_dashboard_summary_root
@@ -996,7 +1160,7 @@ def get_dashboard_summary_root(
     current_user=Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
-    from datetime import date, datetime
+    from datetime import date, datetime, timedelta, timezone
     from sqlalchemy import text
     from app.models.leave import LeaveBalance
 
@@ -1005,7 +1169,8 @@ def get_dashboard_summary_root(
     if not effective_code:
         raise HTTPException(status_code=401, detail="Authenticated user has no employee code.")
 
-    today = date.today()
+    ist_now = datetime.now(timezone(timedelta(hours=5, minutes=30)))
+    today = ist_now.date()
     table_name = f"attendance_{today.year}_{today.month:02d}"
 
     recent = []
@@ -1142,6 +1307,12 @@ def get_dashboard_summary_root(
     avail = cat_bals["totalAvailable"]
     name_str = f"{user.first_name or ''} {user.last_name or ''}".strip() if user else "Employee"
 
+    try:
+        employee_feeds = _build_employee_feeds(db, today)
+    except Exception as e:
+        print(f"Error building employee feeds: {e}")
+        employee_feeds = []
+
     # Assemble consolidated dashboard payload expected by frontend/mobile clients.
     return {
         "employee": {
@@ -1169,7 +1340,8 @@ def get_dashboard_summary_root(
             "sick": cat_bals["sick"],
             "optional": cat_bals["optional"]
         },
-        "announcements": []
+        "announcements": [],
+        "employeeFeeds": employee_feeds
     }
 
 

@@ -18,7 +18,7 @@
 // ==============================================================================
 
 import React, { useEffect, useState, useCallback } from 'react';
-import { CalendarCheck2, Clock3, Plane, WalletCards, ArrowUpRight, FileText, ChevronRight, X, MapPin, Mail, Phone, User, Smartphone } from 'lucide-react';
+import { CalendarCheck2, Clock3, Plane, WalletCards, ArrowUpRight, FileText, ChevronRight, X, MapPin, Mail, Phone, User, Smartphone, Sparkles } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { employee as defaultEmployee, attendanceRows as defaultAttendance, leaveRows as defaultLeaves } from '../data';
 import StatCard from '../components/StatCard';
@@ -234,12 +234,7 @@ export default function Dashboard() {
   const [attendance, setAttendance] = useState([]);
   const [detailRecord, setDetailRecord] = useState(null);
   const [leaves, setLeaves] = useState([]);
-  const [balances, setBalances] = useState({
-    casual: { used: 0, total: 0 },
-    sick: { used: 0, total: 0 },
-    optional: { used: 0, total: 0 },
-  });
-  const [announcements, setAnnouncements] = useState([]);
+  const [employeeFeeds, setEmployeeFeeds] = useState([]);
 
   const loadDashboardData = useCallback(() => {
     api.getMyProfile()
@@ -293,9 +288,8 @@ export default function Dashboard() {
         if (Array.isArray(data.leaveRequests) && data.leaveRequests.length > 0) {
           setLeaves(data.leaveRequests);
         }
-        if (data.leaveBalances) setBalances(data.leaveBalances);
-        if (Array.isArray(data.announcements) && data.announcements.length > 0) {
-          setAnnouncements(data.announcements);
+        if (Array.isArray(data.employeeFeeds)) {
+          setEmployeeFeeds(data.employeeFeeds);
         }
       })
       .catch((err) => {
@@ -721,54 +715,58 @@ export default function Dashboard() {
         </div>
       </section>
 
-      <section className="dashboard-grid lower-grid">
-        <div className="card announcements">
+      <section className="dashboard-grid employee-feeds-row">
+        <div className="card employee-feeds-card">
           <div className="card-header">
             <div>
-              <h2>Announcements</h2>
-              <p>Latest company updates</p>
-            </div>
-            <FileText size={19} />
-          </div>
-          {announcements.map((a, idx) => (
-            <div className="announcement" key={idx}>
-              <div className="announcement-mark">{a.badgeLetter || a.badge_letter || 'A'}</div>
-              <div>
-                <strong>{a.title}</strong>
-                <p>{a.description}</p>
-                <small>{a.dateLabel || a.date_label || 'Today'}</small>
+              <div className="quick-feeds-title-row">
+                <h2>Employee Feeds</h2>
+                {employeeFeeds.length > 0 && (
+                  <span className="quick-feeds-count">{employeeFeeds.length}</span>
+                )}
               </div>
+              <p>{now.toLocaleString('en-US', { month: 'long' })} anniversaries &amp; birthdays</p>
             </div>
-          ))}
-        </div>
-        <div className="card balance-card">
-          <div className="card-header">
-            <div>
-              <h2>Leave balance</h2>
-              <p>Current entitlement</p>
-            </div>
-            <Plane size={19} />
+            <Sparkles size={19} />
           </div>
-          <div className="balance-row">
-            <span>Casual leave</span>
-            <strong>{balances.casual?.available ?? 0} / {balances.casual?.total ?? 0} remaining</strong>
-          </div>
-          <div className="progress">
-            <span style={{ width: `${(balances.casual?.total || 0) > 0 ? Math.max(0, Math.min(100, Math.round(((balances.casual?.available || 0) / balances.casual.total) * 100))) : 0}%` }} />
-          </div>
-          <div className="balance-row">
-            <span>Sick leave</span>
-            <strong>{balances.sick?.available ?? 0} / {balances.sick?.total ?? 0} remaining</strong>
-          </div>
-          <div className="progress">
-            <span style={{ width: `${(balances.sick?.total || 0) > 0 ? Math.max(0, Math.min(100, Math.round(((balances.sick?.available || 0) / balances.sick.total) * 100))) : 0}%` }} />
-          </div>
-          <div className="balance-row">
-            <span>Optional holiday</span>
-            <strong>{balances.optional?.available ?? 0} / {balances.optional?.total ?? 0} remaining</strong>
-          </div>
-          <div className="progress">
-            <span style={{ width: `${(balances.optional?.total || 0) > 0 ? Math.max(0, Math.min(100, Math.round(((balances.optional?.available || 0) / balances.optional.total) * 100))) : 0}%` }} />
+
+          <div className="employee-feeds-list">
+            {employeeFeeds.length === 0 ? (
+              <div className="quick-feeds-empty">
+                <Sparkles size={18} />
+                <strong>No employee feeds this month</strong>
+                <span>Work anniversaries and birthdays will appear here.</span>
+              </div>
+            ) : (
+              employeeFeeds.map((feed) => (
+                <div
+                  key={feed.id}
+                  className={`quick-feed-item is-${feed.type || 'anniversary'} is-${feed.timing || 'today'}`}
+                >
+                  <div className="quick-feed-avatar" aria-hidden="true">
+                    {feed.initials || 'EM'}
+                  </div>
+                  <div className="quick-feed-body">
+                    <div className="quick-feed-top">
+                      <strong>{feed.name}</strong>
+                      <div className="quick-feed-badges">
+                        {feed.timing_label && (
+                          <span className={`quick-feed-timing is-${feed.timing || 'today'}`}>
+                            {feed.timing_label}
+                          </span>
+                        )}
+                        <span className={`quick-feed-pill is-${feed.type || 'anniversary'}`}>
+                          {feed.type === 'birthday'
+                            ? 'Birthday'
+                            : `${feed.years === 1 ? '1 Year' : `${feed.years} Years`}`}
+                        </span>
+                      </div>
+                    </div>
+                    <p className="quick-feed-msg">{feed.message}</p>
+                  </div>
+                </div>
+              ))
+            )}
           </div>
         </div>
       </section>
