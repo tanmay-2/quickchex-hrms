@@ -2830,10 +2830,14 @@ input[type="time"] {
   }
 }
 
-/* Employee Feeds Card (full-width bottom row) */
+/* Full-width single-card dashboard rows */
+.lower-grid.is-single,
+.employee-feeds-row {
+  grid-template-columns: 1fr;
+}
+
 .employee-feeds-row {
   margin-top: 14px;
-  grid-template-columns: 1fr;
 }
 
 .employee-feeds-card {
@@ -2865,13 +2869,19 @@ input[type="time"] {
 
 .employee-feeds-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
   padding: 0 18px;
-  max-height: 280px;
+  max-height: 300px;
   overflow-y: auto;
   flex: 1;
   align-content: start;
+}
+
+@media (max-width: 760px) {
+  .employee-feeds-list {
+    grid-template-columns: 1fr;
+  }
 }
 
 .quick-feed-item {

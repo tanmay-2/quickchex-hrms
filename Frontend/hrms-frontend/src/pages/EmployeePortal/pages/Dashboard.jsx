@@ -233,7 +233,6 @@ export default function Dashboard() {
   });
   const [attendance, setAttendance] = useState([]);
   const [detailRecord, setDetailRecord] = useState(null);
-  const [leaves, setLeaves] = useState([]);
   const [employeeFeeds, setEmployeeFeeds] = useState([]);
 
   const loadDashboardData = useCallback(() => {
@@ -284,9 +283,6 @@ export default function Dashboard() {
           } else {
             setStats((prev) => ({ ...prev, workingHours: '0h 00m' }));
           }
-        }
-        if (Array.isArray(data.leaveRequests) && data.leaveRequests.length > 0) {
-          setLeaves(data.leaveRequests);
         }
         if (Array.isArray(data.employeeFeeds)) {
           setEmployeeFeeds(data.employeeFeeds);
@@ -407,25 +403,6 @@ export default function Dashboard() {
       hour12: true,
     }).format(now);
   }, [now]);
-
-  const formatLeaveDates = (r) => {
-    const fromStr = r.from || r.from_date || '';
-    const toStr = r.to || r.to_date || '';
-    const days = Number(r.days) || 1;
-    const dayLabel = `${days} ${days === 1 ? 'day' : 'days'}`;
-
-    if (!fromStr || fromStr === '—') return dayLabel;
-    if (!toStr || toStr === '—' || fromStr === toStr) {
-      return `${fromStr} · ${dayLabel}`;
-    }
-
-    const fParts = fromStr.trim().split(' ');
-    const tParts = toStr.trim().split(' ');
-    if (fParts.length === 3 && tParts.length === 3 && fParts[2] === tParts[2]) {
-      return `${fParts[0]} ${fParts[1]} – ${tParts[0]} ${tParts[1]} ${tParts[2]} · ${dayLabel}`;
-    }
-    return `${fromStr} – ${toStr} · ${dayLabel}`;
-  };
 
   const displayName = React.useMemo(() => {
     // 1. Full name from employee profile object
@@ -574,7 +551,7 @@ export default function Dashboard() {
         </div>
       </section>
 
-      <section className="dashboard-grid lower-grid">
+      <section className="dashboard-grid lower-grid is-single">
         <div className="card recent-attendance-card">
           <div className="card-header">
             <div>
@@ -677,39 +654,6 @@ export default function Dashboard() {
                   </div>
                 );
               })
-            )}
-          </div>
-        </div>
-        <div className="card leave-requests-card">
-          <div className="card-header">
-            <div>
-              <h2>Leave requests</h2>
-              <p>Your latest requests</p>
-            </div>
-            <button className="text-btn" onClick={() => navigate('/dashboard_emp/leave/applications')}>View all</button>
-          </div>
-          <div className="request-list">
-            {!leaves || leaves.length === 0 ? (
-              <div className="request-empty">
-                <Plane size={20} />
-                <p>No recent leave requests</p>
-              </div>
-            ) : (
-              leaves.slice(0, 5).map((r, idx) => (
-                <div className="request-item" key={idx}>
-                  <div className="request-icon"><Plane size={16} /></div>
-                  <div className="request-details">
-                    <strong>{r.type}</strong>
-                    <span title={formatLeaveDates(r)}>{formatLeaveDates(r)}</span>
-                  </div>
-                  <span className={`status-badge ${
-                    r.status === 'Approved' ? 'success' :
-                    r.status === 'Pending' ? 'warning pending' : 'danger'
-                  }`}>
-                    {r.status}
-                  </span>
-                </div>
-              ))
             )}
           </div>
         </div>

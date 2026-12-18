@@ -1048,7 +1048,11 @@ def _build_employee_feeds(db: Session, ref_date) -> list:
         if first and last and first.lower() == last.lower() and not middle:
             name_parts = [first]
         else:
-            name_parts = [p for p in (first, middle, last) if p]
+            raw_tokens = " ".join(p for p in (first, middle, last) if p).split()
+            name_parts = []
+            for tok in raw_tokens:
+                if not name_parts or name_parts[-1].lower() != tok.lower():
+                    name_parts.append(tok)
 
         full_name = " ".join(name_parts).strip()
         if not full_name:
