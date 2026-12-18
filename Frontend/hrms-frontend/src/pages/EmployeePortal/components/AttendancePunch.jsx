@@ -1956,40 +1956,52 @@ export default function AttendancePunch({
             </div>
             <div className="punch-status-details punch-status-details-gps">
               <span className="punch-status-title">GPS Location</span>
-              <strong className="punch-status-time punch-gps-heading">
-                {(() => {
-                  const locVal = state.checkInLocation || state.checkOutLocation;
-                  if (locVal && String(locVal).toLowerCase() !== 'location detected' && String(locVal).toLowerCase() !== 'none') {
-                    return locVal;
-                  }
-                  if (liveGps.status === 'error') {
-                    return liveGps.detail || 'Location permission off';
-                  }
-                  if (liveGps.label && liveGps.label.toLowerCase() !== 'location detected') {
-                    return liveGps.label;
-                  }
-                  if (liveGps.detail && !liveGps.detail.includes('°')) {
-                    return liveGps.detail;
-                  }
-                  if (String(selectedWorkMode).toUpperCase() === 'WFH') return 'Work from Home';
-                  if (String(selectedWorkMode).toUpperCase() === 'CLIENT_SITE') return selectedClientSiteName || 'Client Site';
-                  return 'Detecting location...';
-                })()}
-              </strong>
-              <span className="punch-status-subtext punch-gps-subtext">
-                {(() => {
-                  const locVal = state.checkInLocation || state.checkOutLocation;
-                  if (locVal && String(locVal).toLowerCase() !== 'location detected' && String(locVal).toLowerCase() !== 'none') {
-                    return typeof locVal === 'string' ? locVal : 'GPS location verified';
-                  }
-                  if (liveGps.status === 'error') {
-                    return 'Enable Location in browser & device settings';
-                  }
-                  if (String(selectedWorkMode).toUpperCase() === 'WFH') return liveGps.detail || 'Remote / Home location';
-                  if (String(selectedWorkMode).toUpperCase() === 'CLIENT_SITE') return selectedClientSiteName ? `Assigned: ${selectedClientSiteName}` : (liveGps.detail || 'Client office');
-                  return liveGps.detail || 'Waiting for browser location';
-                })()}
-              </span>
+              {(() => {
+                const locVal = state.checkInLocation || state.checkOutLocation;
+                const hasValidLocVal = Boolean(
+                  locVal &&
+                  String(locVal).toLowerCase() !== 'location detected' &&
+                  String(locVal).toLowerCase() !== 'none'
+                );
+                const headingText = hasValidLocVal
+                  ? locVal
+                  : liveGps.status === 'error'
+                    ? (liveGps.detail || 'Location permission off')
+                    : (liveGps.label && liveGps.label.toLowerCase() !== 'location detected')
+                      ? liveGps.label
+                      : (liveGps.detail && !liveGps.detail.includes('°'))
+                        ? liveGps.detail
+                        : String(selectedWorkMode).toUpperCase() === 'WFH'
+                          ? 'Work from Home'
+                          : String(selectedWorkMode).toUpperCase() === 'CLIENT_SITE'
+                            ? (selectedClientSiteName || 'Client Site')
+                            : 'Detecting location...';
+
+                const subtext = hasValidLocVal
+                  ? null
+                  : liveGps.status === 'error'
+                    ? 'Enable Location in browser & device settings'
+                    : String(selectedWorkMode).toUpperCase() === 'WFH'
+                      ? (liveGps.detail || 'Remote / Home location')
+                      : String(selectedWorkMode).toUpperCase() === 'CLIENT_SITE'
+                        ? (selectedClientSiteName ? `Assigned: ${selectedClientSiteName}` : (liveGps.detail || 'Client office'))
+                        : (liveGps.detail || 'Waiting for browser location');
+
+                const showSubtext = Boolean(subtext && String(subtext).trim() !== String(headingText).trim());
+
+                return (
+                  <>
+                    <strong className="punch-status-time punch-gps-heading">
+                      {headingText}
+                    </strong>
+                    {showSubtext && (
+                      <span className="punch-status-subtext punch-gps-subtext">
+                        {subtext}
+                      </span>
+                    )}
+                  </>
+                );
+              })()}
             </div>
           </div>
         </div>
