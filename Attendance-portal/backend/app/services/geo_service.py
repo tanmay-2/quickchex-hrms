@@ -213,25 +213,26 @@ def _reverse_geocode_mappls(lat: float, lon: float) -> Optional[str]:
     return None
 
 
-# Resolves GPS coordinates to a human-readable address with caching and Nominatim fallback.
-# Inputs: lat, lon (floats). Output: address string or "GPS (lat, lon)" fallback.
-def reverse_geocode(lat: float, lon: float) -> str:
+# Resolves GPS coordinates to a human-readable address with optional caching and Nominatim fallback.
+# Inputs: lat, lon (floats), use_cache (bool). Output: address string or "GPS (lat, lon)" fallback.
+def reverse_geocode(lat: float, lon: float, use_cache: bool = True) -> str:
     """
     Reverse geocodes (lat, lon) to a human-readable location address (e.g. 'Andheri East, Mumbai')
-    using MapmyIndia (Mappls) with fallback to OpenStreetMap Nominatim and free tier caching.
+    using MapmyIndia (Mappls) with fallback to OpenStreetMap Nominatim and optional caching.
     """
     if lat is None or lon is None:
         return ""
 
     # Check in-memory cache keyed by ~110m rounded coordinates
     cache_key = (round(lat, 3), round(lon, 3))
-    if cache_key in _GEO_CACHE:
+    if use_cache and cache_key in _GEO_CACHE:
         return _GEO_CACHE[cache_key]
 
     # 1. Primary: try MapmyIndia (Mappls) reverse geocoding
     mappls_addr = _reverse_geocode_mappls(lat, lon)
     if mappls_addr:
-        _GEO_CACHE[cache_key] = mappls_addr
+        if use_cache:
+            _GEO_CACHE[cache_key] = mappls_addr
         return mappls_addr
 
     # 2. Secondary fallback: OpenStreetMap Nominatim API
@@ -280,9 +281,10 @@ def reverse_geocode(lat: float, lon: float) -> str:
                 else:
                     resolved = f"GPS ({lat:.4f}, {lon:.4f})"
 
-            # Cache successful Nominatim resolution
+            # Cache successful Nominatim resolution when caching is enabled
             if resolved:
-                _GEO_CACHE[cache_key] = resolved
+                if use_cache:
+                    _GEO_CACHE[cache_key] = resolved
                 return resolved
     except Exception as e:
         logger.warning(f"Reverse geocode lookup note for ({lat}, {lon}): {e}")
@@ -322,8 +324,8 @@ def resolve_location_name(
             if dist <= (office_radius or 1000.0):
                 return office_name or "LA ESFERA Head Office"
 
-        # Reverse geocode coordinates to a street/area address
-        real_addr = reverse_geocode(lat, lon)
+        # Reverse geocode coordinates to a street/area address (bypass cache so every punch hits MapmyIndia)
+        real_addr = reverse_geocode(lat, lon, use_cache=False)
         if real_addr and not real_addr.startswith("GPS ("):
             if w_mode == "CLIENT_SITE" and client_site_name:
                 return f"{client_site_name} ({real_addr})"

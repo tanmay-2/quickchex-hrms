@@ -394,6 +394,23 @@ def _process_punch(
     # Ensure this month's dynamic tables exist
     create_monthly_tables(for_next_month=False)
 
+    def _to_float_or_none(val):
+        if val is None or isinstance(val, bool):
+            return None
+        if isinstance(val, (int, float)):
+            return float(val)
+        s = str(val).strip().lower()
+        if not s or s in ("none", "null", "nan", "undefined"):
+            return None
+        try:
+            return float(s)
+        except (TypeError, ValueError):
+            return None
+
+    latitude = _to_float_or_none(latitude)
+    longitude = _to_float_or_none(longitude)
+    accuracy = _to_float_or_none(accuracy)
+
     # Extract GPS coordinates and accuracy from location_input if not passed explicitly
     from app.services.geo_service import parse_coordinates, resolve_location_name
     if latitude is None or longitude is None:
@@ -403,7 +420,7 @@ def _process_punch(
         if longitude is None:
             longitude = p_lon
     if accuracy is None and isinstance(location_input, dict):
-        accuracy = location_input.get("accuracy")
+        accuracy = _to_float_or_none(location_input.get("accuracy"))
 
     # Fetch global attendance settings
     settings = db.query(AttendanceSettings).first()
@@ -447,36 +464,25 @@ def _process_punch(
     else:
         norm_mode = "OFFICE"
 
-    # Resolve real human-readable location (Office HQ / MapmyIndia street address / client site)
-    # When GPS coordinates are available, always prioritize authoritative server-side resolution via MapmyIndia (100m geofence)
-    if latitude is not None and longitude is not None and abs(latitude) > 0.0001 and abs(longitude) > 0.0001:
-        clean_location = resolve_location_name(
-            lat=latitude,
-            lon=longitude,
-            office_name=settings.office_name or "LA ESFERA Head Office",
-            office_lat=settings.office_latitude,
-            office_lon=settings.office_longitude,
-            office_radius=settings.office_radius or 1000.0,
-            work_mode=norm_mode,
-            client_site_name=client_site_name_input,
-            default_name=settings.office_name or "LA ESFERA Head Office"
+    # Require valid GPS coordinates so every punch captures location and resolves via MapmyIndia
+    if latitude is None or longitude is None or abs(latitude) <= 0.0001 or abs(longitude) <= 0.0001:
+        raise HTTPException(
+            status_code=400,
+            detail="GPS is turned off or unavailable. Please turn on GPS / Location Services on your mobile device or laptop and try again."
         )
-    else:
-        str_loc = str(location_input or "").strip()
-        if str_loc and str_loc.lower() not in ("location detected", "none", "null", "—", "-", "gps unavailable"):
-            clean_location = str_loc
-        else:
-            clean_location = resolve_location_name(
-                lat=latitude,
-                lon=longitude,
-                office_name=settings.office_name or "LA ESFERA Head Office",
-                office_lat=settings.office_latitude,
-                office_lon=settings.office_longitude,
-                office_radius=settings.office_radius or 1000.0,
-                work_mode=norm_mode,
-                client_site_name=client_site_name_input,
-                default_name=settings.office_name or "LA ESFERA Head Office"
-            )
+
+    # Resolve real human-readable location (MapmyIndia street address / client site)
+    clean_location = resolve_location_name(
+        lat=latitude,
+        lon=longitude,
+        office_name=settings.office_name or "LA ESFERA Head Office",
+        office_lat=settings.office_latitude,
+        office_lon=settings.office_longitude,
+        office_radius=settings.office_radius or 1000.0,
+        work_mode=norm_mode,
+        client_site_name=client_site_name_input,
+        default_name=settings.office_name or "LA ESFERA Head Office"
+    )
 
     # Fetch existing punch row for today
     existing = db.execute(

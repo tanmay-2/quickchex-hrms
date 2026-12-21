@@ -274,11 +274,28 @@ async function getGeolocationPermissionState() {
 }
 
 const LOCATION_BLOCKED_MSG =
-  'Location permission is blocked or turned off. Allow Location in browser/site settings (on iPhone: Settings > Privacy & Security > Location Services > Safari Websites > While Using + Precise Location ON, and Safari site settings > Location > Allow).';
+  'GPS / Location permission is blocked. Turn on Location and allow access in your browser/site settings (Mobile: Settings > Location Services / Safari Websites > Allow; Laptop: browser address bar lock/location icon > Allow).';
+
+const LOCATION_GPS_OFF_MSG =
+  'GPS is turned off or unavailable on your device. Please turn on GPS / Location Services (Mobile: Quick Settings > Location ON; Windows laptop: Settings > Privacy & security > Location ON; Mac: System Settings > Privacy & Security > Location Services ON) and try again.';
+
+const LOCATION_TIMEOUT_MSG =
+  'Unable to detect GPS location in time. Please make sure GPS / Location Services is turned ON on your mobile device or laptop and try again.';
+
+const LOCATION_UNSUPPORTED_MSG =
+  'Location services are not supported by this browser or device. Please use a GPS-enabled browser or device.';
+
+function getGpsErrorMessage(code, fallbackMessage = '') {
+  if (code === 1) return LOCATION_BLOCKED_MSG;
+  if (code === 3) return LOCATION_TIMEOUT_MSG;
+  if (code === 0) return LOCATION_UNSUPPORTED_MSG;
+  if (code === 2) return LOCATION_GPS_OFF_MSG;
+  return fallbackMessage || LOCATION_GPS_OFF_MSG;
+}
 
 async function getLocationWithStatus() {
   if (!navigator?.geolocation) {
-    return { location: null, errorCode: 0, errorMessage: 'Location services not supported by browser' };
+    return { location: null, errorCode: 0, errorMessage: LOCATION_UNSUPPORTED_MSG };
   }
   try {
     // Invoke getCurrentPosition synchronously before any await so iOS Safari preserves tap gesture
@@ -304,7 +321,7 @@ async function getLocationWithStatus() {
       return {
         location: null,
         errorCode: resolvedCode,
-        errorMessage: resolvedCode === 1 ? LOCATION_BLOCKED_MSG : (secondErr?.message || firstErr?.message || 'Unable to access location'),
+        errorMessage: getGpsErrorMessage(resolvedCode, secondErr?.message || firstErr?.message),
       };
     }
   }
@@ -417,8 +434,8 @@ export default function AttendancePunch({
     if (!navigator.geolocation) {
       setLiveGps({
         status: 'error',
-        label: 'Unable to access location',
-        detail: 'Location services not supported',
+        label: 'Turn on GPS / Location',
+        detail: LOCATION_UNSUPPORTED_MSG,
       });
       return;
     }
@@ -430,10 +447,10 @@ export default function AttendancePunch({
 
     const { location, errorCode, errorMessage } = await getLocationWithStatus();
     if (!location) {
-      const msg = errorCode === 1 ? 'Location permission denied' : (errorMessage || 'Unable to access location');
+      const msg = errorMessage || getGpsErrorMessage(errorCode);
       setLiveGps({
         status: 'error',
-        label: 'Unable to access location',
+        label: errorCode === 1 ? 'Location permission off' : 'Turn on GPS / Location',
         detail: msg,
       });
       return;
@@ -1083,30 +1100,20 @@ export default function AttendancePunch({
       }
     }
 
-    if (!loc && geoErr?.code === 1) {
+    if (!loc || !loc.latitude || !loc.longitude) {
       setVerifyChecks({ photo: 'verified', location: 'error', time: 'pending' });
-      setLocationError(geoErr.message || 'Location permission is blocked or turned off. Please allow Location access and try again.');
+      setLocationError(
+        geoErr?.message || getGpsErrorMessage(geoErr?.code)
+      );
       return;
     }
 
     // Resolve Location Text
-    let locDisplay = '';
-    if (loc && loc.latitude && loc.longitude) {
-      locDisplay = `GPS (${loc.latitude.toFixed(4)}, ${loc.longitude.toFixed(4)})`;
-      if (selectedWorkMode === 'CLIENT_SITE' && selectedClientSiteName) {
-        locDisplay = `${selectedClientSiteName} (${locDisplay})`;
-      } else if (selectedWorkMode === 'WFH') {
-        locDisplay = `Remote / Home (${locDisplay})`;
-      }
-    } else {
-      // Clear fallback when location services are unavailable
-      if (selectedWorkMode === 'WFH') {
-        locDisplay = 'Remote / Work From Home (GPS Unavailable)';
-      } else if (selectedWorkMode === 'CLIENT_SITE') {
-        locDisplay = selectedClientSiteName ? `Client Site - ${selectedClientSiteName} (GPS Unavailable)` : 'Client Site (GPS Unavailable)';
-      } else {
-        locDisplay = 'Office (GPS Unavailable)';
-      }
+    let locDisplay = `GPS (${loc.latitude.toFixed(4)}, ${loc.longitude.toFixed(4)})`;
+    if (selectedWorkMode === 'CLIENT_SITE' && selectedClientSiteName) {
+      locDisplay = `${selectedClientSiteName} (${locDisplay})`;
+    } else if (selectedWorkMode === 'WFH') {
+      locDisplay = `Remote / Home (${locDisplay})`;
     }
     setVerifyChecks({ photo: 'verified', location: 'verified', time: 'checking' });
 
@@ -1306,7 +1313,12 @@ export default function AttendancePunch({
         return;
       }
       setError(message);
-      setVerifyChecks((prev) => ({ ...prev, time: 'error' }));
+      const isGpsError = /gps|location/i.test(message);
+      setVerifyChecks((prev) => ({
+        ...prev,
+        location: isGpsError ? 'error' : prev.location,
+        time: isGpsError ? 'pending' : 'error',
+      }));
     } finally {
       setProcessing(null);
     }
@@ -1966,7 +1978,7 @@ export default function AttendancePunch({
                 const headingText = hasValidLocVal
                   ? locVal
                   : liveGps.status === 'error'
-                    ? (liveGps.detail || 'Location permission off')
+                    ? (liveGps.label || 'Turn on GPS / Location')
                     : (liveGps.label && liveGps.label.toLowerCase() !== 'location detected')
                       ? liveGps.label
                       : (liveGps.detail && !liveGps.detail.includes('°'))
@@ -1980,7 +1992,7 @@ export default function AttendancePunch({
                 const subtext = hasValidLocVal
                   ? null
                   : liveGps.status === 'error'
-                    ? 'Enable Location in browser & device settings'
+                    ? (liveGps.detail || 'Turn on GPS / Location Services on your mobile device or laptop and tap to retry')
                     : String(selectedWorkMode).toUpperCase() === 'WFH'
                       ? (liveGps.detail || 'Remote / Home location')
                       : String(selectedWorkMode).toUpperCase() === 'CLIENT_SITE'

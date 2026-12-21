@@ -86,22 +86,34 @@ export default function AttendanceScreen({ session, onNavigate, onBack }) {
     // Display status hint to employee while searching for GPS satellites
     setLocationStatus('Accessing GPS location...');
     try {
-      // Step 1: Request foreground location permission from iOS / Android OS
-      const { status } = await Location.requestForegroundPermissionsAsync();
-      if (status !== 'granted') {
-        Alert.alert('Permission Denied', 'GPS location permission is required for attendance.');
+      // Step 1: Ensure device-level GPS is enabled and foreground permission is granted
+      const servicesEnabled = await Location.hasServicesEnabledAsync();
+      if (!servicesEnabled) {
+        Alert.alert(
+          'Turn on GPS',
+          'GPS / Location Services is turned off on your device. Please turn on GPS in your phone settings and try again.'
+        );
         setPunching(false);
         setLocationStatus('');
         return;
       }
 
-      // Default fallback coordinates (Head Office Mumbai) in case of simulator or timeout
-      let latitude = 19.11043;
-      let longitude = 72.887818;
-      let accuracy = 10;
-      let location = null;
+      const { status } = await Location.requestForegroundPermissionsAsync();
+      if (status !== 'granted') {
+        Alert.alert(
+          'Location Permission Required',
+          'GPS location permission is blocked or turned off. Please allow Location access in app settings and try again.'
+        );
+        setPunching(false);
+        setLocationStatus('');
+        return;
+      }
 
-      // Step 2: Query real device GPS hardware for accurate position
+      // Step 2: Query real device GPS hardware for accurate position (no silent fallback coordinates)
+      let latitude = null;
+      let longitude = null;
+      let accuracy = null;
+      let location = null;
       try {
         const loc = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced });
         if (loc?.coords) {
@@ -111,7 +123,17 @@ export default function AttendanceScreen({ session, onNavigate, onBack }) {
           location = `${latitude.toFixed(6)}, ${longitude.toFixed(6)}`;
         }
       } catch (e) {
-        console.warn('GPS reading fallback:', e);
+        console.warn('GPS reading failed:', e);
+      }
+
+      if (latitude === null || longitude === null) {
+        Alert.alert(
+          'Turn on GPS',
+          'Unable to detect your GPS location. Please make sure GPS / Location Services is turned ON and try again.'
+        );
+        setPunching(false);
+        setLocationStatus('');
+        return;
       }
 
       // Step 3: Retrieve authenticated employee identifier from AuthContext or SecureStore
