@@ -246,20 +246,24 @@ def get_my_notifications(current_user=Depends(get_current_user), db: Session = D
 
             cols = safe_table_columns(db, table_name)
             has_is_read = "is_notif_read" in cols
+            ts_col = (
+                "created_at" if "created_at" in cols
+                else "submitted_at" if "submitted_at" in cols
+                else None
+            )
 
             try:
+                select_cols = ["id", "status"]
                 if has_is_read:
-                    leave_query = text(f"""
-                        SELECT id, status, is_notif_read, created_at 
-                        FROM {table_name} 
-                        WHERE emp_code = :emp_code
-                    """)
-                else:
-                    leave_query = text(f"""
-                        SELECT id, status, created_at 
-                        FROM {table_name} 
-                        WHERE emp_code = :emp_code
-                    """)
+                    select_cols.append("is_notif_read")
+                if ts_col:
+                    select_cols.append(f"{ts_col} AS created_at")
+
+                leave_query = text(f"""
+                    SELECT {', '.join(select_cols)}
+                    FROM {table_name}
+                    WHERE emp_code = :emp_code
+                """)
 
                 leave_results = db.execute(leave_query, {"emp_code": current_user.emp_code}).mappings().all()
                 
@@ -287,7 +291,11 @@ def get_my_notifications(current_user=Depends(get_current_user), db: Session = D
 
                         is_read_val = bool(l["is_notif_read"]) if has_is_read else False
                         created_dt = l.get("created_at")
-                        created_time_str = created_dt.isoformat() if created_dt else now.isoformat()
+                        created_time_str = (
+                            created_dt.isoformat()
+                            if hasattr(created_dt, "isoformat")
+                            else (str(created_dt) if created_dt else now.isoformat())
+                        )
 
                         notifications.append({
                             "id": f"leave_{l['id']}", 
