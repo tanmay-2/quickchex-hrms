@@ -979,7 +979,7 @@ export default function RegularizationPage() {
           <>
             {/* Desktop Table (>768px) */}
             <div className="reg-table-wrap">
-              <table className="reg-table reg-desktop-table">
+              <table className="emp-reg-table reg-desktop-table">
                 <thead>
                   <tr>
                     <th>REQUEST</th><th>ATTENDANCE DATE</th><th>ISSUE</th>
