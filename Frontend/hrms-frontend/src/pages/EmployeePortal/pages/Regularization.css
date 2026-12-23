@@ -307,22 +307,22 @@
 .reg-table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 700px;
 }
 .reg-table thead th {
   font-size: 10px;
   text-transform: uppercase;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.06em;
   color: var(--muted);
   font-weight: 700;
   text-align: left;
-  padding: 11px 16px;
+  padding: 10px 12px;
   border-bottom: 1px solid var(--border);
   background: var(--surface-2);
+  white-space: nowrap;
 }
 .reg-table tbody td {
   font-size: 12px;
-  padding: 13px 16px;
+  padding: 11px 12px;
   border-bottom: 1px solid var(--border);
   vertical-align: middle;
   color: var(--text);
@@ -346,13 +346,29 @@
   gap: 5px;
 }
 .reg-cell-icon { color: var(--muted); flex: none; }
-.reg-time-cell { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 11px !important; }
+.reg-time-cell {
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 11px !important;
+  white-space: nowrap;
+}
 .reg-issue-cell {
   max-width: 180px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   font-size: 11.5px !important;
+}
+.reg-status-col {
+  width: 1%;
+  padding-right: 6px !important;
+  white-space: nowrap;
+}
+.reg-actions-col {
+  width: 1%;
+  padding-left: 6px !important;
+  padding-right: 12px !important;
+  white-space: nowrap;
+  text-align: right;
 }
 
 /* Request ID pill */
@@ -371,7 +387,7 @@
   color: var(--primary);
   flex: none;
 }
-.reg-req-id span { font-size: 11px; font-weight: 600; color: var(--text); }
+.reg-req-id span { font-size: 11px; font-weight: 600; color: var(--text); white-space: nowrap; }
 
 /* View & Delete row action buttons */
 .reg-row-actions {

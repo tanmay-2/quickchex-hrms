@@ -984,7 +984,7 @@ export default function RegularizationPage() {
                   <tr>
                     <th>REQUEST</th><th>ATTENDANCE DATE</th><th>ISSUE</th>
                     <th>CHECK IN</th><th>CHECK OUT</th><th>APPLIED ON</th>
-                    <th>STATUS</th><th></th>
+                    <th className="reg-status-col">STATUS</th><th className="reg-actions-col"></th>
                   </tr>
                 </thead>
                 <tbody>
@@ -1001,8 +1001,8 @@ export default function RegularizationPage() {
                       <td className="reg-time-cell">{row.checkIn || row.inTime || '—'}</td>
                       <td className="reg-time-cell">{row.checkOut || row.outTime || '—'}</td>
                       <td className="reg-date-cell"><span className="reg-date-inner"><Calendar size={11} className="reg-cell-icon" />{row.requestDate || row.appliedDate || '—'}</span></td>
-                      <td><StatusBadge status={row.status} item={row} /></td>
-                      <td>
+                      <td className="reg-status-col"><StatusBadge status={row.status} item={row} /></td>
+                      <td className="reg-actions-col">
                         <div className="reg-row-actions">
                           <button className="reg-view-btn" onClick={e => { e.stopPropagation(); setSelectedItem(row); }} title="View details">
                             <Eye size={13} />
