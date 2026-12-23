@@ -1151,7 +1151,7 @@ def get_today_attendance_record(request: Request, db: Session = Depends(get_db))
                 "correction_eligible_at": None,
                 "correction_available": False,
                 "correction_remaining_seconds": 0,
-                "server_time": datetime.now().isoformat(),
+                "server_time": get_ist_now().isoformat(),
                 "employee": {
                     "name": emp_name,
                     "code": emp_code,
@@ -1197,7 +1197,7 @@ def get_today_attendance_record(request: Request, db: Session = Depends(get_db))
             else:
                 raw_corr_status = "NONE"
 
-        now_dt = datetime.now()
+        now_dt = get_ist_now()
         corr_eligible_at = (first_out_dt + timedelta(minutes=15)) if first_out_dt else None
         corr_rem_sec = 0
         corr_avail = False
@@ -1321,7 +1321,7 @@ def get_attendance_records_api(
     try:
         results = db.execute(query, params).mappings().all()
         formatted = []
-        now_dt = datetime.now()
+        now_dt = get_ist_now()
         for r in results:
             in_time_val = r["punch_in_time"]
             out_time_val = r["punch_out_time"]
