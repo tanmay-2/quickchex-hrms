@@ -12,7 +12,7 @@
 #   - app.db.session (get_db) & app.db.table_manager (create_monthly_tables)
 #   - Dynamic monthly tables: attendance_YYYY_MM, organization_calendar, regularizations
 #   - app.services.attendance_service, geo_service, regularization_service,
-#     teams_notifier, aicogni_service
+#     era_service
 #   - app.api.v1.endpoints.admin_api (_get_attendance_status_for_date)
 #   - app.core.dependencies (SECRET_KEY, ALGORITHM, get_current_user) & app.core.storage (UPLOAD_ROOT)
 # API Routes / Endpoints:
@@ -25,7 +25,7 @@
 #   - GET /attendance/monthly-summary, /admin/monthly, /admin/logs, /admin/today, /admin/audit-logs
 #   - POST/PUT /attendance/admin/logs/{record_id}/reject -> reject_admin_punch_log()
 #   - GET/POST /attendance/regularization -> get_regularizations_endpoint(), submit_regularization_endpoint()
-#   - POST /attendance/teams-alert/*, /aicogni-alert/* -> alert triggers
+#   - POST /attendance/era-alert/*, /teams-alert/*, /aicogni-alert/* -> alert triggers
 # ==============================================================================
 
 # Standard library utilities for filesystem, base64 selfies, logging, and timestamps
@@ -2366,126 +2366,65 @@ async def submit_regularization_endpoint(request: Request, db: Session = Depends
 
 
 # ==============================================================================
-# TEAMS ATTENDANCE ALERT ENDPOINTS (Automated & Manual Triggers)
+# ERA DIRECT 1-ON-1 TEAMS ALERTS (11:00 AM & Dynamic 9h 10m IST)
 # ==============================================================================
-# Purpose: Sends a test 1-on-1 Teams bot Adaptive Card and webhook card to verify Teams alert delivery.
+# Purpose: Sends a test 1-on-1 HTML Teams reminder from ERA to the specified email.
 # Inputs: email (optional str, defaults to tanmay.s@laesfera.co).
-# Output: Dict reporting bot_direct_sent, webhook_sent, recipient, and resolved Azure AD ID.
-@router.post("/teams-alert/test")
-def trigger_teams_test_alert(email: Optional[str] = None):
-    """
-    Manually sends a verification card via Quickchex HR Bot to the employee's 1-on-1 Teams chat.
-    Defaults to Tanmay's email if none provided.
-    """
-    target_email = (email or "tanmay.s@laesfera.co").strip().lower()
-    from app.services.teams_notifier import DEFAULT_HRMS_URL, resolve_user_aad_id, send_bot_direct_message, send_teams_adaptive_card
-    
-    aad_id = resolve_user_aad_id(target_email)
-    bot_sent = False
-    if aad_id:
-        bot_sent = send_bot_direct_message(
-            user_aad_id=aad_id,
-            title="🔔 Quickchex HR Bot — Direct Alert Test",
-            message=f"Hi! This is a test 1-on-1 attendance alert from **Quickchex HR Bot**.\n\nAutomated attendance checks run daily at 11:45 AM (missing punch-in) and 11:00 PM (missing punch-out).",
-            facts=[
-                {"title": "Recipient:", "value": target_email},
-                {"title": "Bot Status:", "value": "1-on-1 Connected & Active 🚀"},
-                {"title": "Schedule:", "value": "11:45 AM & 11:00 PM IST"}
-            ],
-            action_title="Open HRMS Portal",
-            action_url=f"{DEFAULT_HRMS_URL}/dashboard",
-            color="Accent"
-        )
-    
-    webhook_sent = send_teams_adaptive_card(
-        title="🔔 Quickchex HR Bot Test",
-        subtitle=f"Direct test dispatched to {target_email}",
-        facts=[{"title": "Status", "value": "Bot Active"}],
-        action_title="Open HRMS Portal"
-    )
-    
-    return {
-        "success": bot_sent or webhook_sent,
-        "bot_direct_sent": bot_sent,
-        "webhook_sent": webhook_sent,
-        "recipient": target_email,
-        "aad_id": aad_id
-    }
-
-
-# Purpose: Manually triggers the Teams morning missing punch-in alert job.
-# Inputs: None.
-# Output: Result summary from teams_notifier.run_morning_missing_punch_check().
-@router.post("/teams-alert/morning-check")
-def trigger_teams_morning_check():
-    """Manually triggers the 11:00 AM missing punch-in check."""
-    from app.services.teams_notifier import run_morning_missing_punch_check
-    return run_morning_missing_punch_check()
-
-
-# Purpose: Manually triggers the Teams night missing punch-out alert job.
-# Inputs: None.
-# Output: Result summary from teams_notifier.run_night_missing_punchout_check().
-@router.post("/teams-alert/night-check")
-def trigger_teams_night_check():
-    """Manually triggers the 8:00 PM missing punch-out check."""
-    from app.services.teams_notifier import run_night_missing_punchout_check
-    return run_night_missing_punchout_check()
-
-
-# ==============================================================================
-# AI COGNI DIRECT 1-ON-1 TEAMS ALERTS (11:00 AM & 8:00 PM IST)
-# ==============================================================================
-# Purpose: Sends a test 1-on-1 HTML Teams reminder from AI Cogni to the specified email.
-# Inputs: email (optional str).
 # Output: Dict with send status and recipient email.
+@router.post("/era-alert/test")
+@router.post("/teams-alert/test")
 @router.post("/aicogni-alert/test")
-def trigger_aicogni_test(email: Optional[str] = None):
-    """Sends a 1-on-1 test message directly from AI Cogni to the employee."""
+def trigger_era_test_alert(email: Optional[str] = None):
+    """Sends a 1-on-1 test message directly from ERA (hrms@laesfera.co) to the employee."""
     target_email = (email or "tanmay.s@laesfera.co").strip().lower()
-    from app.services.aicogni_service import send_aicogni_message, DEFAULT_HRMS_URL
+    from app.services.era_service import send_era_message, DEFAULT_HRMS_URL
     html = f"""
     <p style="font-family: Segoe UI, Arial, sans-serif; font-size: 14px; color: #1e293b;">
-        Hi <b>Tanmay</b>, you have not punched in today.
+        Hi, this is a test 1-on-1 attendance reminder from <b>ERA (hrms@laesfera.co)</b>.
     </p>
     <p style="font-family: Segoe UI, Arial, sans-serif; font-size: 14px; color: #1e293b;">
-        Please punch in on the portal: <a href="{DEFAULT_HRMS_URL}/dashboard" style="color: #4f46e5; font-weight: bold; text-decoration: underline;">Open HRMS Portal</a>
+        Open HRMS Portal: <a href="{DEFAULT_HRMS_URL}" style="color: #4f46e5; font-weight: bold; text-decoration: underline;">Open HRMS Portal</a>
     </p>
     """
-    sent = send_aicogni_message(target_email, html)
+    sent = send_era_message(target_email, html)
     return {"success": sent, "recipient": target_email}
 
 
-# Purpose: Sends the ERA Welcome Greeting Card to an employee's 1-on-1 Teams chat via AI Cogni.
+# Purpose: Sends the ERA Welcome Greeting Card to an employee's 1-on-1 Teams chat.
 # Inputs: email (optional str).
 # Output: Dict with send status and recipient email.
+@router.post("/era-alert/send-welcome")
 @router.post("/aicogni-alert/send-welcome")
-def trigger_aicogni_welcome(email: Optional[str] = None):
+def trigger_era_welcome(email: Optional[str] = None):
     """Sends the official ERA Welcome Greeting Card directly to the employee's 1-on-1 Teams chat."""
     target_email = (email or "tanmay.s@laesfera.co").strip().lower()
-    from app.services.aicogni_service import send_era_welcome_card
+    from app.services.era_service import send_era_welcome_card
     sent = send_era_welcome_card(target_email)
     return {"success": sent, "recipient": target_email}
 
 
-# Purpose: Manually runs the AI Cogni morning missing punch-in notification batch.
+# Purpose: Manually runs the ERA morning missing punch-in notification batch.
 # Inputs: None.
-# Output: Result summary from aicogni_service.run_aicogni_morning_punch_check().
+# Output: Result summary from era_service.run_era_morning_punch_check().
+@router.post("/era-alert/morning-check")
+@router.post("/teams-alert/morning-check")
 @router.post("/aicogni-alert/morning-check")
-def trigger_aicogni_morning_check():
-    """Manually triggers the 11:00 AM AI Cogni missing punch-in check."""
-    from app.services.aicogni_service import run_aicogni_morning_punch_check
-    return run_aicogni_morning_punch_check()
+def trigger_era_morning_check():
+    """Manually triggers the 11:00 AM ERA missing punch-in check."""
+    from app.services.era_service import run_era_morning_punch_check
+    return run_era_morning_punch_check()
 
 
-# Purpose: Manually runs the AI Cogni night missing punch-out notification batch.
+# Purpose: Manually runs the ERA 9h 10m shift-completion punch-out notification batch.
 # Inputs: None.
-# Output: Result summary from aicogni_service.run_aicogni_night_punchout_check().
+# Output: Result summary from era_service.run_era_night_punchout_check().
+@router.post("/era-alert/night-check")
+@router.post("/teams-alert/night-check")
 @router.post("/aicogni-alert/night-check")
-def trigger_aicogni_night_check():
-    """Manually triggers the 8:00 PM AI Cogni missing punch-out check."""
-    from app.services.aicogni_service import run_aicogni_night_punchout_check
-    return run_aicogni_night_punchout_check()
+def trigger_era_night_check():
+    """Manually triggers the dynamic 9h 10m ERA punch-out check."""
+    from app.services.era_service import run_era_night_punchout_check
+    return run_era_night_punchout_check()
 
 # ==============================================================================
 # ATTENDANCE AUDIT LOGS ENDPOINT (DYNAMIC AUDIT TRAIL)

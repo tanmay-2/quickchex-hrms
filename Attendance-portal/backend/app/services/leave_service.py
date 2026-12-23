@@ -256,7 +256,7 @@ def create_leave_request(db: Session, obj_in, emp_code: str):
         try:
             mgr_email = mgr_prof.email if mgr_prof else None
             if mgr_email and "@" in mgr_email:
-                from app.services.aicogni_service import send_aicogni_message
+                from app.services.era_service import send_era_message
                 portal_url = "https://lahrms.laesfera.co:8200/manager/leaves"
                 card_html = f"""
                 <div style="font-family:'Segoe UI',sans-serif; border:1px solid #d2d0ce; border-left:4px solid #0078d4; border-radius:6px; padding:16px; max-width:480px; background:#ffffff; color:#323130;">
@@ -271,7 +271,7 @@ def create_leave_request(db: Session, obj_in, emp_code: str):
                     <div style="font-size:11px; color:#605e5c; margin-top:10px;">Sent by ERA (La Esfera HR Assistant)</div>
                 </div>
                 """
-                send_aicogni_message(mgr_email, card_html)
+                send_era_message(mgr_email, card_html)
         except Exception as notify_err:
             logger.warning(f"Failed to dispatch Teams notification to manager: {notify_err}")
     except Exception as e:

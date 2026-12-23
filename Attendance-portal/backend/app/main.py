@@ -218,12 +218,12 @@ async def lifespan(app: FastAPI):
             # 1. Midnight IST (00:00:01): mark employees with no punch/leave as absent.
             scheduler.add_job(run_daily_absent_check, 'cron', hour=0, minute=0, second=1)
 
-            # 2. 11:00 AM IST: send ERA 1-on-1 missing punch-in reminders via AI Cogni/Teams.
-            from app.services.aicogni_service import run_aicogni_morning_punch_check, run_aicogni_night_punchout_check
-            scheduler.add_job(run_aicogni_morning_punch_check, 'cron', hour=11, minute=0)
+            # 2. 11:00 AM IST: send ERA 1-on-1 missing punch-in reminders via Microsoft Graph.
+            from app.services.era_service import run_era_morning_punch_check, run_era_night_punchout_check
+            scheduler.add_job(run_era_morning_punch_check, 'cron', hour=11, minute=0)
 
             # 3. Every 10 minutes between 2:00 PM and 11:59 PM IST: notify employees who reach 9h 10m since punch-in.
-            scheduler.add_job(run_aicogni_night_punchout_check, 'cron', hour='14-23', minute='*/10')
+            scheduler.add_job(run_era_night_punchout_check, 'cron', hour='14-23', minute='*/10')
 
             # 4. Monday 09:30 AM IST: send per-employee last-week missed punch Excel reports (guarded by env flag).
             if os.getenv("ENABLE_WEEKLY_MISSED_PUNCH_MAIL", "false").lower() in ("true", "1", "yes"):
