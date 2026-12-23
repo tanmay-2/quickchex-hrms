@@ -46,6 +46,7 @@ export const api = {
   resetTodayAttendance: () => fetchApi('/api/v1/attendance/reset-today', { method: 'POST' }),
   getRegularizations: () => fetchApi('/api/v1/regularization/me'),
   submitRegularization: (data) => fetchApi('/api/v1/regularization/', { method: 'POST', body: JSON.stringify(data) }),
+  deleteRegularization: (id) => fetchApi(`/api/v1/regularization/${encodeURIComponent(id)}`, { method: 'DELETE' }),
 
   // Leave
   getLeaveApplications: () => fetchApi('/api/v1/leave/applications'),

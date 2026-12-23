@@ -319,20 +319,50 @@ async def change_request_status(req_id: int, request: Request, db: Session = Dep
 
 
 # Deletes a regularization request from the primary table and any legacy/dynamic regularization tables.
-# Inputs: req_id (int), db (Session). Output: JSON dict confirming deletion, or HTTP 500 on failure.
+# Inputs: req_id (int), current_user (Profile), db (Session). Output: JSON dict confirming deletion, or HTTP 400/403/404/500.
 @router.delete("/{req_id}")
-def delete_regularization_request(req_id: int, db: Session = Depends(get_db)):
+def delete_regularization_request(
+    req_id: int,
+    current_user=Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    req, _ = regularization_service.find_regularization_globally(db, req_id)
+    if not req:
+        raise HTTPException(status_code=404, detail="Regularization request not found.")
+
+    user_role = str(getattr(current_user, "role", "") or "").strip().lower()
+    is_admin = "admin" in user_role
+    req_emp = str(req.get("emp_code") or req.get("employee_id") or "").strip().lower()
+    caller_identifiers = {
+        str(val).strip().lower()
+        for val in (getattr(current_user, "emp_code", None), getattr(current_user, "email", None))
+        if val
+    }
+    if not is_admin and req_emp not in caller_identifiers:
+        raise HTTPException(
+            status_code=403,
+            detail="You can only delete your own regularization requests."
+        )
+
+    overall = str(req.get("overall_status") or req.get("status") or "").strip().upper()
+    mgr_status = str(req.get("manager_status") or "").strip().upper()
+    is_pending = overall in ("", "PENDING", "PENDING_MANAGER") and mgr_status in ("", "PENDING")
+    if not is_admin and not is_pending:
+        raise HTTPException(
+            status_code=400,
+            detail="Only pending regularization requests can be deleted."
+        )
+
     try:
         # Remove from primary regularizations table and clean up across discovered regularization tables
         db.execute(text("DELETE FROM regularizations WHERE id = :id"), {"id": req_id})
-        from app.services.regularization_service import get_all_reg_tables
-        for t in get_all_reg_tables(db):
-            try:
-                db.execute(text(f"DELETE FROM {t} WHERE id = :id"), {"id": req_id})
-            except Exception:
-                pass
+        for t in regularization_service.get_all_reg_tables(db):
+            db.execute(text(f"DELETE FROM {t} WHERE id = :id"), {"id": req_id})
         db.commit()
-        return {"message": "Deleted successfully", "id": req_id}
+        return {"status": "success", "message": "Deleted successfully", "id": req_id}
+    except HTTPException:
+        db.rollback()
+        raise
     except Exception as e:
         db.rollback()
         raise HTTPException(status_code=500, detail=str(e))

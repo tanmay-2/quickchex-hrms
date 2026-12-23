@@ -28,7 +28,7 @@ import React, { useState, useEffect, useCallback, useRef, useMemo } from 'react'
 import {
   Plus, X, RefreshCw, Search, Filter, ChevronDown, ChevronLeft, ChevronRight, Check,
   ClipboardPenLine, Clock, CheckCircle2, XCircle, AlertCircle,
-  Calendar, FileText, Info, Eye, SlidersHorizontal,
+  Calendar, FileText, Info, Eye, SlidersHorizontal, Trash2,
 } from 'lucide-react';
 import api from '../api';
 import { ApprovalProgress } from '../../../components/ApprovalProgress/ApprovalProgress';
@@ -106,6 +106,12 @@ function normalizeStatus(raw) {
   if (s === 'PENDING_ADMIN' || s === 'APPROVED_BY_MANAGER' || s === 'APPROVED' || s === 'COMPLETED') return 'Approved';
   if (s.includes('REJECT')) return 'Rejected';
   return raw || 'Pending';
+}
+
+function isPendingRequest(item) {
+  const overall = String(item?.overall_status || item?.status || '').toUpperCase().trim();
+  const mgr = String(item?.manager_status || '').toUpperCase().trim();
+  return (overall === '' || overall === 'PENDING' || overall === 'PENDING_MANAGER') && (mgr === '' || mgr === 'PENDING');
 }
 
 function StatusBadge({ status, item }) {
@@ -506,13 +512,13 @@ function ModalTimePicker({ value, onChange, label, disabled = false }) {
 }
 
 
-function DetailDrawer({ item, onClose }) {
+function DetailDrawer({ item, onClose, onRequestDelete }) {
   useEffect(() => {
     const h = (e) => { if (e.key === 'Escape') onClose(); };
     document.addEventListener('keydown', h);
     return () => document.removeEventListener('keydown', h);
   }, [onClose]);
-  const status = normalizeStatus(item.status);
+  const canDelete = isPendingRequest(item);
   return (
     <div className="reg-drawer-backdrop" onMouseDown={onClose}>
       <div className="reg-drawer" onMouseDown={e => e.stopPropagation()} role="dialog" aria-modal="true">
@@ -557,7 +563,62 @@ function DetailDrawer({ item, onClose }) {
           />
         </div>
         <div className="reg-drawer-footer">
+          {canDelete && onRequestDelete && (
+            <button
+              type="button"
+              className="reg-drawer-delete-btn"
+              onClick={() => onRequestDelete(item)}
+            >
+              <Trash2 size={14} /> Delete Request
+            </button>
+          )}
           <button className="reg-secondary-btn" onClick={onClose}>Close</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function DeleteConfirmModal({ item, deleting, error, onCancel, onConfirm }) {
+  useEffect(() => {
+    const h = (e) => { if (e.key === 'Escape' && !deleting) onCancel(); };
+    document.addEventListener('keydown', h);
+    return () => document.removeEventListener('keydown', h);
+  }, [deleting, onCancel]);
+
+  const reqId = item?.id || item?.rawId || '—';
+  const reqDate = item?.date || item?.attendanceDate || item?.targetDate || '—';
+
+  return (
+    <div className="reg-dialog-backdrop" onMouseDown={() => !deleting && onCancel()}>
+      <div className="reg-dialog-window reg-dialog-window--sm" onMouseDown={e => e.stopPropagation()} role="dialog" aria-modal="true">
+        <div className="reg-dialog-header">
+          <div>
+            <div className="reg-dialog-eyebrow">CONFIRM DELETION</div>
+            <h2 className="reg-dialog-title">Delete REG-{reqId}?</h2>
+            <p className="reg-dialog-sub">
+              This will permanently remove your pending regularization request for <strong>{reqDate}</strong>.
+            </p>
+          </div>
+          <button className="reg-dialog-close" type="button" onClick={onCancel} disabled={deleting} aria-label="Close">
+            <X size={18} />
+          </button>
+        </div>
+
+        {error && (
+          <div className="reg-dialog-error">
+            <AlertCircle size={15} />
+            <span>{error}</span>
+          </div>
+        )}
+
+        <div className="reg-dialog-actions">
+          <button type="button" className="reg-dialog-btn-secondary" onClick={onCancel} disabled={deleting}>
+            Cancel
+          </button>
+          <button type="button" className="reg-dialog-btn-danger" onClick={onConfirm} disabled={deleting}>
+            {deleting ? <><span className="reg-spinner" /> Deleting…</> : <><Trash2 size={15} /> Delete Request</>}
+          </button>
         </div>
       </div>
     </div>
@@ -709,6 +770,9 @@ export default function RegularizationPage() {
   const [error, setError] = useState('');
   const [showModal, setShowModal] = useState(false);
   const [selectedItem, setSelectedItem] = useState(null);
+  const [deleteTarget, setDeleteTarget] = useState(null);
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState('');
   const [toast, setToast] = useState('');
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('All');
@@ -760,6 +824,34 @@ export default function RegularizationPage() {
   }, [load]);
 
   const showToast = (msg) => { setToast(msg); setTimeout(() => setToast(''), 5000); };
+
+  const openDeleteConfirm = (item) => {
+    setDeleteError('');
+    setDeleteTarget(item);
+  };
+
+  const handleConfirmDelete = async () => {
+    const targetId = deleteTarget?.id || deleteTarget?.rawId;
+    if (!targetId) return;
+    setDeleting(true);
+    setDeleteError('');
+    try {
+      await api.deleteRegularization(targetId);
+      setRequests((prev) => prev.filter((r) => (r.id || r.rawId) !== targetId));
+      if (selectedItem && (selectedItem.id || selectedItem.rawId) === targetId) {
+        setSelectedItem(null);
+      }
+      setDeleteTarget(null);
+      window.dispatchEvent(new Event('regularization-updated'));
+      window.dispatchEvent(new Event('attendance-updated'));
+      showToast(`Regularization request REG-${targetId} deleted.`);
+      load();
+    } catch (err) {
+      setDeleteError(err.message || 'Failed to delete regularization request.');
+    } finally {
+      setDeleting(false);
+    }
+  };
 
   const stats = useMemo(() => {
     const pending = requests.filter(r => ['Pending','Pending Admin'].includes(normalizeStatus(r.status))).length;
@@ -911,9 +1003,22 @@ export default function RegularizationPage() {
                       <td className="reg-date-cell"><span className="reg-date-inner"><Calendar size={11} className="reg-cell-icon" />{row.requestDate || row.appliedDate || '—'}</span></td>
                       <td><StatusBadge status={row.status} item={row} /></td>
                       <td>
-                        <button className="reg-view-btn" onClick={e => { e.stopPropagation(); setSelectedItem(row); }} title="View details">
-                          <Eye size={13} />
-                        </button>
+                        <div className="reg-row-actions">
+                          <button className="reg-view-btn" onClick={e => { e.stopPropagation(); setSelectedItem(row); }} title="View details">
+                            <Eye size={13} />
+                          </button>
+                          {isPendingRequest(row) && (
+                            <button
+                              type="button"
+                              className="reg-delete-btn"
+                              onClick={e => { e.stopPropagation(); openDeleteConfirm(row); }}
+                              title="Delete pending request"
+                              aria-label={`Delete REG-${row.id || row.rawId || (idx + 1)}`}
+                            >
+                              <Trash2 size={13} />
+                            </button>
+                          )}
+                        </div>
                       </td>
                     </tr>
                   ))}
@@ -962,13 +1067,24 @@ export default function RegularizationPage() {
                     <span className="reg-mobile-card-date">
                       Applied {row.requestDate || row.appliedDate || '—'}
                     </span>
-                    <button
-                      type="button"
-                      className="reg-mobile-card-view-btn"
-                      onClick={e => { e.stopPropagation(); setSelectedItem(row); }}
-                    >
-                      <Eye size={13} /> View details
-                    </button>
+                    <div className="reg-mobile-card-actions">
+                      {isPendingRequest(row) && (
+                        <button
+                          type="button"
+                          className="reg-mobile-card-delete-btn"
+                          onClick={e => { e.stopPropagation(); openDeleteConfirm(row); }}
+                        >
+                          <Trash2 size={13} /> Delete
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        className="reg-mobile-card-view-btn"
+                        onClick={e => { e.stopPropagation(); setSelectedItem(row); }}
+                      >
+                        <Eye size={13} /> View details
+                      </button>
+                    </div>
                   </div>
                 </div>
               ))}
@@ -977,7 +1093,22 @@ export default function RegularizationPage() {
         )}
       </div>
 
-      {selectedItem && <DetailDrawer item={selectedItem} onClose={() => setSelectedItem(null)} />}
+      {selectedItem && (
+        <DetailDrawer
+          item={selectedItem}
+          onClose={() => setSelectedItem(null)}
+          onRequestDelete={openDeleteConfirm}
+        />
+      )}
+      {deleteTarget && (
+        <DeleteConfirmModal
+          item={deleteTarget}
+          deleting={deleting}
+          error={deleteError}
+          onCancel={() => { if (!deleting) { setDeleteTarget(null); setDeleteError(''); } }}
+          onConfirm={handleConfirmDelete}
+        />
+      )}
       {showModal && <NewRequestModal onClose={() => setShowModal(false)} onSuccess={showToast} />}
     </div>
   );
